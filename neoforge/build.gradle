@@ -27,7 +27,7 @@ sourceSets {
 }
 
 neoForge {
-	version = '26.3.0.119'
+	version = '21.11.48'
 	accessTransformers.from new File(root, 'forgelike/src/main/resources/META-INF/accesstransformer.cfg')
 	addModdingDependenciesTo sourceSets.gametest
 	mods {
@@ -86,9 +86,9 @@ apply from: '../forgelike/tests.gradle'
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	options.release = 25
+	options.release = 21
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 jar { from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } } }

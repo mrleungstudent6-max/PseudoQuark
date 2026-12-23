@@ -124,7 +124,7 @@ f = 'gold_bars'; save('gold_bars', grid_alpha('gold_bars', hexc('f0c93a'))); pan
 shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars', 16)
 
 # ---- wood types (own sets first so every derived family can use them)
-VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'poplar', 'crimson', 'warped', 'bamboo']
+VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'crimson', 'warped', 'bamboo']
 def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem', 'bamboo': 'bamboo_block'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
@@ -165,9 +165,9 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea', 'orange_poplar', 'red_poplar', 'yellow_poplar']:
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea']:
     t = vj(f'assets/minecraft/items/{k}_leaves.json')['model'].get('tints'); LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=t[0]['value'] if t else None, f=None,
-        log='pseudoquark:azalea_log' if 'azalea' in k else 'minecraft:poplar_log' if 'poplar' in k else f'minecraft:{k}_log')
+        log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'cherry_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
     s = k+'_sapling'; lt = vj('data/minecraft/loot_table/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
@@ -247,7 +247,7 @@ for k, L in LEAVES.items():
     rawmodel(i+'_side', {'parent': 'minecraft:block/block', 'textures': lt, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 4], 'faces': fc('#a', al)}]})
     rawmodel(i+'_inventory', {'parent': 'minecraft:block/fence_inventory', 'textures': {**lt, 'texture': L['tex']}, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 16], 'faces': fc('#a', al)}, {'from': [6, 0, 6], 'to': [10, 3, 10], 'faces': fc('#l', al)}]})
     clone('blockstates', 'oak_fence', i, [('minecraft:block/oak_fence', mid(i))]); itemdef(i, mid(i+'_inventory'), L['tint']); drop(i)
-    shaped(i, ['hedges']+lf+logf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i)); tag('block', 'supports_vegetation', P(i))
+    shaped(i, ['hedges']+lf+logf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i)); tag('block', f'{NS}:supports_vegetation', P(i))
 
 f = 'industrial_palette'; ic, rc = hexc('9a9ea2'), hexc('9a5a3a')
 for i, n, z, c in (('iron_plate', 'Iron Plate', '鐵板', ic), ('rusty_iron_plate', 'Rusty Iron Plate', '生鏽鐵板', rc)):
@@ -498,8 +498,6 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-for m in manifest + [{'id': 'torch', 'fuel': 400}]:
-    if 'fuel' in m: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
 w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks
@@ -515,7 +513,7 @@ for t_ in ('short_grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'bush
 w('pseudoquark_inject/clear_shard.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:inverted', 'term': 'minecraft:tool/can_silk_touch'}, 'entries': [{'type': 'minecraft:item', 'name': P('clear_shard'), 'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}}, {'type': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:uniform_bonus_count', 'parameters': {'bonusMultiplier': 1}}, {'type': 'minecraft:limit_count', 'limit': {'max': 4}}, {'type': 'minecraft:explosion_decay'}]}]}]})
 for col in COLORS:
     j_ = json.load(open(os.path.join(ROOT, 'pseudoquark_inject/clear_shard.json'))); j_['pools'][0]['entries'][0]['name'] = P(col+'_shard'); w(f'pseudoquark_inject/{col}_shard.json', j_)
-w(D+'recipe/dye_item_frame.json', {'fabric:load_conditions': cond('dyeable_item_frames'), 'type': 'minecraft:crafting_dye', 'dye': '#minecraft:dyes', 'target': 'minecraft:item_frame', 'result': {'id': 'minecraft:item_frame'}})
+recipe('dye_item_frame', 'dyeable_item_frames', {'type': f'{NS}:dye_item_frame'})
 
 # ---- data used by the tool hooks
 def inject(name, chance, entries): w(f'pseudoquark_inject/{name}.json', {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': chance}, 'entries': entries}]})
@@ -530,12 +528,3 @@ for b_ in ('small_amethyst_bud', 'medium_amethyst_bud', 'large_amethyst_bud'): p
 tag('block', f'{NS}:beacon_redirectors', 'minecraft:amethyst_cluster')
 for m in manifest:
     if m.get('type') == 'cluster': tag('block', f'{NS}:beacon_redirectors', P(m['id']))
-QUILL = {'level_2': (8, ['snowy_plains', 'windswept_hills', 'dark_forest', 'desert', 'savanna']), 'level_3': (12, ['swamp', 'old_growth_pine_taiga', 'flower_forest', 'jungle', 'bamboo_jungle', 'cherry_grove']), 'level_4': (18, ['badlands', 'mushroom_fields', 'ice_spikes', 'mangrove_swamp', 'pale_garden', 'eroded_badlands'])}
-for lv, (cost, bs) in QUILL.items():
-    for b_ in bs:
-        assert os.path.exists(os.path.join(V, 'data/minecraft/worldgen/biome', b_+'.json')), b_
-        base = {'fabric:load_conditions': cond('pathfinder_maps'), 'gives': {'id': P('pathfinder_quill'), 'components': {'pseudoquark:quill': {'biome': 'minecraft:'+b_}}}}
-        w(D+f'villager_trade/cartographer/{b_}_quill.json', {**base, 'max_uses': 4, 'reputation_discount': .2, 'additional_wants': {'id': 'minecraft:compass'}, 'wants': {'count': cost, 'id': 'minecraft:emerald'}, 'xp': 10})
-        tag('villager_trade', 'minecraft:cartographer/'+lv, {'id': P(f'cartographer/{b_}_quill'), 'required': False})
-        w(D+f'villager_trade/wandering_trader/{b_}_quill.json', {**base, 'max_uses': 1, 'wants': {'count': cost+6, 'id': 'minecraft:emerald'}})
-        tag('villager_trade', 'minecraft:wandering_trader/uncommon', {'id': P(f'wandering_trader/{b_}_quill'), 'required': False})

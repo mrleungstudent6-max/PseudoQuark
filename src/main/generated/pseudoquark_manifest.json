@@ -1821,80 +1821,6 @@
   ]
  },
  {
-  "id": "vertical_poplar_planks",
-  "type": "cube",
-  "copy": "minecraft:poplar_planks",
-  "feature": "vertical_planks",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "vertical",
-   "minecraft:poplar_planks"
-  ]
- },
- {
-  "id": "poplar_bookshelf",
-  "type": "cube",
-  "copy": "minecraft:bookshelf",
-  "feature": "variant_bookshelves",
-  "name": [
-   "bookshelf",
-   "minecraft:poplar_planks"
-  ]
- },
- {
-  "id": "poplar_ladder",
-  "type": "ladder",
-  "copy": "minecraft:ladder",
-  "feature": "variant_ladders",
-  "name": [
-   "ladder",
-   "minecraft:poplar_planks"
-  ]
- },
- {
-  "id": "poplar_chest",
-  "type": "chest",
-  "copy": "minecraft:chest",
-  "feature": "variant_chests",
-  "name": [
-   "chest",
-   "minecraft:poplar_planks"
-  ]
- },
- {
-  "id": "poplar_post",
-  "type": "post",
-  "copy": "minecraft:poplar_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:poplar_log"
-  ]
- },
- {
-  "id": "stripped_poplar_post",
-  "type": "post",
-  "copy": "minecraft:stripped_poplar_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:stripped_poplar_log"
-  ]
- },
- {
-  "id": "hollow_poplar_log",
-  "type": "hollow",
-  "copy": "minecraft:poplar_log",
-  "feature": "hollow_logs",
-  "name": [
-   "hollow",
-   "minecraft:poplar_log"
-  ]
- },
- {
   "id": "vertical_crimson_planks",
   "type": "cube",
   "copy": "minecraft:crimson_planks",
@@ -2650,96 +2576,6 @@
   "name": [
    "hedge",
    "minecraft:flowering_azalea_leaves"
-  ]
- },
- {
-  "id": "orange_poplar_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:orange_poplar_leaves",
-  "feature": "leaf_carpet",
-  "tintof": null,
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:orange_poplar_leaves"
-  ]
- },
- {
-  "id": "orange_poplar_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": null,
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:orange_poplar_leaves"
-  ]
- },
- {
-  "id": "red_poplar_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:red_poplar_leaves",
-  "feature": "leaf_carpet",
-  "tintof": null,
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:red_poplar_leaves"
-  ]
- },
- {
-  "id": "red_poplar_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": null,
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:red_poplar_leaves"
-  ]
- },
- {
-  "id": "yellow_poplar_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:yellow_poplar_leaves",
-  "feature": "leaf_carpet",
-  "tintof": null,
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:yellow_poplar_leaves"
-  ]
- },
- {
-  "id": "yellow_poplar_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": null,
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:yellow_poplar_leaves"
   ]
  },
  {
@@ -6194,28 +6030,6 @@
   ]
  },
  {
-  "id": "black_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:black_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:black_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:black_concrete_slab"
-  ]
- },
- {
-  "id": "black_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:black_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:black_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:black_wool_slab"
-  ]
- },
- {
   "id": "blackstone_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:blackstone_slab",
@@ -6224,28 +6038,6 @@
   "name": [
    "vertical",
    "minecraft:blackstone_slab"
-  ]
- },
- {
-  "id": "blue_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:blue_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:blue_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:blue_concrete_slab"
-  ]
- },
- {
-  "id": "blue_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:blue_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:blue_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:blue_wool_slab"
   ]
  },
  {
@@ -6260,28 +6052,6 @@
   ]
  },
  {
-  "id": "brown_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:brown_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:brown_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:brown_concrete_slab"
-  ]
- },
- {
-  "id": "brown_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:brown_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:brown_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:brown_wool_slab"
-  ]
- },
- {
   "id": "cherry_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:cherry_slab",
@@ -6290,28 +6060,6 @@
   "name": [
    "vertical",
    "minecraft:cherry_slab"
-  ]
- },
- {
-  "id": "cinnabar_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:cinnabar_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:cinnabar_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:cinnabar_brick_slab"
-  ]
- },
- {
-  "id": "cinnabar_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:cinnabar_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:cinnabar_slab",
-  "name": [
-   "vertical",
-   "minecraft:cinnabar_slab"
   ]
  },
  {
@@ -6378,28 +6126,6 @@
   "name": [
    "vertical",
    "minecraft:cut_sandstone_slab"
-  ]
- },
- {
-  "id": "cyan_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:cyan_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:cyan_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:cyan_concrete_slab"
-  ]
- },
- {
-  "id": "cyan_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:cyan_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:cyan_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:cyan_wool_slab"
   ]
  },
  {
@@ -6491,50 +6217,6 @@
   ]
  },
  {
-  "id": "gray_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:gray_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:gray_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:gray_concrete_slab"
-  ]
- },
- {
-  "id": "gray_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:gray_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:gray_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:gray_wool_slab"
-  ]
- },
- {
-  "id": "green_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:green_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:green_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:green_concrete_slab"
-  ]
- },
- {
-  "id": "green_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:green_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:green_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:green_wool_slab"
-  ]
- },
- {
   "id": "jungle_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:jungle_slab",
@@ -6543,94 +6225,6 @@
   "name": [
    "vertical",
    "minecraft:jungle_slab"
-  ]
- },
- {
-  "id": "light_blue_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:light_blue_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:light_blue_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:light_blue_concrete_slab"
-  ]
- },
- {
-  "id": "light_blue_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:light_blue_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:light_blue_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:light_blue_wool_slab"
-  ]
- },
- {
-  "id": "light_gray_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:light_gray_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:light_gray_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:light_gray_concrete_slab"
-  ]
- },
- {
-  "id": "light_gray_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:light_gray_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:light_gray_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:light_gray_wool_slab"
-  ]
- },
- {
-  "id": "lime_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:lime_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:lime_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:lime_concrete_slab"
-  ]
- },
- {
-  "id": "lime_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:lime_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:lime_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:lime_wool_slab"
-  ]
- },
- {
-  "id": "magenta_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:magenta_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:magenta_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:magenta_concrete_slab"
-  ]
- },
- {
-  "id": "magenta_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:magenta_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:magenta_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:magenta_wool_slab"
   ]
  },
  {
@@ -6700,28 +6294,6 @@
   ]
  },
  {
-  "id": "orange_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:orange_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:orange_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:orange_concrete_slab"
-  ]
- },
- {
-  "id": "orange_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:orange_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:orange_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:orange_wool_slab"
-  ]
- },
- {
   "id": "oxidized_cut_copper_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:oxidized_cut_copper_slab",
@@ -6741,28 +6313,6 @@
   "name": [
    "vertical",
    "minecraft:pale_oak_slab"
-  ]
- },
- {
-  "id": "pink_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:pink_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:pink_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:pink_concrete_slab"
-  ]
- },
- {
-  "id": "pink_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:pink_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:pink_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:pink_wool_slab"
   ]
  },
  {
@@ -6799,17 +6349,6 @@
   ]
  },
  {
-  "id": "polished_cinnabar_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:polished_cinnabar_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:polished_cinnabar_slab",
-  "name": [
-   "vertical",
-   "minecraft:polished_cinnabar_slab"
-  ]
- },
- {
   "id": "polished_deepslate_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:polished_deepslate_slab",
@@ -6843,17 +6382,6 @@
   ]
  },
  {
-  "id": "polished_sulfur_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:polished_sulfur_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:polished_sulfur_slab",
-  "name": [
-   "vertical",
-   "minecraft:polished_sulfur_slab"
-  ]
- },
- {
   "id": "polished_tuff_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:polished_tuff_slab",
@@ -6862,17 +6390,6 @@
   "name": [
    "vertical",
    "minecraft:polished_tuff_slab"
-  ]
- },
- {
-  "id": "poplar_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:poplar_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:poplar_slab",
-  "name": [
-   "vertical",
-   "minecraft:poplar_slab"
   ]
  },
  {
@@ -6898,28 +6415,6 @@
   ]
  },
  {
-  "id": "purple_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:purple_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:purple_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:purple_concrete_slab"
-  ]
- },
- {
-  "id": "purple_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:purple_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:purple_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:purple_wool_slab"
-  ]
- },
- {
   "id": "purpur_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:purpur_slab",
@@ -6942,17 +6437,6 @@
   ]
  },
  {
-  "id": "red_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:red_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:red_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:red_concrete_slab"
-  ]
- },
- {
   "id": "red_nether_brick_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:red_nether_brick_slab",
@@ -6972,17 +6456,6 @@
   "name": [
    "vertical",
    "minecraft:red_sandstone_slab"
-  ]
- },
- {
-  "id": "red_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:red_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:red_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:red_wool_slab"
   ]
  },
  {
@@ -7085,28 +6558,6 @@
   ]
  },
  {
-  "id": "sulfur_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:sulfur_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:sulfur_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:sulfur_brick_slab"
-  ]
- },
- {
-  "id": "sulfur_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:sulfur_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:sulfur_slab",
-  "name": [
-   "vertical",
-   "minecraft:sulfur_slab"
-  ]
- },
- {
   "id": "tuff_brick_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:tuff_brick_slab",
@@ -7192,50 +6643,6 @@
   "name": [
    "vertical",
    "minecraft:weathered_cut_copper_slab"
-  ]
- },
- {
-  "id": "white_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:white_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:white_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:white_concrete_slab"
-  ]
- },
- {
-  "id": "white_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:white_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:white_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:white_wool_slab"
-  ]
- },
- {
-  "id": "yellow_concrete_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:yellow_concrete_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:yellow_concrete_slab",
-  "name": [
-   "vertical",
-   "minecraft:yellow_concrete_slab"
-  ]
- },
- {
-  "id": "yellow_wool_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:yellow_wool_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:yellow_wool_slab",
-  "name": [
-   "vertical",
-   "minecraft:yellow_wool_slab"
   ]
  },
  {

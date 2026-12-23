@@ -1,0 +1,6 @@
+{
+ "type": "pseudoquark:special",
+ "config": {
+  "kind": "corundum_growth"
+ }
+}

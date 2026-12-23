@@ -3,18 +3,14 @@
  "pools": [
   {
    "rolls": 1,
-   "condition": {
-    "type": "minecraft:random_chance",
-    "chance": 0.35
-   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "minecraft:infested_deepslate",
      "weight": 6,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -27,9 +23,9 @@
      "type": "minecraft:item",
      "name": "minecraft:infested_stone",
      "weight": 6,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -42,9 +38,9 @@
      "type": "minecraft:item",
      "name": "minecraft:coal",
      "weight": 12,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -57,9 +53,9 @@
      "type": "minecraft:item",
      "name": "minecraft:raw_iron",
      "weight": 10,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -72,9 +68,9 @@
      "type": "minecraft:item",
      "name": "minecraft:raw_copper",
      "weight": 10,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -87,9 +83,9 @@
      "type": "minecraft:item",
      "name": "minecraft:raw_gold",
      "weight": 6,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -102,9 +98,9 @@
      "type": "minecraft:item",
      "name": "minecraft:lapis_lazuli",
      "weight": 6,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -117,9 +113,9 @@
      "type": "minecraft:item",
      "name": "minecraft:redstone",
      "weight": 8,
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
@@ -142,6 +138,12 @@
      "type": "minecraft:item",
      "name": "pseudoquark:monster_box",
      "weight": 2
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.35
     }
    ]
   }

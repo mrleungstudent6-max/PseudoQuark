@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "minecraft:block/cyan_wool",
-  "side": "minecraft:block/cyan_wool",
-  "bottom": "minecraft:block/cyan_wool"
- }
-}

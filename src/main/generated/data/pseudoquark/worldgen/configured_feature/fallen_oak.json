@@ -1,0 +1,7 @@
+{
+ "type": "pseudoquark:special",
+ "config": {
+  "kind": "fallen_log",
+  "block": "minecraft:oak_log"
+ }
+}

@@ -5,10 +5,5 @@
    "feature": "dyeable_item_frames"
   }
  ],
- "type": "minecraft:crafting_dye",
- "dye": "#minecraft:dyes",
- "target": "minecraft:item_frame",
- "result": {
-  "id": "minecraft:item_frame"
- }
+ "type": "pseudoquark:dye_item_frame"
 }

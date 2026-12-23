@@ -12,7 +12,28 @@ shutil.rmtree(ROOT, ignore_errors=True)
 def P(i): return i if ':' in i else f'{NS}:{i}'
 def B(i):  # block texture/model id
     n, p = P(i).split(':'); return f'{n}:block/{p}'
+# loot is described in the short form of newer versions; this spells it out the way this version reads it
+PREDICATES = {'can_shear': {'items': 'minecraft:shears'}, 'can_silk_touch': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}
+def predicate(c):
+    if isinstance(c, str): return {'condition': 'minecraft:match_tool', 'predicate': PREDICATES[c.split('/')[1]]}
+    if 'type' not in c: return c
+    c = dict(c); t = c.pop('type')
+    if t == 'minecraft:match_block': return {'condition': 'minecraft:block_state_property', 'block': c['blocks'], 'properties': c['state']}
+    if 'term' in c: c['term'] = predicate(c['term'])
+    if 'terms' in c: c['terms'] = [predicate(x) for x in c['terms']]
+    return {'condition': t, **c}
+def loot(o):
+    if isinstance(o, list): return [loot(x) for x in o]
+    if not isinstance(o, dict): return o
+    if 'modifier' in o:
+        o = dict(o); o['functions'] = [{'function': m['type'], **{k: v for k, v in m.items() if k != 'type'}} for m in o.pop('modifier')]
+    c = o.get('condition') if 'type' in o or 'function' in o or 'rolls' in o else None
+    if c is not None:
+        o = dict(o); c = o.pop('condition')
+        o['conditions'] = [predicate(x) for x in (c['terms'] if isinstance(c, dict) and c.get('type') == 'minecraft:all_of' else [c])]
+    return {k: v if k in ('conditions', 'components') else loot(v) for k, v in o.items()}
 def w(path, obj):
+    if 'loot_table/' in path or 'pseudoquark_inject/' in path: obj = loot(obj)
     f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(obj, open(f, 'w'), ensure_ascii=False, indent=1)
 def vj(path): return json.load(open(os.path.join(V, path)))

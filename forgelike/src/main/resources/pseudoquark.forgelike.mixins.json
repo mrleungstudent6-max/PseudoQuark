@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8.5",
   "package": "io.github.pseudoquark.forgelike.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": ["AfterBreakMixin", "BlockTransformerMixin", "EnchantmentMixin"],
   "injectors": { "defaultRequire": 1 }
 }

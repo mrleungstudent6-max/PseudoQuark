@@ -70,7 +70,7 @@ repositories {
 }
 
 dependencies {
-	implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.13')
+	implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.2.6')
 	gametestImplementation sourceSets.main.output
 }
 configurations.gametestImplementation.extendsFrom configurations.implementation
@@ -79,8 +79,6 @@ processResources {
 	def v = project.version
 	inputs.property 'version', v
 	filesMatching('META-INF/mods.toml') { expand version: v }
-	// Forge's Mixin does not know the name JAVA_25 yet
-	filesMatching('*.mixins.json') { filter { it.replace('JAVA_25', 'JAVA_21') } }
 	doLast {
 		// the generated data carries Fabric's conditions
 		def data = new File(destinationDir, 'data')
@@ -97,10 +95,10 @@ apply from: '../forgelike/tests.gradle'
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	options.release = 25
+	options.release = 21
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 jar {
 	manifest.attributes 'MixinConfigs': mixins.join(',')
