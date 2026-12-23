@@ -45,6 +45,7 @@ public class PseudoQuark implements ModInitializer {
 		io.github.pseudoquark.hooks.TweakHooks.init();
 		io.github.pseudoquark.hooks.ToolHooks.init();
 		io.github.pseudoquark.hooks.Inventories.init();
+		io.github.pseudoquark.world.WorldHooks.init();
 		Net.init();
 	}
 }

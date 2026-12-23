@@ -27,6 +27,7 @@
     "LadderBlockMixin",
     "LivingEntityMixin",
     "LoomMenuMixin",
+    "OverworldBiomeBuilderMixin",
     "PigMixin",
     "PistonBaseBlockMixin",
     "PistonMovingBlockEntityMixin",
@@ -34,6 +35,8 @@
     "PlayerMixin",
     "ServerGamePacketListenerMixin",
     "ServerPlayerGameModeMixin",
+    "SpringFeatureMixin",
+    "ThrownEnderpearlMixin",
     "VegetationBlockMixin",
     "WalkNodeEvaluatorMixin",
     "ZombieMixin"

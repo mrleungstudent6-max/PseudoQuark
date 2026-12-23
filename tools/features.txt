@@ -120,10 +120,10 @@ tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民
 world|ashen_wood|B|1|data|Ashen Wood|灰燼木
 world|azalea_wood|B|1|data|Azalea Wood|杜鵑木
-world|cherry_grove_water_petals|S|1|restart|Cherry Grove Water Petals|櫻花水面花瓣
+world|cherry_grove_water_petals|S|1|restart|Cherry Grove Water Petals|櫻花水面花瓣|clusters=3;size=4;leaf_litter=0
 world|chorus_vegetation|B|1|restart|Chorus Vegetation|歌萊植被|teleport_range=8;endermite_chance=5
 world|corundum|B|1|restart|Corundum|剛玉|max_height=4
-world|fairy_rings|S|1|restart|Fairy Rings|仙女環
+world|fairy_rings|S|1|restart|Fairy Rings|仙女環|diamond_percent=30
 world|fallen_logs|S|1|restart|Fallen Logs|倒木
 world|glimmering_weald|B|1|restart|Glimmering Weald|微光林地
 world|monster_boxes|B|1|restart|Monster Boxes|怪物盒|activation_range=3
@@ -131,7 +131,7 @@ world|nether_obsidian_spikes|S|1|restart|Nether Obsidian Spikes|下界黑曜石�
 world|new_stone_types|B|1|data|New Stone Types|新石材
 world|no_more_lava_pockets|S|1|restart|No More Lava Pockets|移除隱藏熔岩袋
 world|permafrost|B|1|restart|Permafrost|永凍土
-world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈
+world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈|rarity=4;size=11;limestone=1;jasper=1;shale=1;calcite=1;myalite=1
 world|spiral_spires|S|1|restart|Spiral Spires|螺旋尖塔
 world|trumpet_wood|B|1|restart|Trumpet Wood|喇叭花木
 world|myalite_viaducts|B|1|live|Myalite Viaducts|糜稜岩導軌|max_length=24

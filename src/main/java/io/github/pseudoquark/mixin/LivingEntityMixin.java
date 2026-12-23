@@ -38,4 +38,15 @@ abstract class LivingEntityMixin extends Entity {
 		Object self = this;
 		return self instanceof Slime ? 0 : self instanceof Rabbit ? distance - Features.opt("safer_creatures", "height_reduction") : distance;
 	}
+
+	/** Endermen that land on a myalite crystal are carried along the viaduct. */
+	@ModifyReturnValue(method = "randomTeleport(DDDZLjava/util/function/Predicate;)Z", at = @At("RETURN"))
+	private boolean pseudoquark$viaduct(boolean moved) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (moved && self.is(EntityTypes.ENDERMAN) && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
+			net.minecraft.world.phys.Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(self.level(), self.blockPosition().below(), self.getRandom());
+			if (out != null) self.teleportTo(out.x, out.y, out.z);
+		}
+		return moved;
+	}
 }
