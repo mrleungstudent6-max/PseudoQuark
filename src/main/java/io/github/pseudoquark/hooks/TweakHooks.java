@@ -169,7 +169,7 @@ public final class TweakHooks {
 		boolean server = !l.isClientSide();
 		if (e instanceof Chicken c && s.isEmpty() && hand == InteractionHand.MAIN_HAND && !p.isShiftKeyDown() && !c.isPassenger() && !c.isVehicle() && p.getPassengers().isEmpty() && Features.on("grab_chickens")) {
 			if (server) {
-				c.startRiding(p, true, true);
+				if (!c.startRiding(p, true, true)) return InteractionResult.FAIL;
 				syncPassengers(p);
 			}
 			return InteractionResult.SUCCESS;

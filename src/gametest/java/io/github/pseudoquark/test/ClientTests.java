@@ -16,6 +16,20 @@ public class ClientTests implements FabricClientGameTest {
 		if (!ok) throw new AssertionError(what);
 	}
 
+	/** Needs a stool under the crosshair. */
+	static void sit(ClientGameTestContext c) {
+		c.getInput().pressKey(o -> o.keyUse);
+		c.waitTicks(10);
+		check(c.computeOnClient(mc -> mc.player.getVehicle() instanceof io.github.pseudoquark.entity.SeatEntity), "player did not sit down");
+		c.waitTicks(20);
+		check(c.computeOnClient(mc -> mc.player.isPassenger()), "player did not stay seated");
+		c.takeScreenshot("stool");
+		c.getInput().holdKeyFor(o -> o.keyShift, 5);
+		c.waitTicks(10);
+		check(c.computeOnClient(mc -> !mc.player.isPassenger()), "player did not get up");
+		check(c.computeOnClient(mc -> mc.level.getEntitiesOfClass(io.github.pseudoquark.entity.SeatEntity.class, mc.player.getBoundingBox().inflate(8)).isEmpty()), "seat was left behind");
+	}
+
 	private static void run(TestSingleplayerContext w, String... commands) {
 		for (String c : commands) w.getServer().runCommand(c);
 	}
@@ -138,6 +152,10 @@ public class ClientTests implements FabricClientGameTest {
 			c.getInput().pressMouse(3);
 			c.waitTicks(3);
 			check(c.computeOnClient(mc -> mc.gui.screen() == null), "back key did not close the screen");
+			// sit down with a real click, get up by sneaking
+			run(w, "tp @a 0.5 -60 0.5 0 20", "setblock 0 -60 3 pseudoquark:white_stool");
+			c.waitTicks(10);
+			sit(c);
 			// auto walk
 			double z = c.computeOnClient(mc -> mc.player.getZ());
 			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 -60 3.5 0 0");
