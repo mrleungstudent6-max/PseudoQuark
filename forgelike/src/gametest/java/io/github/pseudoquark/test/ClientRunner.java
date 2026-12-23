@@ -71,5 +71,11 @@ public final class ClientRunner {
 		c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
 		c.waitTicks(20);
 		check(c.computeOnClient(mc -> Placement.get(mc.player) != null), "no answer to the rotation lock");
+		c.runOnClient(mc -> {
+			mc.player.setYRot(0);
+			mc.player.setXRot(20);
+		});
+		c.waitTicks(5);
+		ClientTests.sit(c);
 	}
 }
