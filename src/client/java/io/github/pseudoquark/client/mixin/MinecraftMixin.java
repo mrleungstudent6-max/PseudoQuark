@@ -45,7 +45,7 @@ abstract class MinecraftMixin {
 		if (hit != null) hitResult = hit;
 	}
 
-	@Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "pickBlock", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$farPick(CallbackInfo ci) {
 		if (hitResult != null && hitResult.getType() != HitResult.Type.MISS || player == null || !Features.on("long_range_pick_block")) return;
 		Vec3 eye = player.getEyePosition();

@@ -10,7 +10,7 @@ import java.util.List;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.state.BeaconRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.*;
@@ -25,14 +25,14 @@ abstract class BeaconRendererMixin {
 		Renderers.BEAMS.set(state, be instanceof ToolHooks.RedirectedBeacon r ? r.pseudoquark$beams() : null);
 	}
 
-	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/BeaconRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("RETURN"))
+	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/BeaconRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At("RETURN"))
 	private void pseudoquark$bent(BeaconRenderState state, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera, CallbackInfo ci) {
 		List<ToolHooks.Beam> beams = Renderers.BEAMS.get(state);
 		if (beams == null) return;
 		for (ToolHooks.Beam b : beams) {
 			pose.pushPose();
 			pose.translate(b.from().getX() - state.blockPos.getX() + 0.5, b.from().getY() - state.blockPos.getY() + 0.5, b.from().getZ() - state.blockPos.getZ() + 0.5);
-			pose.rotate(b.dir().getRotation());
+			pose.mulPose(b.dir().getRotation());
 			pose.translate(-0.5, 0, -0.5);
 			BeaconRenderer.submitBeaconBeam(pose, out, BeaconRenderer.BEAM_LOCATION, 1, state.animationTime, 0, b.length(), b.color(), 0.2F * b.strength(), 0.25F * b.strength());
 			pose.popPose();

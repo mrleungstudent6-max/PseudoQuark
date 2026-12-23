@@ -3,7 +3,7 @@ package io.github.pseudoquark.client;
 import io.github.pseudoquark.Features;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.context.ContextMap;
@@ -67,10 +67,10 @@ public final class Microcrafting {
 		return count(QUEUE.peek().need) > QUEUE.peek().before && p.containerMenu.getCarried().isEmpty() ? QUEUE.pop() : null;
 	}
 
-	static void draw(GuiGraphicsExtractor g, int x, int y) {
+	static void draw(GuiGraphics g, int x, int y) {
 		if (QUEUE.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
-		g.text(mc.font, Component.translatable("pseudoquark.crafting.next", QUEUE.peek().name.getHoverName()), x + 18, y - 11, -1);
-		g.fakeItem(QUEUE.peek().name, x, y - 16);
+		g.drawString(mc.font, Component.translatable("pseudoquark.crafting.next", QUEUE.peek().name.getHoverName()), x + 18, y - 11, -1);
+		g.renderFakeItem(QUEUE.peek().name, x, y - 16);
 	}
 }

@@ -30,6 +30,6 @@ public class StatueLayer extends RenderLayer<ArmorStandRenderState, ArmorStandAr
 		ResolvableProfile profile = KEY.get(state);
 		if (profile == null) return;
 		PlayerSkin skin = skins.getOrDefault(profile).playerSkin();
-		out.submitModel(skin.model() == PlayerModelType.SLIM ? slim : wide, state, pose, RenderTypes.entityTranslucent(skin.body().texturePath()), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		out.submitModel(skin.model() == PlayerModelType.SLIM ? slim : wide, state, pose, RenderTypes.entityTranslucent(skin.body().texturePath()), light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
 	}
 }

@@ -4,18 +4,17 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
+import io.github.pseudoquark.client.mixin.RenderTypeAccess;
 import io.github.pseudoquark.item.PqItems;
 import java.io.IOException;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.*;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 import net.minecraft.client.renderer.item.properties.conditional.*;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.*;
 import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.resources.model.geometry.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -60,11 +59,13 @@ public final class ItemLooks {
 		}
 	}
 
-	private record GlintKey(Identifier atlas, Identifier glint, boolean special, boolean translucent) {}
+	private record Coloured(RenderType base, int rune) {}
 
-	private static final Map<GlintKey, RenderType> GLINTS = new HashMap<>();
-	private static final Map<Identifier, RenderType> ARMOR = new HashMap<>();
-	private static final Map<ItemQuads, Map<Integer, ItemQuads>> QUADS = new com.google.common.collect.MapMaker().weakKeys().makeMap();
+	/** Copies of the item render types, one per colour: an etched item carries one, so the glint pass can tell the colour. */
+	private static final Map<Coloured, RenderType> BASES = new HashMap<>();
+	private static final Map<RenderType, Coloured> RUNES = new IdentityHashMap<>();
+	private static final Map<Integer, RenderType> GLINTS = new HashMap<>(), CLEAR_GLINTS = new HashMap<>(), ARMOR = new HashMap<>();
+	private static final Set<RenderType> ALL_GLINTS = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final Map<String, Identifier> ANIMALS = new HashMap<>();
 
 	private ItemLooks() {}
@@ -78,32 +79,42 @@ public final class ItemLooks {
 		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : DyeColor.byId(rune).getSerializedName()) + ".png");
 	}
 
-	private static RenderType glintType(GlintKey k) {
-		return GLINTS.computeIfAbsent(k, q -> {
-			RenderSetup.RenderSetupBuilder b = q.translucent
-				? RenderSetup.builder(q.special ? RenderPipelines.ITEM_TRANSLUCENT_GLINT_SPECIAL : RenderPipelines.ITEM_TRANSLUCENT_GLINT).setOitPipelines(q.special ? RenderPipelines.OIT_ITEM_GLINT_SPECIAL : RenderPipelines.OIT_ITEM_GLINT).sortOnUpload()
-				: RenderSetup.builder(q.special ? RenderPipelines.ITEM_CUTOUT_GLINT_SPECIAL : RenderPipelines.ITEM_CUTOUT_GLINT);
-			return RenderType.create("pseudoquark_item_glint", b.withTexture("Sampler0", q.atlas).withTexture("GlintSampler", q.glint).setTextureTransform(TextureTransform.GLINT_TEXTURING).useLightmap().useOverlay().affectsCrumbling().setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup());
+	/** The glint to draw over something of the given render type. */
+	public static RenderType glintOver(RenderType base, RenderType vanilla, boolean translucent) {
+		Coloured c = RUNES.get(base);
+		if (c == null) return vanilla;
+		return (translucent ? CLEAR_GLINTS : GLINTS).computeIfAbsent(c.rune, r -> {
+			RenderSetup.RenderSetupBuilder b = RenderSetup.builder(RenderPipelines.GLINT).withTexture("Sampler0", glint("", r)).setTextureTransform(TextureTransform.GLINT_TEXTURING);
+			if (translucent) b.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET);
+			RenderType t = RenderType.create("pseudoquark_glint", b.createRenderSetup());
+			ALL_GLINTS.add(t);
+			return t;
 		});
 	}
 
-	private static BakedQuad recolour(BakedQuad q, Identifier glint) {
-		BakedQuad.MaterialInfo m = q.materialInfo();
-		Identifier atlas = m.sprite().atlasLocation();
-		boolean translucent = m.itemRenderType().hasBlending();
-		return new BakedQuad(q.position0(), q.position1(), q.position2(), q.position3(), q.packedUV0(), q.packedUV1(), q.packedUV2(), q.packedUV3(), q.direction(),
-			new BakedQuad.MaterialInfo(m.sprite(), m.layer(), m.itemRenderType(), glintType(new GlintKey(atlas, glint, false, translucent)), glintType(new GlintKey(atlas, glint, true, translucent)), m.tintIndex(), m.shadeDirectionOverride(), m.lightEmission()));
+	/** Vanilla's own render type behind one of the copies. */
+	public static RenderType plain(RenderType t) {
+		Coloured c = RUNES.get(t);
+		return c == null ? t : c.base;
 	}
 
-	public static ItemQuads recolour(ItemQuads quads, int rune) {
-		if (quads.isEmpty() || rune == PqItems.NO_GLINT) return quads;
-		return QUADS.computeIfAbsent(quads, q -> new HashMap<>()).computeIfAbsent(rune, r -> ItemQuads.split(quads.all().stream().map(q -> recolour(q, glint("", r))).toList()));
+	/** Glints must be drawn after the items they lie on, so they need buffers of their own. */
+	public static boolean ownBuffer(RenderType t) {
+		return ALL_GLINTS.contains(t);
 	}
 
-	public static RenderType armorGlint(Identifier texture, int rune) {
-		Identifier glint = glint("armor_", rune);
-		return ARMOR.computeIfAbsent(texture.withSuffix("/" + rune), t -> RenderType.create("pseudoquark_armor_glint", RenderSetup.builder(RenderPipelines.ARMOR_CUTOUT_NO_CULL_GLINT)
-			.withTexture("Sampler0", texture).withTexture("GlintSampler", glint).setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING).setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).useLightmap().useOverlay().affectsCrumbling().setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup()));
+	public static RenderType recolour(RenderType base, int rune) {
+		if (rune == PqItems.NO_GLINT) return base;
+		return BASES.computeIfAbsent(new Coloured(base, rune), k -> {
+			RenderType t = RenderType.create("pseudoquark_etched_item", ((RenderTypeAccess) base).pseudoquark$state());
+			RUNES.put(t, k);
+			return t;
+		});
+	}
+
+	public static RenderType armorGlint(int rune) {
+		return ARMOR.computeIfAbsent(rune, r -> RenderType.create("pseudoquark_armor_glint", RenderSetup.builder(RenderPipelines.GLINT).withTexture("Sampler0", glint("armor_", r))
+			.setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING).setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup()));
 	}
 
 	// ------------------------------------------------------------ animals

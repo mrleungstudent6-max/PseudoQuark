@@ -42,7 +42,7 @@ public final class ClientGameTestContext {
 			if (computeOnClient(p::test)) return;
 			waitTicks(1);
 		}
-		throw new AssertionError("waited in vain for " + what + ", at " + computeOnClient(mc -> mc.gui.screen()));
+		throw new AssertionError("waited in vain for " + what + ", at " + computeOnClient(mc -> mc.screen));
 	}
 
 	public void runOnClient(Consumer<Minecraft> f) {
@@ -62,16 +62,16 @@ public final class ClientGameTestContext {
 	}
 
 	public void setScreen(Supplier<Screen> s) {
-		runOnClient(mc -> mc.gui.setScreen(s.get()));
+		runOnClient(mc -> mc.setScreen(s.get()));
 	}
 
 	public void waitForScreen(Class<? extends Screen> type) {
-		waitFor(mc -> type.isInstance(mc.gui.screen()), type.getSimpleName());
+		waitFor(mc -> type.isInstance(mc.screen), type.getSimpleName());
 	}
 
 	public void clickScreenButton(String key) {
 		runOnClient(mc -> {
-			for (var w : mc.gui.screen().children()) if (w instanceof AbstractButton b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
+			for (var w : mc.screen.children()) if (w instanceof AbstractButton b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
 				b.onPress(new KeyEvent(257, 0, 0, false));
 				return;
 			}

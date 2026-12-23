@@ -1,26 +1,24 @@
 package io.github.pseudoquark.client.mixin;
 
-import com.llamalad7.mixinextras.injector.*;
-import com.llamalad7.mixinextras.sugar.Local;
-import io.github.pseudoquark.*;
-import io.github.pseudoquark.client.*;
-import java.util.List;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.pseudoquark.client.CameraMode;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.Identifier;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.gen.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.*;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
+/** The camera's filter takes the place of whatever effect looking through a mob's eyes has. */
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
-	@Shadow
-	@Final
-	private List<Identifier> requestedPostEffects;
-
-	@Inject(method = "update", at = @At("RETURN"))
-	private void pseudoquark$filter(CallbackInfo ci) {
+	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/GameRenderer;postEffectId:Lnet/minecraft/resources/Identifier;"))
+	private Identifier pseudoquark$filter(Identifier original) {
 		Identifier e = CameraMode.effect();
-		if (e != null) requestedPostEffects.add(e);
+		return e == null ? original : e;
+	}
+
+	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/renderer/GameRenderer;effectActive:Z"))
+	private boolean pseudoquark$filterActive(boolean original) {
+		return original || CameraMode.effect() != null;
 	}
 }

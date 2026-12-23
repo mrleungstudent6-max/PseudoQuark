@@ -74,8 +74,8 @@ public class LoaderTests {
 
 	@GameTest
 	public void defaultComponentsAreSet(GameTestHelper h) {
-		h.assertTrue(new ItemStack(Items.TORCH).has(DataComponents.COOKING_FUEL), "torches burn");
-		h.assertTrue(new ItemStack(Items.ROTTEN_FLESH).has(DataComponents.COMPOSTABLE), "rotten flesh composts");
+		h.assertTrue(h.getLevel().fuelValues().isFuel(new ItemStack(Items.TORCH)), "torches burn");
+		h.assertTrue(net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.containsKey(Items.ROTTEN_FLESH), "rotten flesh composts");
 		h.succeed();
 	}
 

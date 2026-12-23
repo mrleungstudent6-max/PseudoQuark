@@ -53,7 +53,7 @@ public class SaveTests implements FabricClientGameTest {
 				for (var e : q.overworld().getAllEntities()) if (e instanceof io.github.pseudoquark.entity.GlassItemFrame g && g.getItem().is(Items.CLOCK)) return true;
 				return false;
 			}), "glass frame was lost");
-			c.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+			c.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
 			c.waitTicks(5);
 			c.takeScreenshot("all_off_inventory");
 			c.runOnClient(mc -> mc.player.closeContainer());

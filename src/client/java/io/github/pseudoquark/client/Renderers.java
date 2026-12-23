@@ -11,18 +11,19 @@ import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.*;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -30,6 +31,8 @@ public final class Renderers {
 	public static final StateKey<String> CHEST = new StateKey<>();
 	public static final StateKey<List<ToolHooks.Beam>> BEAMS = new StateKey<>();
 	public static final StateKey<Integer> ANIMAL = new StateKey<>();
+	/** The dye on an item frame. */
+	public static final StateKey<Integer> DYE = new StateKey<>();
 	/** The tinted item frame models, loaded next to the block models. */
 	public static final Identifier FRAME = PseudoQuark.id("block/tinted_item_frame"), FRAME_MAP = PseudoQuark.id("block/tinted_item_frame_map");
 
@@ -90,8 +93,8 @@ public final class Renderers {
 		public void submit(SpinningState s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
 			pose.pushPose();
 			pose.translate(0, 0.2, 0);
-			pose.rotateDegrees(Axis.YP, s.ageInTicks * 40 % 360);
-			pose.rotateDegrees(Axis.XP, 90);
+			pose.mulPose(Axis.YP.rotationDegrees(s.ageInTicks * 40 % 360));
+			pose.mulPose(Axis.XP.rotationDegrees(90));
 			s.item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
 			pose.popPose();
 			super.submit(s, pose, out, camera);
@@ -111,7 +114,6 @@ public final class Renderers {
 		public void extractRenderState(GlassItemFrame e, ItemFrameRenderState s, float partial) {
 			super.extractRenderState(e, s, partial);
 			s.isGlowFrame = e.isGlowing();
-			s.frameModel.clear();
 			s.isInvisible = true;
 			if (e.getItem().isEmpty()) {
 				items.updateForNonLiving(s.item, new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, e);
@@ -126,32 +128,22 @@ public final class Renderers {
 		return 0xFF000000 | (int) ((rgb >> 16 & 255) * k) << 16 | (int) ((rgb >> 8 & 255) * k) << 8 | (int) ((rgb & 255) * k);
 	}
 
-	public static void colours(BiConsumer<List<BlockTintSource>, Block> out) {
+	public static void colours(BiConsumer<BlockColor, Block> out) {
 		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) {
 			JsonObject o = e.getAsJsonObject();
 			if (o.has("leafcolor")) {
 				int rgb = Integer.parseInt(o.get("leafcolor").getAsString(), 16);
-				out.accept(List.of(new BlockTintSource() {
-					@Override
-					public int color(BlockState s) {
-						return 0xFF000000 | rgb;
-					}
-
-					@Override
-					public int colorInWorld(BlockState s, net.minecraft.client.renderer.block.BlockAndTintGetter l, BlockPos p) {
-						return shade(rgb, p);
-					}
-				}), Content.block(o.get("id").getAsString()));
+				out.accept((state, l, p, i) -> p == null ? 0xFF000000 | rgb : shade(rgb, p), Content.block(o.get("id").getAsString()));
 			}
 			if (!o.has("tintof") || o.get("tintof").isJsonNull()) continue;
 			String of = o.get("tintof").getAsString();
-			BlockTintSource tint = switch (of) {
-				case "minecraft:short_grass" -> BlockTintSources.grass();
-				case "minecraft:spruce_leaves" -> BlockTintSources.constant(0xFF619961);
-				case "minecraft:birch_leaves" -> BlockTintSources.constant(0xFF80A755);
-				default -> BlockTintSources.foliage();
+			BlockColor tint = switch (of) {
+				case "minecraft:short_grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(l, p);
+				case "minecraft:spruce_leaves" -> (state, l, p, i) -> FoliageColor.FOLIAGE_EVERGREEN;
+				case "minecraft:birch_leaves" -> (state, l, p, i) -> FoliageColor.FOLIAGE_BIRCH;
+				default -> (state, l, p, i) -> l == null || p == null ? FoliageColor.FOLIAGE_DEFAULT : BiomeColors.getAverageFoliageColor(l, p);
 			};
-			out.accept(List.of(tint), Content.block(o.get("id").getAsString()));
+			out.accept(tint, Content.block(o.get("id").getAsString()));
 		}
 	}
 

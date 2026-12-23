@@ -15,16 +15,16 @@ import org.spongepowered.asm.mixin.gen.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
-@Mixin(Hud.class)
-abstract class HudMixin {
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$camera(GuiGraphicsExtractor g, CallbackInfo ci) {
+@Mixin(Gui.class)
+abstract class GuiMixin {
+	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
+	private void pseudoquark$camera(GuiGraphics g, CallbackInfo ci) {
 		if (!CameraMode.active) return;
 		CameraMode.draw(g);
 		ci.cancel();
 	}
 
-	@ModifyExpressionValue(method = "extractCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/equipment/Equippable;cameraOverlay()Ljava/util/Optional;"))
+	@ModifyExpressionValue(method = "renderCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/equipment/Equippable;cameraOverlay()Ljava/util/Optional;"))
 	private Optional<Identifier> pseudoquark$clearView(Optional<Identifier> overlay, @Local ItemStack stack) {
 		return Features.on("uses_for_curses") && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP) ? Optional.empty() : overlay;
 	}

@@ -4,7 +4,7 @@ import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -38,18 +38,18 @@ public class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-		super.extractRenderState(g, mouseX, mouseY, partial);
-		g.centeredText(font, title, width / 2, 7, -1);
-		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.centeredText(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
+	public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+		super.render(g, mouseX, mouseY, partial);
+		g.drawCenteredString(font, title, width / 2, 7, -1);
+		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
 	}
 
 	@Override
 	public void onClose() {
 		Features.save();
 		if (minecraft.getSingleplayerServer() != null) minecraft.getSingleplayerServer().execute(() -> Net.broadcast(minecraft.getSingleplayerServer()));
-		if (minecraft.level != null) minecraft.levelExtractor.allChanged();
-		minecraft.gui.setScreen(parent);
+		if (minecraft.level != null) minecraft.levelRenderer.allChanged();
+		minecraft.setScreen(parent);
 	}
 
 	private static Component state(boolean on) {
@@ -112,11 +112,11 @@ public class ConfigScreen extends Screen {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float partial) {
-			g.text(font, label, getContentX() + indent, getContentYMiddle() - 4, -1);
+		public void renderContent(GuiGraphics g, int mouseX, int mouseY, boolean hovered, float partial) {
+			g.drawString(font, label, getContentX() + indent, getContentYMiddle() - 4, -1);
 			for (AbstractWidget w : widgets) {
 				w.setPosition(getContentRight() - w.getWidth(), getContentYMiddle() - w.getHeight() / 2);
-				w.extractRenderState(g, mouseX, mouseY, partial);
+				w.render(g, mouseX, mouseY, partial);
 			}
 		}
 

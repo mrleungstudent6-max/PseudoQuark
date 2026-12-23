@@ -32,18 +32,18 @@ public final class PseudoQuarkClient {
 		if (Placement.get(mc.player) != null) {
 			Placement.clear(mc.player);
 			send(Net.LOCK_ROTATION, 0, 0);
-			mc.player.sendOverlayMessage(Component.translatable("pseudoquark.rotation_unlocked"));
+			mc.player.displayClientMessage(Component.translatable("pseudoquark.rotation_unlocked"), true);
 			return;
 		}
 		if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() == HitResult.Type.MISS) return;
 		Placement.Lock lock = Placement.of(mc.level.getBlockState(hit.getBlockPos()), hit.getDirection(), hit.getLocation().y - Math.floor(hit.getLocation().y));
 		Placement.set(mc.player, lock.dir().get3DDataValue() + 1, lock.half());
 		send(Net.LOCK_ROTATION, lock.dir().get3DDataValue() + 1, lock.half());
-		mc.player.sendOverlayMessage(Component.translatable("pseudoquark.rotation_locked", lock.dir().getName()));
+		mc.player.displayClientMessage(Component.translatable("pseudoquark.rotation_locked", lock.dir().getName()), true);
 	}
 
 	public static void tick(Minecraft mc) {
-		while (CONFIG.consumeClick()) mc.gui.setScreen(new ConfigScreen(mc.gui.screen()));
+		while (CONFIG.consumeClick()) mc.setScreen(new ConfigScreen(mc.screen));
 		if (mc.player == null || mc.level == null) {
 			autoWalk = false;
 			CameraMode.stop();

@@ -16,9 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(EquipmentLayerRenderer.class)
 abstract class EquipmentLayerRendererMixin {
-	@WrapOperation(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCullGlint(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-	private RenderType pseudoquark$glint(Identifier texture, Operation<RenderType> op, @Local(argsOnly = true) ItemStack stack) {
+	@WrapOperation(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorEntityGlint()Lnet/minecraft/client/renderer/rendertype/RenderType;"))
+	private RenderType pseudoquark$glint(Operation<RenderType> op, @Local(argsOnly = true) ItemStack stack) {
 		Integer rune = ItemLooks.rune(stack);
-		return rune == null || rune == io.github.pseudoquark.item.PqItems.NO_GLINT ? op.call(texture) : ItemLooks.armorGlint(texture, rune);
+		return rune == null || rune == io.github.pseudoquark.item.PqItems.NO_GLINT ? op.call() : ItemLooks.armorGlint(rune);
 	}
 }

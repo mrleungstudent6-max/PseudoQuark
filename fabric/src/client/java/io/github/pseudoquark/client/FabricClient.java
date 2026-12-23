@@ -4,7 +4,7 @@ import io.github.pseudoquark.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.*;
 import net.fabricmc.fabric.api.client.networking.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
@@ -16,14 +16,14 @@ import net.minecraft.world.entity.*;
 public final class FabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		PseudoQuarkClient.keys().forEach(KeyMappingHelper::registerKeyMapping);
+		PseudoQuarkClient.keys().forEach(KeyBindingHelper::registerKeyBinding);
 		Renderers.entities(new Renderers.EntityRegistrar() {
 			@Override
 			public <T extends Entity> void add(EntityType<T> type, EntityRendererProvider<T> renderer) {
 				EntityRenderers.register(type, renderer);
 			}
 		});
-		Renderers.colours((tints, block) -> BlockColorRegistry.register(tints, block));
+		Renderers.colours(ColorProviderRegistry.BLOCK::register);
 		ModelLoadingPlugin.register(c -> ClientPlatform.MODELS.forEach((id, key) -> c.addModel(key, SimpleUnbakedExtraModel.blockStateModel(id))));
 		ItemLooks.init();
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, PseudoQuark.id("usage_ticker"), (g, t) -> PqHud.ticker(g));
@@ -31,11 +31,11 @@ public final class FabricClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.ARMOR_BAR, PseudoQuark.id("elytra"), (g, t) -> PqHud.elytra(g));
 		HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, PseudoQuark.id("crosshair"), (g, t) -> PqHud.aroundCrosshair(g));
 		ItemTooltipCallback.EVENT.register(Tooltips::lines);
-		ClientTooltipComponentCallback.EVENT.register(d -> d instanceof Tooltips.Picture p ? Tooltips.view(p) : null);
+		TooltipComponentCallback.EVENT.register(d -> d instanceof Tooltips.Picture p ? Tooltips.view(p) : null);
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
-			ScreenHooks.opened(screen, Screens.getWidgets(screen)::add);
-			ScreenEvents.beforeExtract(screen).register((s, g, x, y, t) -> ScreenHooks.beforeDraw(s));
-			ScreenEvents.afterExtract(screen).register((s, g, x, y, t) -> ScreenHooks.afterDraw(s, g));
+			ScreenHooks.opened(screen, Screens.getButtons(screen)::add);
+			ScreenEvents.beforeRender(screen).register((s, g, x, y, t) -> ScreenHooks.beforeDraw(s));
+			ScreenEvents.afterRender(screen).register((s, g, x, y, t) -> ScreenHooks.afterDraw(s, g));
 			ScreenEvents.remove(screen).register(ScreenHooks::closed);
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, e) -> !ScreenHooks.key(s, e));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> !ScreenHooks.mouse(s, e));

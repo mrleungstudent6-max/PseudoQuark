@@ -32,7 +32,7 @@ public final class PqHud {
 	}
 
 	static void tick(Minecraft mc) {
-		if (rows && (mc.gui.screen() != null || !Features.on("hotbar_changer"))) rows = false;
+		if (rows && (mc.screen != null || !Features.on("hotbar_changer"))) rows = false;
 		for (int i = 0; i < SLOTS.length; i++) {
 			ItemStack now = mc.player.getItemBySlot(SLOTS[i]), old = SEEN[i];
 			if (LEFT[i] > 0) LEFT[i]--;
@@ -47,7 +47,7 @@ public final class PqHud {
 		}
 	}
 
-	public static void ticker(GuiGraphicsExtractor g) {
+	public static void ticker(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!Features.on("usage_ticker") || mc.player == null) return;
 		int w = g.guiWidth() / 2, y = g.guiHeight() - 19, left = w - 91 - 29 - 20;
@@ -56,24 +56,24 @@ public final class PqHud {
 			int x = i == 0 ? w + 91 + 34 : left;
 			if (i != 0) left -= 20;
 			ItemStack s = SHOWN[i];
-			g.fakeItem(s, x, y);
-			g.itemDecorations(mc.font, s, x, y, s.isDamageableItem() ? null : Integer.toString(total(mc.player, s)));
+			g.renderFakeItem(s, x, y);
+			g.renderItemDecorations(mc.font, s, x, y, s.isDamageableItem() ? null : Integer.toString(total(mc.player, s)));
 		}
 	}
 
-	public static void hotbarRows(GuiGraphicsExtractor g) {
+	public static void hotbarRows(GuiGraphics g) {
 		if (!rows) return;
 		Minecraft mc = Minecraft.getInstance();
 		int x = g.guiWidth() / 2 - 91, bottom = g.guiHeight() - 22 - 34;
 		for (int r = 1; r <= 3; r++) {
 			int y = bottom - r * 24;
 			g.fill(x - 14, y, x + 182, y + 22, 0xB0101010);
-			g.outline(x - 14, y, 196, 22, 0xFF909090);
-			g.text(mc.font, Integer.toString(r), x - 9, y + 7, 0xFFFFE060);
+			g.renderOutline(x - 14, y, 196, 22, 0xFF909090);
+			g.drawString(mc.font, Integer.toString(r), x - 9, y + 7, 0xFFFFE060);
 			for (int i = 0; i < 9; i++) {
 				ItemStack s = mc.player.getInventory().getItem(r * 9 + i);
-				g.item(s, x + 3 + i * 20, y + 3);
-				g.itemDecorations(mc.font, s, x + 3 + i * 20, y + 3);
+				g.renderItem(s, x + 3 + i * 20, y + 3);
+				g.renderItemDecorations(mc.font, s, x + 3 + i * 20, y + 3);
 			}
 		}
 	}
@@ -88,7 +88,7 @@ public final class PqHud {
 		}
 	}
 
-	public static void elytra(GuiGraphicsExtractor g) {
+	public static void elytra(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || !Features.on("elytra_indicator") || !mc.gameMode.canHurtPlayer()) return;
@@ -99,11 +99,11 @@ public final class PqHud {
 		g.pose().pushMatrix();
 		g.pose().translate(x, y);
 		g.pose().scale(0.6F, 0.6F);
-		g.fakeItem(chest, 0, 0);
+		g.renderFakeItem(chest, 0, 0);
 		g.pose().popMatrix();
 	}
 
-	public static void aroundCrosshair(GuiGraphicsExtractor g) {
+	public static void aroundCrosshair(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || mc.level == null) return;
@@ -112,7 +112,7 @@ public final class PqHud {
 			if (!s.has(PqItems.ABACUS)) continue;
 			if (mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
 				int n = PqItems.Abacus.count(s, mc.level, hit.getBlockPos());
-				if (n >= 0) g.text(mc.font, Component.translatable("pseudoquark.abacus", n), x + 10, y + 4, -1);
+				if (n >= 0) g.drawString(mc.font, Component.translatable("pseudoquark.abacus", n), x + 10, y + 4, -1);
 			}
 			break;
 		}
@@ -128,8 +128,8 @@ public final class PqHud {
 				case DOWN -> "↓";
 				default -> lock.dir().getName().substring(0, 1).toUpperCase(Locale.ROOT);
 			};
-			g.text(mc.font, arrow + (lock.half() == 2 ? "▀" : lock.half() == 1 ? "▄" : ""), x + 10, y - 12, 0xFF80D0FF);
+			g.drawString(mc.font, arrow + (lock.half() == 2 ? "▀" : lock.half() == 1 ? "▄" : ""), x + 10, y - 12, 0xFF80D0FF);
 		}
-		if (PseudoQuarkClient.autoWalk) g.centeredText(mc.font, Component.translatable("pseudoquark.autowalk"), x, g.guiHeight() - 72, 0xFFFFFFFF);
+		if (PseudoQuarkClient.autoWalk) g.drawCenteredString(mc.font, Component.translatable("pseudoquark.autowalk"), x, g.guiHeight() - 72, 0xFFFFFFFF);
 	}
 }

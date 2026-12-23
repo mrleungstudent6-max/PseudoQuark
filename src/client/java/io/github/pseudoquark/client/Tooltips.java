@@ -93,23 +93,23 @@ public final class Tooltips {
 		}
 
 		@Override
-		public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor g) {
+		public void renderImage(Font font, int x, int y, int w, int h, GuiGraphics g) {
 			int sx = x;
 			for (Stat s : stats) {
 				g.pose().pushMatrix();
 				g.pose().translate(sx, y);
 				g.pose().scale(0.6F, 0.6F);
-				g.fakeItem(s.icon, 0, 0);
+				g.renderFakeItem(s.icon, 0, 0);
 				g.pose().popMatrix();
-				g.text(font, s.text, sx + 11, y + 1, 0xFFC8C8C8);
+				g.drawString(font, s.text, sx + 11, y + 1, 0xFFC8C8C8);
 				sx += 15 + font.width(s.text);
 			}
 			if (!stats.isEmpty()) y += 12;
 			for (int i = 0; i < grid.size(); i++) {
 				int ix = x + i % 9 * 18, iy = y + i / 9 * 18;
 				g.fill(ix, iy, ix + 17, iy + 17, 0x60000000);
-				g.fakeItem(grid.get(i), ix, iy);
-				g.itemDecorations(font, grid.get(i), ix, iy);
+				g.renderFakeItem(grid.get(i), ix, iy);
+				g.renderItemDecorations(font, grid.get(i), ix, iy);
 			}
 			if (!grid.isEmpty()) y += (grid.size() + 8) / 9 * 18 + 2;
 			if (data == null) return;
@@ -118,7 +118,7 @@ public final class Tooltips {
 			g.pose().pushMatrix();
 			g.pose().translate(x + 1, y + 1);
 			g.pose().scale(0.5F, 0.5F);
-			g.map(state);
+			g.submitMapRenderState(state);
 			g.pose().popMatrix();
 		}
 	}
@@ -131,14 +131,9 @@ public final class Tooltips {
 		if (ticks > 0) out.add(Component.translatable("pseudoquark.fuel", String.format(Locale.ROOT, ticks % 200 == 0 ? "%.0f" : "%.1f", ticks / 200.0)).withStyle(ChatFormatting.GRAY));
 	}
 
-	/** Only plain numbers can be shown; the client has no loot context for computed ones. */
 	private static int burnTime(ItemStack s) {
-		CookingFuel f = s.get(DataComponents.COOKING_FUEL);
-		if (f == null) return 0;
-		var json = net.minecraft.world.item.component.CookingFuel.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, f).result();
-		if (json.isEmpty() || !json.get().getAsJsonObject().get("burn_time").isJsonPrimitive()) return 0;
-		var p = json.get().getAsJsonObject().get("burn_time").getAsJsonPrimitive();
-		return p.isNumber() ? p.getAsInt() : 0;
+		var c = Minecraft.getInstance().getConnection();
+		return c == null ? 0 : c.fuelValues().burnDuration(s);
 	}
 
 	public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent view(Picture p) {

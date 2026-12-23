@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import net.minecraft.client.*;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -45,11 +45,11 @@ public final class CameraMode {
 	public static void handleKeys(Minecraft mc) {
 		drain();
 		for (int i = 0; i < KEYS.length; i++) {
-			boolean now = mc.gui.screen() == null && InputConstants.isKeyDown(KEYS[i]);
+			boolean now = mc.screen == null && InputConstants.isKeyDown(mc.getWindow(), KEYS[i]);
 			if (now && !DOWN[i]) press(i);
 			DOWN[i] = now;
 		}
-		if (shoot > 0 && --shoot == 0) Screenshot.grab(mc, false);
+		if (shoot > 0 && --shoot == 0) Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), text -> mc.execute(() -> mc.gui.getChat().addMessage(text)));
 	}
 
 	public static void press(int i) {
@@ -61,7 +61,7 @@ public final class CameraMode {
 		}
 	}
 
-	public static void draw(GuiGraphicsExtractor g) {
+	public static void draw(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		int w = g.guiWidth(), h = g.guiHeight(), m = Math.min(w, h) / 14;
 		if (frame == 1) { // cinema bars
@@ -73,7 +73,7 @@ public final class CameraMode {
 			g.fill(w - m, 0, w, h, 0xFFF4F0E6);
 			g.fill(0, h - m * 3, w, h, 0xFFF4F0E6);
 			String date = LocalDate.now().format(DateTimeFormatter.ofPattern(Features.opt("camera_mode", "day_first") != 0 ? "dd/MM/yyyy" : "yyyy-MM-dd"));
-			g.text(mc.font, date, w - m - mc.font.width(date) - 4, h - m * 3 / 2 - 4, 0xFF504840, false);
+			g.drawString(mc.font, date, w - m - mc.font.width(date) - 4, h - m * 3 / 2 - 4, 0xFF504840, false);
 		} else if (frame == 3) { // viewfinder corners
 			for (int x : new int[]{m, w - m * 3}) for (int y : new int[]{m, h - m}) g.fill(x, y, x + m * 2, y + 1, -1);
 			for (int x : new int[]{m, w - m}) for (int y : new int[]{m, h - m * 3}) g.fill(x, y, x + 1, y + m * 2, -1);
@@ -82,10 +82,10 @@ public final class CameraMode {
 		if (grid == 1) for (int i = 1; i < 3; i++) lines(g, w * i / 3, h * i / 3, w, h);
 		if (grid == 2) lines(g, w / 2, h / 2, w, h);
 		if (grid == 3) for (double d : new double[]{0.382, 0.618}) lines(g, (int) (w * d), (int) (h * d), w, h);
-		g.centeredText(mc.font, Component.translatable("pseudoquark.camera.hint"), w / 2, h - 14, 0xFFFFFFFF);
+		g.drawCenteredString(mc.font, Component.translatable("pseudoquark.camera.hint"), w / 2, h - 14, 0xFFFFFFFF);
 	}
 
-	private static void lines(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+	private static void lines(GuiGraphics g, int x, int y, int w, int h) {
 		g.fill(x, 0, x + 1, h, 0x80FFFFFF);
 		g.fill(0, y, w, y + 1, 0x80FFFFFF);
 	}
