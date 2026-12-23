@@ -3,17 +3,13 @@ package io.github.pseudoquark.client;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.platform.EntityData;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.core.registries.*;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
-import net.minecraftforge.registries.RegisterEvent;
 
 public final class ForgeClient {
 	private ForgeClient() {}
@@ -23,12 +19,11 @@ public final class ForgeClient {
 	}
 
 	public static void init(BusGroup mod) {
-		RegisterEvent.getBus(mod).addListener(e -> {
-			if (e.getRegistryKey() != ClientRegistries.ENTITY_RENDERER) return;
+		EntityRenderersEvent.RegisterRenderers.BUS.addListener(e -> {
 			Renderers.entities(new Renderers.EntityRegistrar() {
 				@Override
 				public <T extends Entity> void add(EntityType<T> type, EntityRendererProvider<T> renderer) {
-					Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), renderer);
+					e.registerEntityRenderer(type, renderer);
 				}
 			});
 			ItemLooks.init();

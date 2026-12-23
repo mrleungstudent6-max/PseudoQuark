@@ -1,10 +1,11 @@
 package io.github.pseudoquark.platform;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.*;
 import io.github.pseudoquark.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -127,6 +128,12 @@ public final class NeoForgeMain {
 		game.addListener(LevelTickEvent.Post.class, e -> {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
-		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), e.getRegistries(), e.getTable()));
+		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+			@Override
+			@SuppressWarnings("unchecked")
+			public <T> java.util.Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+				return (java.util.Optional<HolderGetter<T>>) e.getRegistries().<T>lookup(key);
+			}
+		}), e.getTable()));
 	}
 }

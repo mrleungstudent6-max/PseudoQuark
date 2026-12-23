@@ -98,7 +98,7 @@ public final class Platform {
 	}
 
 	public static WoodType wood(Identifier id) {
-		return new WoodType(id.toString(), BlockSetType.DEFAULT_WOOD);
+		return new WoodType(id.toString(), new BlockSetType(id.toString()));
 	}
 
 	/** Slime, honey and whatever the loader counts as such. */

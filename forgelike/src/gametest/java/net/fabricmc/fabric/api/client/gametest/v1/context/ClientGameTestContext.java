@@ -72,7 +72,7 @@ public final class ClientGameTestContext {
 	public void clickScreenButton(String key) {
 		runOnClient(mc -> {
 			for (var w : mc.gui.screen().children()) if (w instanceof AbstractButton b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
-				b.onPress(new KeyEvent(257, 0, 0, false));
+				b.onPress(new KeyEvent(257, 0, 0));
 				return;
 			}
 			throw new AssertionError("no button " + key);
