@@ -1,12 +1,10 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.platform.Hooks;
+import net.minecraft.core.component.DataComponentType;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
-import net.fabricmc.fabric.api.entity.event.v1.*;
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
-import net.fabricmc.fabric.api.event.player.*;
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.*;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponents;
@@ -83,6 +81,10 @@ public final class TweakHooks {
 		else for (var e : List.of(Map.entry("looting", Enchantments.LOOTING), Map.entry("sharpness", Enchantments.SHARPNESS))) add(out, e.getKey(), e.getValue());
 		add(out, "unbreaking", Enchantments.UNBREAKING);
 		return out.toImmutable();
+	}
+
+	static boolean is(Enchantment e, ResourceKey<Enchantment> key) {
+		return enchantments != null && enchantments.get(key).filter(h -> h.value() == e).isPresent();
 	}
 
 	private static void add(ItemEnchantments.Mutable out, String option, ResourceKey<Enchantment> key) {
@@ -192,11 +194,11 @@ public final class TweakHooks {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (e instanceof Pig pig && s.is(Items.GOLDEN_CARROT) && !pig.isBaby() && pig.getAge() == 0 && pig.canFallInLove() && Features.on("pig_litters") && server) pig.setAttached(PqAttachments.GOLDEN_FED, true);
+		if (e instanceof Pig pig && s.is(Items.GOLDEN_CARROT) && !pig.isBaby() && pig.getAge() == 0 && pig.canFallInLove() && Features.on("pig_litters") && server) PqAttachments.GOLDEN_FED.set(pig, true);
 		if (e instanceof ItemFrame frame && p.isShiftKeyDown() && s.get(DataComponents.DYE) != null && Features.on("dyeable_item_frames")) {
 			if (server) {
-				Integer old = frame.getAttached(PqAttachments.FRAME_COLOR);
-				frame.setAttached(PqAttachments.FRAME_COLOR, DyedItemColor.applyDyes(old == null ? null : new DyedItemColor(old), List.of(s.get(DataComponents.DYE))).rgb() & 0xFFFFFF);
+				Integer old = PqAttachments.FRAME_COLOR.get(frame);
+				PqAttachments.FRAME_COLOR.set(frame, DyedItemColor.applyDyes(old == null ? null : new DyedItemColor(old), List.of(s.get(DataComponents.DYE))).rgb() & 0xFFFFFF);
 				s.consume(1, p);
 				l.playSound(null, e, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1, 1);
 			}
@@ -416,9 +418,9 @@ public final class TweakHooks {
 	// ------------------------------------------------------------ breeding
 
 	public static void extraPiglets(ServerLevel l, Animal a, Animal partner) {
-		boolean golden = a.getAttachedOrElse(PqAttachments.GOLDEN_FED, false) | partner.getAttachedOrElse(PqAttachments.GOLDEN_FED, false);
-		a.removeAttached(PqAttachments.GOLDEN_FED);
-		partner.removeAttached(PqAttachments.GOLDEN_FED);
+		boolean golden = PqAttachments.GOLDEN_FED.get(a, false) | PqAttachments.GOLDEN_FED.get(partner, false);
+		PqAttachments.GOLDEN_FED.set(a, null);
+		PqAttachments.GOLDEN_FED.set(partner, null);
 		if (!(a instanceof Pig) || !Features.on("pig_litters")) return;
 		int min = Features.opt("pig_litters", "min"), max = Math.max(min, Features.opt("pig_litters", golden ? "golden_max" : "max"));
 		for (int n = min + l.getRandom().nextInt(max - min + 1); n > 1; n--) {
@@ -439,7 +441,7 @@ public final class TweakHooks {
 		GlobalPos to = null;
 		if (on && !s.has(DataComponents.LODESTONE_TRACKER) && owner instanceof Player p) {
 			if (l.dimension() == Level.END) to = GlobalPos.of(Level.END, BlockPos.ZERO);
-			else if (l.dimension() == Level.NETHER) to = p.getAttached(PqAttachments.NETHER_PORTAL);
+			else if (l.dimension() == Level.NETHER) to = PqAttachments.NETHER_PORTAL.get(p);
 		}
 		if (!Objects.equals(to, s.get(PqItems.COMPASS_TARGET))) {
 			if (to == null) s.remove(PqItems.COMPASS_TARGET);
@@ -461,21 +463,21 @@ public final class TweakHooks {
 	}
 
 	public static void init() {
-		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> onEntity(p, l, hand, e));
-		UseBlockCallback.EVENT.register(TweakHooks::onBlock);
-		UseItemCallback.EVENT.register(TweakHooks::onWater);
-		PlayerBlockBreakEvents.AFTER.register((l, p, pos, state, be) -> {
+		Hooks.USE_ENTITY.add(TweakHooks::onEntity);
+		Hooks.USE_BLOCK.add(TweakHooks::onBlock);
+		Hooks.USE_ITEM.add(TweakHooks::onWater);
+		Hooks.AFTER_BREAK.add((l, p, pos, state) -> {
 			if (l instanceof ServerLevel sl && p instanceof ServerPlayer sp) hoeBreak(sl, sp, pos, state);
 		});
-		ServerLivingEntityEvents.AFTER_DEATH.register(TweakHooks::onDeath);
-		ServerPlayerEvents.JOIN.register(TweakHooks::unlockRecipes);
-		ServerPlayerEvents.LEAVE.register(TweakHooks::release);
-		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((p, from, to) -> {
-			if (to.dimension() == Level.NETHER) p.setAttached(PqAttachments.NETHER_PORTAL, GlobalPos.of(Level.NETHER, p.blockPosition()));
+		Hooks.DEATH.add(TweakHooks::onDeath);
+		Hooks.JOIN.add(TweakHooks::unlockRecipes);
+		Hooks.LEAVE.add(TweakHooks::release);
+		Hooks.CHANGED_LEVEL.add((p, to) -> {
+			if (to.dimension() == Level.NETHER) PqAttachments.NETHER_PORTAL.set(p, GlobalPos.of(Level.NETHER, p.blockPosition()));
 		});
-		ServerLifecycleEvents.SERVER_STARTING.register(s -> enchantments = s.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
-		ServerLifecycleEvents.SERVER_STOPPED.register(s -> enchantments = null);
-		ServerTickEvents.END_LEVEL_TICK.register(l -> {
+		Hooks.SERVER_STARTING.add(s -> enchantments = s.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
+		Hooks.SERVER_STOPPED.add(s -> enchantments = null);
+		Hooks.LEVEL_TICK.add(l -> {
 			if (l.getGameTime() % 10 != 0 || !Features.on("villagers_follow_emeralds")) return;
 			for (ServerPlayer p : l.players()) {
 				if (p.isSpectator() || !p.getMainHandItem().is(Items.EMERALD_BLOCK) && !p.getOffhandItem().is(Items.EMERALD_BLOCK)) continue;
@@ -494,12 +496,18 @@ public final class TweakHooks {
 			}
 			return InteractionResult.SUCCESS;
 		});
-		DefaultItemComponentEvents.MODIFY.register(c -> {
+	}
+
+	public interface ComponentSetter {
+		<T> void set(Item item, DataComponentType<T> type, T value);
+	}
+
+	/** Changed default components of vanilla items. */
+	public static void defaults(ComponentSetter out) {
 			if (!Features.on("utility_recipes")) return;
 			if (Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH))
-				c.modify(i, (b, lookup, item) -> b.set(DataComponents.COOKING_FUEL, new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_torch")), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
+				out.set(i, DataComponents.COOKING_FUEL, new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_torch")), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER));
 			if (Features.opt("utility_recipes", "compost_rotten") != 0) for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO))
-				c.modify(i, (b, lookup, item) -> b.set(DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW)));
-		});
+				out.set(i, DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW));
 	}
 }

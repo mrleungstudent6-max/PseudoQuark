@@ -66,7 +66,7 @@ public class MonsterBoxBlock extends Block implements EntityBlock {
 			for (int i = 0; i < n; i++) {
 				net.minecraft.world.entity.Entity e = pool[l.getRandom().nextInt(i == 0 ? 5 : 4)].spawn(l, worldPosition, EntitySpawnReason.SPAWNER);
 				if (e != null) {
-					e.setAttached(PqAttachments.FROM_MONSTER_BOX, true);
+					PqAttachments.FROM_MONSTER_BOX.set(e, true);
 					e.setDeltaMovement((l.getRandom().nextDouble() - 0.5) * 0.6, 0.35, (l.getRandom().nextDouble() - 0.5) * 0.6);
 				}
 			}

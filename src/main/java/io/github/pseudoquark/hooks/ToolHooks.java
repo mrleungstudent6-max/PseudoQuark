@@ -1,5 +1,6 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.platform.Hooks;
 import com.google.gson.*;
 import com.mojang.serialization.JsonOps;
 import io.github.pseudoquark.*;
@@ -7,12 +8,6 @@ import io.github.pseudoquark.item.PqItems;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.player.*;
-import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
@@ -178,7 +173,7 @@ public final class ToolHooks {
 
 	// ------------------------------------------------------------ loot
 
-	private static LootTable read(String name, HolderLookup.Provider registries) {
+	private static LootTable read(String name, HolderGetter.Provider registries) {
 		try (Reader r = new InputStreamReader(Objects.requireNonNull(ToolHooks.class.getResourceAsStream("/pseudoquark_inject/" + name + ".json")), StandardCharsets.UTF_8)) {
 			return LootTable.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), JsonParser.parseReader(r)).getOrThrow();
 		} catch (IOException e) {
@@ -242,19 +237,27 @@ public final class ToolHooks {
 	}
 
 	public static void init() {
-		UseItemCallback.EVENT.register(ToolHooks::useItem);
-		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> useEntity(p, l, hand, e));
-		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> {
+		Hooks.USE_ITEM.add(ToolHooks::useItem);
+		Hooks.USE_ENTITY.add(ToolHooks::useEntity);
+		Hooks.ENTITY_LOAD.add((e, l) -> {
 			if (e instanceof PathfinderMob m && e instanceof Enemy) m.getGoalSelector().addGoal(1, new FleePike(m));
 		});
-		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> {
+		Hooks.DEATH.add((e, source) -> {
 			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level() instanceof ServerLevel l && Features.on("ambience_discs"))
 				e.spawnAtLocation(l, new ItemStack(Content.item("music_disc_" + DISCS.get(l.getRandom().nextInt(DISCS.size())))));
 		});
-		EnchantmentEvents.ALLOW_ENCHANTING.register((e, stack, context) -> stack.is(Content.item("pickarang")) && e.is(Enchantments.PIERCING) ? TriState.TRUE : TriState.DEFAULT);
-		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-			if (!key.identifier().getNamespace().equals("minecraft") || !source.isBuiltin()) return;
-			for (String name : extra(key.identifier().getPath())) builder.pools(read(name, registries).pools);
+		Hooks.EXTRA_LOOT.add((table, registries, out) -> {
+			for (String name : extra(table.getPath())) read(name, registries).pools.forEach(out);
 		});
+	}
+
+	/** Enchantments an item takes although vanilla would refuse. */
+	public static boolean alsoTakes(ItemStack stack, Holder<Enchantment> e) {
+		return stack.is(Content.item("pickarang")) && e.is(Enchantments.PIERCING);
+	}
+
+	/** The same where only the bare enchantment is known; answers on the server. */
+	public static boolean alsoTakes(ItemStack stack, Enchantment e) {
+		return stack.is(Content.item("pickarang")) && TweakHooks.is(e, Enchantments.PIERCING);
 	}
 }

@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class PlayerModelMixin {
 	@Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("RETURN"))
 	private void pseudoquark$emote(AvatarRenderState state, CallbackInfo ci) {
-		Emotes.Pose p = state.getData(Emotes.KEY);
+		Emotes.Pose p = Emotes.KEY.get(state);
 		if (p != null) Emotes.apply((PlayerModel) (Object) this, p);
 	}
 }

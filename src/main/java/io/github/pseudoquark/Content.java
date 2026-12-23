@@ -1,13 +1,11 @@
 package io.github.pseudoquark;
 
+import io.github.pseudoquark.platform.Platform;
 import com.google.gson.*;
 import io.github.pseudoquark.block.*;
 import io.github.pseudoquark.item.*;
 import java.util.*;
 import java.util.function.Function;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
@@ -49,7 +47,7 @@ public final class Content {
 
 	private static WoodType wood(JsonObject j) {
 		if (!j.has("wood")) return WoodType.OAK;
-		return WOOD.computeIfAbsent(j.get("wood").getAsString(), k -> WoodTypeBuilder.copyOf(WoodType.OAK).build(PseudoQuark.id(k), BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build()));
+		return WOOD.computeIfAbsent(j.get("wood").getAsString(), k -> Platform.wood(PseudoQuark.id(k)));
 	}
 
 	/** Name of derived content, e.g. "Vertical %s" applied to the name of the source block. */
@@ -157,7 +155,7 @@ public final class Content {
 			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PseudoQuark.id(id));
 			block = Registry.register(BuiltInRegistries.BLOCK, key, factory(type, j).apply(properties(type, j).setId(key)));
 			if (j.has("flammable") && j.get("flammable").isJsonArray())
-				FlammableBlockRegistry.getDefaultInstance().add(block, j.getAsJsonArray("flammable").get(0).getAsInt(), j.getAsJsonArray("flammable").get(1).getAsInt());
+				Platform.flammable(block, j.getAsJsonArray("flammable").get(0).getAsInt(), j.getAsJsonArray("flammable").get(1).getAsInt());
 		}
 		if (!j.has("noitem")) {
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PseudoQuark.id(id));
@@ -183,7 +181,7 @@ public final class Content {
 	}
 
 	private static void tab(String name, String icon, boolean building) {
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PseudoQuark.id(name), FabricCreativeModeTab.builder().title(Component.translatable("itemGroup.pseudoquark." + name))
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PseudoQuark.id(name), Platform.tab().title(Component.translatable("itemGroup.pseudoquark." + name))
 			.icon(() -> new ItemStack(item(icon))).displayItems((params, out) -> {
 				for (Entry e : ENTRIES.values()) {
 					boolean isBuilding = Features.get(e.feature()).category.equals("building") || e.block() != null && Features.get(e.feature()).category.equals("world");

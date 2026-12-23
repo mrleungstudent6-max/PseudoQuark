@@ -4,9 +4,10 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.mixin.ContainerScreenAccess;
 import io.github.pseudoquark.hooks.Inventories;
 import java.util.*;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.screen.v1.*;
-import net.minecraft.client.Minecraft;
+import java.util.function.Consumer;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.*;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -23,6 +24,12 @@ import net.minecraft.world.item.enchantment.*;
 public final class ScreenHooks {
 	private static String search = "";
 	private static boolean shiftLocked, emotePanel;
+
+	/** A widget and its place next to the container window. */
+	private record Placed(AbstractWidget w, int dx, int dy, boolean bottom) {}
+
+	private static final List<Placed> own = new ArrayList<>();
+	private static Screen owner;
 
 	private ScreenHooks() {}
 
@@ -62,14 +69,13 @@ public final class ScreenHooks {
 		return Button.builder(Component.literal(symbol), press).size(14, 14).tooltip(Tooltip.create(Component.translatable(tip))).build();
 	}
 
-	private static void container(Minecraft mc, AbstractContainerScreen<?> screen) {
+	private static void container(Minecraft mc, AbstractContainerScreen<?> screen, Consumer<AbstractWidget> add) {
 		search = "";
+		owner = screen;
+		own.clear();
 		if (screen instanceof CreativeModeInventoryScreen || mc.player == null) return;
 		AbstractContainerMenu menu = screen.getMenu();
 		boolean box = !Inventories.storage(menu, mc.player).isEmpty();
-		ContainerScreenAccess at = (ContainerScreenAccess) screen;
-		record Placed(AbstractWidget w, int dx, int dy, boolean bottom) {}
-		List<Placed> own = new ArrayList<>();
 		if (Features.on("inventory_sorting")) {
 			if (box) own.add(new Placed(button("⇅", "pseudoquark.sort", b -> PseudoQuarkClient.send(Net.SORT_CONTAINER, 0, 0)), 2, 16, false));
 			if (box || screen instanceof InventoryScreen) own.add(new Placed(button("⇅", "pseudoquark.sort", b -> PseudoQuarkClient.send(Net.SORT_PLAYER, 0, 0)), 2, -83, true));
@@ -88,18 +94,47 @@ public final class ScreenHooks {
 			e.setResponder(ScreenHooks::setSearch);
 			own.add(new Placed(e, -84, 3, false));
 		}
-		own.forEach(p -> Screens.getWidgets(screen).add(p.w));
-		// follows the window when the recipe book pushes it aside
-		ScreenEvents.beforeExtract(screen).register((s, g) -> own.forEach(p -> p.w.setPosition(at.pseudoquark$left() + at.pseudoquark$width() + p.dx, at.pseudoquark$top() + (p.bottom ? at.pseudoquark$height() : 0) + p.dy)));
-		ScreenEvents.remove(screen).register(s -> search = "");
-		ScreenKeyboardEvents.allowKeyPress(screen).register((s, key) -> {
-			boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || KeyMappingHelper.isActiveAndMatches(PseudoQuarkClient.SHARE, key);
-			SlotWidget hovered = at.pseudoquark$hovered();
-			if (!combo || s.isInputCaptured() || hovered == null || !hovered.slot().hasItem() || !Features.on("item_sharing")) return true;
-			PseudoQuarkClient.send(Net.SHARE, menu.slots.indexOf(hovered.slot()), 0);
-			return false;
-		});
-		if (screen instanceof AbstractRecipeBookScreen<?>) ScreenEvents.afterExtract(screen).register((s, g) -> Microcrafting.draw(g, at.pseudoquark$left(), at.pseudoquark$top()));
+		own.forEach(p -> add.accept(p.w));
+	}
+
+	/** Our widgets follow the window when the recipe book pushes it aside. */
+	public static void beforeDraw(Screen screen) {
+		if (screen instanceof AbstractContainerScreen<?> && screen == owner) {
+			ContainerScreenAccess at = (ContainerScreenAccess) screen;
+			own.forEach(p -> p.w.setPosition(at.pseudoquark$left() + at.pseudoquark$width() + p.dx, at.pseudoquark$top() + (p.bottom ? at.pseudoquark$height() : 0) + p.dy));
+		}
+	}
+
+	public static void afterDraw(Screen screen, GuiGraphicsExtractor g) {
+		if (screen instanceof AbstractRecipeBookScreen<?> && screen == owner) Microcrafting.draw(g, ((ContainerScreenAccess) screen).pseudoquark$left(), ((ContainerScreenAccess) screen).pseudoquark$top());
+	}
+
+	public static void closed(Screen screen) {
+		if (screen != owner) return;
+		search = "";
+		owner = null;
+		own.clear();
+	}
+
+	private static boolean pressed(KeyMapping k, KeyEvent e) {
+		return !k.isUnbound() && k.matches(e);
+	}
+
+	/** True when the key has been used up. */
+	public static boolean key(Screen screen, KeyEvent key) {
+		if (Features.on("back_button") && !screen.isInputCaptured() && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
+		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
+		Minecraft mc = Minecraft.getInstance();
+		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
+		SlotWidget hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
+		if (!combo || screen.isInputCaptured() || hovered == null || !hovered.slot().hasItem() || !Features.on("item_sharing")) return false;
+		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered.slot()), 0);
+		return true;
+	}
+
+	/** True when the click has been used up. */
+	public static boolean mouse(Screen screen, MouseButtonEvent e) {
+		return Features.on("back_button") && !PseudoQuarkClient.BACK.isUnbound() && PseudoQuarkClient.BACK.matchesMouse(e) && back(screen);
 	}
 
 	// ------------------------------------------------------------ other screens
@@ -124,7 +159,7 @@ public final class ScreenHooks {
 		return null;
 	}
 
-	private static void chat(ChatScreen screen) {
+	private static void chat(ChatScreen screen, Consumer<AbstractWidget> add) {
 		List<Button> panel = new ArrayList<>();
 		int x = screen.width - 160, y = screen.height - 40;
 		for (int i = 0; i < Net.EMOTES.size(); i++) {
@@ -133,20 +168,18 @@ public final class ScreenHooks {
 			b.setVisible(emotePanel);
 			panel.add(b);
 		}
-		Screens.getWidgets(screen).addAll(panel);
-		Screens.getWidgets(screen).add(Button.builder(Component.translatable("pseudoquark.emotes"), q -> {
+		panel.forEach(add);
+		add.accept(Button.builder(Component.translatable("pseudoquark.emotes"), q -> {
 			emotePanel = !emotePanel;
 			panel.forEach(b -> b.setVisible(emotePanel));
 		}).bounds(x + 104, y + 2, 50, 15).build());
 	}
 
-	static void init() {
-		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
-			if (screen instanceof AbstractContainerScreen<?> c) container(mc, c);
-			if (screen instanceof ChatScreen c && Features.on("emotes")) chat(c);
-			if (screen instanceof OptionsScreen) Screens.getWidgets(screen).add(Button.builder(Component.literal("PQ"), b -> mc.gui.setScreen(new ConfigScreen(screen))).bounds(w - 26, 6, 20, 20).tooltip(Tooltip.create(Component.translatable("pseudoquark.config.title"))).build());
-			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> !(Features.on("back_button") && KeyMappingHelper.isActiveAndMatches(PseudoQuarkClient.BACK, e) && back(s)));
-			ScreenKeyboardEvents.allowKeyPress(screen).register((s, e) -> !(Features.on("back_button") && !s.isInputCaptured() && KeyMappingHelper.isActiveAndMatches(PseudoQuarkClient.BACK, e) && back(s)));
-		});
+	/** Runs after a screen has laid itself out. */
+	public static void opened(Screen screen, Consumer<AbstractWidget> add) {
+		Minecraft mc = Minecraft.getInstance();
+		if (screen instanceof AbstractContainerScreen<?> c) container(mc, c, add);
+		if (screen instanceof ChatScreen c && Features.on("emotes")) chat(c, add);
+		if (screen instanceof OptionsScreen) add.accept(Button.builder(Component.literal("PQ"), b -> mc.gui.setScreen(new ConfigScreen(screen))).bounds(screen.width - 26, 6, 20, 20).tooltip(Tooltip.create(Component.translatable("pseudoquark.config.title"))).build());
 	}
 }

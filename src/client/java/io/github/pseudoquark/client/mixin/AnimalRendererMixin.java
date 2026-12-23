@@ -16,6 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class AnimalRendererMixin {
 	@ModifyReturnValue(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("RETURN"))
 	private Identifier pseudoquark$variant(Identifier texture, LivingEntityRenderState state) {
-		return ItemLooks.animalTexture(texture, state.getDataOrDefault(Renderers.ANIMAL, 0));
+		return ItemLooks.animalTexture(texture, java.util.Objects.requireNonNullElse(Renderers.ANIMAL.get(state), 0));
 	}
 }

@@ -1,11 +1,8 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.platform.Hooks;
 import io.github.pseudoquark.*;
 import java.util.*;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
-import net.fabricmc.fabric.api.item.v1.ItemClickBehaviorCallback;
-import net.fabricmc.fabric.api.util.EventResult;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -235,36 +232,36 @@ public final class Inventories {
 		return true;
 	}
 
-	private static EventResult onItemClick(ItemStack inSlot, Slot slot, ItemStack carried, SlotAccess cursor, ClickAction action, Player p) {
-		if (!Features.on("expanded_item_interactions") || !slot.allowModification(p) || p.isSpectator()) return EventResult.PASS;
-		if (action != (Features.opt("expanded_item_interactions", "invert_button") != 0 ? ClickAction.PRIMARY : ClickAction.SECONDARY)) return EventResult.PASS;
+	private static boolean onItemClick(ItemStack inSlot, Slot slot, ItemStack carried, SlotAccess cursor, ClickAction action, Player p) {
+		if (!Features.on("expanded_item_interactions") || !slot.allowModification(p) || p.isSpectator()) return false;
+		if (action != (Features.opt("expanded_item_interactions", "invert_button") != 0 ? ClickAction.PRIMARY : ClickAction.SECONDARY)) return false;
 		if (!carried.isEmpty()) {
 			if (isBox(inSlot) && insert(inSlot, carried)) {
 				slot.setChanged();
 				p.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 1);
-				return EventResult.DENY;
+				return true;
 			}
 			if (inSlot.is(Items.LAVA_BUCKET) && !inSlot.is(carried.getItem()) && !carried.has(DataComponents.DAMAGE_RESISTANT) && !isBox(carried) && !(carried.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock)) {
 				cursor.set(ItemStack.EMPTY);
 				p.playSound(SoundEvents.LAVA_EXTINGUISH, 0.3F, 2);
-				return EventResult.DENY;
+				return true;
 			}
-			return EventResult.PASS;
+			return false;
 		}
-		if (slot.container != p.getInventory()) return EventResult.PASS;
+		if (slot.container != p.getInventory()) return false;
 		if (isBox(inSlot)) {
 			if (p instanceof ServerPlayer sp) LATER.add(() -> openBox(sp, slot.getContainerSlot(), inSlot));
-			return EventResult.DENY;
+			return true;
 		}
 		Equippable e = inSlot.get(DataComponents.EQUIPPABLE);
 		if (e != null && e.swappable() && e.slot().isArmor() && inSlot.getCount() == 1 && slot.getContainerSlot() < 36 && e.canBeEquippedBy(p.typeHolder())) {
 			ItemStack worn = p.getItemBySlot(e.slot());
-			if (EnchantmentHelper.has(worn, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) return EventResult.PASS;
+			if (EnchantmentHelper.has(worn, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) return false;
 			p.setItemSlot(e.slot(), inSlot.copy());
 			slot.set(worn.copy());
-			return EventResult.DENY;
+			return true;
 		}
-		return EventResult.PASS;
+		return false;
 	}
 
 	/** A shulker box opened from the inventory: every change goes straight into the item. */
@@ -348,8 +345,8 @@ public final class Inventories {
 	}
 
 	public static void init() {
-		ServerTickEvents.END_SERVER_TICK.register(s -> flush());
-		ItemClickBehaviorCallback.EVENT.register(Inventories::onItemClick);
-		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> hand == InteractionHand.MAIN_HAND && p.isShiftKeyDown() && !p.isSpectator() && e instanceof ArmorStand stand && !stand.isMarker() && Features.on("quick_armor_swapping") ? swapArmor(p, stand) : InteractionResult.PASS);
+		Hooks.SERVER_TICK.add(s -> flush());
+		Hooks.ITEM_CLICK.add(Inventories::onItemClick);
+		Hooks.USE_ENTITY.add((p, l, hand, e) -> hand == InteractionHand.MAIN_HAND && p.isShiftKeyDown() && !p.isSpectator() && e instanceof ArmorStand stand && !stand.isMarker() && Features.on("quick_armor_swapping") ? swapArmor(p, stand) : InteractionResult.PASS);
 	}
 }

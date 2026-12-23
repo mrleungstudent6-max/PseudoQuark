@@ -4,7 +4,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
-import net.fabricmc.fabric.api.event.player.*;
+import io.github.pseudoquark.platform.Hooks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -39,11 +39,11 @@ public class TweakTests {
 
 	private static InteractionResult click(GameTestHelper h, Player p, BlockPos rel, Direction face) {
 		BlockPos at = h.absolutePos(rel);
-		return UseBlockCallback.EVENT.invoker().interact(p, h.getLevel(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), face, at, false));
+		return Hooks.useBlock(p, h.getLevel(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), face, at, false));
 	}
 
 	private static InteractionResult click(GameTestHelper h, Player p, Entity e) {
-		return UseEntityCallback.EVENT.invoker().interact(p, h.getLevel(), InteractionHand.MAIN_HAND, e, new EntityHitResult(e));
+		return Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, e);
 	}
 
 	private static Holder<Enchantment> ench(GameTestHelper h, net.minecraft.resources.ResourceKey<Enchantment> k) {

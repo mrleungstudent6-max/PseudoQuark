@@ -1,0 +1,128 @@
+package io.github.pseudoquark.test;
+
+import io.github.pseudoquark.*;
+import io.github.pseudoquark.platform.BiomeRule;
+import io.github.pseudoquark.world.WorldHooks;
+import java.util.*;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.item.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.storage.loot.*;
+import net.minecraft.world.level.storage.loot.parameters.*;
+import net.minecraft.world.phys.Vec3;
+
+/** What every mod loader does in its own way. */
+public class LoaderTests {
+	@GameTest
+	public void axeStripsOwnLogs(GameTestHelper h) {
+		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+		BlockPos at = new BlockPos(2, 1, 2);
+		for (String wood : List.of("ashen", "azalea", "trumpet")) {
+			h.setBlock(at, Content.block(wood + "_log"));
+			h.placeAt(p, p.getMainHandItem(), at.below(), Direction.UP);
+			h.assertBlockPresent(Content.block("stripped_" + wood + "_log"), at);
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void hoeHarvestsAround(GameTestHelper h) {
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setGameMode(GameType.SURVIVAL);
+		p.setPos(h.absoluteVec(new Vec3(2.5, 2, 2.5)));
+		p.getInventory().clearContent();
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
+		for (BlockPos b : BlockPos.betweenClosed(1, 1, 1, 3, 1, 3)) {
+			h.setBlock(b, Blocks.GRASS_BLOCK);
+			h.setBlock(b.above(), Blocks.SHORT_GRASS);
+		}
+		p.gameMode.destroyBlock(h.absolutePos(new BlockPos(2, 2, 2)));
+		for (BlockPos b : BlockPos.betweenClosed(1, 2, 1, 3, 2, 3)) h.assertBlockPresent(Blocks.AIR, b);
+		h.getLevel().getServer().getPlayerList().remove(p);
+		h.succeed();
+	}
+
+	private static boolean anvilTakes(GameTestHelper h, Item tool, Holder<net.minecraft.world.item.enchantment.Enchantment> e) {
+		AnvilMenu m = new AnvilMenu(0, h.makeMockPlayer(GameType.SURVIVAL).getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+		book.enchant(e, 1);
+		m.getSlot(0).set(new ItemStack(tool));
+		m.getSlot(1).set(book);
+		return EnchantmentHelper.getItemEnchantmentLevel(e, m.getSlot(2).getItem()) == 1;
+	}
+
+	@GameTest
+	public void pickarangTakesPiercing(GameTestHelper h) {
+		var piercing = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PIERCING);
+		h.assertTrue(anvilTakes(h, Content.item("pickarang"), piercing), "pickarang takes piercing");
+		h.assertTrue(!anvilTakes(h, Items.DIAMOND_PICKAXE, piercing), "other tools do not");
+		h.succeed();
+	}
+
+	@GameTest
+	public void defaultComponentsAreSet(GameTestHelper h) {
+		h.assertTrue(new ItemStack(Items.TORCH).has(DataComponents.COOKING_FUEL), "torches burn");
+		h.assertTrue(new ItemStack(Items.ROTTEN_FLESH).has(DataComponents.COMPOSTABLE), "rotten flesh composts");
+		h.succeed();
+	}
+
+	private static Set<Item> roll(GameTestHelper h, String table, int times) {
+		var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(table));
+		LootTable t = h.getLevel().getServer().reloadableRegistries().getLootTable(key);
+		var sniffer = h.spawnWithNoFreeWill(EntityTypes.SNIFFER, 2, 2, 2);
+		LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, sniffer.position()).withParameter(LootContextParams.THIS_ENTITY, sniffer).create(LootContextParamSets.GIFT);
+		Set<Item> out = new HashSet<>();
+		for (int i = 0; i < times; i++) t.getRandomItems(params, i + 1).forEach(s -> out.add(s.getItem()));
+		sniffer.discard();
+		return out;
+	}
+
+	@GameTest
+	public void lootIsExtended(GameTestHelper h) {
+		Set<Item> dug = roll(h, "gameplay/sniffer_digging", 200);
+		h.assertTrue(dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.TORCHFLOWER_SEEDS), "sniffers find " + dug);
+		Set<Item> chest = roll(h, "chests/stronghold_library", 400);
+		h.assertTrue(chest.stream().anyMatch(i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
+		h.succeed();
+	}
+
+	@GameTest
+	public void generatorsReachTheirBiomes(GameTestHelper h) {
+		var access = h.getLevel().registryAccess();
+		var placed = access.lookupOrThrow(Registries.PLACED_FEATURE);
+		int found = 0;
+		for (BiomeRule r : WorldHooks.RULES) {
+			boolean any = false;
+			for (Holder<Biome> b : access.lookupOrThrow(Registries.BIOME).listElements().toList()) {
+				if (!r.where().test(b)) continue;
+				any = true;
+				var steps = b.value().getGenerationSettings().features();
+				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().identifier() + " in " + b.getRegisteredName());
+			}
+			h.assertTrue(any, r.placed().identifier() + " has a biome");
+			found++;
+		}
+		h.assertTrue(found > 20, "rules are loaded");
+		h.succeed();
+	}
+
+	@GameTest
+	public void recipesFollowTheSwitches(GameTestHelper h) {
+		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().getNamespace().equals(PseudoQuark.ID)).count();
+		h.assertTrue(own > 1000, "only " + own + " recipes");
+		h.succeed();
+	}
+}

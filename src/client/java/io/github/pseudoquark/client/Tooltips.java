@@ -2,8 +2,6 @@ package io.github.pseudoquark.client;
 
 import io.github.pseudoquark.*;
 import java.util.*;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
@@ -125,7 +123,7 @@ public final class Tooltips {
 		}
 	}
 
-	private static void lines(ItemStack s, Item.TooltipContext c, TooltipFlag flag, List<Component> out) {
+	public static void lines(ItemStack s, Item.TooltipContext c, TooltipFlag flag, List<Component> out) {
 		if (!Features.on(F)) return;
 		FoodProperties food = s.get(DataComponents.FOOD);
 		if (food != null && Features.opt(F, "food") != 0) out.add(Math.min(1, out.size()), Component.translatable("pseudoquark.food", food.nutrition(), String.format(Locale.ROOT, "%.1f", food.saturation())).withStyle(ChatFormatting.GOLD));
@@ -143,8 +141,7 @@ public final class Tooltips {
 		return p.isNumber() ? p.getAsInt() : 0;
 	}
 
-	static void init() {
-		ItemTooltipCallback.EVENT.register(Tooltips::lines);
-		ClientTooltipComponentCallback.EVENT.register(d -> d instanceof Picture p ? new View(p.stack) : null);
+	public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent view(Picture p) {
+		return new View(p.stack);
 	}
 }

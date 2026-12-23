@@ -1,0 +1,94 @@
+import groovy.json.*
+
+plugins {
+	id 'java'
+	id 'net.neoforged.moddev' version '2.0.151'
+}
+
+// The mod itself lives in ../src, what Forge and NeoForge share in ../forgelike; only the thin loader part is here.
+def root = file('..')
+def props = new Properties()
+file('../gradle.properties').withInputStream { props.load(it) }
+version = props.version
+base.archivesName = 'pseudoquark-neoforge'
+
+def shared = [new File(root, 'src'), new File(root, 'forgelike/src')]
+sourceSets {
+	main {
+		java.srcDirs shared.collectMany { [new File(it, 'main/java'), new File(it, 'client/java')] }
+		resources.srcDirs shared.collectMany { [new File(it, 'main/resources'), new File(it, 'client/resources')] } + new File(root, 'src/main/generated')
+	}
+	gametest {
+		java.srcDirs new File(root, 'forgelike/src/gametest/java')
+		java.srcDir new File(root, 'src/gametest/java')
+		java.exclude '**/ServerClientTests.java'
+		resources.srcDir new File(root, 'forgelike/src/gametest/resources')
+	}
+}
+
+neoForge {
+	version = '26.4.1.5-beta'
+	accessTransformers.from new File(root, 'forgelike/src/main/resources/META-INF/accesstransformer.cfg')
+	addModdingDependenciesTo sourceSets.gametest
+	mods {
+		pseudoquark { sourceSet sourceSets.main }
+		pseudoquark_test { sourceSet sourceSets.gametest }
+	}
+	runs {
+		configureEach { loadedMods = [mods.pseudoquark] }
+		client {
+			client()
+			gameDirectory = file('run/client')
+		}
+		server {
+			server()
+			gameDirectory = file('run/server')
+			programArgument '--nogui'
+		}
+		// ./gradlew -p neoforge runClientTest [-Pserver=host:port]
+		clientTest {
+			client()
+			gameDirectory = file('run/clienttest')
+			sourceSet = sourceSets.gametest
+			loadedMods = [mods.pseudoquark, mods.pseudoquark_test]
+			systemProperty 'pseudoquark.clienttest', findProperty('server') ?: 'all'
+		}
+		// ./gradlew -p neoforge runGametest
+		gametest {
+			type = 'gameTestServer'
+			gameDirectory = file('run/gametest')
+			sourceSet = sourceSets.gametest
+			loadedMods = [mods.pseudoquark, mods.pseudoquark_test]
+		}
+	}
+}
+
+dependencies {
+	gametestImplementation sourceSets.main.output
+}
+
+processResources {
+	def v = project.version
+	inputs.property 'version', v
+	filesMatching('META-INF/neoforge.mods.toml') { expand version: v }
+	doLast {
+		// the generated data carries Fabric's conditions
+		new File(destinationDir, 'data').eachFileRecurse(groovy.io.FileType.FILES) { f ->
+			if (!f.name.endsWith('.json') || !f.text.contains('"fabric:load_conditions"')) return
+			def j = new JsonSlurper().parse(f)
+			def all = j.remove('fabric:load_conditions').collect { c -> [type: c.condition] + c.findAll { it.key != 'condition' } }
+			f.text = JsonOutput.toJson(['neoforge:conditions': all] + j)
+		}
+	}
+}
+
+apply from: '../forgelike/tests.gradle'
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+jar { from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } } }

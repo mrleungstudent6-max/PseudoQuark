@@ -20,9 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class ItemFrameRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/decoration/ItemFrame;Lnet/minecraft/client/renderer/entity/state/ItemFrameRenderState;F)V", at = @At("RETURN"))
 	private void pseudoquark$dyed(ItemFrame e, ItemFrameRenderState state, float partial, CallbackInfo ci) {
-		Integer color = e.getAttached(PqAttachments.FRAME_COLOR);
+		Integer color = PqAttachments.FRAME_COLOR.get(e);
 		if (color == null || state.isInvisible || !Features.on("dyeable_item_frames")) return;
-		BlockStateModel model = Minecraft.getInstance().getModelManager().getModel(state.mapId != null ? Renderers.FRAME_MAP : Renderers.FRAME);
+		BlockStateModel model = ClientPlatform.model(state.mapId != null ? Renderers.FRAME_MAP : Renderers.FRAME);
 		if (model == null) return;
 		state.frameModel.clear();
 		model.collectParts(RandomSource.create(42), state.frameModel.setupModel(new Matrix4f(), false));

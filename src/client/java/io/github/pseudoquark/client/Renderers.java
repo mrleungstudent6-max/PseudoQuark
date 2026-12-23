@@ -7,8 +7,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import io.github.pseudoquark.hooks.ToolHooks;
 import java.util.*;
-import net.fabricmc.fabric.api.client.model.loading.v1.*;
-import net.fabricmc.fabric.api.client.rendering.v1.*;
+import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -28,10 +27,11 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class Renderers {
-	public static final RenderStateDataKey<String> CHEST = RenderStateDataKey.create(() -> "pseudoquark chest");
-	public static final RenderStateDataKey<List<ToolHooks.Beam>> BEAMS = RenderStateDataKey.create(() -> "pseudoquark beams");
-	public static final RenderStateDataKey<Integer> ANIMAL = RenderStateDataKey.create(() -> "pseudoquark animal");
-	public static final ExtraModelKey<BlockStateModel> FRAME = ExtraModelKey.create(() -> "pseudoquark frame"), FRAME_MAP = ExtraModelKey.create(() -> "pseudoquark map frame");
+	public static final StateKey<String> CHEST = new StateKey<>();
+	public static final StateKey<List<ToolHooks.Beam>> BEAMS = new StateKey<>();
+	public static final StateKey<Integer> ANIMAL = new StateKey<>();
+	/** The tinted item frame models, loaded next to the block models. */
+	public static final Identifier FRAME = PseudoQuark.id("block/tinted_item_frame"), FRAME_MAP = PseudoQuark.id("block/tinted_item_frame_map");
 
 	private Renderers() {}
 
@@ -126,12 +126,12 @@ public final class Renderers {
 		return 0xFF000000 | (int) ((rgb >> 16 & 255) * k) << 16 | (int) ((rgb >> 8 & 255) * k) << 8 | (int) ((rgb & 255) * k);
 	}
 
-	private static void colours() {
+	public static void colours(BiConsumer<List<BlockTintSource>, Block> out) {
 		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) {
 			JsonObject o = e.getAsJsonObject();
 			if (o.has("leafcolor")) {
 				int rgb = Integer.parseInt(o.get("leafcolor").getAsString(), 16);
-				BlockColorRegistry.register(List.of(new BlockTintSource() {
+				out.accept(List.of(new BlockTintSource() {
 					@Override
 					public int color(BlockState s) {
 						return 0xFF000000 | rgb;
@@ -151,21 +151,19 @@ public final class Renderers {
 				case "minecraft:birch_leaves" -> BlockTintSources.constant(0xFF80A755);
 				default -> BlockTintSources.foliage();
 			};
-			BlockColorRegistry.register(List.of(tint), Content.block(o.get("id").getAsString()));
+			out.accept(List.of(tint), Content.block(o.get("id").getAsString()));
 		}
 	}
 
-	static void init() {
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, PqEntities.SEAT, SeatRenderer::new);
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, PqEntities.GRAVISAND, FallingBlockRenderer::new);
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, PqEntities.TORCH_ARROW, TorchArrowRenderer::new);
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, PqEntities.PICKARANG, PickarangRenderer::new);
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, PqEntities.GLASS_FRAME, GlassFrameRenderer::new);
-		colours();
-		ModelLoadingPlugin.register(c -> {
-			c.addModel(FRAME, SimpleUnbakedExtraModel.blockStateModel(PseudoQuark.id("block/tinted_item_frame")));
-			c.addModel(FRAME_MAP, SimpleUnbakedExtraModel.blockStateModel(PseudoQuark.id("block/tinted_item_frame_map")));
-		});
-		ItemLooks.init();
+	public interface EntityRegistrar {
+		<T extends net.minecraft.world.entity.Entity> void add(net.minecraft.world.entity.EntityType<T> type, EntityRendererProvider<T> renderer);
+	}
+
+	public static void entities(EntityRegistrar out) {
+		out.add(PqEntities.SEAT, SeatRenderer::new);
+		out.add(PqEntities.GRAVISAND, FallingBlockRenderer::new);
+		out.add(PqEntities.TORCH_ARROW, TorchArrowRenderer::new);
+		out.add(PqEntities.PICKARANG, PickarangRenderer::new);
+		out.add(PqEntities.GLASS_FRAME, GlassFrameRenderer::new);
 	}
 }

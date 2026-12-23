@@ -3,7 +3,7 @@ package io.github.pseudoquark.test;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import io.github.pseudoquark.platform.Hooks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -204,7 +204,7 @@ public class InventoryTests {
 		stand.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
 		p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
 		p.setShiftKeyDown(true);
-		UseEntityCallback.EVENT.invoker().interact(p, h.getLevel(), InteractionHand.MAIN_HAND, stand, null);
+		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, stand);
 		h.assertTrue(p.getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && stand.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "sets swapped");
 		stand.discard();
 		done(h, p);

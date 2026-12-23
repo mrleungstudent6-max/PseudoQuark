@@ -6,7 +6,7 @@ CAT = dict(automation='自動化 Automation', building='建築 Building', client
 SIDE = dict(C='客戶端', S='伺服器', B='兩邊'); RELOAD = dict(live='即時', data='`/reload` 或重開世界', world='重開世界', restart='重啟遊戲（只影響新區塊）')
 PART = {
  'ashen_wood': '沒有告示牌及船', 'trumpet_wood': '沒有告示牌及船', 'azalea_wood': '沒有告示牌及船；杜鵑樹苗與樹葉沿用原版',
- 'variant_chests': '未做 Lootr 相容', 'trowel': '未測試第三方方塊（例如 Create Copycat）', 'chute': '走 Fabric Transfer API；未測試第三方管道',
+ 'variant_chests': '未做 Lootr 相容', 'trowel': '未測試第三方方塊（例如 Create Copycat）', 'chute': '走原版 `WorldlyContainer` 介面；未測試第三方管道',
  'emotes': '沒有自訂動作格式', 'automatic_tool_restock': '只補工具，不補食物', 'runic_etching': '有盔甲紋飾的盔甲，紋飾層仍用原版光色',
  'variant_furnaces': '靈魂火以粒子表現，沒有另外的爐口貼圖', 'glimmering_weald': '沒有 Stonelings（生物類暫不製作）', 'buckets_show_inhabitants': '熱帶魚與蠑螈；螃蟹屬暫不製作範圍',
 }
@@ -20,15 +20,25 @@ for c, n in CAT.items():
         t += f'| {r[6]} {r[5]} | `{r[1]}` | {SIDE[r[2]]} | {RELOAD[r[4]]} | {o} | {PART.get(r[1], "")} |\n'
 open(os.path.join(R, 'README.md'), 'w', encoding='utf-8').write(f'''# PseudoQuark
 
-Minecraft Java **26.4.1 / Fabric** 模組：{len(rows)} 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **26.4.1** 模組，支援 **Fabric、Forge、NeoForge**：{len(rows)} 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch Fabric mod for Minecraft 26.4.1 with {len(rows)} independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft 26.4.1 (Fabric, Forge, NeoForge) with {len(rows)} independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 安裝
 
-需要 Java 25、Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.170.1+26.4.1。把 jar 放進 `mods/`。多人遊戲時，伺服器與所有玩家都要安裝。
+需要 Java 25。按載入器選一個 jar 放進 `mods/`，不要混用：
+
+| 載入器 | 檔案 | 需要 |
+|---|---|---|
+| Fabric | `pseudoquark-fabric-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.170.1+26.4.1 |
+| Forge | `pseudoquark-forge-*.jar` | Forge 68.0.1 或以上 |
+| NeoForge | `pseudoquark-neoforge-*.jar` | NeoForge 26.4.1.5-beta 或以上 |
+
+多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
+
+Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確認，這是 Forge 的一般行為，每個世界只問一次。
 
 ## 設定
 
@@ -48,17 +58,15 @@ Minecraft Java **26.4.1 / Fabric** 模組：{len(rows)} 項小型、偏原版風
 {t}
 ## 開發
 
-```bash
-./gradlew build
-```
+共用程式在 `src/`；`fabric/`、`forge/`、`neoforge/` 只放各載入器的薄轉接層，`forgelike/` 是 Forge 與 NeoForge 共用的部分。
 
-```bash
-./gradlew runGameTest
-```
+| | Fabric | Forge | NeoForge |
+|---|---|---|---|
+| 建置 | `./gradlew build` | `./gradlew -p forge build` | `./gradlew -p neoforge build` |
+| 伺服器測試 | `./gradlew runGameTest` | `./gradlew -p forge runGametestGameTestServer` | `./gradlew -p neoforge runGametest` |
+| 客戶端測試 | `./gradlew runClientGameTest` | `./gradlew -p forge runGametestClient -Pclienttest=all` | `./gradlew -p neoforge runClientTest` |
 
-```bash
-./gradlew runClientGameTest
-```
+jar 在各自的 `build/libs/`。建置 Forge 版時，ForgeGradle 除了 Java 25 還需要一份 JDK 8；找不到時加上 `-Porg.gradle.java.installations.paths=<JDK 8 路徑>,<JDK 25 路徑>`。
 
 `src/main/generated` 由 `tools/gen.py <解壓的原版 jar>` 產生，不要手動修改。`tools/check_ids.py` 檢查功能 ID，`tools/check_loops.py <解壓的原版 jar>` 檢查配方有沒有兩步增益循環。
 

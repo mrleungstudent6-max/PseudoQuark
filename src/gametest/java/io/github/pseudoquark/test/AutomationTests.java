@@ -241,6 +241,7 @@ public class AutomationTests {
 		var p = h.makeMockPlayer(GameType.SURVIVAL);
 		h.setBlock(2, 1, 2, Blocks.STONE);
 		ItemStack s = new ItemStack(slab, 3);
+		p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, s);
 		h.placeAt(p, s, new BlockPos(2, 1, 2), Direction.NORTH);
 		BlockPos at = new BlockPos(2, 1, 1);
 		h.assertBlockPresent(Content.block("oak_vertical_slab"), at);

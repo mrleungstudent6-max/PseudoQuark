@@ -110,7 +110,7 @@ public class TroughBlock extends Block implements EntityBlock {
 			boolean crowded = near.size() > Features.opt("feeding_trough", "max_animals");
 			Vec3 c = Vec3.atBottomCenterOf(worldPosition);
 			for (Animal a : near) {
-				if (a.getAge() != 0 || a.isInLove() || l.getGameTime() < a.getAttachedOrElse(PqAttachments.TROUGH_COOLDOWN, 0L)) continue;
+				if (a.getAge() != 0 || a.isInLove() || l.getGameTime() < PqAttachments.TROUGH_COOLDOWN.get(a, 0L)) continue;
 				int slot = -1;
 				for (int i = 0; i < items.size() && slot < 0; i++) if (!items.get(i).isEmpty() && a.isFood(items.get(i))) slot = i;
 				if (slot < 0) continue;
@@ -122,9 +122,9 @@ public class TroughBlock extends Block implements EntityBlock {
 				a.getLookControl().setLookAt(c);
 				l.playSound(null, worldPosition, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.6F, 1.0F);
 				removeItem(slot, 1);
-				a.setAttached(PqAttachments.TROUGH_COOLDOWN, l.getGameTime() + Features.opt("feeding_trough", "cooldown"));
+				PqAttachments.TROUGH_COOLDOWN.set(a, l.getGameTime() + Features.opt("feeding_trough", "cooldown"));
 				if (!crowded) {
-					a.setAttached(PqAttachments.TROUGH_FED, true);
+					PqAttachments.TROUGH_FED.set(a, true);
 					a.setInLove(null);
 				}
 				if (isEmpty()) return;

@@ -1,7 +1,6 @@
 package io.github.pseudoquark.client;
 
 import java.util.*;
-import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.util.Mth;
@@ -11,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 public final class Emotes {
 	public record Pose(int emote, float time) {}
 
-	public static final RenderStateDataKey<Pose> KEY = RenderStateDataKey.create(() -> "pseudoquark emote");
+	public static final StateKey<Pose> KEY = new StateKey<>();
 	private static final float LENGTH = 50, DANCE = 120;
 	private static final Map<Integer, float[]> PLAYING = new HashMap<>();
 

@@ -2,7 +2,7 @@ package io.github.pseudoquark;
 
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
-import net.fabricmc.fabric.api.networking.v1.*;
+import io.github.pseudoquark.platform.Platform;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.*;
@@ -83,8 +83,8 @@ public final class Net {
 			case EMOTE -> {
 				if (act.a < 0 || act.a >= EMOTES.size() || !Features.on("emotes") || p.isSpectator() || !allowed(p, 1, 10)) return;
 				Emote e = new Emote(p.getId(), act.a);
-				for (ServerPlayer o : PlayerLookup.tracking(p)) if (ServerPlayNetworking.canSend(o, Emote.TYPE)) ServerPlayNetworking.send(o, e);
-				if (ServerPlayNetworking.canSend(p, Emote.TYPE)) ServerPlayNetworking.send(p, e);
+				Platform.tracking(p).forEach(o -> Platform.send(o, e));
+				Platform.send(p, e);
 			}
 			default -> {}
 		}
@@ -102,20 +102,15 @@ public final class Net {
 
 	/** Tells everybody about changed settings. */
 	public static void broadcast(MinecraftServer server) {
-		for (ServerPlayer p : server.getPlayerList().getPlayers()) if (ServerPlayNetworking.canSend(p, State.TYPE)) ServerPlayNetworking.send(p, State.now());
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) Platform.send(p, State.now());
 	}
 
-	public static void init() {
-		PayloadTypeRegistry.serverboundPlay().register(Act.TYPE, Act.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(State.TYPE, State.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(Emote.TYPE, Emote.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(Act.TYPE, (act, c) -> handle(c.player(), act));
-		ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> {
-			if (ServerPlayNetworking.canSend(h.player, State.TYPE)) sender.sendPacket(State.now());
-		});
-		ServerPlayConnectionEvents.DISCONNECT.register((h, server) -> {
-			LAST.remove(h.player.getUUID());
-			Placement.clear(h.player);
-		});
+	public static void joined(ServerPlayer p) {
+		Platform.send(p, State.now());
+	}
+
+	public static void left(ServerPlayer p) {
+		LAST.remove(p.getUUID());
+		Placement.clear(p);
 	}
 }

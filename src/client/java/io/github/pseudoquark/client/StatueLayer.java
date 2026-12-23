@@ -1,7 +1,6 @@
 package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.armorstand.*;
 import net.minecraft.client.renderer.*;
@@ -15,7 +14,7 @@ import net.minecraft.world.item.component.ResolvableProfile;
 
 /** An armour stand wearing a player head with Curse of Binding looks like that player. */
 public class StatueLayer extends RenderLayer<ArmorStandRenderState, ArmorStandArmorModel> {
-	public static final RenderStateDataKey<ResolvableProfile> KEY = RenderStateDataKey.create(() -> "pseudoquark statue");
+	public static final StateKey<ResolvableProfile> KEY = new StateKey<>();
 	private final ArmorStandArmorModel wide, slim;
 	private final PlayerSkinRenderCache skins;
 
@@ -28,7 +27,7 @@ public class StatueLayer extends RenderLayer<ArmorStandRenderState, ArmorStandAr
 
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector out, int light, ArmorStandRenderState state, float yRot, float xRot) {
-		ResolvableProfile profile = state.getData(KEY);
+		ResolvableProfile profile = KEY.get(state);
 		if (profile == null) return;
 		PlayerSkin skin = skins.getOrDefault(profile).playerSkin();
 		out.submitModel(skin.model() == PlayerModelType.SLIM ? slim : wide, state, pose, RenderTypes.entityTranslucent(skin.body().texturePath()), light, OverlayTexture.NO_OVERLAY, state.outlineColor);

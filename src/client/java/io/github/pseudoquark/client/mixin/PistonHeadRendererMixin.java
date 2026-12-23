@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class PistonHeadRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/piston/PistonMovingBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/PistonHeadRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("RETURN"))
 	private void pseudoquark$cargo(PistonMovingBlockEntity be, PistonHeadRenderState state, float partial, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay overlay, CallbackInfo ci) {
-		state.setData(MovingBlockEntities.KEY, MovingBlockEntities.extract(be, partial, camera));
+		MovingBlockEntities.KEY.set(state, MovingBlockEntities.extract(be, partial, camera));
 	}
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/PistonHeadRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("RETURN"))

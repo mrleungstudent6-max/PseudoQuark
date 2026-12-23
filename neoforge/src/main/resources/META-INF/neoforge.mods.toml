@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "pseudoquark"
+version = "${version}"
+displayName = "PseudoQuark"
+authors = "mrleungstudent6-max"
+displayURL = "https://github.com/mrleungstudent6-max/PseudoQuark"
+description = "Small, vanilla-flavoured building, redstone, inventory, tool and exploration features. Independent from-scratch implementation; contains no Quark or Zeta code or assets."
+
+[[mixins]]
+config = "pseudoquark.mixins.json"
+[[mixins]]
+config = "pseudoquark.client.mixins.json"
+[[mixins]]
+config = "pseudoquark.forgelike.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[dependencies.pseudoquark]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.4.1.5-beta,)"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.pseudoquark]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.4.1,26.5)"
+ordering = "NONE"
+side = "BOTH"

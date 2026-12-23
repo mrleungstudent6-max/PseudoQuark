@@ -43,7 +43,7 @@ public class ClientTests implements FabricClientGameTest {
 				"give @a minecraft:netherite_axe[enchantments={efficiency:5},pseudoquark:rune=5]", "give @a minecraft:tropical_fish_bucket[tropical_fish/base_color=blue,tropical_fish/pattern_color=yellow]", "give @a minecraft:axolotl_bucket[axolotl/variant=gold]", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
 				"give @a minecraft:shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:9}},{slot:11,item:{id:\"minecraft:bread\",count:3}}]]", "give @a minecraft:enchanted_book[stored_enchantments={sharpness:3}]", "item replace entity @a armor.chest with minecraft:elytra");
 			w.getServer().runOnServer(s -> s.overworld().getAllEntities().forEach(e -> {
-				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) f.setAttached(PqAttachments.FRAME_COLOR, 0x3C44AA);
+				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) PqAttachments.FRAME_COLOR.set(f, 0x3C44AA);
 			}));
 			c.waitTicks(100);
 			c.takeScreenshot("scene");

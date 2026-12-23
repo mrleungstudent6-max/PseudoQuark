@@ -1,0 +1,108 @@
+import groovy.json.*
+
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+// The mod itself lives in ../src, what Forge and NeoForge share in ../forgelike; only the thin loader part is here.
+def root = file('..')
+def props = new Properties()
+file('../gradle.properties').withInputStream { props.load(it) }
+version = props.version
+base.archivesName = 'pseudoquark-forge'
+
+def shared = [new File(root, 'src'), new File(root, 'forgelike/src')]
+sourceSets {
+	main {
+		java.srcDirs shared.collectMany { [new File(it, 'main/java'), new File(it, 'client/java')] }
+		resources.srcDirs shared.collectMany { [new File(it, 'main/resources'), new File(it, 'client/resources')] } + new File(root, 'src/main/generated')
+	}
+	gametest {
+		java.srcDirs new File(root, 'forgelike/src/gametest/java')
+		java.srcDir new File(root, 'src/gametest/java')
+		java.exclude '**/ServerClientTests.java'
+		resources.srcDir new File(root, 'forgelike/src/gametest/resources')
+	}
+	// Forge wants the classes and the resources of a mod in one folder
+	configureEach {
+		def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+		output.resourcesDir = dir
+		java.destinationDirectory = dir
+	}
+}
+
+def mixins = ['pseudoquark.mixins.json', 'pseudoquark.client.mixins.json', 'pseudoquark.forgelike.mixins.json', 'pseudoquark.forge.mixins.json']
+minecraft {
+	accessTransformer.from new File(root, 'forgelike/src/main/resources/META-INF/accesstransformer.cfg')
+	runs {
+		configureEach {
+			mixins.each { args '--mixin.config', it }
+			mods { create('pseudoquark') { source sourceSets.main } }
+		}
+		register('client') {
+			workingDir = file('run/client')
+			// ./gradlew -p forge runGametestClient -Pclienttest=all, or =host:port for a client on a running server
+			if (findProperty('clienttest')) {
+				workingDir = file('run/clienttest')
+				systemProperty 'pseudoquark.clienttest', findProperty('clienttest')
+				mods { create('pseudoquark_test') { source sourceSets.gametest } }
+			}
+		}
+		register('server') {
+			workingDir = file('run/server')
+			args '--nogui'
+		}
+		// ./gradlew -p forge runGameTestServer
+		register('gameTestServer') {
+			workingDir = file('run/gametest')
+			systemProperty 'forge.gameTestServer', 'true'
+			mods { create('pseudoquark_test') { source sourceSets.gametest } }
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency('net.minecraftforge:forge:26.4.1-68.0.1')
+	gametestImplementation sourceSets.main.output
+}
+configurations.gametestImplementation.extendsFrom configurations.implementation
+
+processResources {
+	def v = project.version
+	inputs.property 'version', v
+	filesMatching('META-INF/mods.toml') { expand version: v }
+	// Forge's Mixin does not know the name JAVA_25 yet
+	filesMatching('*.mixins.json') { filter { it.replace('JAVA_25', 'JAVA_21') } }
+	doLast {
+		// the generated data carries Fabric's conditions
+		def data = new File(destinationDir, 'data')
+		data.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+			if (!f.name.endsWith('.json') || !f.text.contains('"fabric:load_conditions"')) return
+			def j = new JsonSlurper().parse(f)
+			def all = j.remove('fabric:load_conditions').collect { c -> c.findAll { it.key != 'condition' } }
+			f.text = JsonOutput.toJson(['forge:condition': [type: 'pseudoquark:feature', all: all]] + j)
+		}
+	}
+}
+
+apply from: '../forgelike/tests.gradle'
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+jar {
+	manifest.attributes 'MixinConfigs': mixins.join(',')
+	from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } }
+}

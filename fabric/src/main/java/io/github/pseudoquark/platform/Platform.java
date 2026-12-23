@@ -1,0 +1,88 @@
+package io.github.pseudoquark.platform;
+
+import io.github.pseudoquark.*;
+import java.nio.file.Path;
+import java.util.*;
+import net.fabricmc.fabric.api.attachment.v1.*;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+import net.fabricmc.fabric.api.networking.v1.*;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.*;
+
+/** Fabric's side of everything vanilla has no common way for. */
+public final class Platform {
+	private static final Map<Attach<?>, AttachmentType<?>> DATA = new HashMap<>();
+
+	private Platform() {}
+
+	public static Path configDir() {
+		return FabricLoader.getInstance().getConfigDir();
+	}
+
+	private static <T> void register(Attach<T> a) {
+		DATA.put(a, AttachmentRegistry.<T>create(PseudoQuark.id(a.id()), b -> {
+			b.persistent(a.codec());
+			if (a.keepOnDeath()) b.copyOnDeath();
+			if (a.sync() != null) b.syncWith(a.sync(), AttachmentSyncPredicate.all());
+		}));
+	}
+
+	static void registerData() {
+		PqAttachments.ALL.forEach(Platform::register);
+	}
+
+	@SuppressWarnings("unchecked")
+	static <T> T getData(Entity e, Attach<T> a) {
+		return e.getAttached((AttachmentType<T>) DATA.get(a));
+	}
+
+	@SuppressWarnings("unchecked")
+	static <T> void setData(Entity e, Attach<T> a, T v) {
+		e.setAttached((AttachmentType<T>) DATA.get(a), v);
+	}
+
+	public static void send(ServerPlayer p, CustomPacketPayload payload) {
+		if (ServerPlayNetworking.canSend(p, payload.type())) ServerPlayNetworking.send(p, payload);
+	}
+
+	/** Players who can see the entity, without the entity itself. */
+	public static Collection<ServerPlayer> tracking(Entity e) {
+		return PlayerLookup.tracking(e);
+	}
+
+	public static CreativeModeTab.Builder tab() {
+		return FabricCreativeModeTab.builder();
+	}
+
+	public static void flammable(Block b, int ignite, int burn) {
+		FlammableBlockRegistry.getDefaultInstance().add(b, ignite, burn);
+	}
+
+	public static void strippable(Block from, Block to) {
+		BlockTransformerHelper.registerStripping(from, to);
+	}
+
+	public static void addValid(BlockEntityType<?> type, Block b) {
+		type.addValidBlock(b);
+	}
+
+	public static WoodType wood(Identifier id) {
+		return WoodTypeBuilder.copyOf(WoodType.OAK).build(id, BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build());
+	}
+
+	/** Slime, honey and whatever the loader counts as such. */
+	public static boolean sticky(BlockState b) {
+		return b.is(Blocks.SLIME_BLOCK) || b.is(Blocks.HONEY_BLOCK);
+	}
+}

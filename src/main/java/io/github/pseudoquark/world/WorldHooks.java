@@ -1,12 +1,11 @@
 package io.github.pseudoquark.world;
 
+import io.github.pseudoquark.platform.*;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import java.util.*;
 import java.util.function.Predicate;
-import net.fabricmc.fabric.api.biome.v1.*;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
@@ -26,6 +25,8 @@ import net.minecraft.world.phys.Vec3;
 /** Hooks generators into biomes. The selectors run when a world loads, so switches take effect with the next world load. */
 public final class WorldHooks {
 	public static final ResourceKey<Biome> WEALD = ResourceKey.create(Registries.BIOME, PseudoQuark.id("glimmering_weald"));
+
+	public static final List<BiomeRule> RULES = new ArrayList<>();
 
 	/** Trunk of azalea trees: our wood when enabled, vanilla oak otherwise. */
 	public enum AzaleaLog implements BlockStateProvider {
@@ -47,22 +48,21 @@ public final class WorldHooks {
 	private WorldHooks() {}
 
 	@SafeVarargs
-	private static Predicate<BiomeSelectionContext> in(ResourceKey<Biome>... biomes) {
-		return BiomeSelectors.includeByKey(biomes);
+	private static Predicate<Holder<Biome>> in(ResourceKey<Biome>... biomes) {
+		return b -> Arrays.stream(biomes).anyMatch(b::is);
 	}
 
-	private static Predicate<BiomeSelectionContext> tag(TagKey<Biome> t) {
-		return BiomeSelectors.tag(t);
+	private static Predicate<Holder<Biome>> tag(TagKey<Biome> t) {
+		return b -> b.is(t);
 	}
 
-	private static void add(String feature, String placed, Decoration step, Predicate<BiomeSelectionContext> where) {
-		BiomeModifications.create(PseudoQuark.id(placed)).add(ModificationPhase.ADDITIONS, where.and(c -> Features.on(feature)),
-			c -> c.getGenerationSettings().addFeature(step, ResourceKey.create(Registries.PLACED_FEATURE, PseudoQuark.id(placed))));
+	private static void add(String feature, String placed, Decoration step, Predicate<Holder<Biome>> where) {
+		RULES.add(new BiomeRule(ResourceKey.create(Registries.PLACED_FEATURE, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
 	}
 
 	private static void biomes() {
-		Predicate<BiomeSelectionContext> overworld = BiomeSelectors.foundInOverworld().or(in(WEALD)), ocean = tag(BiomeTags.IS_OCEAN), cold = c -> c.getBiome().getBaseTemperature() < 0.15F;
-		Predicate<BiomeSelectionContext> forest = tag(BiomeTags.IS_FOREST);
+		Predicate<Holder<Biome>> overworld = tag(BiomeTags.IS_OVERWORLD).or(in(WEALD)), ocean = tag(BiomeTags.IS_OCEAN), cold = c -> c.value().getBaseTemperature() < 0.15F;
+		Predicate<Holder<Biome>> forest = tag(BiomeTags.IS_FOREST);
 		add("stone_clusters", "cluster_limestone", Decoration.UNDERGROUND_ORES, ocean.or(in(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)));
 		add("stone_clusters", "cluster_jasper", Decoration.UNDERGROUND_ORES, tag(BiomeTags.IS_BADLANDS).or(in(Biomes.DESERT)));
 		add("stone_clusters", "cluster_shale", Decoration.UNDERGROUND_ORES, overworld.and(cold).and(ocean.negate()));
@@ -72,7 +72,7 @@ public final class WorldHooks {
 		add("permafrost", "permafrost_sea", Decoration.UNDERGROUND_ORES, in(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN));
 		add("corundum", "corundum_growth", Decoration.UNDERGROUND_DECORATION, overworld.and(ocean.negate()));
 		add("monster_boxes", "monster_box", Decoration.UNDERGROUND_DECORATION, overworld.and(in(Biomes.DEEP_DARK).negate()));
-		add("nether_obsidian_spikes", "obsidian_spike", Decoration.SURFACE_STRUCTURES, BiomeSelectors.foundInTheNether());
+		add("nether_obsidian_spikes", "obsidian_spike", Decoration.SURFACE_STRUCTURES, tag(BiomeTags.IS_NETHER));
 		add("spiral_spires", "spiral_spire", Decoration.SURFACE_STRUCTURES, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
 		add("fairy_rings", "fairy_ring_forest", Decoration.TOP_LAYER_MODIFICATION, forest);
 		add("fairy_rings", "fairy_ring_plains", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
@@ -127,12 +127,14 @@ public final class WorldHooks {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, PseudoQuark.id("special"), SpecialFeature.CODEC);
 		Registry.register(BuiltInRegistries.BLOCK_STATE_PROVIDER_TYPE, PseudoQuark.id("azalea_log"), AzaleaLog.CODEC);
 		biomes();
-		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> {
-			if (e.level() instanceof ServerLevel l && e.getAttachedOrElse(PqAttachments.FROM_MONSTER_BOX, false) && Features.on("monster_boxes"))
+		Hooks.DEATH.add((e, source) -> {
+			if (e.level() instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))
 				e.dropFromLootTable(l, source, source.getEntity() instanceof Player, ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box")));
 		});
-		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-			if (key.identifier().equals(Identifier.withDefaultNamespace("gameplay/sniffer_digging")) && Features.on("ashen_wood")) builder.modifyPools(p -> p.add(LootItem.lootTableItem(Content.item("ashen_sapling"))));
-		});
+	}
+
+	/** One more choice in every pool of a vanilla table, or null. */
+	public static LootPoolEntryContainer extraChoice(Identifier table) {
+		return table.equals(Identifier.withDefaultNamespace("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
 	}
 }

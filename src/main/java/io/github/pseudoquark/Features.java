@@ -5,7 +5,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
-import net.fabricmc.loader.api.FabricLoader;
 
 /** Feature registry + config. Every feature is an independent switch with its own integer options. */
 public final class Features {
@@ -79,7 +78,7 @@ public final class Features {
 	}
 
 	private static Path file() {
-		return FabricLoader.getInstance().getConfigDir().resolve("pseudoquark.json");
+		return io.github.pseudoquark.platform.Platform.configDir().resolve("pseudoquark.json");
 	}
 
 	public static void load() {

@@ -22,9 +22,9 @@ abstract class AnimalMixin extends AgeableMob {
 	/** Animals fed by a trough breed without producing experience. */
 	@WrapOperation(method = "finalizeSpawnChildFromBreeding", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
 	private boolean pseudoquark$noTroughXp(ServerLevel level, Entity orb, Operation<Boolean> op, @Local(argsOnly = true) Animal partner) {
-		boolean fed = getAttachedOrElse(PqAttachments.TROUGH_FED, false) | partner.getAttachedOrElse(PqAttachments.TROUGH_FED, false);
-		removeAttached(PqAttachments.TROUGH_FED);
-		partner.removeAttached(PqAttachments.TROUGH_FED);
+		boolean fed = PqAttachments.TROUGH_FED.get(this, false) | PqAttachments.TROUGH_FED.get(partner, false);
+		PqAttachments.TROUGH_FED.set(this, null);
+		PqAttachments.TROUGH_FED.set(partner, null);
 		return !fed && op.call(level, orb);
 	}
 

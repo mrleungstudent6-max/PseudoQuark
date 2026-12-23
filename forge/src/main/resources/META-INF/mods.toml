@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[68,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "pseudoquark"
+version = "${version}"
+displayName = "PseudoQuark"
+authors = "mrleungstudent6-max"
+displayURL = "https://github.com/mrleungstudent6-max/PseudoQuark"
+description = "Small, vanilla-flavoured building, redstone, inventory, tool and exploration features. Independent from-scratch implementation; contains no Quark or Zeta code or assets."
+
+[[dependencies.pseudoquark]]
+modId = "forge"
+mandatory = true
+versionRange = "[68.0.1,)"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.pseudoquark]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[26.4.1,26.5)"
+ordering = "NONE"
+side = "BOTH"

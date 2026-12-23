@@ -26,7 +26,7 @@ abstract class ArmorStandRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/decoration/ArmorStand;Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;F)V", at = @At("RETURN"))
 	private void pseudoquark$owner(ArmorStand stand, ArmorStandRenderState state, float partial, CallbackInfo ci) {
 		boolean statue = Features.on("uses_for_curses") && state.wornHeadProfile != null && EnchantmentHelper.has(stand.getItemBySlot(EquipmentSlot.HEAD), EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE);
-		state.setData(StatueLayer.KEY, statue ? state.wornHeadProfile : null);
+		StatueLayer.KEY.set(state, statue ? state.wornHeadProfile : null);
 		if (statue) {
 			state.wornHeadType = null;
 			state.showArms = true;
@@ -35,6 +35,6 @@ abstract class ArmorStandRendererMixin {
 
 	@Inject(method = "getRenderType(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;ZZZ)Lnet/minecraft/client/renderer/rendertype/RenderType;", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$hideStand(ArmorStandRenderState state, boolean visible, boolean transparent, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
-		if (state.getData(StatueLayer.KEY) != null) cir.setReturnValue(null);
+		if (StatueLayer.KEY.get(state) != null) cir.setReturnValue(null);
 	}
 }

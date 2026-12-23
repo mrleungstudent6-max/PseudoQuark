@@ -1,11 +1,10 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.platform.*;
 import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.*;
 import java.util.*;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.minecraft.core.*;
 import net.minecraft.core.dispenser.*;
 import net.minecraft.sounds.*;
@@ -83,8 +82,8 @@ public final class BuildingHooks {
 	}
 
 	public static void init() {
-		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("strip")) BlockTransformerHelper.registerStripping(e.block(), Content.block(e.json().get("strip").getAsString()));
-		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("strip")) Platform.strippable(e.block(), Content.block(e.json().get("strip").getAsString()));
+		Hooks.USE_BLOCK.add((player, level, hand, hit) -> {
 			ItemStack stack = player.getItemInHand(hand);
 			BlockPos pos = hit.getBlockPos();
 			BlockState s = level.getBlockState(pos);

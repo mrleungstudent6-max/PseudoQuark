@@ -13,8 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(BrewingStandBlockEntity.class)
 abstract class BrewingStandMixin {
-	@WrapOperation(method = "doBrew", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/Item;getCraftingRemainder()Lnet/minecraft/world/item/ItemStackTemplate;"))
-	private static ItemStackTemplate pseudoquark$breath(Item item, Operation<ItemStackTemplate> op) {
-		return item == Items.DRAGON_BREATH && Features.on("utility_recipes") && Features.opt("utility_recipes", "breath_consumes_bottle") != 0 ? null : op.call(item);
+	/** Read before the bottle itself is used up; the loaders ask for the remainder in different ways, but all keep it in this variable. */
+	@ModifyVariable(method = "doBrew", at = @At("STORE"))
+	private static ItemStackTemplate pseudoquark$breath(ItemStackTemplate remainder, @Local(argsOnly = true) BrewingStandBlockEntity stand) {
+		return stand.getItem(3).is(Items.DRAGON_BREATH) && Features.on("utility_recipes") && Features.opt("utility_recipes", "breath_consumes_bottle") != 0 ? null : remainder;
 	}
 }

@@ -1,7 +1,6 @@
 package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.*;
@@ -15,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Chests and the like have no plain block model, so a moving one is drawn by its own renderer. */
 public final class MovingBlockEntities {
-	public static final RenderStateDataKey<BlockEntityRenderState> KEY = RenderStateDataKey.create(() -> "pseudoquark moving block entity");
+	public static final StateKey<BlockEntityRenderState> KEY = new StateKey<>();
 
 	private MovingBlockEntities() {}
 
@@ -36,7 +35,7 @@ public final class MovingBlockEntities {
 	}
 
 	public static void submit(PistonHeadRenderState piston, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
-		BlockEntityRenderState s = piston.getData(KEY);
+		BlockEntityRenderState s = KEY.get(piston);
 		if (s == null) return;
 		BlockEntityRenderer<BlockEntity, BlockEntityRenderState> r = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(s);
 		if (r == null) return;

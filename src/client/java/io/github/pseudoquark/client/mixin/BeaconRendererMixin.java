@@ -22,12 +22,12 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class BeaconRendererMixin {
 	@Inject(method = "extract", at = @At("RETURN"))
 	private static void pseudoquark$beams(BlockEntity be, BeaconRenderState state, float partial, Vec3 camera, CallbackInfo ci) {
-		state.setData(Renderers.BEAMS, be instanceof ToolHooks.RedirectedBeacon r ? r.pseudoquark$beams() : null);
+		Renderers.BEAMS.set(state, be instanceof ToolHooks.RedirectedBeacon r ? r.pseudoquark$beams() : null);
 	}
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/BeaconRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At("RETURN"))
 	private void pseudoquark$bent(BeaconRenderState state, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera, CallbackInfo ci) {
-		List<ToolHooks.Beam> beams = state.getData(Renderers.BEAMS);
+		List<ToolHooks.Beam> beams = Renderers.BEAMS.get(state);
 		if (beams == null) return;
 		for (ToolHooks.Beam b : beams) {
 			pose.pushPose();

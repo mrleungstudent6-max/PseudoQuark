@@ -1,5 +1,6 @@
 {
   "required": true,
+  "minVersion": "0.8.5",
   "package": "io.github.pseudoquark.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
@@ -30,6 +31,7 @@
     "PistonHeadRendererMixin",
     "PlayerModelMixin",
     "RecipeBookComponentMixin",
+    "RenderStateMixin",
     "RidingEntitySoundInstanceMixin",
     "SlotWidgetMixin",
     "SoundVolumeAccess",

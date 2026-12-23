@@ -4,7 +4,6 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.core.*;
@@ -48,7 +47,7 @@ public final class PqHud {
 		}
 	}
 
-	private static void ticker(GuiGraphicsExtractor g) {
+	public static void ticker(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!Features.on("usage_ticker") || mc.player == null) return;
 		int w = g.guiWidth() / 2, y = g.guiHeight() - 19, left = w - 91 - 29 - 20;
@@ -62,7 +61,7 @@ public final class PqHud {
 		}
 	}
 
-	private static void hotbarRows(GuiGraphicsExtractor g) {
+	public static void hotbarRows(GuiGraphicsExtractor g) {
 		if (!rows) return;
 		Minecraft mc = Minecraft.getInstance();
 		int x = g.guiWidth() / 2 - 91, bottom = g.guiHeight() - 22 - 34;
@@ -89,7 +88,7 @@ public final class PqHud {
 		}
 	}
 
-	private static void elytra(GuiGraphicsExtractor g) {
+	public static void elytra(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || !Features.on("elytra_indicator") || !mc.gameMode.canHurtPlayer()) return;
@@ -104,7 +103,7 @@ public final class PqHud {
 		g.pose().popMatrix();
 	}
 
-	private static void aroundCrosshair(GuiGraphicsExtractor g) {
+	public static void aroundCrosshair(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || mc.level == null) return;
@@ -132,12 +131,5 @@ public final class PqHud {
 			g.text(mc.font, arrow + (lock.half() == 2 ? "▀" : lock.half() == 1 ? "▄" : ""), x + 10, y - 12, 0xFF80D0FF);
 		}
 		if (PseudoQuarkClient.autoWalk) g.centeredText(mc.font, Component.translatable("pseudoquark.autowalk"), x, g.guiHeight() - 72, 0xFFFFFFFF);
-	}
-
-	static void init() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, PseudoQuark.id("usage_ticker"), PqHud::ticker);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, PseudoQuark.id("hotbar_rows"), PqHud::hotbarRows);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.ARMOR_BAR, PseudoQuark.id("elytra"), PqHud::elytra);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, PseudoQuark.id("crosshair"), PqHud::aroundCrosshair);
 	}
 }
