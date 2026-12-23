@@ -77,7 +77,7 @@ public final class ItemLooks {
 	}
 
 	private static Identifier glint(String part, int rune) {
-		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : DyeColor.byId(rune).getSerializedName()) + ".png");
+		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : PqItems.glint(rune).getSerializedName()) + ".png");
 	}
 
 	/** Null for quads without a colour of their own. */
