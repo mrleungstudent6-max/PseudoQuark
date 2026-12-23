@@ -61,7 +61,7 @@ public final class ForgeMain {
 	}
 
 	private static final List<ResourceKey<? extends Registry<?>>> USED = List.of(Registries.BLOCK, Registries.ITEM, Registries.ENTITY_TYPE, Registries.BLOCK_ENTITY_TYPE, Registries.CREATIVE_MODE_TAB, Registries.DATA_COMPONENT_TYPE,
-		Registries.RECIPE_SERIALIZER, Registries.FEATURE, Registries.BLOCKSTATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
+		Registries.RECIPE_SERIALIZER, Registries.FEATURE, Registries.BLOCK_STATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
 	public static final Channel<CustomPacketPayload> CHANNEL = ChannelBuilder.named(PseudoQuark.id("main")).networkProtocolVersion(1).optional().payloadChannel().play()
 		.serverbound().addMain(Net.Act.TYPE, Net.Act.CODEC, (act, c) -> Net.handle(c.getSender(), act))
 		.clientbound().addMain(Net.State.TYPE, Net.State.CODEC, (s, c) -> PseudoQuarkClient.onState(s))
@@ -69,7 +69,7 @@ public final class ForgeMain {
 		.addMain(EntityData.TYPE, EntityData.CODEC, (d, c) -> ForgeClient.apply(d))
 		.build();
 	/** Set right before the loot tables load. */
-	public static volatile net.minecraft.resources.RegistryOps.RegistryInfoLookup lootRegistries;
+	public static volatile net.minecraft.resources.RegistryOps<com.google.gson.JsonElement> lootRegistries;
 
 	/** Forge opens its registries one at a time; ours are filled in one go, so all of them are opened for that moment. */
 	private static void registerAll() {
@@ -141,7 +141,7 @@ public final class ForgeMain {
 			if (e.level() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
 		LootTableLoadEvent.BUS.addListener(e -> {
-			if (lootRegistries != null) Common.loot(e.getName(), net.minecraft.resources.RegistryOps.create(JsonOps.INSTANCE, lootRegistries), e.getTable());
+			if (lootRegistries != null) Common.loot(e.getName(), lootRegistries, e.getTable());
 		});
 		if (FMLEnvironment.dist.isClient()) ForgeClient.init(context.getModBusGroup());
 	}

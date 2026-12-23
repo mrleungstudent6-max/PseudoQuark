@@ -40,7 +40,7 @@ abstract class LivingEntityMixin extends Entity {
 	}
 
 	/** Endermen that land on a myalite crystal are carried along the viaduct. */
-	@ModifyReturnValue(method = "randomTeleport(DDDZLjava/util/function/Predicate;)Z", at = @At("RETURN"))
+	@ModifyReturnValue(method = "randomTeleport(DDDZ)Z", at = @At("RETURN"))
 	private boolean pseudoquark$viaduct(boolean moved) {
 		LivingEntity self = (LivingEntity) (Object) this;
 		if (moved && self.is(EntityType.ENDERMAN) && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
