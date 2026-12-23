@@ -19,8 +19,8 @@ public class ServerClientTests implements FabricClientGameTest {
 		p.setProperty("level-type", "minecraft:flat");
 		p.setProperty("spawn-protection", "0");
 		try (TestDedicatedServerContext s = c.worldBuilder().createServer(p)) {
-			try (TestDedicatedServerConnection con = s.connect()) {
-				con.waitForChunksDownload();
+			try (TestServerConnection con = s.connect()) {
+				con.getClientLevel().waitForChunksDownload();
 				scene(s);
 				sortChest(c);
 				c.runOnClient(mc -> PseudoQuarkClient.send(Net.EMOTE, 2, 0));
@@ -31,8 +31,8 @@ public class ServerClientTests implements FabricClientGameTest {
 				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().getFirst()) != null), "lock is not on the server");
 			}
 			c.waitTicks(5);
-			try (TestDedicatedServerConnection con = s.connect()) {
-				con.waitForChunksDownload();
+			try (TestServerConnection con = s.connect()) {
+				con.getClientLevel().waitForChunksDownload();
 				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().getFirst()) == null) && c.computeOnClient(mc -> Placement.get(mc.player) == null), "lock survived a reconnect");
 				check(s.computeOnServer(q -> q.getPlayerList().getPlayers().getFirst().getInventory().contains(i -> i.is(Items.DIAMOND_SWORD) && Integer.valueOf(11).equals(i.get(PqItems.RUNE)))), "rune was lost on reconnect");
 			}

@@ -32,7 +32,7 @@ abstract class BeaconRendererMixin {
 		for (ToolHooks.Beam b : beams) {
 			pose.pushPose();
 			pose.translate(b.from().getX() - state.blockPos.getX() + 0.5, b.from().getY() - state.blockPos.getY() + 0.5, b.from().getZ() - state.blockPos.getZ() + 0.5);
-			pose.rotate(b.dir().getRotation());
+			pose.mulPose(b.dir().getRotation());
 			pose.translate(-0.5, 0, -0.5);
 			BeaconRenderer.submitBeaconBeam(pose, out, BeaconRenderer.BEAM_LOCATION, 1, state.animationTime, 0, b.length(), b.color(), 0.2F * b.strength(), 0.25F * b.strength());
 			pose.popPose();

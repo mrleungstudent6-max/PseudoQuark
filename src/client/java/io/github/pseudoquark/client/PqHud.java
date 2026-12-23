@@ -32,7 +32,7 @@ public final class PqHud {
 	}
 
 	static void tick(Minecraft mc) {
-		if (rows && (mc.gui.screen() != null || !Features.on("hotbar_changer"))) rows = false;
+		if (rows && (mc.screen != null || !Features.on("hotbar_changer"))) rows = false;
 		for (int i = 0; i < SLOTS.length; i++) {
 			ItemStack now = mc.player.getItemBySlot(SLOTS[i]), old = SEEN[i];
 			if (LEFT[i] > 0) LEFT[i]--;

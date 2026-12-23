@@ -22,11 +22,11 @@ public final class ClientRunner {
 		String what = System.getProperty("pseudoquark.clienttest");
 		if (what == null) return;
 		Minecraft mc = Minecraft.getInstance();
-		if (thread == null && mc.gui.overlay() == null && mc.gui.screen() != null) {
+		if (thread == null && mc.getOverlay() == null && mc.screen != null) {
 			mc.options.pauseOnLostFocus = false;
 			mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
 			mc.options.onboardAccessibility = false;
-			mc.gui.setScreen(new TitleScreen());
+			mc.setScreen(new TitleScreen());
 			thread = new Thread(() -> run(what), "client tests");
 			thread.setDaemon(true);
 			thread.start();
@@ -55,7 +55,7 @@ public final class ClientRunner {
 	/** The server has a chest in front of its spawn point with something to sort. */
 	private static void remote(ClientGameTestContext c, String address) {
 		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, ServerData.Type.OTHER), false, null));
-		c.waitFor(mc -> mc.player != null && mc.level != null && mc.gui.screen() == null, "the server");
+		c.waitFor(mc -> mc.player != null && mc.level != null && mc.screen == null, "the server");
 		c.waitTicks(100);
 		c.takeScreenshot("remote");
 		c.getInput().pressKey(o -> o.keyUse);

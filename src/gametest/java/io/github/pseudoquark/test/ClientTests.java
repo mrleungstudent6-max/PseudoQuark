@@ -99,12 +99,12 @@ public class ClientTests implements FabricClientGameTest {
 			check(under.equals(w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().getFirst().blockPosition().below().north()).toString())), "camera mode changed the world");
 			c.runOnClient(mc -> CameraMode.stop());
 			// inventory with tooltip
-			c.runOnClient(mc -> mc.gui.setScreen(new InventoryScreen(mc.player)));
+			c.runOnClient(mc -> mc.setScreen(new InventoryScreen(mc.player)));
 			c.waitTicks(3);
 			for (String[] t : new String[][]{{"9", "shulker"}, {"0", "sword"}, {"10", "book"}, {"7", "food"}}) {
 				int slot = Integer.parseInt(t[0]);
 				double[] at = c.computeOnClient(mc -> {
-					var s = (InventoryScreen) mc.gui.screen();
+					var s = (InventoryScreen) mc.screen;
 					var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) s;
 					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.getInventory() && q.getContainerSlot() == slot).findFirst().orElseThrow();
 					double k = mc.getWindow().getGuiScale();
@@ -128,16 +128,16 @@ public class ClientTests implements FabricClientGameTest {
 			check(c.computeOnClient(mc -> mc.player.containerMenu.slots.get(0).getItem().is(Items.APPLE) && mc.player.containerMenu.slots.get(1).getItem().getCount() == 7), "chest was not sorted");
 			c.runOnClient(mc -> mc.player.closeContainer());
 			// chat panel and the back key
-			c.runOnClient(mc -> mc.gui.setScreen(new ChatScreen("", false)));
+			c.runOnClient(mc -> mc.setScreen(new ChatScreen("", false)));
 			c.waitTicks(3);
 			c.clickScreenButton("pseudoquark.emotes");
 			c.waitTicks(3);
 			c.takeScreenshot("chat");
-			c.runOnClient(mc -> mc.gui.setScreen(new ConfigScreen(null)));
+			c.runOnClient(mc -> mc.setScreen(new ConfigScreen(null)));
 			c.waitTicks(3);
 			c.getInput().pressMouse(3);
 			c.waitTicks(3);
-			check(c.computeOnClient(mc -> mc.gui.screen() == null), "back key did not close the screen");
+			check(c.computeOnClient(mc -> mc.screen == null), "back key did not close the screen");
 			// auto walk
 			double z = c.computeOnClient(mc -> mc.player.getZ());
 			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 -60 3.5 0 0");

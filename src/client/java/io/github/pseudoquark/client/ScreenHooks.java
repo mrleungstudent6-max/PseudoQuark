@@ -1,7 +1,7 @@
 package io.github.pseudoquark.client;
 
 import io.github.pseudoquark.*;
-import io.github.pseudoquark.client.mixin.ContainerScreenAccess;
+import io.github.pseudoquark.client.mixin.*;
 import io.github.pseudoquark.hooks.Inventories;
 import java.util.*;
 import java.util.function.Consumer;
@@ -116,18 +116,27 @@ public final class ScreenHooks {
 		own.clear();
 	}
 
+	/** Do keys go into a text field? */
+	private static boolean typing(Screen screen) {
+		if (screen instanceof AbstractSignEditScreen) return true;
+		if (screen instanceof AbstractRecipeBookScreen<?> r && ((RecipeSearchAccess) ((RecipeBookAccess) r).pseudoquark$book()).pseudoquark$search() instanceof EditBox b && b.canConsumeInput()) return true;
+		var at = screen.getFocused();
+		while (at instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && c.getFocused() != null) at = c.getFocused();
+		return at instanceof EditBox b && b.canConsumeInput() || at instanceof MultiLineEditBox m && m.visible && m.isFocused();
+	}
+
 	private static boolean pressed(KeyMapping k, KeyEvent e) {
 		return !k.isUnbound() && k.matches(e);
 	}
 
 	/** True when the key has been used up. */
 	public static boolean key(Screen screen, KeyEvent key) {
-		if (Features.on("back_button") && !screen.isInputCaptured() && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
+		if (Features.on("back_button") && !typing(screen) && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
 		Minecraft mc = Minecraft.getInstance();
 		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
 		Slot hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
-		if (!combo || screen.isInputCaptured() || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
+		if (!combo || typing(screen) || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
 		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered), 0);
 		return true;
 	}
@@ -180,6 +189,6 @@ public final class ScreenHooks {
 		Minecraft mc = Minecraft.getInstance();
 		if (screen instanceof AbstractContainerScreen<?> c) container(mc, c, add);
 		if (screen instanceof ChatScreen c && Features.on("emotes")) chat(c, add);
-		if (screen instanceof OptionsScreen) add.accept(Button.builder(Component.literal("PQ"), b -> mc.gui.setScreen(new ConfigScreen(screen))).bounds(screen.width - 26, 6, 20, 20).tooltip(Tooltip.create(Component.translatable("pseudoquark.config.title"))).build());
+		if (screen instanceof OptionsScreen) add.accept(Button.builder(Component.literal("PQ"), b -> mc.setScreen(new ConfigScreen(screen))).bounds(screen.width - 26, 6, 20, 20).tooltip(Tooltip.create(Component.translatable("pseudoquark.config.title"))).build());
 	}
 }

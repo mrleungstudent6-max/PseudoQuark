@@ -48,8 +48,8 @@ public class ConfigScreen extends Screen {
 	public void onClose() {
 		Features.save();
 		if (minecraft.getSingleplayerServer() != null) minecraft.getSingleplayerServer().execute(() -> Net.broadcast(minecraft.getSingleplayerServer()));
-		if (minecraft.level != null) minecraft.levelExtractor.allChanged();
-		minecraft.gui.setScreen(parent);
+		if (minecraft.level != null) minecraft.levelRenderer.allChanged();
+		minecraft.setScreen(parent);
 	}
 
 	private static Component state(boolean on) {

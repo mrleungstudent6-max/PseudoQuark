@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import com.llamalad7.mixinextras.injector.wrapoperation.*;
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.LevelEventHandler;
 import net.minecraft.client.resources.sounds.*;
 import net.minecraft.core.*;
@@ -31,8 +31,8 @@ abstract class LevelEventHandlerMixin {
 		return pseudoquark$ambience(sound) ? new SimpleSoundInstance(sound.location(), SoundSource.RECORDS, 2, 1, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.LINEAR, pos.x, pos.y, pos.z, false) : op.call(sound, pos);
 	}
 
-	@WrapWithCondition(method = "playJukeboxSong", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;setNowPlaying(Lnet/minecraft/network/chat/Component;)V"))
-	private boolean pseudoquark$quiet(Hud hud, Component text, Holder<JukeboxSong> song) {
+	@WrapWithCondition(method = "playJukeboxSong", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;setNowPlaying(Lnet/minecraft/network/chat/Component;)V"))
+	private boolean pseudoquark$quiet(Gui gui, Component text, Holder<JukeboxSong> song) {
 		return !pseudoquark$ambience(song.value().soundEvent().value());
 	}
 }

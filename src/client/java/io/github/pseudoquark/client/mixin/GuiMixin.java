@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.gen.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
-@Mixin(Hud.class)
-abstract class HudMixin {
+@Mixin(Gui.class)
+abstract class GuiMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$camera(GuiGraphicsExtractor g, CallbackInfo ci) {
 		if (!CameraMode.active) return;

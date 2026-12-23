@@ -133,14 +133,14 @@ public class TweakTests {
 	@GameTest
 	public void magmaKeepsPowder(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.MAGMA_BLOCK);
-		h.setBlock(1, 2, 1, Blocks.CONCRETE_POWDER.pick(DyeColor.RED));
+		h.setBlock(1, 2, 1, Blocks.RED_CONCRETE_POWDER);
 		h.setBlock(3, 1, 1, Blocks.STONE);
-		h.setBlock(3, 2, 1, Blocks.CONCRETE_POWDER.pick(DyeColor.RED));
+		h.setBlock(3, 2, 1, Blocks.RED_CONCRETE_POWDER);
 		h.setBlock(1, 2, 2, Blocks.WATER);
 		h.setBlock(3, 2, 2, Blocks.WATER);
 		h.runAfterDelay(4, () -> {
-			h.assertBlockPresent(Blocks.CONCRETE_POWDER.pick(DyeColor.RED), 1, 2, 1);
-			h.assertBlockPresent(Blocks.CONCRETE.pick(DyeColor.RED), 3, 2, 1);
+			h.assertBlockPresent(Blocks.RED_CONCRETE_POWDER, 1, 2, 1);
+			h.assertBlockPresent(Blocks.RED_CONCRETE, 3, 2, 1);
 			h.succeed();
 		});
 	}
@@ -177,7 +177,7 @@ public class TweakTests {
 	public void glassDropsShards(GameTestHelper h) {
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		var l = h.getLevel();
-		List<ItemStack> plain = Block.getDrops(Blocks.STAINED_GLASS.pick(DyeColor.RED).defaultBlockState(), l, at, null, null, ItemStack.EMPTY);
+		List<ItemStack> plain = Block.getDrops(Blocks.RED_STAINED_GLASS.defaultBlockState(), l, at, null, null, ItemStack.EMPTY);
 		h.assertTrue(plain.size() == 1 && plain.getFirst().is(Content.item("red_shard")) && plain.getFirst().getCount() >= 2, "shards: " + plain);
 		ItemStack silk = new ItemStack(Items.IRON_PICKAXE);
 		silk.enchant(ench(h, Enchantments.SILK_TOUCH), 1);
@@ -322,7 +322,7 @@ public class TweakTests {
 		h.setBlock(1, 3, 1, east);
 		h.assertTrue(ToolHooks.trace(h.getLevel(), h.absolutePos(b)).isEmpty(), "sideways beam goes nowhere");
 		h.setBlock(3, 3, 1, Content.block("red_corundum_cluster").defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));
-		h.setBlock(2, 3, 1, Blocks.STAINED_GLASS.pick(DyeColor.RED));
+		h.setBlock(2, 3, 1, Blocks.RED_STAINED_GLASS);
 		var beams = ToolHooks.trace(h.getLevel(), h.absolutePos(b));
 		h.assertTrue(!beams.isEmpty() && beams.getLast().dir() == Direction.UP && beams.getLast().from().equals(h.absolutePos(new BlockPos(3, 3, 1))) && beams.getLast().strength() < 1, "beams " + beams);
 		h.setBlock(3, 5, 1, Blocks.STONE);
@@ -379,12 +379,12 @@ public class TweakTests {
 	public void bannerTakesSixteenLayers(GameTestHelper h) {
 		var patterns = h.getLevel().registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
 		var layer = new BannerPatternLayers.Layer(patterns.getOrThrow(BannerPatterns.STRIPE_TOP), DyeColor.RED);
-		ItemStack banner = new ItemStack(Items.BANNER.pick(DyeColor.WHITE));
+		ItemStack banner = new ItemStack(Items.WHITE_BANNER);
 		banner.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers(Collections.nCopies(10, layer)));
 		Player p = player(h, ItemStack.EMPTY);
 		LoomMenu m = new LoomMenu(0, p.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(BlockPos.ZERO)));
 		m.getSlot(0).set(banner);
-		m.getSlot(1).set(new ItemStack(Items.DYE.pick(DyeColor.RED)));
+		m.getSlot(1).set(new ItemStack(Items.RED_DYE));
 		h.assertTrue(!m.getSelectablePatterns().isEmpty() && m.clickMenuButton(p, 0) && !m.getSlot(3).getItem().isEmpty(), "eleventh layer");
 		banner.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers(Collections.nCopies(16, layer)));
 		m.getSlot(0).set(banner);

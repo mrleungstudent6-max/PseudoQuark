@@ -43,7 +43,7 @@ public final class PseudoQuarkClient {
 	}
 
 	public static void tick(Minecraft mc) {
-		while (CONFIG.consumeClick()) mc.gui.setScreen(new ConfigScreen(mc.gui.screen()));
+		while (CONFIG.consumeClick()) mc.setScreen(new ConfigScreen(mc.screen));
 		if (mc.player == null || mc.level == null) {
 			autoWalk = false;
 			CameraMode.stop();
