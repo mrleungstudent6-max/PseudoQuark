@@ -104,3 +104,10 @@ jar {
 	manifest.attributes 'MixinConfigs': mixins.join(',')
 	from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } }
 }
+
+// forge-<minecraft>-pseudoquark-<mod version>[-<classifier>]-<suffix>.jar
+tasks.withType(AbstractArchiveTask).configureEach {
+	def (mod, mc) = project.version.toString().split('\\+')
+	def suffix = props.jar_suffix
+	archiveFileName = archiveClassifier.map { c -> "forge-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
+}

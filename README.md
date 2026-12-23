@@ -8,7 +8,7 @@ Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 �
 
 ## 支援版本
 
-每個 Minecraft 版本有自己的分支與 jar，**jar 檔名最後的版本必須與遊戲相同**。下表的載入器版本是最低要求。
+每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.21.11-pseudoquark-….jar`）。下表的載入器版本是最低要求。
 
 | Minecraft | 分支 | Java | Forge | NeoForge | Fabric API | 比 26.4.1 少了（原版沒有對應材料） |
 |---|---|---|---|---|---|---|
@@ -24,9 +24,9 @@ Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 �
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `pseudoquark-fabric-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.141.7+1.21.11 |
-| Forge | `pseudoquark-forge-*.jar` | Forge 61.2.6 或以上 |
-| NeoForge | `pseudoquark-neoforge-*.jar` | NeoForge 21.11.48 或以上 |
+| Fabric | `fabric-1.21.11-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.141.7+1.21.11 |
+| Forge | `forge-1.21.11-pseudoquark-*.jar` | Forge 61.2.6 或以上 |
+| NeoForge | `neoforge-1.21.11-pseudoquark-*.jar` | NeoForge 21.11.48 或以上 |
 
 多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
 

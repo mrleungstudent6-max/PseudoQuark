@@ -92,3 +92,10 @@ tasks.withType(JavaCompile).configureEach {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 jar { from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } } }
+
+// neoforge-<minecraft>-pseudoquark-<mod version>[-<classifier>]-<suffix>.jar
+tasks.withType(AbstractArchiveTask).configureEach {
+	def (mod, mc) = project.version.toString().split('\\+')
+	def suffix = props.jar_suffix
+	archiveFileName = archiveClassifier.map { c -> "neoforge-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
+}
