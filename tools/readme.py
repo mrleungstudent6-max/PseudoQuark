@@ -18,6 +18,7 @@ S4 = S1 + '；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的
 P4 = S4 + '；淺色橡木與樹脂系列'
 P2 = P4 + '；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆'
 P9 = P2 + '；竹與櫻花系列；盆栽沒有粉紅花簇與瓶子草；沒有鍛造模板，所以符文蝕刻的步驟不同；沒有嗅探獸，灰燼樹苗改在古城箱子'
+P8 = P9.replace('古城箱子', '要塞圖書館箱子') + '；紅樹與泥巴系列；`/locatebiome` 要在地底用才找得到微光林地（`/execute positioned ~ 5 ~ run locatebiome pseudoquark:glimmering_weald`）'
 VERSIONS = [
  ('main', '26.4.1', 25, '0.170.1+26.4.1', '68.0.1', '26.4.1.5-beta', '—'),
  ('26.3', '26.3', 25, '0.170.0+26.3', '66.1.13', '26.3.0.119', S5),
@@ -28,6 +29,7 @@ VERSIONS = [
  ('1.21.1', '1.21.1', 21, '0.116.19+1.21.1', None, None, P4),
  ('1.20.1', '1.20.1', 17, '0.92.13+1.20.1', None, None, P2),
  ('1.19.2', '1.19.2', 17, '0.77.0+1.19.2', None, None, P9),
+ ('1.18.2', '1.18.2', 17, '0.77.0+1.18.2', None, None, P8),
 ]
 MC = re.search(r'^minecraft_version=(.*)$', open(os.path.join(R, 'gradle.properties')).read(), re.M)[1].strip()
 _, _, JAVA, FAPI, FORGE, NEO, LACKS = next(v for v in VERSIONS if v[1] == MC)
