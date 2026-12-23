@@ -82,7 +82,7 @@ public final class Inventories {
 		return true;
 	}
 
-	private static final List<TagKey<Item>> TOOLS = List.of(ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS, ItemTags.SPEARS);
+	private static final List<TagKey<Item>> TOOLS = List.of(ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS);
 
 	private static int category(ItemStack s) {
 		if (s.has(DataComponents.FOOD)) return 0;
@@ -146,7 +146,7 @@ public final class Inventories {
 	/** Remembers that a held stack ran out; the refill happens at the end of the tick, when vanilla is done with it. */
 	public static void ranOut(ServerPlayer p, InteractionHand hand, ItemStack old) {
 		if (old.isEmpty() || p.hasInfiniteMaterials() || !Features.on("automatic_tool_restock")) return;
-		RESTOCKS.add(new Restock(p, hand == InteractionHand.MAIN_HAND ? p.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND, old));
+		RESTOCKS.add(new Restock(p, hand == InteractionHand.MAIN_HAND ? p.getInventory().selected : Inventory.SLOT_OFFHAND, old));
 	}
 
 	private static int likeness(ItemStack old, ItemStack s) {

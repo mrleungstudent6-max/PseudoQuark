@@ -8,7 +8,7 @@ import java.util.List;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Photo mode: replaces the HUD and swallows every action key, so nothing in the world can be touched. */
 public final class CameraMode {
@@ -33,7 +33,7 @@ public final class CameraMode {
 		active = false;
 	}
 
-	public static Identifier effect() {
+	public static ResourceLocation effect() {
 		return active && filter != 0 ? PseudoQuark.id("camera_" + FILTERS.get(filter)) : null;
 	}
 

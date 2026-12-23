@@ -1,6 +1,7 @@
 {
- "parent": "minecraft:block/template_bars_post",
+ "parent": "minecraft:block/iron_bars_post",
  "textures": {
+  "particle": "pseudoquark:block/mud_brick_lattice",
   "bars": "pseudoquark:block/mud_brick_lattice",
   "edge": "pseudoquark:block/mud_brick_lattice"
  }

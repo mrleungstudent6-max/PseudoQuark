@@ -2,7 +2,7 @@ package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.object.armorstand.*;
+import net.minecraft.client.model.ArmorStandArmorModel;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;

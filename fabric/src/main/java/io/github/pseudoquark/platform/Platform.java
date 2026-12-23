@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.CreativeModeTab;
@@ -82,7 +82,7 @@ public final class Platform {
 		type.addSupportedBlock(b);
 	}
 
-	public static WoodType wood(Identifier id) {
+	public static WoodType wood(ResourceLocation id) {
 		return WoodTypeBuilder.copyOf(WoodType.OAK).build(id, BlockSetTypeBuilder.copyOf(BlockSetType.OAK).build(id));
 	}
 

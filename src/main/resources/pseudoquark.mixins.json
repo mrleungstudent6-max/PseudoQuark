@@ -10,10 +10,11 @@
     "AnvilMenuMixin",
     "ArmorStandItemMixin",
     "BannerDuplicateRecipeMixin",
-    "BannerPatternLayersMixin",
+    "BannerItemMixin",
     "BeaconBlockEntityMixin",
     "BlockItemMixin",
     "BrewingStandMixin",
+    "BushBlockMixin",
     "CompassItemMixin",
     "ConcretePowderBlockMixin",
     "CoralFanMixin",
@@ -43,8 +44,8 @@
     "SpringFeatureMixin",
     "ThrownEnderpearlMixin",
     "VanillaRegistriesMixin",
-    "VegetationBlockMixin",
     "WalkNodeEvaluatorMixin",
+    "WanderingTraderMixin",
     "ZombieMixin"
   ],
   "injectors": {

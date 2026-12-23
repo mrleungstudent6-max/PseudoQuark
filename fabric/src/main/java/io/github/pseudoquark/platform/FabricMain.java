@@ -43,7 +43,7 @@ public final class FabricMain implements ModInitializer {
 		Platform.registerData();
 		PseudoQuark.init();
 		for (BiomeRule r : WorldHooks.RULES)
-			BiomeModifications.create(r.placed().identifier()).add(ModificationPhase.ADDITIONS, c -> r.where().test(c.getBiomeRegistryEntry()), c -> c.getGenerationSettings().addFeature(r.step(), r.placed()));
+			BiomeModifications.create(r.placed().location()).add(ModificationPhase.ADDITIONS, c -> r.where().test(c.getBiomeRegistryEntry()), c -> c.getGenerationSettings().addFeature(r.step(), r.placed()));
 		UseBlockCallback.EVENT.register(Hooks::useBlock);
 		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> Hooks.useEntity(p, l, hand, e));
 		UseItemCallback.EVENT.register(Hooks::useItem);
@@ -51,16 +51,14 @@ public final class FabricMain implements ModInitializer {
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> Hooks.fire(Hooks.DEATH, e, source));
 		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> Hooks.fire(Hooks.ENTITY_LOAD, e, l));
 		ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((p, from, to) -> Hooks.fire(Hooks.CHANGED_LEVEL, p, to));
-		ServerPlayerEvents.JOIN.register(p -> Hooks.fire(Hooks.JOIN, p));
-		ServerPlayerEvents.LEAVE.register(p -> Hooks.fire(Hooks.LEAVE, p));
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> Hooks.fire(Hooks.SERVER_STARTING, s));
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> Hooks.fire(Hooks.SERVER_STOPPED, s));
 		ServerTickEvents.END_SERVER_TICK.register(s -> Hooks.fire(Hooks.SERVER_TICK, s));
 		ServerTickEvents.END_WORLD_TICK.register(l -> Hooks.fire(Hooks.LEVEL_TICK, l));
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin()) return;
-			Hooks.extraLoot(key.identifier(), RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, registries), p -> builder.pool(p));
-			var extra = WorldHooks.extraChoice(key.identifier());
+			Hooks.extraLoot(key.location(), RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, registries), p -> builder.pool(p));
+			var extra = WorldHooks.extraChoice(key.location());
 			if (extra != null) builder.modifyPools(p -> p.with(extra));
 		});
 		EnchantmentEvents.ALLOW_ENCHANTING.register((e, stack, context) -> ToolHooks.alsoTakes(stack, e) ? TriState.TRUE : TriState.DEFAULT);

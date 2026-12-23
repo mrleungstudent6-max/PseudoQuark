@@ -1,5 +1,9 @@
 package io.github.pseudoquark.world;
 
+import net.minecraft.world.level.storage.loot.parameters.*;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import io.github.pseudoquark.platform.*;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import com.mojang.serialization.MapCodec;
@@ -130,12 +134,20 @@ public final class WorldHooks {
 		biomes();
 		Hooks.DEATH.add((e, source) -> {
 			if (e.level() instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))
-				e.dropFromLootTable(l, source, source.getEntity() instanceof Player, ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box")));
+				boxLoot(e, l, source);
 		});
 	}
 
+	/** The extra drops, rolled the way the mob's own table is. */
+	private static void boxLoot(LivingEntity e, ServerLevel l, DamageSource source) {
+		LootParams.Builder b = new LootParams.Builder(l).withParameter(LootContextParams.THIS_ENTITY, e).withParameter(LootContextParams.ORIGIN, e.position()).withParameter(LootContextParams.DAMAGE_SOURCE, source)
+			.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity()).withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity());
+		if (source.getEntity() instanceof Player p) b.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, p).withLuck(p.getLuck());
+		l.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box"))).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(l, s));
+	}
+
 	/** One more choice in every pool of a vanilla table, or null. */
-	public static LootPoolEntryContainer extraChoice(Identifier table) {
-		return table.equals(Identifier.withDefaultNamespace("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
+	public static LootPoolEntryContainer extraChoice(ResourceLocation table) {
+		return table.equals(ResourceLocation.withDefaultNamespace("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
 	}
 }

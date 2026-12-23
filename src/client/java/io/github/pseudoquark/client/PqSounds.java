@@ -4,7 +4,7 @@ import io.github.pseudoquark.Features;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 
 public final class PqSounds {
 	private PqSounds() {}

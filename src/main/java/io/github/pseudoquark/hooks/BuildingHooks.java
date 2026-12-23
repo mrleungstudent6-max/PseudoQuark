@@ -80,7 +80,7 @@ public final class BuildingHooks {
 				if (!level.isClientSide()) {
 					level.setBlock(pos, Content.block("cut_vine").withPropertiesOf(s), 3);
 					level.playSound(null, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1, 1);
-					stack.hurtAndBreak(1, player, hand);
+					stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
 				}
 				return InteractionResult.SUCCESS;
 			}

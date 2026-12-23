@@ -1,5 +1,8 @@
 package io.github.pseudoquark.hooks;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.*;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.*;
 import java.util.*;
@@ -7,15 +10,13 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.TagValueInput;
 
 public final class PistonHooks {
 	public static final TagKey<Block> IMMOVABLE = TagKey.create(Registries.BLOCK, PseudoQuark.id("piston_immovable_tile_entities"));
@@ -54,14 +55,21 @@ public final class PistonHooks {
 		} else if (!level.isClientSide() && moved.getBlock() instanceof EntityBlock e && e.newBlockEntity(pos, moved) instanceof BlockEntity be) {
 			be.setLevel(level);
 			load(level, be, tag);
-			be.preRemoveSideEffects(pos, moved);
+			spill(level, pos, be);
 		}
 	}
 
 	private static void load(Level level, BlockEntity be, CompoundTag tag) {
-		try (ProblemReporter.ScopedCollector r = new ProblemReporter.ScopedCollector(be.problemPath(), PseudoQuark.LOG)) {
-			be.loadWithComponents(TagValueInput.create(r, level.registryAccess(), tag));
-		}
+		be.loadWithComponents(tag, level.registryAccess());
+	}
+
+	/** What the block entity would leave behind if its block had been broken. */
+	private static void spill(Level level, BlockPos pos, BlockEntity be) {
+		if (be instanceof ShulkerBoxBlockEntity) return;
+		if (be instanceof Container c) Containers.dropContents(level, pos, c);
+		else if (be instanceof CampfireBlockEntity c) Containers.dropContents(level, pos, c.getItems());
+		else if (be instanceof LecternBlockEntity l) Containers.dropItemStack(level, pos.getX(), pos.getY() + 1, pos.getZ(), l.getBook());
+		if (be instanceof AbstractFurnaceBlockEntity f && level instanceof ServerLevel s) f.getRecipesToAwardAndPopExperience(s, Vec3.atCenterOf(pos));
 	}
 
 	private static boolean chain(BlockState s, Direction.Axis axis) {

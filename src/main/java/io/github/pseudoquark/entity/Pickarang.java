@@ -1,5 +1,6 @@
 package io.github.pseudoquark.entity;
 
+import net.minecraft.nbt.*;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
@@ -10,13 +11,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
 
 /** Flies out, mines what it hits with the thrown stack as the tool, then brings the drops home. */
@@ -120,7 +120,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		s.hurtAndBreak(1, l, getOwner() instanceof ServerPlayer sp ? sp : null, i -> {
 			for (ItemStack c : cargo) spawnAtLocation(l, c);
 			cargo.clear();
-			playSound(SoundEvents.ITEM_BREAK.value(), 1, 1);
+			playSound(SoundEvents.ITEM_BREAK, 1, 1);
 			discard();
 		});
 		if (!isRemoved()) setItem(s);
@@ -151,21 +151,21 @@ public class Pickarang extends ThrowableItemProjectile {
 	}
 
 	@Override
-	protected void addAdditionalSaveData(ValueOutput out) {
+	public void addAdditionalSaveData(CompoundTag out) {
 		super.addAdditionalSaveData(out);
 		out.putInt("age", age);
 		out.putInt("broken", broken);
 		out.putBoolean("returning", returning);
-		out.store("cargo", ItemStack.CODEC.listOf(), List.copyOf(cargo));
+		out.put("cargo", ItemStack.CODEC.listOf().encodeStart(registryAccess().createSerializationContext(NbtOps.INSTANCE), List.copyOf(cargo)).getOrThrow());
 	}
 
 	@Override
-	protected void readAdditionalSaveData(ValueInput in) {
+	public void readAdditionalSaveData(CompoundTag in) {
 		super.readAdditionalSaveData(in);
-		age = in.getIntOr("age", 0);
-		broken = in.getIntOr("broken", 0);
-		returning = in.getBooleanOr("returning", false);
+		age = in.getInt("age");
+		broken = in.getInt("broken");
+		returning = in.getBoolean("returning");
 		cargo.clear();
-		in.read("cargo", ItemStack.CODEC.listOf()).ifPresent(cargo::addAll);
+		if (in.contains("cargo")) ItemStack.CODEC.listOf().parse(registryAccess().createSerializationContext(NbtOps.INSTANCE), in.get("cargo")).resultOrPartial(PseudoQuark.LOG::error).ifPresent(cargo::addAll);
 	}
 }

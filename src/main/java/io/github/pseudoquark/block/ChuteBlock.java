@@ -1,5 +1,7 @@
 package io.github.pseudoquark.block;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -26,7 +28,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** One-slot pass-through; the block entity drops whatever it holds on the same or the following tick. */
 public class ChuteBlock extends Block implements EntityBlock {
@@ -53,8 +55,9 @@ public class ChuteBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel l, BlockPos pos, boolean moved) {
-		Containers.updateNeighboursAfterDestroy(s, l, pos);
+	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+		Containers.dropContentsOnDestroy(s, now, l, pos);
+		super.onRemove(s, l, pos, now, moved);
 	}
 
 	public static class Entity extends BlockEntity implements WorldlyContainer {
@@ -144,21 +147,16 @@ public class ChuteBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		public void preRemoveSideEffects(BlockPos pos, BlockState s) {
-			if (level != null) Containers.dropContents(level, pos, this);
-		}
-
-		@Override
-		protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
-			super.loadAdditional(in);
+		protected void loadAdditional(CompoundTag in, HolderLookup.Provider r) {
+			super.loadAdditional(in, r);
 			items.clear();
-			ContainerHelper.loadAllItems(in, items);
+			ContainerHelper.loadAllItems(in, items, r);
 		}
 
 		@Override
-		protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
-			super.saveAdditional(out);
-			ContainerHelper.saveAllItems(out, items);
+		protected void saveAdditional(CompoundTag out, HolderLookup.Provider r) {
+			super.saveAdditional(out, r);
+			ContainerHelper.saveAllItems(out, items, r);
 		}
 	}
 }

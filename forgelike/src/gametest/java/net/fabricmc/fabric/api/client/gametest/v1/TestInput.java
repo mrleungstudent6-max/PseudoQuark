@@ -4,7 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.*;
-import net.minecraft.client.input.*;
+import MISSING.KeyEvent;
+import MISSING.MouseButtonInfo;
 
 /** Feeds the game's own key and mouse handlers. */
 public final class TestInput {

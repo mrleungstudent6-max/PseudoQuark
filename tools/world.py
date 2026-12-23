@@ -37,10 +37,10 @@ special('obsidian_spike'); placed('obsidian_spike', 'obsidian_spike', RARE(5), S
 special('weald_floor'); placed('weald_floor', 'weald_floor', COUNT(30), SQ, Y(-60, 20))
 special('weald_giant'); placed('weald_giant', 'weald_giant', COUNT(14), SQ, Y(-60, 10))
 w(WG+'configured_feature/weald_lapis.json', vj('data/minecraft/worldgen/configured_feature/ore_lapis.json')); placed('weald_lapis', 'weald_lapis', COUNT(8), SQ, Y(-60, 0))
-b = vj('data/minecraft/worldgen/biome/lush_caves.json'); b['attributes'].pop('minecraft:audio/background_music', None)
+b = vj('data/minecraft/worldgen/biome/lush_caves.json'); e_ = b['effects']; e_.pop('music', None); e_['water_color'] = 0x2f9f9a
 sp = b['spawners']; sp['axolotls'] = []; sp['water_ambient'] = []
 for e_ in sp['underground_water_creature']: e_['weight'] = 30
-b['features'][9] = ['minecraft:glow_lichen', P('weald_floor'), P('weald_giant')]; b['features'][6].append(P('weald_lapis')); b['effects'] = {'water_color': '#2f9f9a'}
+b['features'][9] = ['minecraft:glow_lichen', P('weald_floor'), P('weald_giant')]; b['features'][6].append(P('weald_lapis'))
 w(WG+'biome/glimmering_weald.json', b)
 for t in ('is_overworld',): tag('worldgen/biome', f'minecraft:{t}', P('glimmering_weald'))
 w(D+'loot_table/gameplay/monster_box.json', {'type': 'minecraft:entity', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': .35}, 'entries': [

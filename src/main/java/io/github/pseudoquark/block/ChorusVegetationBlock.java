@@ -27,10 +27,10 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** End plant that hops around: on random ticks, when stepped on, when wetted and when fertilised. */
-public class ChorusVegetationBlock extends VegetationBlock implements BonemealableBlock {
+public class ChorusVegetationBlock extends BushBlock implements BonemealableBlock {
 	public static final MapCodec<ChorusVegetationBlock> CODEC = simpleCodec(ChorusVegetationBlock::new);
 
 	public ChorusVegetationBlock(BlockBehaviour.Properties p) {
@@ -80,7 +80,7 @@ public class ChorusVegetationBlock extends VegetationBlock implements Bonemealab
 	}
 
 	@Override
-	protected void entityInside(BlockState s, Level l, BlockPos pos, net.minecraft.world.entity.Entity e, InsideBlockEffectApplier a, boolean precise) {
+	protected void entityInside(BlockState s, Level l, BlockPos pos, net.minecraft.world.entity.Entity e) {
 		if (l instanceof ServerLevel server && e instanceof LivingEntity && !(e instanceof net.minecraft.world.entity.monster.Endermite) && Features.on("chorus_vegetation")) teleport(server, pos, s, false);
 	}
 

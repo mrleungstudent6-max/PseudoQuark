@@ -5,7 +5,7 @@ import io.github.pseudoquark.Content;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class PqBlockItem extends BlockItem {
 	private final @Nullable JsonObject derived;

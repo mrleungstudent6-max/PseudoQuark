@@ -5,8 +5,7 @@
   "feature": "buckets_show_inhabitants",
   "on_true": {
    "type": "minecraft:select",
-   "property": "minecraft:component",
-   "component": "minecraft:axolotl/variant",
+   "property": "pseudoquark:axolotl",
    "cases": [
     {
      "when": "lucy",

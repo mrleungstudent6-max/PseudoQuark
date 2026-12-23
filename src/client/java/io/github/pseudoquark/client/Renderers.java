@@ -20,7 +20,7 @@ import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.*;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
@@ -34,7 +34,7 @@ public final class Renderers {
 	/** The dye on an item frame. */
 	public static final StateKey<Integer> DYE = new StateKey<>();
 	/** The tinted item frame models, loaded next to the block models. */
-	public static final Identifier FRAME = PseudoQuark.id("block/tinted_item_frame"), FRAME_MAP = PseudoQuark.id("block/tinted_item_frame_map");
+	public static final ResourceLocation FRAME = PseudoQuark.id("block/tinted_item_frame"), FRAME_MAP = PseudoQuark.id("block/tinted_item_frame_map");
 
 	private Renderers() {}
 
@@ -55,7 +55,7 @@ public final class Renderers {
 		}
 
 		@Override
-		protected Identifier getTextureLocation(ArrowRenderState s) {
+		protected ResourceLocation getTextureLocation(ArrowRenderState s) {
 			return PseudoQuark.id("textures/entity/torch_arrow.png");
 		}
 

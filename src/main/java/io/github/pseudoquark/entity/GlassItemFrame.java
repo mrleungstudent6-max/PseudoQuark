@@ -1,5 +1,6 @@
 package io.github.pseudoquark.entity;
 
+import net.minecraft.nbt.*;
 import io.github.pseudoquark.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SignBlock;
-import net.minecraft.world.level.storage.*;
 import net.minecraft.world.phys.*;
 
 /** Frame whose glass disappears once it holds something; clicks pass through to containers behind. */
@@ -77,14 +77,14 @@ public class GlassItemFrame extends ItemFrame {
 	}
 
 	@Override
-	protected void addAdditionalSaveData(ValueOutput out) {
+	public void addAdditionalSaveData(CompoundTag out) {
 		super.addAdditionalSaveData(out);
 		out.putBoolean("glowing", isGlowing());
 	}
 
 	@Override
-	protected void readAdditionalSaveData(ValueInput in) {
+	public void readAdditionalSaveData(CompoundTag in) {
 		super.readAdditionalSaveData(in);
-		entityData.set(GLOWING, in.getBooleanOr("glowing", false));
+		entityData.set(GLOWING, in.getBoolean("glowing"));
 	}
 }

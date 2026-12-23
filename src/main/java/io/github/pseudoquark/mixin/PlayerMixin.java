@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(Player.class)
 abstract class PlayerMixin {
-	@ModifyReturnValue(method = "getDesiredPose", at = @At("RETURN"))
+	@ModifyExpressionValue(method = "updatePlayerPose", at = @At(value = "FIELD", ordinal = 0, target = "Lnet/minecraft/world/entity/Pose;CROUCHING:Lnet/minecraft/world/entity/Pose;"))
 	private Pose pseudoquark$crawl(Pose original) {
-		return original == Pose.CROUCHING && BuildingHooks.wantsToCrawl((Player) (Object) this) ? Pose.SWIMMING : original;
+		return BuildingHooks.wantsToCrawl((Player) (Object) this) ? Pose.SWIMMING : original;
 	}
 
 	@Inject(method = "tick", at = @At("TAIL"))

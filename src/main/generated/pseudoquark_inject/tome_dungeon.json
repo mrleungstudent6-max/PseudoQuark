@@ -203,18 +203,6 @@
       {
        "function": "minecraft:set_components",
        "components": {
-        "pseudoquark:tome": "minecraft:lunge"
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "pseudoquark:ancient_tome",
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
         "pseudoquark:tome": "minecraft:lure"
        }
       }

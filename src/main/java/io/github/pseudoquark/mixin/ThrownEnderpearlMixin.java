@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
+import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import org.spongepowered.asm.mixin.*;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ThrownEnderpearl.class)
 abstract class ThrownEnderpearlMixin {
-	@ModifyExpressionValue(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEnderpearl;oldPosition()Lnet/minecraft/world/phys/Vec3;"))
+	@ModifyExpressionValue(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;oldPosition()Lnet/minecraft/world/phys/Vec3;"))
 	private Vec3 pseudoquark$viaduct(Vec3 original, HitResult hit) {
 		Level l = ((ThrownEnderpearl) (Object) this).level();
 		if (!(hit instanceof BlockHitResult b) || !l.getBlockState(b.getBlockPos()).is(Content.block("myalite_crystal"))) return original;

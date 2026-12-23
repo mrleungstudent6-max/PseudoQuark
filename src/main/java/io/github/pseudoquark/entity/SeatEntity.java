@@ -8,7 +8,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.*;
+import net.minecraft.nbt.CompoundTag;
 
 /** Invisible mount for stools. Moves along when its stool is pushed by a piston. */
 public class SeatEntity extends Entity {
@@ -34,8 +34,8 @@ public class SeatEntity extends Entity {
 	}
 
 	@Override
-	protected void readAdditionalSaveData(ValueInput in) {}
+	protected void readAdditionalSaveData(CompoundTag in) {}
 
 	@Override
-	protected void addAdditionalSaveData(ValueOutput out) {}
+	protected void addAdditionalSaveData(CompoundTag out) {}
 }

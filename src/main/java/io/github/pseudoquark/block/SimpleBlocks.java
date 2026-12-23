@@ -27,7 +27,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Small blocks that need only a few lines of behaviour each. */
 public final class SimpleBlocks {
@@ -210,7 +210,7 @@ public final class SimpleBlocks {
 	}
 
 	/** Grows on deepslate and other deep stone, whatever the light level. */
-	public static class GlowMushroom extends VegetationBlock implements BonemealableBlock {
+	public static class GlowMushroom extends BushBlock implements BonemealableBlock {
 		public static final MapCodec<GlowMushroom> CODEC = simpleCodec(GlowMushroom::new);
 
 		public GlowMushroom(BlockBehaviour.Properties p) {

@@ -108,7 +108,7 @@ public final class PqRecipes {
 				else if (s.getItem() instanceof DyeItem d) dyes.add(d.getDyeColor());
 			}
 			DyedItemColor old = out.get(DataComponents.DYED_COLOR);
-			if (!out.isEmpty()) out.set(DataComponents.DYED_COLOR, new DyedItemColor(PqItems.dye(old == null ? null : old.rgb(), dyes)));
+			if (!out.isEmpty()) out.set(DataComponents.DYED_COLOR, new DyedItemColor(PqItems.dye(old == null ? null : old.rgb(), dyes), true));
 			return out;
 		}
 
@@ -153,9 +153,9 @@ public final class PqRecipes {
 
 		/** Only used for slot filtering; the enchantment check happens in matches. */
 		@Override
-		public Ingredient baseIngredient() {
+		public Optional<Ingredient> baseIngredient() {
 			if (bases == null) bases = Ingredient.of(BuiltInRegistries.ITEM.stream().filter(i -> i.getDefaultMaxStackSize() == 1 || i == Items.ENCHANTED_BOOK));
-			return bases;
+			return Optional.of(bases);
 		}
 
 		@Override

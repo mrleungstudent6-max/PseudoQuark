@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[61,)"
+loaderVersion = "[54,)"
 license = "All-Rights-Reserved"
 
 [[mods]]
@@ -13,12 +13,12 @@ description = "Small, vanilla-flavoured building, redstone, inventory, tool and 
 [[dependencies.pseudoquark]]
 modId = "forge"
 mandatory = true
-versionRange = "[61.2.6,)"
+versionRange = "[54.1.6,)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.pseudoquark]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.21.11,1.21.12)"
+versionRange = "[1.21.4,1.21.5)"
 ordering = "NONE"
 side = "BOTH"

@@ -1,5 +1,6 @@
 package io.github.pseudoquark.mixin;
 
+import net.minecraft.core.HolderLookup;
 import io.github.pseudoquark.hooks.PistonHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -7,7 +8,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -47,12 +47,12 @@ abstract class PistonMovingBlockEntityMixin extends BlockEntity implements Pisto
 	}
 
 	@Inject(method = "saveAdditional", at = @At("TAIL"))
-	private void pseudoquark$save(ValueOutput out, CallbackInfo ci) {
-		if (pseudoquark$cargo != null) out.store("pseudoquark:cargo", CompoundTag.CODEC, pseudoquark$cargo);
+	private void pseudoquark$save(CompoundTag out, HolderLookup.Provider r, CallbackInfo ci) {
+		if (pseudoquark$cargo != null) out.put("pseudoquark:cargo", pseudoquark$cargo);
 	}
 
 	@Inject(method = "loadAdditional", at = @At("TAIL"))
-	private void pseudoquark$load(ValueInput in, CallbackInfo ci) {
-		pseudoquark$cargo = in.read("pseudoquark:cargo", CompoundTag.CODEC).orElse(null);
+	private void pseudoquark$load(CompoundTag in, HolderLookup.Provider r, CallbackInfo ci) {
+		pseudoquark$cargo = in.contains("pseudoquark:cargo") ? in.getCompound("pseudoquark:cargo") : null;
 	}
 }

@@ -1,5 +1,7 @@
 package io.github.pseudoquark.block;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -26,7 +28,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class TroughBlock extends Block implements EntityBlock {
 	public static final BooleanProperty FULL = BooleanProperty.create("full");
@@ -70,8 +72,9 @@ public class TroughBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel l, BlockPos pos, boolean moved) {
-		Containers.updateNeighboursAfterDestroy(s, l, pos);
+	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+		Containers.dropContentsOnDestroy(s, now, l, pos);
+		super.onRemove(s, l, pos, now, moved);
 	}
 
 	@Override
@@ -80,7 +83,7 @@ public class TroughBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos, Direction d) {
+	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
 		return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(l.getBlockEntity(pos));
 	}
 
@@ -157,16 +160,16 @@ public class TroughBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
-			super.saveAdditional(out);
-			if (!trySaveLootTable(out)) ContainerHelper.saveAllItems(out, items);
+		protected void saveAdditional(CompoundTag out, HolderLookup.Provider r) {
+			super.saveAdditional(out, r);
+			if (!trySaveLootTable(out)) ContainerHelper.saveAllItems(out, items, r);
 		}
 
 		@Override
-		protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
-			super.loadAdditional(in);
+		protected void loadAdditional(CompoundTag in, HolderLookup.Provider r) {
+			super.loadAdditional(in, r);
 			items = NonNullList.withSize(9, ItemStack.EMPTY);
-			if (!tryLoadLootTable(in)) ContainerHelper.loadAllItems(in, items);
+			if (!tryLoadLootTable(in)) ContainerHelper.loadAllItems(in, items, r);
 		}
 	}
 }

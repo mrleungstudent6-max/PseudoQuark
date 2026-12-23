@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.Vec3;
@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class ChestRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("RETURN"))
 	private void pseudoquark$wood(BlockEntity be, ChestRenderState state, float partial, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay overlay, CallbackInfo ci) {
-		Identifier id = BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock());
+		ResourceLocation id = BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock());
 		Renderers.CHEST.set(state, id.getNamespace().equals(PseudoQuark.ID) ? id.getPath() : null);
 	}
 

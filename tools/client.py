@@ -23,22 +23,22 @@ for k in [*DYES, 'rainbow', *('armor_'+d for d in DYES), 'armor_rainbow']: w(A+f
 a = np.zeros((32, 32, 4)); a[2, 0:12] = [120, 86, 50, 255]; a[2, 11:14] = [255, 214, 90, 255]; a[1:4, 13:16] = [255, 150, 40, 255]; a[0, 0:4] = a[4, 0:4] = [226, 226, 226, 255]; a[1, 0:3] = a[3, 0:3] = [200, 200, 200, 255]
 a[5:10, 0:5] = [226, 226, 226, 255]; a[7, 2] = [120, 86, 50, 255]; raw('entity/torch_arrow.png', a)
 FILTERS = dict(mono=((.30, .59, .11), (.30, .59, .11), (.30, .59, .11)), sepia=((.393, .769, .189), (.349, .686, .168), (.272, .534, .131)), warm=((1.08, .05, 0), (0, 1, 0), (0, 0, .82)), cold=((.85, 0, 0), (0, 1, .02), (0, .08, 1.12)), vivid=((1.35, -.2, -.1), (-.1, 1.3, -.15), (-.1, -.2, 1.35)), faded=((.75, .15, .08), (.1, .75, .1), (.1, .15, .7)))
-for k, m in FILTERS.items():
-    w(A+f'post_effect/camera_{k}.json', {'targets': {'swap': {}}, 'passes': [
-        {'vertex_shader': 'minecraft:core/screenquad', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'minecraft:main'}], 'output': 'swap', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': list(v)} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), m)]}},
-        {'vertex_shader': 'minecraft:core/screenquad', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'swap'}], 'output': 'minecraft:main', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': v} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]))]}}]})
+MATRIX = ('RedMatrix', 'GreenMatrix', 'BlueMatrix')
+def camera_pass(a, b, m): return {'program': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': a}], 'output': b, 'uniforms': [{'name': n_, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, m)]}
+UNIT = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+for k, m in FILTERS.items(): w(A+f'post_effect/camera_{k}.json', {'targets': {'swap': {}}, 'passes': [camera_pass('minecraft:main', 'swap', m), camera_pass('swap', 'minecraft:main', UNIT)]})
+w(A+'shaders/post/camera.json', {'vertex': 'minecraft:post/blit', 'fragment': f'{NS}:post/camera', 'samplers': [{'name': 'InSampler'}], 'uniforms': [
+    {'name': 'ProjMat', 'type': 'matrix4x4', 'count': 16, 'values': [float(x % 5 == 0) for x in range(16)]}, {'name': 'OutSize', 'type': 'float', 'count': 2, 'values': [1., 1.]},
+    *({'name': n_, 'type': 'float', 'count': 3, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, UNIT))]})
 p = os.path.join(ROOT, A+'shaders/post/camera.fsh'); os.makedirs(os.path.dirname(p), exist_ok=True)
-open(p, 'w').write('''#version 330
+open(p, 'w').write('''#version 150
 
 uniform sampler2D InSampler;
+uniform vec3 RedMatrix;
+uniform vec3 GreenMatrix;
+uniform vec3 BlueMatrix;
 
 in vec2 texCoord;
-
-layout(std140) uniform CameraConfig {
-    vec3 RedMatrix;
-    vec3 GreenMatrix;
-    vec3 BlueMatrix;
-};
 
 out vec4 fragColor;
 
@@ -57,4 +57,4 @@ cases = []
 for k, c, g in (('lucy', 'f7c1d8', 'd4508f'), ('wild', '7a5a44', '4a3426'), ('gold', 'f2c53a', 'c98a1e'), ('cyan', 'e4f3f7', '3a9fc4'), ('blue', '6a72d8', 'e08a3a')):
     sprite(['', '  g        g', '  gg#####gg', '   #######', '  g#e###e#g', '  g#######g', '    #####'], {'#': c, 'g': g, 'e': '202020'}, 'bucket_axolotl_'+k)
     w(A+f'models/item/axolotl_bucket_{k}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_axolotl_'+k)}}); cases.append({'when': k, 'model': {'type': 'minecraft:model', 'model': P(f'item/axolotl_bucket_{k}')}})
-cond_item('axolotl_bucket', {'type': 'minecraft:select', 'property': 'minecraft:component', 'component': 'minecraft:axolotl/variant', 'cases': cases, 'fallback': cases[0]['model']})
+cond_item('axolotl_bucket', {'type': 'minecraft:select', 'property': f'{NS}:axolotl', 'cases': cases, 'fallback': cases[0]['model']})

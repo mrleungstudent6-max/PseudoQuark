@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.function.*;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.core.*;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
@@ -43,7 +43,7 @@ public final class Hooks {
 
 	public interface ExtraLoot {
 		/** Adds whole pools to a vanilla loot table. */
-		void add(Identifier table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out);
+		void add(ResourceLocation table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out);
 	}
 
 	public static final List<UseBlock> USE_BLOCK = new ArrayList<>();
@@ -94,7 +94,7 @@ public final class Hooks {
 		return false;
 	}
 
-	public static void extraLoot(Identifier table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out) {
+	public static void extraLoot(ResourceLocation table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out) {
 		if (table.getNamespace().equals("minecraft")) EXTRA_LOOT.forEach(h -> h.add(table, registries, out));
 	}
 

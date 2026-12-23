@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.function.*;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Finds every test method; the matching test_instance files are written by the build. */
 public final class AllTests {
@@ -13,10 +13,10 @@ public final class AllTests {
 
 	private AllTests() {}
 
-	public static void each(BiConsumer<Identifier, Consumer<GameTestHelper>> out) {
+	public static void each(BiConsumer<ResourceLocation, Consumer<GameTestHelper>> out) {
 		for (Class<?> c : List.of(AutomationTests.class, TweakTests.class, InventoryTests.class, WorldTests.class, LoaderTests.class)) for (Method m : c.getDeclaredMethods()) {
 			if (!m.isAnnotationPresent(GameTest.class)) continue;
-			out.accept(Identifier.fromNamespaceAndPath(ID, (c.getSimpleName() + "/" + m.getName()).toLowerCase(Locale.ROOT)), h -> run(c, m, h));
+			out.accept(ResourceLocation.fromNamespaceAndPath(ID, (c.getSimpleName() + "/" + m.getName()).toLowerCase(Locale.ROOT)), h -> run(c, m, h));
 		}
 	}
 

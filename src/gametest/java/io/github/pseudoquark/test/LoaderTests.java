@@ -84,7 +84,7 @@ public class LoaderTests {
 	}
 
 	private static Set<Item> roll(GameTestHelper h, String table, int times) {
-		var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(table));
+		var key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(table));
 		LootTable t = h.getLevel().getServer().reloadableRegistries().getLootTable(key);
 		var sniffer = h.spawnWithNoFreeWill(EntityType.SNIFFER, 2, 2, 2);
 		LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, sniffer.position()).withParameter(LootContextParams.THIS_ENTITY, sniffer).create(LootContextParamSets.GIFT);

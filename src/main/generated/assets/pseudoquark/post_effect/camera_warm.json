@@ -4,8 +4,7 @@
  },
  "passes": [
   {
-   "vertex_shader": "minecraft:core/screenquad",
-   "fragment_shader": "pseudoquark:post/camera",
+   "program": "pseudoquark:post/camera",
    "inputs": [
     {
      "sampler_name": "In",
@@ -13,41 +12,35 @@
     }
    ],
    "output": "swap",
-   "uniforms": {
-    "CameraConfig": [
-     {
-      "name": "RedMatrix",
-      "type": "vec3",
-      "value": [
-       1.08,
-       0.05,
-       0
-      ]
-     },
-     {
-      "name": "GreenMatrix",
-      "type": "vec3",
-      "value": [
-       0,
-       1,
-       0
-      ]
-     },
-     {
-      "name": "BlueMatrix",
-      "type": "vec3",
-      "value": [
-       0,
-       0,
-       0.82
-      ]
-     }
-    ]
-   }
+   "uniforms": [
+    {
+     "name": "RedMatrix",
+     "values": [
+      1.08,
+      0.05,
+      0.0
+     ]
+    },
+    {
+     "name": "GreenMatrix",
+     "values": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BlueMatrix",
+     "values": [
+      0.0,
+      0.0,
+      0.82
+     ]
+    }
+   ]
   },
   {
-   "vertex_shader": "minecraft:core/screenquad",
-   "fragment_shader": "pseudoquark:post/camera",
+   "program": "pseudoquark:post/camera",
    "inputs": [
     {
      "sampler_name": "In",
@@ -55,37 +48,32 @@
     }
    ],
    "output": "minecraft:main",
-   "uniforms": {
-    "CameraConfig": [
-     {
-      "name": "RedMatrix",
-      "type": "vec3",
-      "value": [
-       1.0,
-       0.0,
-       0.0
-      ]
-     },
-     {
-      "name": "GreenMatrix",
-      "type": "vec3",
-      "value": [
-       0.0,
-       1.0,
-       0.0
-      ]
-     },
-     {
-      "name": "BlueMatrix",
-      "type": "vec3",
-      "value": [
-       0.0,
-       0.0,
-       1.0
-      ]
-     }
-    ]
-   }
+   "uniforms": [
+    {
+     "name": "RedMatrix",
+     "values": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GreenMatrix",
+     "values": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BlueMatrix",
+     "values": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
   }
  ]
 }

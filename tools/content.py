@@ -103,7 +103,7 @@ for m in [m['id'] for m in manifest if m['id'].startswith('duskbound')]: tag('bl
 def pane(id, copy, f, tex, edge, n=None, z=None, derive=None, bars=False, **kw):
     block(id, 'pane', copy, f, n, z, derive=derive, **kw); src = 'iron_bars' if bars else 'glass_pane'
     if bars:
-        for v in ('post', 'post_ends', 'cap', 'cap_alt', 'side', 'side_alt'): model(f'{id}_{v}', f'template_bars_{v}', {'bars': tex, 'edge': tex})
+        for v in ('post', 'post_ends', 'cap', 'cap_alt', 'side', 'side_alt'): model(f'{id}_{v}', f'iron_bars_{v}', {'particle': tex, 'bars': tex, 'edge': tex})
         tag('block', 'bars', P(id))
     else:
         for v in ('post', 'side', 'side_alt', 'noside', 'noside_alt'): model(f'{id}_{v}', f'template_glass_pane_{v}', {'pane': tex, 'edge': edge})
@@ -229,7 +229,7 @@ for k, W in WOODS.items():
         rawmodel(i, {'parent': 'minecraft:block/block', 'textures': {'particle': tx, 'a': tx, 's': sx, 'e': tx+'_top'}, 'elements': [wall([0, 0, 0], [16, 16, 2]), wall([0, 0, 14], [16, 16, 16]), wall([0, 0, 2], [2, 16, 14]), wall([14, 0, 2], [16, 16, 14])]})
         m = mid(i); state(i, {'variants': {'axis=y': {'model': m}, 'axis=z': {'model': m, 'x': 90}, 'axis=x': {'model': m, 'x': 90, 'y': 90}}}); itemdef(i, m); drop(i)
         shaped(i, wf(k, 'hollow_logs'), ['#', '#'], {'#': l}, i, 2)
-rawmodel('post_link', {'textures': {'particle': 'minecraft:block/iron_chain', 'c': 'minecraft:block/iron_chain'}, 'elements': [{'from': [6.5, 8, 0], 'to': [9.5, 8, 6], 'faces': {'up': {'texture': '#c', 'uv': [0, 0, 3, 6]}, 'down': {'texture': '#c', 'uv': [0, 0, 3, 6]}}}, {'from': [8, 6.5, 0], 'to': [8, 9.5, 6], 'faces': {'east': {'texture': '#c', 'uv': [3, 0, 6, 6], 'rotation': 90}, 'west': {'texture': '#c', 'uv': [3, 0, 6, 6], 'rotation': 90}}}]})
+rawmodel('post_link', {'textures': {'particle': 'minecraft:block/chain', 'c': 'minecraft:block/chain'}, 'elements': [{'from': [6.5, 8, 0], 'to': [9.5, 8, 6], 'faces': {'up': {'texture': '#c', 'uv': [0, 0, 3, 6]}, 'down': {'texture': '#c', 'uv': [0, 0, 3, 6]}}}, {'from': [8, 6.5, 0], 'to': [8, 9.5, 6], 'faces': {'east': {'texture': '#c', 'uv': [3, 0, 6, 6], 'rotation': 90}, 'west': {'texture': '#c', 'uv': [3, 0, 6, 6], 'rotation': 90}}}]})
 recipe('chest_revert', 'variant_chests', {'type': 'minecraft:crafting_shapeless', 'ingredients': [f'#{NS}:reverts_to_chest'], 'result': {'id': 'minecraft:chest'}})
 
 for k, L in LEAVES.items():
@@ -498,12 +498,12 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})
+w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks
 tag('item', f'{NS}:wide_hoes', 'minecraft:diamond_hoe'); tag('item', f'{NS}:wide_hoes', 'minecraft:netherite_hoe')
 for t_ in ('pickaxe', 'axe', 'shovel', 'hoe'): tag('item', f'{NS}:fortunate_gold_tools', f'minecraft:golden_{t_}')
-for t_ in ('sword', 'spear'): tag('item', f'{NS}:fortunate_gold_weapons', f'minecraft:golden_{t_}')
+for t_ in ('sword',): tag('item', f'{NS}:fortunate_gold_weapons', f'minecraft:golden_{t_}')
 for t_ in ('minecraft:small_flowers',): pass
 tag('entity_type', f'{NS}:pettable', 'minecraft:wolf')
 for t_ in ('minecraft:warden', 'minecraft:wither', 'minecraft:ender_dragon', 'minecraft:elder_guardian', '#minecraft:raiders'): tag('entity_type', f'{NS}:ignores_skull_pikes', t_)

@@ -26,7 +26,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Hangs from a block or more rope. Extending and retracting carries the block at its lower end. */
 public class RopeBlock extends Block implements SimpleWaterloggedBlock {
@@ -100,7 +100,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 			if (!l.getBlockState(next.below()).canBeReplaced() || next.below().getY() < l.getMinY() || !moveLoad(l, next, next.below())) return false;
 		}
 		l.setBlock(next, defaultBlockState().setValue(WATERLOGGED, l.getFluidState(next).isSourceOfType(Fluids.WATER)), 3);
-		l.playSound(null, next, SoundEvents.LEAD_TIED, SoundSource.BLOCKS, 0.5F, 1.0F);
+		l.playSound(null, next, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
 		return true;
 	}
 
@@ -108,7 +108,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 		BlockPos end = end(l, pos);
 		l.setBlock(end, l.getFluidState(end).createLegacyBlock(), 3);
 		moveLoad(l, end.below(), end);
-		l.playSound(null, end, SoundEvents.LEAD_UNTIED, SoundSource.BLOCKS, 0.5F, 1.0F);
+		l.playSound(null, end, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 0.5F, 1.0F);
 		return true;
 	}
 

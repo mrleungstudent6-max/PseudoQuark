@@ -26,7 +26,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Crystal that keeps growing upwards deep underground until waxed. */
 public class CorundumBlock extends HalfTransparentBlock {
@@ -60,7 +60,7 @@ public class CorundumBlock extends HalfTransparentBlock {
 		if (!l.isClientSide()) {
 			l.setBlockAndUpdate(pos, Content.block(wax ? "waxed_" + id : id.substring(6)).defaultBlockState());
 			if (wax) stack.consume(1, player);
-			else stack.hurtAndBreak(1, player, hand);
+			else stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
 			l.levelEvent(wax ? 3003 : 3004, pos, 0);
 		}
 		return InteractionResult.SUCCESS;

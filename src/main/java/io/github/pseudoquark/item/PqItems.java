@@ -22,11 +22,10 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.*;
@@ -35,7 +34,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.saveddata.maps.*;
 import net.minecraft.world.phys.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public final class PqItems {
 	/** Marker: registered, but only obtainable with data (never listed bare in the creative tab). */
@@ -47,8 +46,8 @@ public final class PqItems {
 	}
 
 	/** Search progress of a quill: step -1 = finished without result. */
-	public record Quill(Identifier biome, Optional<BlockPos> origin, int step) {
-		public static final Codec<Quill> CODEC = RecordCodecBuilder.create(i -> i.group(Identifier.CODEC.fieldOf("biome").forGetter(Quill::biome), BlockPos.CODEC.optionalFieldOf("origin").forGetter(Quill::origin), Codec.INT.optionalFieldOf("step", 0).forGetter(Quill::step)).apply(i, Quill::new));
+	public record Quill(ResourceLocation biome, Optional<BlockPos> origin, int step) {
+		public static final Codec<Quill> CODEC = RecordCodecBuilder.create(i -> i.group(ResourceLocation.CODEC.fieldOf("biome").forGetter(Quill::biome), BlockPos.CODEC.optionalFieldOf("origin").forGetter(Quill::origin), Codec.INT.optionalFieldOf("step", 0).forGetter(Quill::step)).apply(i, Quill::new));
 	}
 
 	public static DataComponentType<GlobalPos> ABACUS;
@@ -93,11 +92,11 @@ public final class PqItems {
 	public static void registerComponents() {
 		ABACUS = comp("abacus", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 		SEEDS = comp("seeds", b -> b.persistent(Seeds.CODEC).networkSynchronized(Seeds.STREAM));
-		EXCITED = comp("excited", b -> b.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+		EXCITED = comp("excited", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 		TOME = comp("tome", b -> b.persistent(Enchantment.CODEC).networkSynchronized(Enchantment.STREAM_CODEC));
 		QUILL = comp("quill", b -> b.persistent(Quill.CODEC));
 		COMPASS_TARGET = comp("compass_target", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
-		ACTIVATED = comp("activated", b -> b.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+		ACTIVATED = comp("activated", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 		RUNE = comp("rune", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
 	}
 
@@ -276,9 +275,9 @@ public final class PqItems {
 		}
 
 		@Override
-		public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
+		public void appendHoverText(ItemStack s, TooltipContext c, List<Component> out, TooltipFlag f) {
 			Seeds in = s.get(SEEDS);
-			if (in != null) out.accept(Component.translatable("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
+			if (in != null) out.add(Component.translatable("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
 		}
 
 		@Override
@@ -320,7 +319,8 @@ public final class PqItems {
 		}
 
 		@Override
-		public void inventoryTick(ItemStack s, ServerLevel l, Entity owner, @Nullable EquipmentSlot slot) {
+		public void inventoryTick(ItemStack s, Level level, Entity owner, int slot, boolean held) {
+			if (!(level instanceof ServerLevel l)) return;
 			if (owner.tickCount % 20 != 0) return;
 			ChunkPos c = owner.chunkPosition();
 			boolean slime = l.dimension() == Level.OVERWORLD && WorldgenRandom.seedSlimeChunk(c.x, c.z, l.getSeed(), 987234911L).nextInt(10) == 0;
@@ -338,7 +338,7 @@ public final class PqItems {
 				slime.setSize(1, true);
 				slime.setPersistenceRequired();
 				BlockPos pos = c.getClickedPos().relative(c.getClickedFace());
-				slime.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.getYRot(), 0);
+				slime.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.getYRot(), 0);
 				Component name = c.getItemInHand().get(DataComponents.CUSTOM_NAME);
 				if (name != null) slime.setCustomName(name);
 				if (!l.addFreshEntity(slime)) return InteractionResult.FAIL;
@@ -379,9 +379,9 @@ public final class PqItems {
 		}
 
 		@Override
-		public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
+		public void appendHoverText(ItemStack s, TooltipContext c, List<Component> out, TooltipFlag f) {
 			Holder<Enchantment> e = s.get(TOME);
-			if (e != null) out.accept(Component.translatable("pseudoquark.tome.of", e.value().description()).withStyle(ChatFormatting.GRAY));
+			if (e != null) out.add(Component.translatable("pseudoquark.tome.of", e.value().description()).withStyle(ChatFormatting.GRAY));
 		}
 	}
 
@@ -452,12 +452,13 @@ public final class PqItems {
 			return o.offset(x * SPACING, 0, z * SPACING);
 		}
 
-		public static Component biomeName(Identifier biome) {
-			return Component.translatable(net.minecraft.util.Util.makeDescriptionId("biome", biome));
+		public static Component biomeName(ResourceLocation biome) {
+			return Component.translatable(net.minecraft.Util.makeDescriptionId("biome", biome));
 		}
 
 		@Override
-		public void inventoryTick(ItemStack s, ServerLevel l, Entity owner, @Nullable EquipmentSlot slot) {
+		public void inventoryTick(ItemStack s, Level level, Entity owner, int slot, boolean held) {
+			if (!(level instanceof ServerLevel l)) return;
 			Quill q = s.get(QUILL);
 			if (q == null || q.step() < 0 || !(owner instanceof ServerPlayer p) || l.dimension() != Level.OVERWORLD || !Features.on("pathfinder_maps")) return;
 			BlockPos o = q.origin().orElse(p.blockPosition());

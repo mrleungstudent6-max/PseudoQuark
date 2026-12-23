@@ -1,7 +1,7 @@
 package io.github.pseudoquark.client;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.*;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.mixin.RenderTypeAccess;
@@ -13,16 +13,20 @@ import net.minecraft.client.color.item.*;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.*;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.*;
+import MISSING.LayeringTransform;
+import MISSING.OutputTarget;
+import MISSING.RenderSetup;
+import net.minecraft.client.renderer.RenderType;
+import MISSING.TextureTransform;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Coloured glints, bucket tints and the recoloured animal textures. */
 public final class ItemLooks {
@@ -66,7 +70,7 @@ public final class ItemLooks {
 	private static final Map<RenderType, Coloured> RUNES = new IdentityHashMap<>();
 	private static final Map<Integer, RenderType> GLINTS = new HashMap<>(), CLEAR_GLINTS = new HashMap<>(), ARMOR = new HashMap<>();
 	private static final Set<RenderType> ALL_GLINTS = Collections.newSetFromMap(new IdentityHashMap<>());
-	private static final Map<String, Identifier> ANIMALS = new HashMap<>();
+	private static final Map<String, ResourceLocation> ANIMALS = new HashMap<>();
 
 	private ItemLooks() {}
 
@@ -75,7 +79,7 @@ public final class ItemLooks {
 		return Features.on("runic_etching") ? s.get(PqItems.RUNE) : null;
 	}
 
-	private static Identifier glint(String part, int rune) {
+	private static ResourceLocation glint(String part, int rune) {
 		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : DyeColor.byId(rune).getSerializedName()) + ".png");
 	}
 
@@ -131,10 +135,10 @@ public final class ItemLooks {
 	}
 
 	/** Recolours whatever texture the current resource packs provide, so no artwork is copied. */
-	public static Identifier animalTexture(Identifier base, int variant) {
+	public static ResourceLocation animalTexture(ResourceLocation base, int variant) {
 		if (variant == 0) return base;
 		return ANIMALS.computeIfAbsent(base + "#" + variant, k -> {
-			Identifier id = PseudoQuark.id("dynamic/" + base.getPath().replace(".png", "") + "_" + variant);
+			ResourceLocation id = PseudoQuark.id("dynamic/" + base.getPath().replace(".png", "") + "_" + variant);
 			Minecraft.getInstance().getTextureManager().registerAndLoad(id, new Recoloured(base, variant));
 			return id;
 		});
@@ -142,10 +146,10 @@ public final class ItemLooks {
 
 	/** Loaded again together with the resource packs. */
 	private static class Recoloured extends ReloadableTexture {
-		private final Identifier base;
+		private final ResourceLocation base;
 		private final int variant;
 
-		Recoloured(Identifier base, int variant) {
+		Recoloured(ResourceLocation base, int variant) {
 			super(base);
 			this.base = base;
 			this.variant = variant;

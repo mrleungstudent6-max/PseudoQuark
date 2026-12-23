@@ -1,5 +1,6 @@
 package io.github.pseudoquark.block;
 
+import net.minecraft.world.entity.player.Player;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Upright half block; TYPE names the side of the cell it occupies. */
 public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
@@ -108,7 +109,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter l, BlockPos pos, BlockState s, Fluid f) {
+	public boolean canPlaceLiquid(@Nullable Player user, BlockGetter l, BlockPos pos, BlockState s, Fluid f) {
 		return s.getValue(TYPE) != Type.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(user, l, pos, s, f);
 	}
 

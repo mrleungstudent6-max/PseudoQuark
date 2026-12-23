@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(BeaconBlockEntity.class)
 abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 	@Shadow
-	private List<BeaconBeamOwner.Section> beamSections;
+	private List<BeaconBlockEntity.BeaconBeamSection> beamSections;
 	@Unique
 	private List<ToolHooks.Beam> pseudoquark$beams;
 
@@ -32,7 +32,7 @@ abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 		if (self.pseudoquark$beams == null) return;
 		// vanilla decides on effects and activation by whether there are any sections
 		if (self.pseudoquark$beams.isEmpty()) self.beamSections = List.of();
-		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBeamOwner.Section(self.pseudoquark$beams.getFirst().color()));
+		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBlockEntity.BeaconBeamSection(self.pseudoquark$beams.getFirst().color()));
 	}
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))

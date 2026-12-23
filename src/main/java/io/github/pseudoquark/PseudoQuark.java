@@ -1,6 +1,6 @@
 package io.github.pseudoquark;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,8 +10,8 @@ public final class PseudoQuark {
 
 	private PseudoQuark() {}
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(ID, path);
 	}
 
 	/** Data files carry {"feature": "<id>", "option": "<optional switch>"}; every loader wraps this in its own condition type. */

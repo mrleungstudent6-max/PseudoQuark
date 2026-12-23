@@ -26,13 +26,13 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Thin log. Grows a link towards chains and lanterns that point at it. */
 public class PostBlock extends Block implements SimpleWaterloggedBlock {
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	private static final Map<Direction.Axis, VoxelShape> SHAPES = Shapes.rotateAllAxis(Block.cube(4.0, 4.0, 16.0));
+	private static final Map<Direction.Axis, VoxelShape> SHAPES = Map.of(Direction.Axis.X, Block.box(0, 6, 6, 16, 10, 10), Direction.Axis.Y, Block.box(6, 0, 6, 10, 16, 10), Direction.Axis.Z, Block.box(6, 6, 0, 10, 10, 16));
 
 	public PostBlock(BlockBehaviour.Properties p) {
 		super(p);

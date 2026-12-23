@@ -26,7 +26,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** While any member of a connected group is powered the whole group drops, or floats up when it cannot drop. */
 public class GravisandBlock extends Block implements Fallable {
@@ -77,7 +77,7 @@ public class GravisandBlock extends Block implements Fallable {
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos, Direction d) {
+	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
 		return 15;
 	}
 }

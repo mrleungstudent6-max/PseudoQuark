@@ -1,14 +1,11 @@
-#version 330
+#version 150
 
 uniform sampler2D InSampler;
+uniform vec3 RedMatrix;
+uniform vec3 GreenMatrix;
+uniform vec3 BlueMatrix;
 
 in vec2 texCoord;
-
-layout(std140) uniform CameraConfig {
-    vec3 RedMatrix;
-    vec3 GreenMatrix;
-    vec3 BlueMatrix;
-};
 
 out vec4 fragColor;
 

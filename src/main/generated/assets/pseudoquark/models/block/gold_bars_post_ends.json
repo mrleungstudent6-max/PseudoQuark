@@ -1,6 +1,7 @@
 {
- "parent": "minecraft:block/template_bars_post_ends",
+ "parent": "minecraft:block/iron_bars_post_ends",
  "textures": {
+  "particle": "pseudoquark:block/gold_bars",
   "bars": "pseudoquark:block/gold_bars",
   "edge": "pseudoquark:block/gold_bars"
  }

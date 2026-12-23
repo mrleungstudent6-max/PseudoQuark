@@ -26,7 +26,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** FACING is the input side. One side output is drawn on each rising edge and held until the input drops. */
 public class RandomizerBlock extends Block {
@@ -102,8 +102,9 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState s, ServerLevel l, BlockPos pos, boolean moved) {
-		if (!moved) notifySides(s, l, pos);
+	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+		if (!moved && !s.is(now.getBlock())) notifySides(s, l, pos);
+		super.onRemove(s, l, pos, now, moved);
 	}
 
 	@Override

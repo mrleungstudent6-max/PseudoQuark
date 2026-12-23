@@ -6,10 +6,10 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public final class ClientPlatform {
-	static final Map<Identifier, ExtraModelKey<BlockStateModel>> MODELS = Map.of(Renderers.FRAME, ExtraModelKey.create(Renderers.FRAME::toString), Renderers.FRAME_MAP, ExtraModelKey.create(Renderers.FRAME_MAP::toString));
+	static final Map<ResourceLocation, ExtraModelKey<BlockStateModel>> MODELS = Map.of(Renderers.FRAME, ExtraModelKey.create(Renderers.FRAME::toString), Renderers.FRAME_MAP, ExtraModelKey.create(Renderers.FRAME_MAP::toString));
 
 	private ClientPlatform() {}
 
@@ -18,7 +18,7 @@ public final class ClientPlatform {
 		if (ClientPlayNetworking.canSend(payload.type())) ClientPlayNetworking.send(payload);
 	}
 
-	public static BlockStateModel model(Identifier id) {
+	public static BlockStateModel model(ResourceLocation id) {
 		return Minecraft.getInstance().getModelManager().getModel(MODELS.get(id));
 	}
 }

@@ -5,7 +5,6 @@ import io.github.pseudoquark.platform.EntityData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.entity.*;
-import net.minecraftforge.client.event.*;
 import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;

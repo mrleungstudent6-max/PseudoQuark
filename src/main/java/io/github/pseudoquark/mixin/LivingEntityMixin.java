@@ -7,7 +7,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -32,8 +32,8 @@ abstract class LivingEntityMixin extends Entity {
 		return op.call(state, block) || state.getBlock() instanceof LadderBlock;
 	}
 
-	@ModifyVariable(method = "calculateFallDamage", at = @At("HEAD"), argsOnly = true)
-	private double pseudoquark$safer(double distance) {
+	@ModifyVariable(method = "calculateFallDamage", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+	private float pseudoquark$safer(float distance) {
 		if (!Features.on("safer_creatures")) return distance;
 		Object self = this;
 		return self instanceof Slime ? 0 : self instanceof Rabbit ? distance - Features.opt("safer_creatures", "height_reduction") : distance;

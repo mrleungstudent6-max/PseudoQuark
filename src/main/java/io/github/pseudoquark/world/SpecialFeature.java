@@ -185,7 +185,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 				if (!l.isEmptyBlock(p) || !l.getFluidState(p.below()).isSourceOfType(Fluids.WATER) || !l.getBlockState(p.below()).is(Blocks.WATER)) continue;
 				Block b = litter && Content.ENTRIES.containsKey("cherry_leaf_carpet") ? Content.block("cherry_leaf_carpet") : Blocks.PINK_PETALS;
 				BlockState s = b.defaultBlockState();
-				if (s.hasProperty(FlowerBedBlock.AMOUNT)) s = s.setValue(FlowerBedBlock.AMOUNT, 1 + r.nextInt(4)).setValue(FlowerBedBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r));
+				if (s.hasProperty(PinkPetalsBlock.AMOUNT)) s = s.setValue(PinkPetalsBlock.AMOUNT, 1 + r.nextInt(4)).setValue(PinkPetalsBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r));
 				l.setBlock(p, s, 2);
 				any = true;
 			}

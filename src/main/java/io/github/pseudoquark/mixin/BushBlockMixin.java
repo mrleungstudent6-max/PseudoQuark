@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
-@Mixin(VegetationBlock.class)
-abstract class VegetationBlockMixin {
+@Mixin(BushBlock.class)
+abstract class BushBlockMixin {
 	@Shadow
 	protected abstract boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos);
 

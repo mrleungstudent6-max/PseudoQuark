@@ -23,16 +23,16 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
 import net.minecraft.world.entity.ai.memory.*;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.chicken.Chicken;
-import net.minecraft.world.entity.animal.feline.Cat;
-import net.minecraft.world.entity.animal.golem.SnowGolem;
-import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.monster.illager.Evoker;
-import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.monster.Evoker;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
@@ -100,8 +100,8 @@ public final class TweakHooks {
 
 	public static void playerTick(Player p) {
 		if (p.isSpectator()) return;
-		if (p.isFallFlying() && p.isLocalInstanceAuthoritative() && Features.on("campfires_boost_elytra")) campfireBoost(p);
-		if (Features.on("enhanced_ladders") && p.isLocalInstanceAuthoritative() && p.onClimbable() && !p.onGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.isJumping() && p.getInBlockState().getBlock() instanceof LadderBlock) {
+		if (p.isFallFlying() && p.isLocalPlayer() && Features.on("campfires_boost_elytra")) campfireBoost(p);
+		if (Features.on("enhanced_ladders") && p.isLocalPlayer() && p.onClimbable() && !p.onGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.jumping && p.getInBlockState().getBlock() instanceof LadderBlock) {
 			Vec3 v = p.getDeltaMovement();
 			p.move(MoverType.SELF, new Vec3(0, -Features.opt("enhanced_ladders", "slide_speed") / 100.0, 0));
 			p.setDeltaMovement(v.x, Math.min(v.y, 0), v.z);
@@ -168,7 +168,7 @@ public final class TweakHooks {
 		boolean server = !l.isClientSide();
 		if (e instanceof Chicken c && s.isEmpty() && hand == InteractionHand.MAIN_HAND && !p.isShiftKeyDown() && !c.isPassenger() && !c.isVehicle() && p.getPassengers().isEmpty() && Features.on("grab_chickens")) {
 			if (server) {
-				if (!c.startRiding(p, true, true)) return InteractionResult.FAIL;
+				if (!c.startRiding(p, true)) return InteractionResult.FAIL;
 				syncPassengers(p);
 			}
 			return InteractionResult.SUCCESS;
@@ -362,7 +362,7 @@ public final class TweakHooks {
 
 	private static InteractionResult onWater(Player p, Level l, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		boolean petals = s.getItem() instanceof BlockItem b && b.getBlock() instanceof FlowerBedBlock && Features.on("petals_on_water"), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
+		boolean petals = s.getItem() instanceof BlockItem b && b.getBlock() instanceof PinkPetalsBlock && Features.on("petals_on_water"), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
 		if (!petals && !sponge) return InteractionResult.PASS;
 		Vec3 from = p.getEyePosition(), to = from.add(p.getViewVector(1).scale(p.blockInteractionRange()));
 		BlockHitResult hit = l.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, p));
@@ -372,7 +372,7 @@ public final class TweakHooks {
 	}
 
 	public static boolean floats(Block self, BlockGetter l, BlockPos below) {
-		return self instanceof FlowerBedBlock && Features.on("petals_on_water") && l.getFluidState(below).isSourceOfType(Fluids.WATER) && l.getFluidState(below.above()).isEmpty();
+		return self instanceof PinkPetalsBlock && Features.on("petals_on_water") && l.getFluidState(below).isSourceOfType(Fluids.WATER) && l.getFluidState(below.above()).isEmpty();
 	}
 
 	// ------------------------------------------------------------ doors
@@ -399,7 +399,7 @@ public final class TweakHooks {
 			String name = g.getCustomName().getString();
 			if (name.matches("[A-Za-z0-9_]{1,16}")) {
 				ItemStack head = new ItemStack(Items.PLAYER_HEAD);
-				head.set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(name));
+				head.set(DataComponents.PROFILE, new ResolvableProfile(Optional.of(name), Optional.empty(), new com.mojang.authlib.properties.PropertyMap()));
 				g.spawnAtLocation(l, head);
 			}
 		}
@@ -426,7 +426,7 @@ public final class TweakHooks {
 			AgeableMob child = a.getBreedOffspring(l, partner);
 			if (child == null) return;
 			child.setBaby(true);
-			child.snapTo(a.getX(), a.getY(), a.getZ(), 0, 0);
+			child.moveTo(a.getX(), a.getY(), a.getZ(), 0, 0);
 			l.addFreshEntityWithPassengers(child);
 		}
 	}

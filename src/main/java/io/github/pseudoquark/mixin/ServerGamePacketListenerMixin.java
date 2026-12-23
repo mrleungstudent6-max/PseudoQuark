@@ -17,8 +17,8 @@ abstract class ServerGamePacketListenerMixin {
 	@Shadow
 	public ServerPlayer player;
 
-	@ModifyExpressionValue(method = "handlePickItemFromBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isWithinBlockInteractionRange(Lnet/minecraft/core/BlockPos;D)Z"))
+	@ModifyExpressionValue(method = "handlePickItemFromBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;canInteractWithBlock(Lnet/minecraft/core/BlockPos;D)Z"))
 	private boolean pseudoquark$far(boolean original, ServerboundPickItemFromBlockPacket packet) {
-		return original || Features.on("long_range_pick_block") && player.isWithinBlockInteractionRange(packet.pos(), Features.opt("long_range_pick_block", "range"));
+		return original || Features.on("long_range_pick_block") && player.canInteractWithBlock(packet.pos(), Features.opt("long_range_pick_block", "range"));
 	}
 }

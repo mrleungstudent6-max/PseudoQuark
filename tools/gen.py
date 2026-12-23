@@ -36,6 +36,10 @@ def w(path, obj):
     if 'loot_table/' in path or 'pseudoquark_inject/' in path: obj = loot(obj)
     f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(obj, open(f, 'w'), ensure_ascii=False, indent=1)
+# whatever this version does not have yet is left out of tags
+def known(kind, i):
+    if not i.startswith('minecraft:') or kind not in ('block', 'item'): return True
+    return any(os.path.exists(os.path.join(V, f'assets/minecraft/{d}/{i[10:]}.json')) for d in ('blockstates', 'items'))
 def vj(path): return json.load(open(os.path.join(V, path)))
 A = f'assets/{NS}/'; D = f'data/{NS}/'
 manifest, en, zh, tags = [], {}, {}, {}
@@ -225,7 +229,10 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'world.py'), 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'client.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- write
-for (n, k, p), v in tags.items(): w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
+for (n, k, p), v in tags.items():
+    if n == 'minecraft' and not os.path.exists(os.path.join(V, f'data/minecraft/tags/{k}/{p}.json')): print('no vanilla tag', k, p); continue
+    for x in [x for x in v if isinstance(x, str) and not known(k, x)]: print('not in this version:', k, p, x); v.remove(x)
+    w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
 w('pseudoquark_manifest.json', manifest)
 for l in ('zh_tw', 'zh_hk'): w(A+f'lang/{l}.json', zh)
 w(A+'lang/en_us.json', en)

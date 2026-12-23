@@ -6,7 +6,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import java.util.Optional;
 import net.minecraft.client.gui.*;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.*;
@@ -25,7 +25,7 @@ abstract class GuiMixin {
 	}
 
 	@ModifyExpressionValue(method = "renderCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/equipment/Equippable;cameraOverlay()Ljava/util/Optional;"))
-	private Optional<Identifier> pseudoquark$clearView(Optional<Identifier> overlay, @Local ItemStack stack) {
+	private Optional<ResourceLocation> pseudoquark$clearView(Optional<ResourceLocation> overlay, @Local ItemStack stack) {
 		return Features.on("uses_for_curses") && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP) ? Optional.empty() : overlay;
 	}
 }

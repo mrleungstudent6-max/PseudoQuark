@@ -41,7 +41,7 @@ public final class Content {
 	}
 
 	private static Block ref(String id) {
-		return BuiltInRegistries.BLOCK.getValue(Identifier.parse(id));
+		return BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(id));
 	}
 
 	private static WoodType wood(JsonObject j) {
@@ -75,11 +75,11 @@ public final class Content {
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
 			case "door" -> p -> new DoorBlock(wood(j).setType(), p);
 			case "trapdoor" -> p -> new TrapDoorBlock(wood(j).setType(), p);
-			case "leaves" -> p -> new TintedParticleLeavesBlock(0.01F, p);
+			case "leaves" -> p -> new LeavesBlock(p);
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
 			case "iron_ladder" -> SimpleBlocks.FreeLadder::new;
-			case "chest" -> p -> new ChestBlock(() -> BlockEntityType.CHEST, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, p);
+			case "chest" -> p -> new ChestBlock(() -> BlockEntityType.CHEST, p);
 			case "furnace" -> SimpleBlocks.StoneFurnace::new;
 			case "post" -> PostBlock::new;
 			case "hollow" -> SimpleBlocks.HollowLog::new;
@@ -127,17 +127,17 @@ public final class Content {
 		if (j.has("push")) p.pushReaction(PushReaction.valueOf(j.get("push").getAsString()));
 		switch (type) {
 			case "post", "hollow", "hedge", "chute", "trough", "iron_rod", "grate", "iron_ladder", "pane", "cluster", "chest", "stool", "randomizer", "monster_box" -> p.noOcclusion();
-			case "leaf_carpet" -> p.noOcclusion().noCollision().instabreak().pushReaction(PushReaction.DESTROY);
+			case "leaf_carpet" -> p.noOcclusion().noCollission().instabreak().pushReaction(PushReaction.DESTROY);
 			case "hcarpet" -> p.noOcclusion();
-			case "rope" -> p.noOcclusion().noCollision().pushReaction(PushReaction.DESTROY);
+			case "rope" -> p.noOcclusion().noCollission().pushReaction(PushReaction.DESTROY);
 			case "corundum" -> p.noOcclusion().randomTicks().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "waxed_corundum" -> p.noOcclusion().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "ender_watcher" -> p.lightLevel(s -> s.getValue(BlockStateProperties.POWER) > 0 ? 3 : 0);
 			case "stairs", "slab", "wall", "vslab" -> {
 				if (j.get("copy").getAsString().contains("lamp")) p.lightLevel(s -> 0);
 			}
-			case "chorus_plant" -> p.randomTicks().noCollision();
-			case "cloud" -> p.noOcclusion().noCollision().instabreak().noLootTable().replaceable();
+			case "chorus_plant" -> p.randomTicks().noCollission();
+			case "cloud" -> p.noOcclusion().noCollission().instabreak().noLootTable().replaceable();
 			case "glow_mushroom" -> p.randomTicks();
 			default -> {
 			}
