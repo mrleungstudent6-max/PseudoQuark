@@ -17,7 +17,7 @@ public final class TestDedicatedServerContext extends TestServerContext implemen
 	}
 
 	public TestServerConnection connect() {
-		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, ServerData.Type.OTHER), false, null));
+		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, false), false));
 		c.waitFor(mc -> mc.player != null && mc.level != null && mc.screen == null, "the server");
 		return new TestServerConnection(c);
 	}

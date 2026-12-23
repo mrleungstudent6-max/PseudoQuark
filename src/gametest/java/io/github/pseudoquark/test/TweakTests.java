@@ -6,7 +6,6 @@ import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +31,7 @@ import net.minecraft.world.phys.*;
 
 public class TweakTests {
 	private static Player player(GameTestHelper h, ItemStack held) {
-		Player p = h.makeMockPlayer(GameType.SURVIVAL);
+		Player p = h.makeMockSurvivalPlayer();
 		p.setPos(h.absoluteVec(new Vec3(1.5, 2, 1.5)));
 		p.setItemInHand(InteractionHand.MAIN_HAND, held);
 		return p;
@@ -47,10 +46,6 @@ public class TweakTests {
 		return Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, e);
 	}
 
-	private static Holder<Enchantment> ench(GameTestHelper h, net.minecraft.resources.ResourceKey<Enchantment> k) {
-		return h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(k);
-	}
-
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void harvestReplantsAndPaysOneSeed(GameTestHelper h) {
 		BlockPos pos = new BlockPos(1, 2, 1);
@@ -61,7 +56,7 @@ public class TweakTests {
 		Player p = player(h, ItemStack.EMPTY);
 		h.assertTrue(click(h, p, pos, Direction.UP).consumesAction(), "ripe crop is harvested");
 		h.assertBlockProperty(pos, CropBlock.AGE, 0);
-		h.assertItemEntityPresent(Items.WHEAT);
+		Kit.assertItem(h, Items.WHEAT);
 		h.assertTrue(click(h, p, new BlockPos(3, 2, 3), Direction.UP) == InteractionResult.PASS, "unripe crop is left alone");
 		h.assertBlockProperty(new BlockPos(3, 2, 3), CropBlock.AGE, 5);
 		h.succeed();
@@ -91,7 +86,7 @@ public class TweakTests {
 		h.assertBlockPresent(Blocks.SHULKER_BOX, pos);
 		h.assertTrue(((ShulkerBoxBlockEntity) h.getBlockEntity(pos)).getItem(26).getCount() == 7, "items kept");
 		h.assertTrue(p.getMainHandItem().isEmpty() && p.getOffhandItem().getCount() == 1, "two shells used");
-		h.assertItemEntityNotPresent(Items.DIAMOND);
+		Kit.assertNoItem(h, Items.DIAMOND);
 		h.succeed();
 	}
 
@@ -164,9 +159,9 @@ public class TweakTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void fortunateGoldAddsLevels(GameTestHelper h) {
-		var fortune = ench(h, Enchantments.FORTUNE);
+		var fortune = Enchantments.BLOCK_FORTUNE;
 		h.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(fortune, new ItemStack(Items.GOLDEN_PICKAXE)) == 2, "golden pickaxe has fortune");
-		h.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(ench(h, Enchantments.LOOTING), new ItemStack(Items.GOLDEN_SWORD)) == 2, "golden sword has looting");
+		h.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MOB_LOOTING, new ItemStack(Items.GOLDEN_SWORD)) == 2, "golden sword has looting");
 		ItemStack three = new ItemStack(Items.GOLDEN_PICKAXE);
 		three.enchant(fortune, 3);
 		h.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(fortune, three) == 3, "a better real enchantment wins");
@@ -180,11 +175,11 @@ public class TweakTests {
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		var l = h.getLevel();
 		List<ItemStack> plain = Block.getDrops(Blocks.RED_STAINED_GLASS.defaultBlockState(), l, at, null, null, ItemStack.EMPTY);
-		h.assertTrue(plain.size() == 1 && plain.getFirst().is(Content.item("red_shard")) && plain.getFirst().getCount() >= 2, "shards: " + plain);
+		h.assertTrue(plain.size() == 1 && plain.get(0).is(Content.item("red_shard")) && plain.get(0).getCount() >= 2, "shards: " + plain);
 		ItemStack silk = new ItemStack(Items.IRON_PICKAXE);
-		silk.enchant(ench(h, Enchantments.SILK_TOUCH), 1);
+		silk.enchant(Enchantments.SILK_TOUCH, 1);
 		List<ItemStack> whole = Block.getDrops(Blocks.GLASS.defaultBlockState(), l, at, null, null, silk);
-		h.assertTrue(whole.size() == 1 && whole.getFirst().is(Items.GLASS), "silk touch: " + whole);
+		h.assertTrue(whole.size() == 1 && whole.get(0).is(Items.GLASS), "silk touch: " + whole);
 		h.succeed();
 	}
 
@@ -220,7 +215,7 @@ public class TweakTests {
 		Pig a = h.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1), b = h.spawnWithNoFreeWill(EntityType.PIG, 2, 2, 1);
 		int min = Features.opt("pig_litters", "min"), max = Features.opt("pig_litters", "max");
 		a.spawnChildFromBreeding(h.getLevel(), b);
-		int babies = (int) h.getEntities(EntityType.PIG).stream().filter(Pig::isBaby).count();
+		int babies = (int) Kit.entities(h, EntityType.PIG).stream().filter(Pig::isBaby).count();
 		h.assertTrue(babies >= min && babies <= max, "litter of " + babies);
 		h.succeed();
 	}
@@ -267,7 +262,7 @@ public class TweakTests {
 		golem.setCustomName(net.minecraft.network.chat.Component.literal("Tester_1"));
 		var witch = h.spawnWithNoFreeWill(EntityType.WITCH, 3, 2, 3);
 		golem.hurt(h.getLevel().damageSources().mobAttack(witch), 1000);
-		h.assertItemEntityPresent(Items.PLAYER_HEAD);
+		Kit.assertItem(h, Items.PLAYER_HEAD);
 		h.succeed();
 	}
 
@@ -299,9 +294,9 @@ public class TweakTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void tomeRaisesOnePastMaximum(GameTestHelper h) {
-		var loot = ench(h, Enchantments.LOOTING);
+		var loot = Enchantments.MOB_LOOTING;
 		ItemStack sword = new ItemStack(Items.DIAMOND_SWORD), tome = new ItemStack(Content.item("ancient_tome"));
-		tome.set(PqItems.TOME, loot);
+		PqItems.TOME.set(tome, loot);
 		h.assertTrue(ToolHooks.applyTome(sword, tome).isEmpty(), "needs the enchantment first");
 		sword.enchant(loot, 3);
 		ItemStack four = ToolHooks.applyTome(sword, tome);
@@ -326,7 +321,7 @@ public class TweakTests {
 		h.setBlock(3, 3, 1, Content.block("red_corundum_cluster").defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));
 		h.setBlock(2, 3, 1, Blocks.RED_STAINED_GLASS);
 		var beams = ToolHooks.trace(h.getLevel(), h.absolutePos(b));
-		h.assertTrue(!beams.isEmpty() && beams.getLast().dir() == Direction.UP && beams.getLast().from().equals(h.absolutePos(new BlockPos(3, 3, 1))) && beams.getLast().strength() < 1, "beams " + beams);
+		h.assertTrue(!beams.isEmpty() && beams.get(beams.size() - 1).dir() == Direction.UP && beams.get(beams.size() - 1).from().equals(h.absolutePos(new BlockPos(3, 3, 1))) && beams.get(beams.size() - 1).strength() < 1, "beams " + beams);
 		h.setBlock(3, 5, 1, Blocks.STONE);
 		h.assertTrue(ToolHooks.trace(h.getLevel(), h.absolutePos(b)).isEmpty(), "blocked beam");
 		h.succeed();
@@ -343,7 +338,7 @@ public class TweakTests {
 		var other = h.spawnItem(Items.CARROT, 1, 2, 1);
 		other.setNoPickUpDelay();
 		other.playerTouch(p);
-		h.assertTrue(p.getMainHandItem().get(PqItems.SEEDS).count() == 4 && drop.isRemoved(), "seeds are in the pouch");
+		h.assertTrue(PqItems.SEEDS.get(p.getMainHandItem()).count() == 4 && drop.isRemoved(), "seeds are in the pouch");
 		h.assertTrue(p.getInventory().countItem(Items.CARROT) == 1 && p.getInventory().countItem(Items.WHEAT_SEEDS) == 0, "others go to the inventory");
 		h.succeed();
 	}
@@ -360,8 +355,8 @@ public class TweakTests {
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
 		h.assertTrue(p.getMainHandItem().is(Items.BUCKET), "bucket returned");
-		var out = h.getEntities(EntityType.SLIME);
-		h.assertTrue(out.size() == 1 && out.getFirst().getSize() == 1 && out.getFirst().hasCustomName(), "one named slime");
+		var out = Kit.entities(h, EntityType.SLIME);
+		h.assertTrue(out.size() == 1 && out.get(0).getSize() == 1 && out.get(0).hasCustomName(), "one named slime");
 		h.succeed();
 	}
 
@@ -377,18 +372,24 @@ public class TweakTests {
 		h.succeed();
 	}
 
+	private static void layers(ItemStack banner, int n) {
+		BannerPattern.Builder b = new BannerPattern.Builder();
+		for (int i = 0; i < n; i++) b.addPattern(BannerPatterns.STRIPE_TOP, DyeColor.RED);
+		net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+		t.put("Patterns", b.toListTag());
+		BlockItem.setBlockEntityData(banner, BlockEntityType.BANNER, t);
+	}
+
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void bannerTakesSixteenLayers(GameTestHelper h) {
-		var patterns = h.getLevel().registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
-		var layer = new BannerPatternLayers.Layer(patterns.getOrThrow(BannerPatterns.STRIPE_TOP), DyeColor.RED);
 		ItemStack banner = new ItemStack(Items.WHITE_BANNER);
-		banner.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers(Collections.nCopies(10, layer)));
+		layers(banner, 10);
 		Player p = player(h, ItemStack.EMPTY);
 		LoomMenu m = new LoomMenu(0, p.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(BlockPos.ZERO)));
 		m.getSlot(0).set(banner);
 		m.getSlot(1).set(new ItemStack(Items.RED_DYE));
 		h.assertTrue(!m.getSelectablePatterns().isEmpty() && m.clickMenuButton(p, 0) && !m.getSlot(3).getItem().isEmpty(), "eleventh layer");
-		banner.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers(Collections.nCopies(16, layer)));
+		layers(banner, 16);
 		m.getSlot(0).set(banner);
 		h.assertTrue(m.getSlot(3).getItem().isEmpty(), "no seventeenth layer");
 		h.succeed();
@@ -401,7 +402,7 @@ public class TweakTests {
 		v.setVillagerData(v.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(2));
 		boolean found = false;
 		for (var t : Trades.join(v, new VillagerTrades.ItemListing[0])) {
-			PqItems.Quill q = t.getOffer(v, h.getLevel().getRandom()).getResult().get(PqItems.QUILL);
+			PqItems.Quill q = PqItems.QUILL.get(t.getOffer(v, h.getLevel().getRandom()).getResult());
 			found |= q != null && q.toString().contains("minecraft:desert");
 		}
 		h.assertTrue(found, "trade is offered");

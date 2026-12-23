@@ -21,7 +21,7 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 	public TestSingleplayerContext create() {
 		String id = "test" + System.currentTimeMillis();
 		c.runOnClient(mc -> mc.createWorldOpenFlows().createFreshLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
-			r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen()));
+			r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions()));
 		TestSingleplayerContext w = new TestWorldSave(c, id).joined();
 		w.getServer().runCommand("gamerule sendCommandFeedback false");
 		return w;

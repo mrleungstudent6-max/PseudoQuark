@@ -26,7 +26,7 @@ abstract class BeaconRendererMixin {
 			pose.translate(b.from().getX() - be.getBlockPos().getX() + 0.5, b.from().getY() - be.getBlockPos().getY() + 0.5, b.from().getZ() - be.getBlockPos().getZ() + 0.5);
 			pose.mulPose(b.dir().getRotation());
 			pose.translate(-0.5, 0, -0.5);
-			BeaconRenderer.renderBeaconBeam(pose, out, BeaconRenderer.BEAM_LOCATION, partial, 1, be.getLevel().getGameTime(), 0, b.length(), b.color(), 0.2F * b.strength(), 0.25F * b.strength());
+			BeaconRenderer.renderBeaconBeam(pose, out, BeaconRenderer.BEAM_LOCATION, partial, 1, be.getLevel().getGameTime(), 0, b.length(), io.github.pseudoquark.item.ItemData.floats(b.color()), 0.2F * b.strength(), 0.25F * b.strength());
 			pose.popPose();
 		}
 	}

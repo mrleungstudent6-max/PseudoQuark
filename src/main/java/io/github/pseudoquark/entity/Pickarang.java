@@ -34,8 +34,8 @@ public class Pickarang extends ThrowableItemProjectile {
 		setItem(stack);
 	}
 
-	private int ench(ResourceKey<Enchantment> key) {
-		return EnchantmentHelper.getItemEnchantmentLevel(registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key), getItem());
+	private int ench(Enchantment e) {
+		return EnchantmentHelper.getItemEnchantmentLevel(e, getItem());
 	}
 
 	@Override
@@ -44,7 +44,7 @@ public class Pickarang extends ThrowableItemProjectile {
 	}
 
 	@Override
-	protected double getDefaultGravity() {
+	protected float getGravity() {
 		return 0;
 	}
 
@@ -80,7 +80,7 @@ public class Pickarang extends ThrowableItemProjectile {
 			dropAll(server, p);
 			return;
 		}
-		setDeltaMovement(to.normalize().scale(Math.min(to.length(), 0.8 + ench(Enchantments.EFFICIENCY) * 0.12)));
+		setDeltaMovement(to.normalize().scale(Math.min(to.length(), 0.8 + ench(Enchantments.BLOCK_EFFICIENCY) * 0.12)));
 		setPos(position().add(getDeltaMovement()));
 	}
 
@@ -93,7 +93,7 @@ public class Pickarang extends ThrowableItemProjectile {
 	private void dropAll(ServerLevel l, Player p) {
 		if (isRemoved()) return;
 		ItemStack self = getItem().copy();
-		if (!self.isEmpty() && !(p != null && p.hasInfiniteMaterials())) {
+		if (!self.isEmpty() && !(p != null && p.getAbilities().instabuild)) {
 			if (p != null && p.getMainHandItem().isEmpty()) p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, self);
 			else give(l, p, self);
 		}
@@ -119,12 +119,14 @@ public class Pickarang extends ThrowableItemProjectile {
 
 	private void wear(ServerLevel l) {
 		ItemStack s = getItem().copy();
-		s.hurtAndBreak(1, l, getOwner() instanceof ServerPlayer sp ? sp : null, i -> {
+		ServerPlayer user = getOwner() instanceof ServerPlayer sp ? sp : null;
+		if (user != null && user.getAbilities().instabuild) return;
+		if (s.hurt(1, l.getRandom(), user)) {
 			for (ItemStack c : cargo) spawnAtLocation(c);
 			cargo.clear();
 			playSound(SoundEvents.ITEM_BREAK, 1, 1);
 			discard();
-		});
+		}
 		if (!isRemoved()) setItem(s);
 	}
 
@@ -135,7 +137,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		BlockState s = l.getBlockState(pos);
 		float hardness = s.getDestroySpeed(l, pos);
 		boolean can = getOwner() instanceof ServerPlayer p && p.mayBuild() && l.mayInteract(p, pos) && !p.blockActionRestricted(l, pos, p.gameMode.getGameModeForPlayer())
-			&& hardness >= 0 && hardness <= 5 + ench(Enchantments.EFFICIENCY) * 9 && (!s.requiresCorrectToolForDrops() || new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(s));
+			&& hardness >= 0 && hardness <= 5 + ench(Enchantments.BLOCK_EFFICIENCY) * 9 && (!s.requiresCorrectToolForDrops() || new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(s));
 		if (!can) {
 			playSound(SoundEvents.ANVIL_LAND, 0.2F, 2);
 			returning = true;
@@ -148,7 +150,7 @@ public class Pickarang extends ThrowableItemProjectile {
 	}
 
 	@Override
-	public boolean canUsePortal(boolean ignorePassenger) {
+	public boolean canChangeDimensions() {
 		return false;
 	}
 
@@ -158,7 +160,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		out.putInt("age", age);
 		out.putInt("broken", broken);
 		out.putBoolean("returning", returning);
-		out.put("cargo", ItemStack.CODEC.listOf().encodeStart(registryAccess().createSerializationContext(NbtOps.INSTANCE), List.copyOf(cargo)).getOrThrow());
+		out.put("cargo", ItemStack.CODEC.listOf().encodeStart(NbtOps.INSTANCE, List.copyOf(cargo)).getOrThrow(false, PseudoQuark.LOG::error));
 	}
 
 	@Override
@@ -168,6 +170,6 @@ public class Pickarang extends ThrowableItemProjectile {
 		broken = in.getInt("broken");
 		returning = in.getBoolean("returning");
 		cargo.clear();
-		if (in.contains("cargo")) ItemStack.CODEC.listOf().parse(registryAccess().createSerializationContext(NbtOps.INSTANCE), in.get("cargo")).resultOrPartial(PseudoQuark.LOG::error).ifPresent(cargo::addAll);
+		if (in.contains("cargo")) ItemStack.CODEC.listOf().parse(NbtOps.INSTANCE, in.get("cargo")).resultOrPartial(PseudoQuark.LOG::error).ifPresent(cargo::addAll);
 	}
 }

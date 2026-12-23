@@ -1,12 +1,10 @@
 package io.github.pseudoquark.platform;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 
-/** Extra saved state on a vanilla entity. `sync` is null for state that only the server knows. */
-public record Attach<T>(String id, Codec<T> codec, boolean keepOnDeath, StreamCodec<? super RegistryFriendlyByteBuf, T> sync) {
+/** Extra saved state on a vanilla entity. `sync` is for what clients have to know as well. */
+public record Attach<T>(String id, Codec<T> codec, boolean keepOnDeath, boolean sync) {
 	public T get(Entity e) {
 		return Platform.getData(e, this);
 	}

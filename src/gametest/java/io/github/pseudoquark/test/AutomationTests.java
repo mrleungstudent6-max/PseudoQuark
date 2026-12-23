@@ -5,7 +5,6 @@ import io.github.pseudoquark.block.VerticalSlabBlock;
 import io.github.pseudoquark.entity.SeatEntity;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
@@ -33,7 +32,7 @@ public class AutomationTests {
 			h.assertBlockPresent(Blocks.CHEST, 3, 1, 1);
 			ItemStack s = ((ChestBlockEntity) h.getBlockEntity(new BlockPos(3, 1, 1))).getItem(5);
 			h.assertTrue(s.is(Items.DIAMOND) && s.getCount() == 13, "contents moved: " + s);
-			h.assertItemEntityNotPresent(Items.DIAMOND);
+			Kit.assertNoItem(h, Items.DIAMOND);
 			h.succeed();
 		});
 	}
@@ -60,7 +59,7 @@ public class AutomationTests {
 		boolean[] seen = {false};
 		h.onEachTick(() -> {
 			if (h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(3, 1, 1))) instanceof net.minecraft.world.level.block.piston.PistonMovingBlockEntity be)
-				seen[0] |= be.saveWithoutMetadata(h.getLevel().registryAccess()).toString().contains("minecraft:emerald");
+				seen[0] |= be.saveWithoutMetadata().toString().contains("minecraft:emerald");
 		});
 		h.runAfterDelay(8, () -> {
 			h.assertTrue(seen[0], "moving block entity carries the contents in its save data");
@@ -105,7 +104,7 @@ public class AutomationTests {
 		h.setBlock(0, 1, 1, Blocks.REDSTONE_BLOCK);
 		h.runAfterDelay(8, () -> {
 			h.assertBlockPresent(Content.block("iron_rod"), 3, 1, 1);
-			h.assertItemEntityPresent(Items.COBBLESTONE);
+			Kit.assertItem(h, Items.COBBLESTONE);
 			h.succeed();
 		});
 	}
@@ -144,7 +143,7 @@ public class AutomationTests {
 		dispense(h, new BlockPos(1, 2, 4), Direction.EAST, Items.TNT);
 		h.runAfterDelay(10, () -> {
 			h.assertTrue(((DispenserBlockEntity) h.getBlockEntity(new BlockPos(1, 2, 1))).countItem(Items.DIRT) == 2, "dirt stays inside");
-			h.assertItemEntityNotPresent(Items.DIRT);
+			Kit.assertNoItem(h, Items.DIRT);
 			h.assertEntityPresent(EntityType.TNT);
 			h.killAllEntities();
 			h.succeed();
@@ -177,7 +176,7 @@ public class AutomationTests {
 		((HopperBlockEntity) h.getBlockEntity(new BlockPos(4, 5, 1))).setItem(0, new ItemStack(Items.CARROT, 2));
 		h.runAfterDelay(40, () -> {
 			h.assertItemEntityCountIs(Items.APPLE, new BlockPos(1, 1, 1), 3, 2);
-			h.assertItemEntityNotPresent(Items.CARROT);
+			Kit.assertNoItem(h, Items.CARROT);
 			h.succeed();
 		});
 	}
@@ -218,7 +217,7 @@ public class AutomationTests {
 		h.spawn(EntityType.COW, new BlockPos(2, 1, 3));
 		h.spawn(EntityType.COW, new BlockPos(4, 1, 3));
 		h.succeedWhen(() -> {
-			h.assertTrue(h.getEntities(EntityType.COW).size() >= 3, "calf born");
+			h.assertTrue(Kit.entities(h, EntityType.COW).size() >= 3, "calf born");
 			h.assertEntityNotPresent(EntityType.EXPERIENCE_ORB);
 		});
 	}
@@ -240,7 +239,7 @@ public class AutomationTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void verticalSlabsMerge(GameTestHelper h) {
 		Item slab = Content.item("oak_vertical_slab");
-		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		var p = h.makeMockSurvivalPlayer();
 		h.setBlock(2, 1, 2, Blocks.STONE);
 		ItemStack s = new ItemStack(slab, 3);
 		p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, s);
@@ -256,7 +255,7 @@ public class AutomationTests {
 	public void stoolCanBeSatOn(GameTestHelper h) {
 		BlockPos at = new BlockPos(1, 1, 1);
 		h.setBlock(at, Content.block("white_stool"));
-		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		var p = h.makeMockSurvivalPlayer();
 		h.useBlock(at, p);
 		h.assertTrue(p.getVehicle() instanceof SeatEntity, "player sits on the stool: " + p.getVehicle());
 		Entity seat = p.getVehicle();
@@ -273,7 +272,7 @@ public class AutomationTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void chickenCanBeCarried(GameTestHelper h) {
 		var chicken = h.spawn(EntityType.CHICKEN, new BlockPos(1, 1, 1));
-		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		var p = h.makeMockSurvivalPlayer();
 		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, chicken);
 		h.assertTrue(chicken.getVehicle() == p, "chicken sits on the player's head");
 		chicken.discard();

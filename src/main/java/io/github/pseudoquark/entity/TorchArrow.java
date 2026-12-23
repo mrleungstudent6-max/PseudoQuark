@@ -18,12 +18,12 @@ public class TorchArrow extends AbstractArrow {
 		super(type, level);
 	}
 
-	public TorchArrow(Level level, LivingEntity owner, ItemStack pickup, @Nullable ItemStack weapon) {
-		super(PqEntities.TORCH_ARROW, owner, level, pickup, weapon);
+	public TorchArrow(Level level, LivingEntity owner, ItemStack pickup) {
+		super(PqEntities.TORCH_ARROW, owner, level);
 	}
 
 	public TorchArrow(Level level, double x, double y, double z, ItemStack pickup) {
-		super(PqEntities.TORCH_ARROW, x, y, z, level, pickup, null);
+		super(PqEntities.TORCH_ARROW, x, y, z, level);
 	}
 
 	@Override
@@ -34,7 +34,7 @@ public class TorchArrow extends AbstractArrow {
 
 	@Override
 	protected void doPostHurtEffects(LivingEntity mob) {
-		mob.igniteForSeconds(5);
+		mob.setSecondsOnFire(5);
 	}
 
 	@Override
@@ -54,7 +54,7 @@ public class TorchArrow extends AbstractArrow {
 	}
 
 	@Override
-	protected ItemStack getDefaultPickupItem() {
+	protected ItemStack getPickupItem() {
 		return new ItemStack(Content.item("torch_arrow"));
 	}
 }

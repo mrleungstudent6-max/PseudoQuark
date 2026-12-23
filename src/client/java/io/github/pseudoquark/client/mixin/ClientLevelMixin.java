@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client.mixin;
 
+import net.minecraft.util.Mth;
 import com.llamalad7.mixinextras.injector.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
@@ -24,9 +25,9 @@ abstract class ClientLevelMixin {
 			g = (g + 0xE8 * 3) / 4;
 			b = (b + 0x4A * 3) / 4;
 		}
-		r = Math.clamp(r + Features.opt("greener_grass", "red"), 0, 255);
-		g = Math.clamp(g + Features.opt("greener_grass", "green"), 0, 255);
-		b = Math.clamp(b + Features.opt("greener_grass", "blue"), 0, 255);
+		r = Mth.clamp(r + Features.opt("greener_grass", "red"), 0, 255);
+		g = Mth.clamp(g + Features.opt("greener_grass", "green"), 0, 255);
+		b = Mth.clamp(b + Features.opt("greener_grass", "blue"), 0, 255);
 		return color & 0xFF000000 | r << 16 | g << 8 | b;
 	}
 }

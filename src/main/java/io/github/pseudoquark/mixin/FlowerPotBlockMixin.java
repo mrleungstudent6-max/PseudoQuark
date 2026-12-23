@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(FlowerPotBlock.class)
 abstract class FlowerPotBlockMixin {
-	@ModifyExpressionValue(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
+	@ModifyExpressionValue(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
 	private BlockState pseudoquark$gate(BlockState potted) {
 		return BuiltInRegistries.BLOCK.getKey(potted.getBlock()).getNamespace().equals(PseudoQuark.ID) && !Features.on("more_potted_plants") ? Blocks.AIR.defaultBlockState() : potted;
 	}

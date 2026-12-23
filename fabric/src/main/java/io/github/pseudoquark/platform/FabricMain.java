@@ -1,7 +1,5 @@
 package io.github.pseudoquark.platform;
 
-import com.mojang.serialization.*;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import io.github.pseudoquark.world.WorldHooks;
@@ -11,35 +9,16 @@ import net.fabricmc.fabric.api.biome.v1.*;
 import net.fabricmc.fabric.api.entity.event.v1.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.event.player.*;
-import net.fabricmc.fabric.api.item.v1.*;
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.resource.conditions.v1.*;
-import net.fabricmc.fabric.api.util.*;
-import net.minecraft.resources.RegistryOps;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.util.GsonHelper;
 
 public final class FabricMain implements ModInitializer {
-	/** Data condition: {"condition": "pseudoquark:feature", "feature": "<id>", "option": "<optional switch>"}. */
-	public record FeatureCondition(String feature, Optional<String> option) implements ResourceCondition {
-		public static final MapCodec<FeatureCondition> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			Codec.STRING.fieldOf("feature").forGetter(FeatureCondition::feature), Codec.STRING.optionalFieldOf("option").forGetter(FeatureCondition::option)).apply(i, FeatureCondition::new));
-		public static final ResourceConditionType<FeatureCondition> TYPE = ResourceConditionType.create(PseudoQuark.id("feature"), CODEC);
-
-		@Override
-		public ResourceConditionType<?> getType() {
-			return TYPE;
-		}
-
-		@Override
-		public boolean test(net.minecraft.core.HolderLookup.Provider registries) {
-			return PseudoQuark.enabled(feature, option);
-		}
-	}
-
 	@Override
 	public void onInitialize() {
-		ResourceConditions.register(FeatureCondition.TYPE);
+		// Data condition: {"condition": "pseudoquark:feature", "feature": "<id>", "option": "<optional switch>"}
+		ResourceConditions.register(PseudoQuark.id("feature"), j -> PseudoQuark.enabled(GsonHelper.getAsString(j, "feature"), Optional.ofNullable(GsonHelper.getAsString(j, "option", null))));
 		Platform.registerData();
 		PseudoQuark.init();
 		for (BiomeRule r : WorldHooks.RULES)
@@ -56,17 +35,16 @@ public final class FabricMain implements ModInitializer {
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, resources, ok) -> TweakHooks.refresh());
 		ServerTickEvents.END_SERVER_TICK.register(s -> Hooks.fire(Hooks.SERVER_TICK, s));
 		ServerTickEvents.END_WORLD_TICK.register(l -> Hooks.fire(Hooks.LEVEL_TICK, l));
-		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
+		LootTableEvents.MODIFY.register((resources, loot, id, builder, source) -> {
 			if (!source.isBuiltin()) return;
-			Hooks.extraLoot(key.location(), RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, registries), p -> builder.pool(p));
-			var extra = WorldHooks.extraChoice(key.location());
+			Hooks.extraLoot(id, p -> builder.pool(p));
+			var extra = WorldHooks.extraChoice(id);
 			if (extra != null) builder.modifyPools(p -> p.with(extra));
 		});
-		EnchantmentEvents.ALLOW_ENCHANTING.register((e, stack, context) -> ToolHooks.alsoTakes(stack, e) ? TriState.TRUE : TriState.DEFAULT);
-		PayloadTypeRegistry.playC2S().register(Net.Act.TYPE, Net.Act.CODEC);
-		PayloadTypeRegistry.playS2C().register(Net.State.TYPE, Net.State.CODEC);
-		PayloadTypeRegistry.playS2C().register(Net.Emote.TYPE, Net.Emote.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(Net.Act.TYPE, (act, c) -> Net.handle(c.player(), act));
+		ServerPlayNetworking.registerGlobalReceiver(Net.Act.ID, (server, p, handler, buf, sender) -> {
+			Net.Act act = new Net.Act(buf);
+			server.execute(() -> Net.handle(p, act));
+		});
 		ServerPlayConnectionEvents.JOIN.register((h, sender, server) -> Net.joined(h.player));
 		ServerPlayConnectionEvents.DISCONNECT.register((h, server) -> Net.left(h.player));
 	}

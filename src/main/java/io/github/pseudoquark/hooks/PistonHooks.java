@@ -39,7 +39,7 @@ public final class PistonHooks {
 		for (BlockPos pos : toPush) {
 			BlockEntity be = level.getBlockEntity(pos);
 			if (be == null) continue;
-			out.put(pos.immutable(), be.saveWithoutMetadata(level.registryAccess()));
+			out.put(pos.immutable(), be.saveWithoutMetadata());
 			level.removeBlockEntity(pos);
 		}
 		return out;
@@ -52,7 +52,9 @@ public final class PistonHooks {
 			load(level, level.getBlockEntity(pos), tag);
 			level.getBlockEntity(pos).setChanged();
 			if (!level.isClientSide()) level.sendBlockUpdated(pos, now, now, 2);
-		} else if (!level.isClientSide() && moved.getBlock() instanceof EntityBlock e && e.newBlockEntity(pos, moved) instanceof BlockEntity be) {
+		} else if (!level.isClientSide() && moved.getBlock() instanceof EntityBlock e) {
+			BlockEntity be = e.newBlockEntity(pos, moved);
+			if (be == null) return;
 			be.setLevel(level);
 			load(level, be, tag);
 			spill(level, pos, be);
@@ -60,7 +62,7 @@ public final class PistonHooks {
 	}
 
 	private static void load(Level level, BlockEntity be, CompoundTag tag) {
-		be.loadWithComponents(tag, level.registryAccess());
+		be.load(tag);
 	}
 
 	/** What the block entity would leave behind if its block had been broken. */

@@ -11,7 +11,7 @@ public final class PseudoQuark {
 	private PseudoQuark() {}
 
 	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(ID, path);
+		return new ResourceLocation(ID, path);
 	}
 
 	/** Data files carry {"feature": "<id>", "option": "<optional switch>"}; every loader wraps this in its own condition type. */

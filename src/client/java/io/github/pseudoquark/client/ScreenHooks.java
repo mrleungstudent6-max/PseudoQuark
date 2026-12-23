@@ -1,5 +1,7 @@
 package io.github.pseudoquark.client;
 
+import io.github.pseudoquark.item.ItemData;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.mixin.*;
 import io.github.pseudoquark.hooks.Inventories;
@@ -12,9 +14,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.inventory.*;
-import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.OptionsScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
@@ -41,15 +42,11 @@ public final class ScreenHooks {
 		if (q.isEmpty()) return true;
 		if (s.isEmpty()) return false;
 		List<String> names = new ArrayList<>(List.of(s.getHoverName().getString()));
-		for (var type : List.of(DataComponents.ENCHANTMENTS, DataComponents.STORED_ENCHANTMENTS)) {
-			ItemEnchantments e = s.get(type);
-			if (e != null) e.keySet().forEach(h -> {
-				names.add(h.value().description().getString());
-				names.add(Enchantment.getFullname(h, e.getLevel(h)).getString());
-			});
-		}
-		var potion = s.get(DataComponents.POTION_CONTENTS);
-		if (potion != null) potion.getAllEffects().forEach(e -> names.add(Component.translatable(e.getDescriptionId()).getString()));
+		ItemData.enchantments(s).forEach((e, level) -> {
+			names.add(Component.translatable(e.getDescriptionId()).getString());
+			names.add(e.getFullname(level).getString());
+		});
+		PotionUtils.getMobEffects(s).forEach(e -> names.add(Component.translatable(e.getDescriptionId()).getString()));
 		boolean exact = q.length() > 1 && q.startsWith("\"") && q.endsWith("\"");
 		String needle = exact ? q.substring(1, q.length() - 1) : q.replace("\"", "");
 		return names.stream().map(n -> n.toLowerCase(Locale.ROOT)).anyMatch(n -> exact ? n.equals(needle) : n.contains(needle));
@@ -89,7 +86,7 @@ public final class ScreenHooks {
 			}), 2, -35, true));
 		}
 		if (box && Features.on("chest_searching")) {
-			EditBox e = new EditBox(mc.font, 78, 12, Component.translatable("pseudoquark.search"));
+			EditBox e = new EditBox(mc.font, 0, 0, 78, 12, Component.translatable("pseudoquark.search"));
 			e.setHint(Component.translatable("pseudoquark.search"));
 			e.setResponder(ScreenHooks::setSearch);
 			own.add(new Placed(e, -84, 3, false));

@@ -26,7 +26,7 @@ public final class PqHud {
 
 	private static int total(Player p, ItemStack s) {
 		int n = 0;
-		for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (ItemStack.isSameItemSameComponents(p.getInventory().getItem(i), s)) n += p.getInventory().getItem(i).getCount();
+		for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (ItemStack.isSameItemSameTags(p.getInventory().getItem(i), s)) n += p.getInventory().getItem(i).getCount();
 		return n;
 	}
 
@@ -37,7 +37,7 @@ public final class PqHud {
 			if (LEFT[i] > 0) LEFT[i]--;
 			if (old != null && !old.isEmpty() && Features.on("usage_ticker")) {
 				boolean used = now.isEmpty() ? old.getCount() == 1 : ItemStack.isSameItem(now, old) && (now.getCount() < old.getCount() || now.getDamageValue() > old.getDamageValue());
-				if (used && !mc.player.hasInfiniteMaterials()) {
+				if (used && !mc.player.getAbilities().instabuild) {
 					SHOWN[i] = now.isEmpty() ? old : now.copy();
 					LEFT[i] = Math.max(1, Features.opt("usage_ticker", "duration"));
 				} else if (!now.isEmpty() && !ItemStack.isSameItem(now, old)) LEFT[i] = 0;
@@ -108,7 +108,7 @@ public final class PqHud {
 		if (p == null || mc.level == null) return;
 		int x = g.guiWidth() / 2, y = g.guiHeight() / 2;
 		for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
-			if (!s.has(PqItems.ABACUS)) continue;
+			if (!PqItems.ABACUS.on(s)) continue;
 			if (mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
 				int n = PqItems.Abacus.count(s, mc.level, hit.getBlockPos());
 				if (n >= 0) g.drawString(mc.font, Component.translatable("pseudoquark.abacus", n), x + 10, y + 4, -1);

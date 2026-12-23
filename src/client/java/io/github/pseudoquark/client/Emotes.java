@@ -41,7 +41,7 @@ public final class Emotes {
 	}
 
 	public static void apply(HumanoidModel<?> m, Pose p) {
-		float t = p.time, end = p.emote == 11 ? DANCE : LENGTH, k = Math.clamp(Math.min(t / 6, (end - t) / 6), 0F, 1F), s = Mth.sin(t * 0.6F);
+		float t = p.time, end = p.emote == 11 ? DANCE : LENGTH, k = Mth.clamp(Math.min(t / 6, (end - t) / 6), 0F, 1F), s = Mth.sin(t * 0.6F);
 		float pi = (float) Math.PI;
 		switch (p.emote) {
 			case 0 -> { // wave

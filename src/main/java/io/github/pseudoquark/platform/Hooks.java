@@ -43,7 +43,7 @@ public final class Hooks {
 
 	public interface ExtraLoot {
 		/** Adds whole pools to a vanilla loot table. */
-		void add(ResourceLocation table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out);
+		void add(ResourceLocation table, Consumer<LootPool> out);
 	}
 
 	public static final List<UseBlock> USE_BLOCK = new ArrayList<>();
@@ -99,8 +99,8 @@ public final class Hooks {
 		return false;
 	}
 
-	public static void extraLoot(ResourceLocation table, RegistryOps<com.google.gson.JsonElement> registries, Consumer<LootPool> out) {
-		if (table.getNamespace().equals("minecraft")) EXTRA_LOOT.forEach(h -> h.add(table, registries, out));
+	public static void extraLoot(ResourceLocation table, Consumer<LootPool> out) {
+		if (table.getNamespace().equals("minecraft")) EXTRA_LOOT.forEach(h -> h.add(table, out));
 	}
 
 	public static <T> void fire(List<Consumer<T>> handlers, T value) {

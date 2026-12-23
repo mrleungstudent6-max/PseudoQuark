@@ -1,6 +1,7 @@
 package io.github.pseudoquark.block;
 
 import io.github.pseudoquark.*;
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
 import net.minecraft.core.*;
@@ -42,12 +43,12 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return Block.box(6, 0, 6, 10, 16, 10);
 	}
 
 	@Override
-	protected boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
+	public boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
 		BlockState up = l.getBlockState(pos.above());
 		return up.is(this) || up.isFaceSturdy(l, pos.above(), Direction.DOWN, SupportType.CENTER);
 	}
@@ -58,12 +59,12 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected FluidState getFluidState(BlockState s) {
+	public FluidState getFluidState(BlockState s) {
 		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return d == Direction.UP && !canSurvive(s, l, pos) ? Blocks.AIR.defaultBlockState() : s;
 	}
@@ -112,18 +113,17 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!stack.is(asItem()) || player.isSecondaryUseActive()) return hand == InteractionHand.MAIN_HAND ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-		if (l.isClientSide()) return ItemInteractionResult.SUCCESS;
-		if (!extend(l, pos)) return ItemInteractionResult.FAIL;
-		stack.consume(1, player);
-		return ItemInteractionResult.CONSUME;
-	}
-
-	@Override
-	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
+	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (stack.is(asItem()) && !player.isSecondaryUseActive()) {
+			if (l.isClientSide()) return InteractionResult.SUCCESS;
+			if (!extend(l, pos)) return InteractionResult.FAIL;
+			ItemData.consume(stack, 1, player);
+			return InteractionResult.CONSUME;
+		}
+		if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 		if (!player.mayBuild()) return InteractionResult.PASS;
-		if (!l.isClientSide() && retract(l, pos) && !player.hasInfiniteMaterials()) player.getInventory().placeItemBackInInventory(new ItemStack(this));
+		if (!l.isClientSide() && retract(l, pos) && !player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(this));
 		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 }

@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.recipebook.*;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.gen.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -30,24 +30,24 @@ abstract class RecipeBookComponentMixin {
 	@Shadow
 	protected Minecraft minecraft;
 	@Shadow
-	protected RecipeBookMenu<?, ?> menu;
+	protected RecipeBookMenu<?> menu;
 
 	@Unique
-	private void pseudoquark$place(RecipeHolder<?> recipe) {
+	private void pseudoquark$place(Recipe<?> recipe) {
 		ghostRecipe.clear();
 		minecraft.gameMode.handlePlaceRecipe(minecraft.player.containerMenu.containerId, recipe, false);
 	}
 
 	@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$makeIngredient(Slot slot, CallbackInfo ci) {
-		RecipeHolder<?> recipe = ghostRecipe.getRecipe();
+		Recipe<?> recipe = ghostRecipe.getRecipe();
 		if (slot == null || slot.hasItem() || slot.index >= menu.getSize() || recipe == null || !Features.on("microcrafting_helper")) return;
 		// the first ghost is the result
 		for (int i = 1; i < ghostRecipe.size(); i++) if (ghostRecipe.get(i).getX() == slot.x && ghostRecipe.get(i).getY() == slot.y) {
 			List<ItemStack> need = List.of(((GhostIngredientAccess) ghostRecipe.get(i)).pseudoquark$ingredient().getItems());
 			// the game only keeps the open tab up to date
 			for (RecipeCollection c : book.getCollections()) c.canCraft(stackedContents, menu.getGridWidth(), menu.getGridHeight(), book);
-			RecipeHolder<?> found = Microcrafting.find(book.getCollections(), need, recipe);
+			Recipe<?> found = Microcrafting.find(book.getCollections(), need, recipe);
 			if (found == null) return;
 			Microcrafting.push(recipe, need);
 			pseudoquark$place(found);

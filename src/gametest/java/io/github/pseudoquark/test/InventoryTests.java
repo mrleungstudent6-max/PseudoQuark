@@ -1,11 +1,11 @@
 package io.github.pseudoquark.test;
 
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +13,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.*;
@@ -112,7 +111,7 @@ public class InventoryTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void restockPrefersSameEnchantment(GameTestHelper h) {
 		ServerPlayer p = player(h);
-		var silk = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
+		var silk = Enchantments.SILK_TOUCH;
 		ItemStack old = new ItemStack(Items.IRON_PICKAXE), plain = new ItemStack(Items.IRON_PICKAXE), diamond = new ItemStack(Items.DIAMOND_PICKAXE);
 		old.enchant(silk, 1);
 		diamond.enchant(silk, 1);
@@ -120,7 +119,7 @@ public class InventoryTests {
 		p.setItemInHand(InteractionHand.MAIN_HAND, old);
 		p.getInventory().setItem(12, plain);
 		p.getInventory().setItem(20, diamond);
-		for (int i = 0; i < 50 && !old.isEmpty(); i++) old.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+		for (int i = 0; i < 50 && !old.isEmpty(); i++) old.hurtAndBreak(1, p, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		Inventories.flush();
 		h.assertTrue(p.getMainHandItem() == diamond && p.getInventory().getItem(20).isEmpty() && p.getInventory().getItem(12) == plain, "silk touch replaced by silk touch");
 		done(h, p);
@@ -149,9 +148,8 @@ public class InventoryTests {
 		p.getInventory().setItem(9, new ItemStack(Items.SHULKER_BOX));
 		p.containerMenu.setCarried(new ItemStack(Items.DIAMOND, 5));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		NonNullList<ItemStack> in = NonNullList.withSize(27, ItemStack.EMPTY);
-		p.getInventory().getItem(9).getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(in);
-		h.assertTrue(p.containerMenu.getCarried().isEmpty() && in.getFirst().getCount() == 5, "in the box");
+		NonNullList<ItemStack> in = ItemData.contents(p.getInventory().getItem(9));
+		h.assertTrue(p.containerMenu.getCarried().isEmpty() && in.get(0).getCount() == 5, "in the box");
 		p.containerMenu.setCarried(new ItemStack(Items.SHULKER_BOX));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		h.assertTrue(p.containerMenu.getCarried().is(Items.SHULKER_BOX) || p.getInventory().getItem(9).is(Items.SHULKER_BOX), "boxes do not nest");
@@ -171,7 +169,7 @@ public class InventoryTests {
 		p.containerMenu.clicked(find(p, 9), 0, ClickType.PICKUP, p);
 		h.assertTrue(p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9) == box, "the open box is stuck to its slot");
 		p.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, p);
-		h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 5 && !box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).toString().contains("diamond"), "moved, not copied");
+		h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 5 && ItemData.contents(box).stream().noneMatch(s -> s.is(Items.DIAMOND)), "moved, not copied");
 		p.getInventory().setItem(9, ItemStack.EMPTY);
 		p.containerMenu.clicked(find(p, 36 - 9), 0, ClickType.PICKUP, p);
 		h.assertFalse(p.containerMenu.stillValid(p), "closes when the box is gone");

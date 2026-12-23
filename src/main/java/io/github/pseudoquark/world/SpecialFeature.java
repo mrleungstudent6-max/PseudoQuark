@@ -1,5 +1,6 @@
 package io.github.pseudoquark.world;
 
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
@@ -8,7 +9,6 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.*;
 import net.minecraft.util.*;
-import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -85,7 +85,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	private boolean cluster(WorldGenLevel l, RandomSource r, BlockPos o, Block b) {
 		String id = BuiltInRegistries.BLOCK.getKey(b).getPath();
 		if (Features.opt("stone_clusters", id) == 0 || r.nextInt(Math.max(1, Features.opt("stone_clusters", "rarity"))) != 0) return false;
-		int max = Math.clamp(Features.opt("stone_clusters", "size"), 3, 14);
+		int max = Mth.clamp(Features.opt("stone_clusters", "size"), 3, 14);
 		double rx = max * (0.6 + r.nextDouble() * 0.4), ry = max * (0.4 + r.nextDouble() * 0.4), rz = max * (0.6 + r.nextDouble() * 0.4), a = r.nextDouble() * 6.28, c = r.nextDouble() * 6.28;
 		boolean end = id.equals("myalite"), any = false;
 		BlockState s = b.defaultBlockState();
@@ -175,7 +175,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		boolean near = false;
 		for (int[] d : new int[][]{{0, 0}, {14, 0}, {-14, 0}, {0, 14}, {0, -14}}) near |= l.getBiome(o.offset(d[0], 0, d[1])).is(net.minecraft.world.level.biome.Biomes.CHERRY_GROVE);
 		if (!near) return false;
-		int size = Math.clamp(Features.opt("cherry_grove_water_petals", "size"), 1, 7);
+		int size = Mth.clamp(Features.opt("cherry_grove_water_petals", "size"), 1, 7);
 		boolean litter = Features.opt("cherry_grove_water_petals", "leaf_litter") != 0, any = false;
 		for (int c = 0; c < Features.opt("cherry_grove_water_petals", "clusters"); c++) {
 			BlockPos m = o.offset(r.nextInt(13) - 6, 0, r.nextInt(13) - 6);
@@ -247,7 +247,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		if (r.nextInt(3) != 0) l.setBlock(tip, Blocks.GLOWSTONE.defaultBlockState(), 2);
 		if (r.nextInt(2) == 0) {
 			l.setBlock(tip.above(), Blocks.CHEST.defaultBlockState(), 2);
-			RandomizableContainer.setBlockEntityLootTable(l, r, tip.above(), BuiltInLootTables.NETHER_BRIDGE);
+			RandomizableContainerBlockEntity.setLootTable(l, r, tip.above(), BuiltInLootTables.NETHER_BRIDGE);
 			if (r.nextInt(2) == 0) {
 				BlockPos in = tip.below(3);
 				l.setBlock(in, Blocks.SPAWNER.defaultBlockState(), 2);

@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ThrownEnderpearl.class)
 abstract class ThrownEnderpearlMixin {
-	@ModifyExpressionValue(method = "onHit", at = {
-		@At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;position()Lnet/minecraft/world/phys/Vec3;"), // players
-		@At(value = "INVOKE", ordinal = 2, target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;position()Lnet/minecraft/world/phys/Vec3;")})
-	private Vec3 pseudoquark$viaduct(Vec3 original, HitResult hit) {
-		Level l = ((ThrownEnderpearl) (Object) this).level();
-		if (!(hit instanceof BlockHitResult b) || !l.getBlockState(b.getBlockPos()).is(Content.block("myalite_crystal"))) return original;
+	@Inject(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;isRemoved()Z"))
+	private void pseudoquark$viaduct(HitResult hit, CallbackInfo ci) {
+		ThrownEnderpearl self = (ThrownEnderpearl) (Object) this;
+		Level l = self.level();
+		if (l.isClientSide() || !(hit instanceof BlockHitResult b) || !l.getBlockState(b.getBlockPos()).is(Content.block("myalite_crystal"))) return;
+		// the thrower goes wherever the pearl is
 		Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(l, b.getBlockPos(), l.getRandom());
-		return out == null ? original : out;
+		if (out != null) self.setPos(out);
 	}
 }

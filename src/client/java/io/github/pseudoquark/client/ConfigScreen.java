@@ -39,6 +39,7 @@ public class ConfigScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+		renderBackground(g);
 		super.render(g, mouseX, mouseY, partial);
 		g.drawCenteredString(font, title, width / 2, 7, -1);
 		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
@@ -58,7 +59,7 @@ public class ConfigScreen extends Screen {
 
 	private class Rows extends ContainerObjectSelectionList<Row> {
 		Rows() {
-			super(ConfigScreen.this.minecraft, ConfigScreen.this.width, ConfigScreen.this.height - 82, 42, 22);
+			super(ConfigScreen.this.minecraft, ConfigScreen.this.width, ConfigScreen.this.height, 42, ConfigScreen.this.height - 40, 22);
 		}
 
 		@Override
@@ -80,7 +81,7 @@ public class ConfigScreen extends Screen {
 				}).size(44, 18).tooltip(tip).build();
 				out.add(new Row(name, 0, List.of(toggle)));
 				f.options.forEach((k, v) -> {
-					EditBox box = new EditBox(font, 60, 16, Component.literal(k));
+					EditBox box = new EditBox(font, 0, 0, 60, 16, Component.literal(k));
 					box.setMaxLength(9);
 					box.setValue(Integer.toString(v));
 					box.setTooltip(tip);

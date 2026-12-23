@@ -42,7 +42,7 @@ public class StoolBlock extends Block {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return SHAPE;
 	}
 
@@ -57,13 +57,13 @@ public class StoolBlock extends Block {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		return d == Direction.UP ? s.setValue(COVERED, covers(l, np, ns)) : s;
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
-		if (s.getValue(COVERED) || player.isSecondaryUseActive() || player.isPassenger() || !Features.on("stools")) return InteractionResult.PASS;
+	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (hand != InteractionHand.MAIN_HAND || s.getValue(COVERED) || player.isSecondaryUseActive() || player.isPassenger() || !Features.on("stools")) return InteractionResult.PASS;
 		if (l instanceof ServerLevel server) {
 			if (!l.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty()) return InteractionResult.CONSUME;
 			SeatEntity seat = new SeatEntity(PqEntities.SEAT, l);
@@ -78,7 +78,7 @@ public class StoolBlock extends Block {
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState s, PathComputationType t) {
+	public boolean isPathfindable(BlockState s, BlockGetter l, BlockPos pos, PathComputationType t) {
 		return false;
 	}
 }

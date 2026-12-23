@@ -14,7 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.PushReaction;
@@ -40,8 +40,13 @@ public final class Content {
 		return ENTRIES.values().stream().filter(e -> e.block() != null && e.json().get("type").getAsString().equals(type)).map(Entry::block).toList();
 	}
 
+	/** Registers a sound of our own. */
+	public static net.minecraft.sounds.SoundEvent sound(String id) {
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, PseudoQuark.id(id), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(PseudoQuark.id(id)));
+	}
+
 	private static Block ref(String id) {
-		return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
+		return BuiltInRegistries.BLOCK.get(new ResourceLocation(id));
 	}
 
 	private static WoodType wood(JsonObject j) {
@@ -65,16 +70,16 @@ public final class Content {
 			case "stairs" -> p -> new StairBlock(ref(j.get("base").getAsString()).defaultBlockState(), p);
 			case "wall" -> WallBlock::new;
 			case "vslab" -> VerticalSlabBlock::new;
-			case "glass" -> TransparentBlock::new;
+			case "glass" -> GlassBlock::new;
 			case "stained_glass" -> p -> new StainedGlassBlock(DyeColor.valueOf(j.get("color").getAsString().toUpperCase(Locale.ROOT)), p);
 			case "pane" -> IronBarsBlock::new;
 			case "fence" -> FenceBlock::new;
-			case "fence_gate" -> p -> new FenceGateBlock(wood(j), p);
-			case "button" -> p -> new ButtonBlock(j.has("wood") ? wood(j).setType() : BlockSetType.STONE, j.get("ticks").getAsInt(), p);
-			case "plate" -> p -> new PressurePlateBlock(wood(j).setType(), p);
+			case "fence_gate" -> p -> new FenceGateBlock(p, wood(j));
+			case "button" -> p -> new ButtonBlock(p, j.has("wood") ? wood(j).setType() : BlockSetType.STONE, j.get("ticks").getAsInt(), j.has("wood"));
+			case "plate" -> p -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, p, wood(j).setType());
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
-			case "door" -> p -> new DoorBlock(wood(j).setType(), p);
-			case "trapdoor" -> p -> new TrapDoorBlock(wood(j).setType(), p);
+			case "door" -> p -> new DoorBlock(p, wood(j).setType());
+			case "trapdoor" -> p -> new TrapDoorBlock(p, wood(j).setType());
 			case "leaves" -> p -> new LeavesBlock(p);
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
@@ -91,7 +96,7 @@ public final class Content {
 			case "potted" -> p -> new FlowerPotBlock(ref(j.get("plant").getAsString()), p);
 			case "corundum" -> p -> new CorundumBlock(true, p);
 			case "waxed_corundum" -> p -> new CorundumBlock(false, p);
-			case "cluster" -> p -> new AmethystClusterBlock(7.0F, 3.0F, p);
+			case "cluster" -> p -> new AmethystClusterBlock(7, 3, p);
 			case "crystal_lamp" -> p -> Platform.lamp(Integer.parseInt(j.get("rgb").getAsString(), 16), p);
 			case "cut_vine" -> SimpleBlocks.CutVine::new;
 			case "stool" -> StoolBlock::new;
@@ -110,14 +115,19 @@ public final class Content {
 		};
 	}
 
-	private static TreeGrower grower(String tree) {
+	private static AbstractTreeGrower grower(String tree) {
 		ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, PseudoQuark.id(tree + "_tree"));
-		return new TreeGrower(PseudoQuark.id(tree).toString(), Optional.empty(), Optional.of(key), Optional.empty());
+		return new AbstractTreeGrower() {
+			@Override
+			protected ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(net.minecraft.util.RandomSource random, boolean bees) {
+				return key;
+			}
+		};
 	}
 
 	private static BlockBehaviour.Properties properties(String type, JsonObject j) {
 		Block copy = ref(j.get("copy").getAsString());
-		BlockBehaviour.Properties p = BlockBehaviour.Properties.ofFullCopy(copy);
+		BlockBehaviour.Properties p = BlockBehaviour.Properties.copy(copy);
 		p.drops = null; // the block's own table, not the one of the copied block
 		if (j.has("light")) {
 			int l = j.get("light").getAsInt();
@@ -171,7 +181,6 @@ public final class Content {
 	}
 
 	public static void init() {
-		PqItems.registerComponents();
 		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) register(e.getAsJsonObject());
 		PqBlockEntities.init();
 		tab("building", "limestone_bricks", true);

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(FireworkRocketItem.class)
 abstract class FireworkRocketItemMixin {
 	@Inject(method = "use", at = @At("HEAD"))
-	private void pseudoquark$launch(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+	private void pseudoquark$launch(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResultHolder<net.minecraft.world.item.ItemStack>> cir) {
 		TweakHooks.launch(player);
 	}
 }

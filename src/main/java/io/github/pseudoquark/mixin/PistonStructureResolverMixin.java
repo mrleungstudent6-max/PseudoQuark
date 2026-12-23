@@ -29,10 +29,8 @@ abstract class PistonStructureResolverMixin {
 		throw new AssertionError();
 	}
 
-	/** Every pushed block is asked for branches, because a chain may hang on any of them. Forge asks the block itself, the others a method here. */
-	@ModifyExpressionValue(method = {"resolve", "addBlockLine"}, require = 0, at = {
-		@At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;isSticky(Lnet/minecraft/world/level/block/state/BlockState;)Z"),
-		@At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isStickyBlock()Z")})
+	/** Every pushed block is asked for branches, because a chain may hang on any of them. */
+	@ModifyExpressionValue(method = {"resolve", "addBlockLine"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;isSticky(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean pseudoquark$askAll(boolean original) {
 		return original || Features.on("chains_connect_blocks");
 	}
@@ -48,20 +46,9 @@ abstract class PistonStructureResolverMixin {
 		if (!Platform.sticky(level.getBlockState(from))) cir.setReturnValue(true);
 	}
 
-	@WrapOperation(method = "addBlockLine", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;canStickToEachOther(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+	@WrapOperation(method = "addBlockLine", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/PistonStructureResolver;canStickToEachOther(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
 	private boolean pseudoquark$chainBehind(BlockState front, BlockState back, Operation<Boolean> op, @Local(ordinal = 1) BlockPos pos) {
 		return Platform.sticky(front) && op.call(front, back) || PistonHooks.chained(level, pos, pos.relative(pushDirection));
-	}
-
-	/** The same on Forge, which asks both blocks: first the front one, then the back one. */
-	@WrapOperation(method = "addBlockLine", require = 0, at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/level/block/state/BlockState;canStickTo(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private boolean pseudoquark$chainFront(BlockState front, BlockState back, Operation<Boolean> op, @Local(ordinal = 1) BlockPos pos) {
-		return Platform.sticky(front) && op.call(front, back) || PistonHooks.chained(level, pos, pos.relative(pushDirection));
-	}
-
-	@WrapOperation(method = "addBlockLine", require = 0, at = @At(value = "INVOKE", ordinal = 1, target = "Lnet/minecraft/world/level/block/state/BlockState;canStickTo(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-	private boolean pseudoquark$chainBack(BlockState back, BlockState front, Operation<Boolean> op, @Local(ordinal = 1) BlockPos pos) {
-		return op.call(back, front) || PistonHooks.chained(level, pos, pos.relative(pushDirection));
 	}
 
 	@ModifyExpressionValue(method = "addBlockLine", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getPistonPushReaction()Lnet/minecraft/world/level/material/PushReaction;"))

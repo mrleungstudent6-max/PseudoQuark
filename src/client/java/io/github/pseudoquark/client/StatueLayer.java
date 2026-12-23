@@ -1,5 +1,17 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.world.item.Items;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.item.PlayerHeadItem;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.SkinManager;
+import net.minecraft.nbt.Tag;
+import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.pseudoquark.Features;
 import net.minecraft.client.Minecraft;
@@ -9,13 +21,10 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.Rotations;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.enchantment.*;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,11 +39,15 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 	}
 
 	/** Whom the armour stand depicts, null for all others. */
-	public static @Nullable ResolvableProfile of(LivingEntity e) {
+	public static @Nullable GameProfile of(LivingEntity e) {
 		if (!(e instanceof ArmorStand) || !Features.on("uses_for_curses")) return null;
 		ItemStack head = e.getItemBySlot(EquipmentSlot.HEAD);
-		ResolvableProfile profile = head.get(DataComponents.PROFILE);
-		return profile != null && EnchantmentHelper.has(head, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) ? profile : null;
+		CompoundTag t = head.is(Items.PLAYER_HEAD) ? head.getTag() : null;
+		if (t == null || !EnchantmentHelper.hasBindingCurse(head)) return null;
+		if (t.contains(PlayerHeadItem.TAG_SKULL_OWNER, Tag.TAG_COMPOUND)) return NbtUtils.readGameProfile(t.getCompound(PlayerHeadItem.TAG_SKULL_OWNER));
+		// a name the server has not looked up yet
+		String name = t.getString(PlayerHeadItem.TAG_SKULL_OWNER);
+		return name.isBlank() ? null : new GameProfile(null, name);
 	}
 
 	private static void turn(ModelPart part, ModelPart outer, Rotations r) {
@@ -44,10 +57,13 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 
 	@Override
 	public void render(PoseStack pose, MultiBufferSource out, int light, ArmorStand stand, float walk, float speed, float partial, float age, float yaw, float pitch) {
-		ResolvableProfile profile = of(stand);
+		GameProfile profile = of(stand);
 		if (profile == null) return;
-		PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile.gameProfile());
-		PlayerModel<ArmorStand> m = skin.model() == PlayerSkin.Model.SLIM ? slim : wide;
+		SkinManager skins = Minecraft.getInstance().getSkinManager();
+		MinecraftProfileTexture own = skins.getInsecureSkinInformation(profile).get(MinecraftProfileTexture.Type.SKIN);
+		UUID id = UUIDUtil.getOrCreatePlayerUUID(profile);
+		ResourceLocation skin = own != null ? skins.registerTexture(own, MinecraftProfileTexture.Type.SKIN) : DefaultPlayerSkin.getDefaultSkin(id);
+		PlayerModel<ArmorStand> m = "slim".equals(own != null ? own.getMetadata("model") : DefaultPlayerSkin.getSkinModelName(id)) ? slim : wide;
 		m.young = stand.isBaby();
 		turn(m.head, m.hat, stand.getHeadPose());
 		turn(m.body, m.jacket, stand.getBodyPose());
@@ -55,6 +71,6 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 		turn(m.rightArm, m.rightSleeve, stand.getRightArmPose());
 		turn(m.leftLeg, m.leftPants, stand.getLeftLegPose());
 		turn(m.rightLeg, m.rightPants, stand.getRightLegPose());
-		m.renderToBuffer(pose, out.getBuffer(RenderType.entityTranslucent(skin.texture())), light, OverlayTexture.NO_OVERLAY);
+		m.renderToBuffer(pose, out.getBuffer(RenderType.entityTranslucent(skin)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
 	}
 }

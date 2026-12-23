@@ -32,7 +32,7 @@ abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 		if (self.pseudoquark$beams == null) return;
 		// vanilla decides on effects and activation by whether there are any sections
 		if (self.pseudoquark$beams.isEmpty()) self.beamSections = List.of();
-		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBlockEntity.BeaconBeamSection(self.pseudoquark$beams.getFirst().color()));
+		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBlockEntity.BeaconBeamSection(io.github.pseudoquark.item.ItemData.floats(self.pseudoquark$beams.get(0).color())));
 	}
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))

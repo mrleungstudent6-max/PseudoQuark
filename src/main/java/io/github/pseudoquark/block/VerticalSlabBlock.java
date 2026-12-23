@@ -69,12 +69,12 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected boolean useShapeForLightOcclusion(BlockState s) {
+	public boolean useShapeForLightOcclusion(BlockState s) {
 		return s.getValue(TYPE) != Type.DOUBLE;
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return SHAPES.get(s.getValue(TYPE));
 	}
 
@@ -94,7 +94,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
+	public boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
 		Direction side = s.getValue(TYPE).side;
 		if (side == null || !c.getItemInHand().is(asItem())) return false;
 		if (c.replacingClickedOnBlock()) return c.getClickedFace() == side.getOpposite();
@@ -103,29 +103,29 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected FluidState getFluidState(BlockState s) {
+	public FluidState getFluidState(BlockState s) {
 		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 	}
 
 	@Override
-	public boolean canPlaceLiquid(@Nullable Player user, BlockGetter l, BlockPos pos, BlockState s, Fluid f) {
-		return s.getValue(TYPE) != Type.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(user, l, pos, s, f);
+	public boolean canPlaceLiquid(BlockGetter l, BlockPos pos, BlockState s, Fluid f) {
+		return s.getValue(TYPE) != Type.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(l, pos, s, f);
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return super.updateShape(s, d, ns, l, pos, np);
 	}
 
 	@Override
-	protected BlockState rotate(BlockState s, Rotation r) {
+	public BlockState rotate(BlockState s, Rotation r) {
 		Direction d = s.getValue(TYPE).side;
 		return d == null ? s : s.setValue(TYPE, Type.of(r.rotate(d)));
 	}
 
 	@Override
-	protected BlockState mirror(BlockState s, Mirror m) {
+	public BlockState mirror(BlockState s, Mirror m) {
 		Direction d = s.getValue(TYPE).side;
 		return d == null ? s : s.setValue(TYPE, Type.of(m.mirror(d)));
 	}

@@ -1,6 +1,5 @@
 package io.github.pseudoquark.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -30,15 +29,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** End plant that hops around: on random ticks, when stepped on, when wetted and when fertilised. */
 public class ChorusVegetationBlock extends BushBlock implements BonemealableBlock {
-	public static final MapCodec<ChorusVegetationBlock> CODEC = simpleCodec(ChorusVegetationBlock::new);
-
 	public ChorusVegetationBlock(BlockBehaviour.Properties p) {
 		super(p);
-	}
-
-	@Override
-	protected MapCodec<ChorusVegetationBlock> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -47,7 +39,7 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return Block.box(2, 0, 2, 14, 13, 14);
 	}
 
@@ -74,22 +66,22 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	@Override
-	protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 		if (Features.on("chorus_vegetation") && r.nextInt(20) == 0) teleport(l, pos, s, false);
 	}
 
 	@Override
-	protected void entityInside(BlockState s, Level l, BlockPos pos, net.minecraft.world.entity.Entity e) {
+	public void entityInside(BlockState s, Level l, BlockPos pos, net.minecraft.world.entity.Entity e) {
 		if (l instanceof ServerLevel server && e instanceof LivingEntity && !(e instanceof net.minecraft.world.entity.monster.Endermite) && Features.on("chorus_vegetation")) teleport(server, pos, s, false);
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
+	public void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (l instanceof ServerLevel server && nearWater(l, pos)) teleport(server, pos, s, false);
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
+	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, boolean client) {
 		return true;
 	}
 

@@ -18,7 +18,8 @@ public record TestServerConnection(ClientGameTestContext c) implements AutoClose
 	public void close() {
 		c.runOnClient(mc -> {
 			mc.level.disconnect();
-			mc.disconnect(new TitleScreen());
+			mc.clearLevel();
+			mc.setScreen(new TitleScreen());
 		});
 		c.waitFor(mc -> mc.level == null, "the connection to close");
 		c.waitTicks(10);

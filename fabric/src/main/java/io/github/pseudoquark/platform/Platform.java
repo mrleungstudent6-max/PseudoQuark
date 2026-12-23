@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -31,11 +31,9 @@ public final class Platform {
 	}
 
 	private static <T> void register(Attach<T> a) {
-		DATA.put(a, AttachmentRegistry.<T>create(PseudoQuark.id(a.id()), b -> {
-			b.persistent(a.codec());
-			if (a.keepOnDeath()) b.copyOnDeath();
-			if (a.sync() != null) b.syncWith(a.sync(), AttachmentSyncPredicate.all());
-		}));
+		AttachmentRegistry.Builder<T> b = AttachmentRegistry.<T>builder().persistent(a.codec());
+		if (a.keepOnDeath()) b.copyOnDeath();
+		DATA.put(a, b.buildAndRegister(PseudoQuark.id(a.id())));
 	}
 
 	static void registerData() {
@@ -50,10 +48,14 @@ public final class Platform {
 	@SuppressWarnings("unchecked")
 	static <T> void setData(Entity e, Attach<T> a, T v) {
 		e.setAttached((AttachmentType<T>) DATA.get(a), v);
+		if (a.sync() && !e.level().isClientSide()) tracking(e).forEach(p -> send(p, Net.FrameColor.of(e)));
 	}
 
-	public static void send(ServerPlayer p, CustomPacketPayload payload) {
-		if (ServerPlayNetworking.canSend(p, payload.type())) ServerPlayNetworking.send(p, payload);
+	public static void send(ServerPlayer p, Net.Message m) {
+		if (!ServerPlayNetworking.canSend(p, m.channel())) return;
+		FriendlyByteBuf b = PacketByteBufs.create();
+		m.write(b);
+		ServerPlayNetworking.send(p, m.channel(), b);
 	}
 
 	/** Players who can see the entity, without the entity itself. */
@@ -79,7 +81,8 @@ public final class Platform {
 	}
 
 	public static void addValid(BlockEntityType<?> type, Block b) {
-		type.addSupportedBlock(b);
+		if (!(type.validBlocks instanceof java.util.HashSet)) type.validBlocks = new java.util.HashSet<>(type.validBlocks);
+		type.validBlocks.add(b);
 	}
 
 	public static WoodType wood(ResourceLocation id) {

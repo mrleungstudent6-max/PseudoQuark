@@ -1,8 +1,8 @@
 package io.github.pseudoquark.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
+import io.github.pseudoquark.item.ItemData;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
@@ -34,12 +34,12 @@ public final class SimpleBlocks {
 
 	public static class PlayerPlate extends PressurePlateBlock {
 		public PlayerPlate(BlockBehaviour.Properties p) {
-			super(BlockSetType.STONE, p);
+			super(Sensitivity.EVERYTHING, p, BlockSetType.STONE);
 		}
 
 		@Override
 		protected int getSignalStrength(Level level, BlockPos pos) {
-			return getEntityCount(level, TOUCH_AABB.move(pos), Player.class) > 0 ? 15 : 0;
+			return !level.getEntitiesOfClass(Player.class, TOUCH_AABB.move(pos), EntitySelector.NO_SPECTATORS.and(e -> !e.isIgnoringBlockTriggers())).isEmpty() ? 15 : 0;
 		}
 	}
 
@@ -85,17 +85,17 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+		public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 			return SHAPES.get(s.getValue(AXIS));
 		}
 
 		@Override
-		protected VoxelShape getInteractionShape(BlockState s, BlockGetter l, BlockPos pos) {
+		public VoxelShape getInteractionShape(BlockState s, BlockGetter l, BlockPos pos) {
 			return Shapes.empty();
 		}
 
 		@Override
-		protected boolean useShapeForLightOcclusion(BlockState s) {
+		public boolean useShapeForLightOcclusion(BlockState s) {
 			return true;
 		}
 
@@ -105,12 +105,12 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected FluidState getFluidState(BlockState s) {
+		public FluidState getFluidState(BlockState s) {
 			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 		}
 
 		@Override
-		protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+		public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 			if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 			return super.updateShape(s, d, ns, l, pos, np);
 		}
@@ -138,22 +138,22 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+		public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 			return SHAPE;
 		}
 
 		@Override
-		protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+		public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 			return c instanceof EntityCollisionContext e && (e.getEntity() instanceof ItemEntity || e.getEntity() instanceof ExperienceOrb) ? Shapes.empty() : SHAPE;
 		}
 
 		@Override
-		protected boolean propagatesSkylightDown(BlockState s, BlockGetter l, BlockPos pos) {
+		public boolean propagatesSkylightDown(BlockState s, BlockGetter l, BlockPos pos) {
 			return true;
 		}
 
 		@Override
-		protected boolean isPathfindable(BlockState s, PathComputationType t) {
+		public boolean isPathfindable(BlockState s, BlockGetter l, BlockPos pos, PathComputationType t) {
 			return false;
 		}
 	}
@@ -182,7 +182,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected BlockState rotate(BlockState s, Rotation r) {
+		public BlockState rotate(BlockState s, Rotation r) {
 			return rotateAxis(s, r);
 		}
 	}
@@ -203,22 +203,15 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected BlockState rotate(BlockState s, Rotation r) {
+		public BlockState rotate(BlockState s, Rotation r) {
 			return rotateAxis(s, r);
 		}
 	}
 
 	/** Grows on deepslate and other deep stone, whatever the light level. */
 	public static class GlowMushroom extends BushBlock implements BonemealableBlock {
-		public static final MapCodec<GlowMushroom> CODEC = simpleCodec(GlowMushroom::new);
-
-		public GlowMushroom(BlockBehaviour.Properties p) {
+			public GlowMushroom(BlockBehaviour.Properties p) {
 			super(p);
-		}
-
-		@Override
-		protected MapCodec<GlowMushroom> codec() {
-			return CODEC;
 		}
 
 		@Override
@@ -227,12 +220,12 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+		public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 			return Block.box(4, 0, 4, 12, 13, 12);
 		}
 
 		@Override
-		protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 			if (r.nextInt(25) != 0) return;
 			int near = 0;
 			for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 1, 4))) if (l.getBlockState(p).is(this) && ++near >= 5) return;
@@ -245,7 +238,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, boolean client) {
 			return true;
 		}
 
@@ -282,25 +275,24 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
+		public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
 			l.scheduleTick(pos, this, 200);
 		}
 
 		@Override
-		protected void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+		public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 			l.removeBlock(pos, false);
 		}
 
 		@Override
-		protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-			if (!(stack.getItem() instanceof BlockItem item)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-			InteractionResult result = item.place(new BlockPlaceContext(l, player, hand, stack, hit));
-			if (result.consumesAction() && !l.isClientSide()) giveBack(player);
-			return result.consumesAction() ? ItemInteractionResult.sidedSuccess(l.isClientSide()) : result == InteractionResult.FAIL ? ItemInteractionResult.FAIL : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-		}
-
-		@Override
-		protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
+		public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+			ItemStack stack = player.getItemInHand(hand);
+			if (stack.getItem() instanceof BlockItem item) {
+				InteractionResult result = item.place(new BlockPlaceContext(l, player, hand, stack, hit));
+				if (result.consumesAction() && !l.isClientSide()) giveBack(player);
+				return result.consumesAction() ? InteractionResult.sidedSuccess(l.isClientSide()) : result;
+			}
+			if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 			if (!l.isClientSide()) {
 				l.removeBlock(pos, false);
 				giveBack(player);
@@ -310,7 +302,7 @@ public final class SimpleBlocks {
 
 		/** Refills an empty bottle if the player has one. */
 		private static void giveBack(Player player) {
-			if (player.hasInfiniteMaterials()) return;
+			if (player.getAbilities().instabuild) return;
 			Inventory inv = player.getInventory();
 			for (int i = 0; i < inv.getContainerSize(); i++) {
 				if (inv.getItem(i).is(Items.GLASS_BOTTLE)) {
@@ -338,7 +330,7 @@ public final class SimpleBlocks {
 		}
 
 		public static int beam(BeaconBeamBlock b) {
-			return b instanceof CrystalLamp c ? c.rgb : b.getColor().getTextureDiffuseColor();
+			return b instanceof CrystalLamp c ? c.rgb : 0xFF000000 | ItemData.rgb(b.getColor());
 		}
 	}
 
@@ -349,10 +341,10 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {}
+		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {}
 
 		@Override
-		public ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s) {
+		public ItemStack getCloneItemStack(BlockGetter l, BlockPos pos, BlockState s) {
 			return new ItemStack(Items.VINE);
 		}
 	}

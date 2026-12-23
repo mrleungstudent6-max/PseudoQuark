@@ -36,17 +36,17 @@ public class GravisandBlock extends Block implements Fallable {
 	}
 
 	@Override
-	protected void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
+	public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
 		if (!l.isClientSide()) l.scheduleTick(pos, this, 2);
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
+	public void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (l.hasNeighborSignal(pos)) l.scheduleTick(pos, this, 2);
 	}
 
 	@Override
-	protected void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 		Set<BlockPos> group = new LinkedHashSet<>(List.of(pos));
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>(group);
 		boolean powered = false;
@@ -67,16 +67,17 @@ public class GravisandBlock extends Block implements Fallable {
 			if (p.getY() > l.getMinBuildHeight() && FallingBlock.isFree(l.getBlockState(p.below()))) FallingBlockEntity.fall(l, p, l.getBlockState(p));
 			else stuck.add(p);
 		}
-		for (BlockPos p : stuck.reversed()) if (p.getY() < l.getMaxBuildHeight() - 1 && FallingBlock.isFree(l.getBlockState(p.above()))) RisingBlockEntity.rise(l, p, l.getBlockState(p));
+		Collections.reverse(stuck);
+		for (BlockPos p : stuck) if (p.getY() < l.getMaxBuildHeight() - 1 && FallingBlock.isFree(l.getBlockState(p.above()))) RisingBlockEntity.rise(l, p, l.getBlockState(p));
 	}
 
 	@Override
-	protected boolean hasAnalogOutputSignal(BlockState s) {
+	public boolean hasAnalogOutputSignal(BlockState s) {
 		return true;
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
+	public int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
 		return 15;
 	}
 }

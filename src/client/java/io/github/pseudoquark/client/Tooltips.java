@@ -1,5 +1,7 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.world.entity.EquipmentSlot;
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.ChatFormatting;
@@ -7,21 +9,19 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.saveddata.maps.*;
 
 /** Extra tooltip pictures. Vanilla's text stays; anything that already has a picture (bundles) is left alone. */
 public final class Tooltips {
 	private static final String F = "improved_tooltips";
-	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.MACE, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
+	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
 
 	public record Picture(ItemStack stack) implements TooltipComponent {}
 
@@ -30,29 +30,29 @@ public final class Tooltips {
 	private Tooltips() {}
 
 	private static List<ItemStack> contents(ItemStack s) {
-		ItemContainerContents c = s.get(DataComponents.CONTAINER);
-		if (c == null || !(s.getItem() instanceof BlockItem b) || !(b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock)) return List.of();
-		net.minecraft.core.NonNullList<ItemStack> out = net.minecraft.core.NonNullList.withSize(27, ItemStack.EMPTY);
-		c.copyInto(out);
+		if (!(s.getItem() instanceof BlockItem b) || !(b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock)) return List.of();
+		net.minecraft.core.NonNullList<ItemStack> out = ItemData.contents(s);
 		return out.stream().allMatch(ItemStack::isEmpty) ? List.of() : out;
 	}
 
 	private static List<ItemStack> suitable(ItemStack s) {
-		ItemEnchantments e = s.get(DataComponents.STORED_ENCHANTMENTS);
-		if (e == null || e.isEmpty()) return List.of();
-		return GEAR.stream().map(ItemStack::new).filter(i -> e.keySet().stream().anyMatch(h -> h.value().canEnchant(i))).toList();
+		if (!s.is(Items.ENCHANTED_BOOK)) return List.of();
+		Set<Enchantment> all = ItemData.enchantments(s).keySet();
+		return GEAR.stream().map(ItemStack::new).filter(i -> all.stream().anyMatch(e -> e.canEnchant(i))).toList();
 	}
 
 	private static List<Stat> stats(ItemStack s) {
-		ItemAttributeModifiers m = s.get(DataComponents.ATTRIBUTE_MODIFIERS);
-		if (m == null) return List.of();
-		Map<Holder<Attribute>, Double> sum = new LinkedHashMap<>();
-		for (ItemAttributeModifiers.Entry e : m.modifiers()) if (e.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) sum.merge(e.attribute(), e.modifier().amount(), Double::sum);
+		Map<Attribute, Double> sum = new LinkedHashMap<>();
+		// a modifier without a slot is reported for each of them
+		Set<Object> seen = new HashSet<>();
+		for (EquipmentSlot slot : EquipmentSlot.values()) s.getAttributeModifiers(slot).forEach((a, m) -> {
+			if (m.getOperation() == AttributeModifier.Operation.ADDITION && seen.add(Map.entry(a, m.getId()))) sum.merge(a, m.getAmount(), Double::sum);
+		});
 		List<Stat> out = new ArrayList<>();
 		sum.forEach((a, v) -> {
-			Item icon = a.is(Attributes.ATTACK_DAMAGE) ? Items.IRON_SWORD : a.is(Attributes.ATTACK_SPEED) ? Items.CLOCK : a.is(Attributes.ARMOR) ? Items.IRON_CHESTPLATE : a.is(Attributes.ARMOR_TOUGHNESS) ? Items.DIAMOND : a.is(Attributes.KNOCKBACK_RESISTANCE) ? Items.ANVIL : null;
+			Item icon = a == Attributes.ATTACK_DAMAGE ? Items.IRON_SWORD : a == Attributes.ATTACK_SPEED ? Items.CLOCK : a == Attributes.ARMOR ? Items.IRON_CHESTPLATE : a == Attributes.ARMOR_TOUGHNESS ? Items.DIAMOND : a == Attributes.KNOCKBACK_RESISTANCE ? Items.ANVIL : null;
 			if (icon == null || v == 0) return;
-			double shown = a.is(Attributes.ATTACK_DAMAGE) ? v + 1 : a.is(Attributes.ATTACK_SPEED) ? v + 4 : a.is(Attributes.KNOCKBACK_RESISTANCE) ? v * 10 : v;
+			double shown = a == Attributes.ATTACK_DAMAGE ? v + 1 : a == Attributes.ATTACK_SPEED ? v + 4 : a == Attributes.KNOCKBACK_RESISTANCE ? v * 10 : v;
 			out.add(new Stat(new ItemStack(icon), String.format(Locale.ROOT, shown == Math.rint(shown) ? "%.0f" : "%.1f", shown)));
 		});
 		return out;
@@ -61,21 +61,21 @@ public final class Tooltips {
 	/** Called for items without a vanilla tooltip picture. */
 	public static Optional<TooltipComponent> picture(ItemStack s) {
 		if (!Features.on(F)) return Optional.empty();
-		boolean any = Features.opt(F, "shulker") != 0 && !contents(s).isEmpty() || Features.opt(F, "map") != 0 && s.has(DataComponents.MAP_ID) || Features.opt(F, "enchanted_book") != 0 && !suitable(s).isEmpty() || !stats(s).isEmpty();
+		boolean any = Features.opt(F, "shulker") != 0 && !contents(s).isEmpty() || Features.opt(F, "map") != 0 && MapItem.getMapId(s) != null || Features.opt(F, "enchanted_book") != 0 && !suitable(s).isEmpty() || !stats(s).isEmpty();
 		return any ? Optional.of(new Picture(s)) : Optional.empty();
 	}
 
 	private static class View implements ClientTooltipComponent {
 		private final List<ItemStack> grid;
 		private final List<Stat> stats;
-		private final MapId map;
+		private final Integer map;
 		private final MapItemSavedData data;
 
 		View(ItemStack s) {
 			List<ItemStack> g = Features.opt(F, "shulker") != 0 ? contents(s) : List.of();
 			grid = g.isEmpty() && Features.opt(F, "enchanted_book") != 0 ? suitable(s) : g;
 			stats = stats(s);
-			map = Features.opt(F, "map") != 0 ? s.get(DataComponents.MAP_ID) : null;
+			map = Features.opt(F, "map") != 0 ? MapItem.getMapId(s) : null;
 			data = map == null || Minecraft.getInstance().level == null ? null : MapItem.getSavedData(map, Minecraft.getInstance().level);
 		}
 
@@ -121,10 +121,10 @@ public final class Tooltips {
 		}
 	}
 
-	public static void lines(ItemStack s, Item.TooltipContext c, TooltipFlag flag, List<Component> out) {
+	public static void lines(ItemStack s, TooltipFlag flag, List<Component> out) {
 		if (!Features.on(F)) return;
-		FoodProperties food = s.get(DataComponents.FOOD);
-		if (food != null && Features.opt(F, "food") != 0) out.add(Math.min(1, out.size()), Component.translatable("pseudoquark.food", food.nutrition(), String.format(Locale.ROOT, "%.1f", food.saturation())).withStyle(ChatFormatting.GOLD));
+		FoodProperties food = s.getItem().getFoodProperties();
+		if (food != null && Features.opt(F, "food") != 0) out.add(Math.min(1, out.size()), Component.translatable("pseudoquark.food", food.getNutrition(), String.format(Locale.ROOT, "%.1f", food.getNutrition() * food.getSaturationModifier() * 2)).withStyle(ChatFormatting.GOLD));
 		int ticks = Features.opt(F, "fuel") != 0 ? burnTime(s) : 0;
 		if (ticks > 0) out.add(Component.translatable("pseudoquark.fuel", String.format(Locale.ROOT, ticks % 200 == 0 ? "%.0f" : "%.1f", ticks / 200.0)).withStyle(ChatFormatting.GRAY));
 	}

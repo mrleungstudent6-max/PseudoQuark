@@ -5,7 +5,6 @@ import io.github.pseudoquark.platform.BiomeRule;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.*;
@@ -26,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void axeStripsOwnLogs(GameTestHelper h) {
-		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		var p = h.makeMockSurvivalPlayer();
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
 		BlockPos at = new BlockPos(2, 1, 2);
 		for (String wood : List.of("ashen", "azalea", "trumpet")) {
@@ -46,7 +45,7 @@ public class LoaderTests {
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
 		for (BlockPos b : BlockPos.betweenClosed(1, 1, 1, 3, 1, 3)) {
 			h.setBlock(b, Blocks.GRASS_BLOCK);
-			h.setBlock(b.above(), Blocks.SHORT_GRASS);
+			h.setBlock(b.above(), Blocks.GRASS);
 		}
 		p.gameMode.destroyBlock(h.absolutePos(new BlockPos(2, 2, 2)));
 		for (BlockPos b : BlockPos.betweenClosed(1, 2, 1, 3, 2, 3)) h.assertBlockPresent(Blocks.AIR, b);
@@ -54,10 +53,9 @@ public class LoaderTests {
 		h.succeed();
 	}
 
-	private static boolean anvilTakes(GameTestHelper h, Item tool, Holder<net.minecraft.world.item.enchantment.Enchantment> e) {
-		AnvilMenu m = new AnvilMenu(0, h.makeMockPlayer(GameType.SURVIVAL).getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
-		ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
-		book.enchant(e, 1);
+	private static boolean anvilTakes(GameTestHelper h, Item tool, Enchantment e) {
+		AnvilMenu m = new AnvilMenu(0, h.makeMockSurvivalPlayer().getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+		ItemStack book = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(e, 1));
 		m.getSlot(0).set(new ItemStack(tool));
 		m.getSlot(1).set(book);
 		return EnchantmentHelper.getItemEnchantmentLevel(e, m.getSlot(2).getItem()) == 1;
@@ -65,7 +63,7 @@ public class LoaderTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pickarangTakesPiercing(GameTestHelper h) {
-		var piercing = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PIERCING);
+		Enchantment piercing = Enchantments.PIERCING;
 		h.assertTrue(anvilTakes(h, Content.item("pickarang"), piercing), "pickarang takes piercing");
 		h.assertTrue(!anvilTakes(h, Items.DIAMOND_PICKAXE, piercing), "other tools do not");
 		h.succeed();
@@ -83,8 +81,7 @@ public class LoaderTests {
 	}
 
 	private static Set<Item> roll(GameTestHelper h, String table, int times) {
-		var key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(table));
-		LootTable t = h.getLevel().getServer().reloadableRegistries().getLootTable(key);
+		LootTable t = h.getLevel().getServer().getLootData().getLootTable(new ResourceLocation(table));
 		var sniffer = h.spawnWithNoFreeWill(EntityType.SNIFFER, 2, 2, 2);
 		LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, sniffer.position()).withParameter(LootContextParams.THIS_ENTITY, sniffer).create(LootContextParamSets.GIFT);
 		Set<Item> out = new HashSet<>();
@@ -113,7 +110,7 @@ public class LoaderTests {
 				if (!r.where().test(b)) continue;
 				any = true;
 				var steps = b.value().getGenerationSettings().features();
-				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().location() + " in " + b.getRegisteredName());
+				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().location() + " in " + b.unwrapKey().orElseThrow().location());
 			}
 			h.assertTrue(any, r.placed().location() + " has a biome");
 			found++;
@@ -124,7 +121,7 @@ public class LoaderTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void recipesFollowTheSwitches(GameTestHelper h) {
-		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().getNamespace().equals(PseudoQuark.ID)).count();
+		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.getId().getNamespace().equals(PseudoQuark.ID)).count();
 		h.assertTrue(own > 1000, "only " + own + " recipes");
 		h.succeed();
 	}

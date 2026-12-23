@@ -8,7 +8,8 @@ public record TestSingleplayerContext(ClientGameTestContext c, TestServerContext
 	public void close() {
 		c.runOnClient(mc -> {
 			mc.level.disconnect();
-			mc.disconnect(new TitleScreen());
+			mc.clearLevel();
+			mc.setScreen(new TitleScreen());
 		});
 		c.waitFor(mc -> mc.level == null && mc.getSingleplayerServer() == null, "the world to close");
 	}

@@ -45,44 +45,47 @@ public class TroughBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return SHAPE;
 	}
 
 	@Override
-	protected VoxelShape getInteractionShape(BlockState s, BlockGetter l, BlockPos pos) {
+	public VoxelShape getInteractionShape(BlockState s, BlockGetter l, BlockPos pos) {
 		return Block.box(0, 0, 0, 16, 8, 16);
 	}
 
 	@Override
-	protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return c instanceof EntityCollisionContext e && e.getEntity() instanceof Animal ? ANIMAL_SHAPE : SHAPE;
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState s, PathComputationType t) {
+	public boolean isPathfindable(BlockState s, BlockGetter l, BlockPos pos, PathComputationType t) {
 		return false;
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
+	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!l.isClientSide() && l.getBlockEntity(pos) instanceof Entity be) player.openMenu(be);
 		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 
 	@Override
-	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
-		Containers.dropContentsOnDestroy(s, now, l, pos);
+	public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+		if (!s.is(now.getBlock()) && l.getBlockEntity(pos) instanceof Container c) {
+			Containers.dropContents(l, pos, c);
+			l.updateNeighbourForOutputSignal(pos, this);
+		}
 		super.onRemove(s, l, pos, now, moved);
 	}
 
 	@Override
-	protected boolean hasAnalogOutputSignal(BlockState s) {
+	public boolean hasAnalogOutputSignal(BlockState s) {
 		return true;
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
+	public int getAnalogOutputSignal(BlockState s, Level l, BlockPos pos) {
 		return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(l.getBlockEntity(pos));
 	}
 
@@ -159,16 +162,16 @@ public class TroughBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		protected void saveAdditional(CompoundTag out, HolderLookup.Provider r) {
-			super.saveAdditional(out, r);
-			if (!trySaveLootTable(out)) ContainerHelper.saveAllItems(out, items, r);
+		protected void saveAdditional(CompoundTag out) {
+			super.saveAdditional(out);
+			if (!trySaveLootTable(out)) ContainerHelper.saveAllItems(out, items);
 		}
 
 		@Override
-		protected void loadAdditional(CompoundTag in, HolderLookup.Provider r) {
-			super.loadAdditional(in, r);
+		public void load(CompoundTag in) {
+			super.load(in);
 			items = NonNullList.withSize(9, ItemStack.EMPTY);
-			if (!tryLoadLootTable(in)) ContainerHelper.loadAllItems(in, items, r);
+			if (!tryLoadLootTable(in)) ContainerHelper.loadAllItems(in, items);
 		}
 	}
 }

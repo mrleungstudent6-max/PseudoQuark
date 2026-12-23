@@ -36,7 +36,7 @@ public class WorldTests {
 		h.succeed();
 	}
 
-	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20, skyAccess = true)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void saplingsGrowTheirOwnTree(GameTestHelper h) {
 		var features = h.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
 		for (String k : new String[]{"ashen", "frost_trumpet", "marsh_trumpet", "ember_trumpet", "sun_trumpet", "mesa_trumpet"}) {

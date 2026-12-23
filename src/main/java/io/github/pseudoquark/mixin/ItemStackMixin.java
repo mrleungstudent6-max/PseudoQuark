@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -17,9 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ItemStack.class)
 abstract class ItemStackMixin {
-	@WrapMethod(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V")
-	private void pseudoquark$broke(int damage, net.minecraft.server.level.ServerLevel level, ServerPlayer player, Consumer<net.minecraft.world.item.Item> onBreak, Operation<Void> op) {
-		pseudoquark$watch(damage, player, () -> op.call(damage, level, player, onBreak));
+	@WrapMethod(method = "hurtAndBreak")
+	private <T extends LivingEntity> void pseudoquark$broke(int damage, T user, Consumer<T> onBreak, Operation<Void> op) {
+		pseudoquark$watch(damage, user instanceof ServerPlayer p ? p : null, () -> op.call(damage, user, onBreak));
 	}
 
 	@Unique

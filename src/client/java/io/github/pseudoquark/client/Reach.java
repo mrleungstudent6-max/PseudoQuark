@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.Features;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,7 +18,7 @@ public final class Reach {
 		if (!(p.getMainHandItem().getItem() instanceof BlockItem) && !(p.getOffhandItem().getItem() instanceof BlockItem)) return null;
 		BlockPos on = p.getOnPos();
 		if (mc.level.getBlockState(on).canBeReplaced()) return null;
-		Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(p.blockInteractionRange()));
+		Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(ItemData.reach(p)));
 		for (Direction d : new Direction[]{p.getDirection(), Direction.DOWN}) {
 			BlockPos at = on.relative(d);
 			if (!mc.level.getBlockState(at).canBeReplaced() || new AABB(at).clip(eye, to).isEmpty()) continue;

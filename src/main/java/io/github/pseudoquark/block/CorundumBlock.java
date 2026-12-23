@@ -2,6 +2,7 @@ package io.github.pseudoquark.block;
 
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
+import io.github.pseudoquark.item.ItemData;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
@@ -37,7 +38,7 @@ public class CorundumBlock extends HalfTransparentBlock {
 	}
 
 	@Override
-	protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 		if (!grows || pos.getY() > 24 || !Features.on("corundum") || r.nextInt(5) != 0) return;
 		int max = Features.opt("corundum", "max_height"), height = 1;
 		if (!l.isEmptyBlock(pos.above())) return;
@@ -52,16 +53,17 @@ public class CorundumBlock extends HalfTransparentBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath();
+		ItemStack stack = player.getItemInHand(hand);
 		boolean wax = grows && stack.is(Items.HONEYCOMB), strip = !grows && stack.is(ItemTags.AXES);
-		if (!wax && !strip) return super.useItemOn(stack, s, l, pos, player, hand, hit);
+		if (!wax && !strip) return super.use(s, l, pos, player, hand, hit);
 		if (!l.isClientSide()) {
 			l.setBlockAndUpdate(pos, Content.block(wax ? "waxed_" + id : id.substring(6)).defaultBlockState());
-			if (wax) stack.consume(1, player);
-			else stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+			if (wax) ItemData.consume(stack, 1, player);
+			else ItemData.hurt(stack, 1, player, hand);
 			l.levelEvent(wax ? 3003 : 3004, pos, 0);
 		}
-		return ItemInteractionResult.sidedSuccess(l.isClientSide());
+		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 }

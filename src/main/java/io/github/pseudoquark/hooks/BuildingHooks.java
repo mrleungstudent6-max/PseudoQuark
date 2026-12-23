@@ -1,5 +1,6 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.platform.*;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.*;
@@ -26,9 +27,9 @@ public final class BuildingHooks {
 
 		@Override
 		protected ItemStack execute(BlockSource source, ItemStack stack) {
-			BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-			if (stack.getItem() instanceof BlockItem b && b.getBlock() instanceof RopeBlock rope && source.level().getBlockState(front).is(rope)) {
-				setSuccess(rope.extend(source.level(), front));
+			BlockPos front = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
+			if (stack.getItem() instanceof BlockItem b && b.getBlock() instanceof RopeBlock rope && source.getLevel().getBlockState(front).is(rope)) {
+				setSuccess(rope.extend(source.getLevel(), front));
 				if (isSuccess()) stack.shrink(1);
 				return stack;
 			}
@@ -80,7 +81,7 @@ public final class BuildingHooks {
 				if (!level.isClientSide()) {
 					level.setBlock(pos, Content.block("cut_vine").withPropertiesOf(s), 3);
 					level.playSound(null, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1, 1);
-					stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+					ItemData.hurt(stack, 1, player, hand);
 				}
 				return InteractionResult.SUCCESS;
 			}

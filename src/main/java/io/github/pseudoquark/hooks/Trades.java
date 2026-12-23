@@ -19,13 +19,13 @@ public final class Trades {
 	private static final List<Tier> TIERS = List.of(
 		new Tier(2, 8, List.of("snowy_plains", "windswept_hills", "dark_forest", "desert", "savanna")),
 		new Tier(3, 12, List.of("swamp", "old_growth_pine_taiga", "flower_forest", "jungle", "bamboo_jungle", "cherry_grove")),
-		new Tier(4, 18, List.of("badlands", "mushroom_fields", "ice_spikes", "mangrove_swamp", "pale_garden", "eroded_badlands")));
+		new Tier(4, 18, List.of("badlands", "mushroom_fields", "ice_spikes", "mangrove_swamp", "eroded_badlands")));
 
 	private Trades() {}
 
 	private static ItemStack quill(String biome) {
 		ItemStack s = new ItemStack(Content.item("pathfinder_quill"));
-		s.set(PqItems.QUILL, new PqItems.Quill(ResourceLocation.withDefaultNamespace(biome), Optional.empty(), 0));
+		PqItems.QUILL.set(s, new PqItems.Quill(new ResourceLocation(biome), Optional.empty(), 0));
 		return s;
 	}
 
@@ -33,13 +33,13 @@ public final class Trades {
 	public static List<VillagerTrades.ItemListing> cartographer(int level) {
 		List<VillagerTrades.ItemListing> out = new ArrayList<>();
 		for (Tier t : TIERS) if (t.level == level) for (String b : t.biomes)
-			out.add((e, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, t.cost), Optional.of(new ItemCost(Items.COMPASS)), quill(b), 4, 10, 0.2F));
+			out.add((e, r) -> new MerchantOffer(new ItemStack(Items.EMERALD, t.cost), new ItemStack(Items.COMPASS), quill(b), 4, 10, 0.2F));
 		return out;
 	}
 
 	public static List<VillagerTrades.ItemListing> wandering() {
 		List<VillagerTrades.ItemListing> out = new ArrayList<>();
-		for (Tier t : TIERS) for (String b : t.biomes) out.add((e, r) -> new MerchantOffer(new ItemCost(Items.EMERALD, t.cost + 6), quill(b), 1, 1, 0));
+		for (Tier t : TIERS) for (String b : t.biomes) out.add((e, r) -> new MerchantOffer(new ItemStack(Items.EMERALD, t.cost + 6), quill(b), 1, 1, 0));
 		return out;
 	}
 
@@ -48,7 +48,7 @@ public final class Trades {
 		List<VillagerTrades.ItemListing> more = List.of();
 		if (who instanceof Villager v && v.getVillagerData().getProfession() == VillagerProfession.CARTOGRAPHER) more = cartographer(v.getVillagerData().getLevel());
 		// the second group holds the special goods
-		else if (who instanceof WanderingTrader && (pool == VillagerTrades.WANDERING_TRADER_TRADES.get(2) || pool == VillagerTrades.EXPERIMENTAL_WANDERING_TRADER_TRADES.get(1).getLeft())) more = wandering();
+		else if (who instanceof WanderingTrader && pool == VillagerTrades.WANDERING_TRADER_TRADES.get(2)) more = wandering();
 		if (more.isEmpty()) return pool;
 		List<VillagerTrades.ItemListing> all = new ArrayList<>(Arrays.asList(pool));
 		all.addAll(more);

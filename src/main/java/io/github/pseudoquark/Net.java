@@ -3,10 +3,10 @@ package io.github.pseudoquark;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
 import io.github.pseudoquark.platform.Platform;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.*;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.Slot;
@@ -18,20 +18,38 @@ public final class Net {
 	public static final List<String> EMOTES = List.of("wave", "nod", "shake", "salute", "cheer", "clap", "point", "shrug", "facepalm", "headbang", "weep", "dance");
 	private static final Map<UUID, long[]> LAST = new HashMap<>();
 
+	/** Something that knows its channel and how to write itself; the constructor taking a buffer reads it back. */
+	public interface Message {
+		ResourceLocation channel();
+
+		void write(FriendlyByteBuf b);
+	}
+
 	/** A request without any trusted data: the server looks everything up itself. */
-	public record Act(int op, int a, int b) implements CustomPacketPayload {
-		public static final Type<Act> TYPE = new Type<>(PseudoQuark.id("act"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::op, ByteBufCodecs.VAR_INT, Act::a, ByteBufCodecs.VAR_INT, Act::b, Act::new);
+	public record Act(int op, int a, int b) implements Message {
+		public static final ResourceLocation ID = PseudoQuark.id("act");
+
+		public Act(FriendlyByteBuf b) {
+			this(b.readVarInt(), b.readVarInt(), b.readVarInt());
+		}
 
 		@Override
-		public Type<Act> type() {
-			return TYPE;
+		public ResourceLocation channel() {
+			return ID;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf to) {
+			to.writeVarInt(op).writeVarInt(a).writeVarInt(b);
 		}
 	}
 
-	public record State(Map<String, Boolean> on, Map<String, Integer> options) implements CustomPacketPayload {
-		public static final Type<State> TYPE = new Type<>(PseudoQuark.id("features"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, State> CODEC = StreamCodec.composite(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.BOOL), State::on, ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT), State::options, State::new);
+	public record State(Map<String, Boolean> on, Map<String, Integer> options) implements Message {
+		public static final ResourceLocation ID = PseudoQuark.id("features");
+
+		public State(FriendlyByteBuf b) {
+			this(b.readMap(FriendlyByteBuf::readUtf, FriendlyByteBuf::readBoolean), b.readMap(FriendlyByteBuf::readUtf, FriendlyByteBuf::readVarInt));
+		}
 
 		static State now() {
 			Map<String, Boolean> on = new HashMap<>();
@@ -45,18 +63,55 @@ public final class Net {
 		}
 
 		@Override
-		public Type<State> type() {
-			return TYPE;
+		public ResourceLocation channel() {
+			return ID;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf b) {
+			b.writeMap(on, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeBoolean);
+			b.writeMap(options, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt);
 		}
 	}
 
-	public record Emote(int entity, int emote) implements CustomPacketPayload {
-		public static final Type<Emote> TYPE = new Type<>(PseudoQuark.id("emote"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Emote> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Emote::entity, ByteBufCodecs.VAR_INT, Emote::emote, Emote::new);
+	public record Emote(int entity, int emote) implements Message {
+		public static final ResourceLocation ID = PseudoQuark.id("emote");
+
+		public Emote(FriendlyByteBuf b) {
+			this(b.readVarInt(), b.readVarInt());
+		}
 
 		@Override
-		public Type<Emote> type() {
-			return TYPE;
+		public ResourceLocation channel() {
+			return ID;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf b) {
+			b.writeVarInt(entity).writeVarInt(emote);
+		}
+	}
+
+	/** Colour of a dyed item frame; -1 for none. */
+	public record FrameColor(int entity, int rgb) implements Message {
+		public static final ResourceLocation ID = PseudoQuark.id("frame_color");
+
+		public FrameColor(FriendlyByteBuf b) {
+			this(b.readVarInt(), b.readInt());
+		}
+
+		public static FrameColor of(Entity e) {
+			return new FrameColor(e.getId(), PqAttachments.FRAME_COLOR.get(e, -1));
+		}
+
+		@Override
+		public ResourceLocation channel() {
+			return ID;
+		}
+
+		@Override
+		public void write(FriendlyByteBuf b) {
+			b.writeVarInt(entity).writeInt(rgb);
 		}
 	}
 

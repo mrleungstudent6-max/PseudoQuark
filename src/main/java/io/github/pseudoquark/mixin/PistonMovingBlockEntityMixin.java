@@ -47,12 +47,12 @@ abstract class PistonMovingBlockEntityMixin extends BlockEntity implements Pisto
 	}
 
 	@Inject(method = "saveAdditional", at = @At("TAIL"))
-	private void pseudoquark$save(CompoundTag out, HolderLookup.Provider r, CallbackInfo ci) {
+	private void pseudoquark$save(CompoundTag out, CallbackInfo ci) {
 		if (pseudoquark$cargo != null) out.put("pseudoquark:cargo", pseudoquark$cargo);
 	}
 
-	@Inject(method = "loadAdditional", at = @At("TAIL"))
-	private void pseudoquark$load(CompoundTag in, HolderLookup.Provider r, CallbackInfo ci) {
+	@Inject(method = "load", at = @At("TAIL"))
+	private void pseudoquark$load(CompoundTag in, CallbackInfo ci) {
 		pseudoquark$cargo = in.contains("pseudoquark:cargo") ? in.getCompound("pseudoquark:cargo") : null;
 	}
 }

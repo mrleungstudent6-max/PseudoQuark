@@ -52,12 +52,12 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return Block.box(0, 0, 0, 16, 2, 16);
 	}
 
 	@Override
-	protected boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
+	public boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
 		return l.getBlockState(pos.below()).isFaceSturdy(l, pos.below(), Direction.UP, SupportType.RIGID);
 	}
 
@@ -67,7 +67,7 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		return d == Direction.DOWN && !canSurvive(s, l, pos) ? Blocks.AIR.defaultBlockState() : s;
 	}
 
@@ -79,17 +79,17 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
+	public void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (!l.isClientSide() && input(l, pos, s) != (s.getValue(OUTPUT) != Output.NONE) && !l.getBlockTicks().willTickThisTick(pos, this)) l.scheduleTick(pos, this, 2);
 	}
 
 	@Override
-	protected void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
+	public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
 		if (!old.is(this) && !l.isClientSide() && input(l, pos, s)) l.scheduleTick(pos, this, 1);
 	}
 
 	@Override
-	protected void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
 		boolean in = input(l, pos, s);
 		if (in == (s.getValue(OUTPUT) != Output.NONE)) return;
 		l.setBlock(pos, s.setValue(OUTPUT, !in ? Output.NONE : r.nextBoolean() ? Output.LEFT : Output.RIGHT), 3);
@@ -101,18 +101,18 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+	public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
 		if (!moved && !s.is(now.getBlock())) notifySides(s, l, pos);
 		super.onRemove(s, l, pos, now, moved);
 	}
 
 	@Override
-	protected boolean isSignalSource(BlockState s) {
+	public boolean isSignalSource(BlockState s) {
 		return true;
 	}
 
 	@Override
-	protected int getSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
+	public int getSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
 		Direction out = asked.getOpposite();
 		return switch (s.getValue(OUTPUT)) {
 			case NONE -> 0;
@@ -122,17 +122,8 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected int getDirectSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
+	public int getDirectSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
 		return getSignal(s, l, pos, asked);
-	}
-
-	/** NeoForge and Forge ask the block under these two names, Fabric goes through RedStoneWireBlockMixin. */
-	public boolean canRedstoneConnectTo(BlockState s, BlockGetter l, BlockPos pos, @Nullable Direction d) {
-		return wires(s, d);
-	}
-
-	public boolean canConnectRedstone(BlockState s, BlockGetter l, BlockPos pos, @Nullable Direction d) {
-		return wires(s, d);
 	}
 
 	public static boolean wires(BlockState s, @Nullable Direction d) {
@@ -140,12 +131,12 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected BlockState rotate(BlockState s, Rotation r) {
+	public BlockState rotate(BlockState s, Rotation r) {
 		return s.setValue(FACING, r.rotate(s.getValue(FACING)));
 	}
 
 	@Override
-	protected BlockState mirror(BlockState s, Mirror m) {
+	public BlockState mirror(BlockState s, Mirror m) {
 		return s.rotate(m.getRotation(s.getValue(FACING)));
 	}
 }

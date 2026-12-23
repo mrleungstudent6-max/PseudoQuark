@@ -46,7 +46,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return SHAPES.get(s.getValue(AXIS));
 	}
 
@@ -64,23 +64,23 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), links(s, d, ns));
 	}
 
 	@Override
-	protected VoxelShape getBlockSupportShape(BlockState s, BlockGetter l, BlockPos pos) {
+	public VoxelShape getBlockSupportShape(BlockState s, BlockGetter l, BlockPos pos) {
 		return s.getValue(AXIS) == Direction.Axis.Y ? super.getBlockSupportShape(s, l, pos) : Shapes.or(super.getBlockSupportShape(s, l, pos), Block.box(6, 0, 6, 10, 10, 10));
 	}
 
 	@Override
-	protected FluidState getFluidState(BlockState s) {
+	public FluidState getFluidState(BlockState s) {
 		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 	}
 
 	@Override
-	protected BlockState rotate(BlockState s, Rotation r) {
+	public BlockState rotate(BlockState s, Rotation r) {
 		BlockState out = RotatedPillarBlock.rotatePillar(s, r);
 		for (Direction d : Direction.Plane.HORIZONTAL) out = out.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(r.rotate(d)), s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)));
 		return out;

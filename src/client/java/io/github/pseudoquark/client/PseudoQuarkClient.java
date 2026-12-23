@@ -7,6 +7,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
 import java.util.*;
 import net.minecraft.client.*;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.*;
 
@@ -84,13 +85,12 @@ public final class PseudoQuarkClient {
 
 	/** The integrated server shares this very configuration, so its state is ignored. */
 	public static void onState(Net.State state) {
-		if (!Minecraft.getInstance().hasSingleplayerServer()) remote(state.on(), state.options());
+		if (!Minecraft.getInstance().hasSingleplayerServer()) Features.setRemote(state.on(), state.options());
 	}
 
-	/** What burns depends on the features, and the client keeps its own table of that. */
-	private static void remote(Map<String, Boolean> on, Map<String, Integer> options) {
-		Features.setRemote(on, options);
-		net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.invalidateCache();
+	public static void onFrameColor(Net.FrameColor c) {
+		Entity e = Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.getEntity(c.entity());
+		if (e != null) PqAttachments.FRAME_COLOR.set(e, c.rgb() == -1 ? null : (Integer) c.rgb());
 	}
 
 	public static void onEmote(Net.Emote e) {
@@ -98,7 +98,7 @@ public final class PseudoQuarkClient {
 	}
 
 	public static void disconnected() {
-		remote(Map.of(), Map.of());
+		Features.setRemote(Map.of(), Map.of());
 		Emotes.clear();
 		PqHud.rows = false;
 	}

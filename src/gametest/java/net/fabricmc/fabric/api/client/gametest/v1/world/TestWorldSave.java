@@ -5,7 +5,7 @@ import net.minecraft.client.gui.screens.*;
 
 public record TestWorldSave(ClientGameTestContext c, String id) {
 	public TestSingleplayerContext open() {
-		c.runOnClient(mc -> mc.createWorldOpenFlows().openWorld(id, () -> mc.setScreen(new TitleScreen())));
+		c.runOnClient(mc -> mc.createWorldOpenFlows().loadLevel(new TitleScreen(), id));
 		return joined();
 	}
 

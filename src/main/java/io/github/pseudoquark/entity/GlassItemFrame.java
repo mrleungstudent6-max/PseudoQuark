@@ -3,7 +3,6 @@ package io.github.pseudoquark.entity;
 import net.minecraft.nbt.*;
 import io.github.pseudoquark.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.*;
@@ -29,9 +28,9 @@ public class GlassItemFrame extends ItemFrame {
 	}
 
 	@Override
-	protected void defineSynchedData(SynchedEntityData.Builder b) {
-		super.defineSynchedData(b);
-		b.define(GLOWING, false);
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		entityData.define(GLOWING, false);
 	}
 
 	public boolean isGlowing() {
@@ -57,7 +56,7 @@ public class GlassItemFrame extends ItemFrame {
 			MenuProvider menu = level().getBlockState(behind).getMenuProvider(level(), behind);
 			if (menu != null) {
 				if (level().isClientSide()) return InteractionResult.SUCCESS;
-				return level().getBlockState(behind).useWithoutItem(level(), player, new BlockHitResult(Vec3.atCenterOf(behind), getDirection(), behind, false));
+				return level().getBlockState(behind).use(level(), player, hand, new BlockHitResult(Vec3.atCenterOf(behind), getDirection(), behind, false));
 			}
 		}
 		return super.interact(player, hand);
@@ -68,7 +67,7 @@ public class GlassItemFrame extends ItemFrame {
 		super.tick();
 		if (!(level() instanceof ServerLevel l) || tickCount % Math.max(1, Features.opt("glass_item_frames", "map_update_ticks")) != 0) return;
 		ItemStack stack = getItem();
-		if (!(stack.getItem() instanceof MapItem map) || !stack.has(DataComponents.MAP_ID)) return;
+		if (!(stack.getItem() instanceof MapItem map) || MapItem.getMapId(stack) == null) return;
 		var data = MapItem.getSavedData(stack, l);
 		if (data == null || data.locked) return;
 		for (ServerPlayer p : l.players()) if (p.distanceToSqr(this) < 64 * 64) {

@@ -8,12 +8,12 @@ import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 
 /** Click a missing ingredient to craft it first; the original recipe waits in a queue. */
 public final class Microcrafting {
 	/** What waits, what it waits for, and how much of that existed when the step began. */
-	public record Step(RecipeHolder<?> recipe, ItemStack name, List<ItemStack> need, int before) {}
+	public record Step(Recipe<?> recipe, ItemStack name, List<ItemStack> need, int before) {}
 
 	public static final Deque<Step> QUEUE = new ArrayDeque<>();
 	private static int menu = -1;
@@ -33,21 +33,21 @@ public final class Microcrafting {
 	}
 
 	/** Prefers something that can be made right now. */
-	public static RecipeHolder<?> find(List<RecipeCollection> book, List<ItemStack> wanted, RecipeHolder<?> not) {
-		RecipeHolder<?> any = null;
-		for (RecipeCollection c : book) for (RecipeHolder<?> e : c.getRecipes(false)) {
-			if (e.equals(not) || e.value().getType() != not.value().getType() || wanted.stream().noneMatch(w -> ItemStack.isSameItem(e.value().getResultItem(c.registryAccess()), w))) continue;
+	public static Recipe<?> find(List<RecipeCollection> book, List<ItemStack> wanted, Recipe<?> not) {
+		Recipe<?> any = null;
+		for (RecipeCollection c : book) for (Recipe<?> e : c.getRecipes(false)) {
+			if (e.equals(not) || e.getType() != not.getType() || wanted.stream().noneMatch(w -> ItemStack.isSameItem(e.getResultItem(c.registryAccess()), w))) continue;
 			if (c.isCraftable(e)) return e;
 			if (any == null) any = e;
 		}
 		return any;
 	}
 
-	public static void push(RecipeHolder<?> recipe, List<ItemStack> need) {
+	public static void push(Recipe<?> recipe, List<ItemStack> need) {
 		int id = Minecraft.getInstance().player.containerMenu.containerId;
 		if (menu != id) QUEUE.clear();
 		menu = id;
-		ItemStack name = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
+		ItemStack name = recipe.getResultItem(Minecraft.getInstance().level.registryAccess());
 		if (QUEUE.size() < 16) QUEUE.push(new Step(recipe, name, List.copyOf(need), count(need)));
 	}
 

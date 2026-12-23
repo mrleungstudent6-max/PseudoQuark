@@ -25,7 +25,7 @@ public class SeatEntity extends Entity {
 	}
 
 	@Override
-	protected void defineSynchedData(SynchedEntityData.Builder b) {}
+	protected void defineSynchedData() {}
 
 	@Override
 	public boolean hurt(DamageSource source, float damage) {

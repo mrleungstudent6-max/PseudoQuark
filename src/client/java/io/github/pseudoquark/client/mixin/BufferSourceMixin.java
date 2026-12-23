@@ -1,9 +1,9 @@
 package io.github.pseudoquark.client.mixin;
 
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.pseudoquark.client.ItemLooks;
-import java.util.SequencedMap;
+import java.util.Map;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import org.spongepowered.asm.mixin.Final;
@@ -17,10 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class BufferSourceMixin {
 	@Shadow
 	@Final
-	protected SequencedMap<RenderType, ByteBufferBuilder> fixedBuffers;
+	protected Map<RenderType, BufferBuilder> fixedBuffers;
 
 	@Inject(method = "getBuffer", at = @At("HEAD"))
 	private void pseudoquark$glints(RenderType type, CallbackInfoReturnable<VertexConsumer> cir) {
-		if (ItemLooks.ownBuffer(type) && fixedBuffers.containsKey(RenderType.glint()) && !fixedBuffers.containsKey(type)) fixedBuffers.put(type, new ByteBufferBuilder(type.bufferSize()));
+		if (ItemLooks.ownBuffer(type) && fixedBuffers.containsKey(RenderType.glint()) && !fixedBuffers.containsKey(type)) fixedBuffers.put(type, new BufferBuilder(type.bufferSize()));
 	}
 }

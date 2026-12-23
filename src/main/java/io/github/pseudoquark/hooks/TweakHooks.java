@@ -1,14 +1,15 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.item.ItemData;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.util.Mth;
 import io.github.pseudoquark.platform.Hooks;
-import net.minecraft.core.component.DataComponentType;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import java.util.function.ObjIntConsumer;
 import net.minecraft.core.*;
 import net.minecraft.core.cauldron.CauldronInteraction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
@@ -35,7 +36,6 @@ import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
@@ -56,9 +56,6 @@ public final class TweakHooks {
 	private static final TagKey<Block> HOEABLE = TagKey.create(Registries.BLOCK, PseudoQuark.id("hoe_harvestable"));
 	private static final TagKey<EntityType<?>> PETTABLE = TagKey.create(Registries.ENTITY_TYPE, PseudoQuark.id("pettable"));
 	private static final ThreadLocal<Boolean> BREAKING = ThreadLocal.withInitial(() -> false);
-	/** Enchantments of the running server, for the built-in ones of golden gear. */
-	private static HolderLookup.RegistryLookup<Enchantment> enchantments;
-
 	private TweakHooks() {}
 
 	// ------------------------------------------------------------ small predicates used by mixins
@@ -68,32 +65,33 @@ public final class TweakHooks {
 	}
 
 	public static int bannerLayers() {
-		return Features.on("more_banner_layers") ? Math.clamp(Features.opt("more_banner_layers", "layers"), 6, 16) : 6;
+		return Features.on("more_banner_layers") ? Mth.clamp(Features.opt("more_banner_layers", "layers"), 6, 16) : 6;
 	}
 
-	public static ItemEnchantments builtIn(ItemStack stack, ItemEnchantments original) {
-		if (enchantments == null || !Features.on("fortunate_gold")) return original;
+	/** The list of enchantments of a stack with the built-in ones of golden gear added. */
+	public static ListTag builtIn(ItemStack stack, ListTag original) {
+		if (!Features.on("fortunate_gold")) return original;
 		boolean tool = stack.is(GOLD_TOOLS), weapon = stack.is(GOLD_WEAPONS);
 		if (!tool && !weapon) return original;
-		ItemEnchantments.Mutable out = new ItemEnchantments.Mutable(original);
-		if (tool) for (var e : List.of(Map.entry("fortune", Enchantments.FORTUNE), Map.entry("efficiency", Enchantments.EFFICIENCY), Map.entry("silk_touch", Enchantments.SILK_TOUCH))) add(out, e.getKey(), e.getValue());
-		else for (var e : List.of(Map.entry("looting", Enchantments.LOOTING), Map.entry("sharpness", Enchantments.SHARPNESS))) add(out, e.getKey(), e.getValue());
-		add(out, "unbreaking", Enchantments.UNBREAKING);
-		return out.toImmutable();
-	}
-
-	static boolean is(Enchantment e, ResourceKey<Enchantment> key) {
-		return enchantments != null && enchantments.get(key).filter(h -> h.value() == e).isPresent();
-	}
-
-	private static void add(ItemEnchantments.Mutable out, String option, ResourceKey<Enchantment> key) {
-		int level = Features.opt("fortunate_gold", option);
-		if (level <= 0) return;
-		enchantments.get(key).ifPresent(h -> {
+		Map<Enchantment, Integer> all = EnchantmentHelper.deserializeEnchantments(original);
+		if (tool) {
 			// a real silk touch wins over the built-in fortune
-			if (option.equals("fortune") && out.keySet().stream().anyMatch(o -> o.is(Enchantments.SILK_TOUCH))) return;
-			out.upgrade(h, level);
-		});
+			if (!all.containsKey(Enchantments.SILK_TOUCH)) add(all, "fortune", Enchantments.BLOCK_FORTUNE);
+			add(all, "efficiency", Enchantments.BLOCK_EFFICIENCY);
+			add(all, "silk_touch", Enchantments.SILK_TOUCH);
+		} else {
+			add(all, "looting", Enchantments.MOB_LOOTING);
+			add(all, "sharpness", Enchantments.SHARPNESS);
+		}
+		add(all, "unbreaking", Enchantments.UNBREAKING);
+		ListTag out = new ListTag();
+		all.forEach((e, level) -> out.add(EnchantmentHelper.storeEnchantment(EnchantmentHelper.getEnchantmentId(e), level)));
+		return out;
+	}
+
+	private static void add(Map<Enchantment, Integer> all, String option, Enchantment e) {
+		int level = Features.opt("fortunate_gold", option);
+		if (level > 0) all.merge(e, level, Math::max);
 	}
 
 	// ------------------------------------------------------------ player movement, runs on both sides
@@ -101,7 +99,7 @@ public final class TweakHooks {
 	public static void playerTick(Player p) {
 		if (p.isSpectator()) return;
 		if (p.isFallFlying() && p.isLocalPlayer() && Features.on("campfires_boost_elytra")) campfireBoost(p);
-		if (Features.on("enhanced_ladders") && p.isLocalPlayer() && p.onClimbable() && !p.onGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.jumping && p.getInBlockState().getBlock() instanceof LadderBlock) {
+		if (Features.on("enhanced_ladders") && p.isLocalPlayer() && p.onClimbable() && !p.onGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.jumping && p.getFeetBlockState().getBlock() instanceof LadderBlock) {
 			Vec3 v = p.getDeltaMovement();
 			p.move(MoverType.SELF, new Vec3(0, -Features.opt("enhanced_ladders", "slide_speed") / 100.0, 0));
 			p.setDeltaMovement(v.x, Math.min(v.y, 0), v.z);
@@ -131,7 +129,7 @@ public final class TweakHooks {
 
 	/** Lets a rocket start the glide, from the ground as well. */
 	public static boolean launch(Player p) {
-		if (!Features.on("better_elytra_rockets") || p.isFallFlying() || p.isPassenger() || p.isInLiquid() || p.getAbilities().flying || p.hasEffect(MobEffects.LEVITATION)) return false;
+		if (!Features.on("better_elytra_rockets") || p.isFallFlying() || p.isPassenger() || p.isInWater() || p.isInLava() || p.getAbilities().flying || p.hasEffect(MobEffects.LEVITATION)) return false;
 		ItemStack wings = p.getItemBySlot(EquipmentSlot.CHEST);
 		if (!wings.is(Items.ELYTRA) || !ElytraItem.isFlyEnabled(wings)) return false;
 		if (p.onGround()) {
@@ -182,7 +180,7 @@ public final class TweakHooks {
 		}
 		if (s.is(Items.POISONOUS_POTATO) && e instanceof Animal a && a.isBaby() && !PqAttachments.AGE_LOCKED.get(a, false) && Features.on("poison_potato_usage")) {
 			if (server) {
-				s.consume(1, p);
+				ItemData.consume(s, 1, p);
 				a.playSound(SoundEvents.GENERIC_EAT, 0.6F, 1.2F);
 				if (l.getRandom().nextInt(100) < Features.opt("poison_potato_usage", "chance")) {
 					a.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
@@ -197,7 +195,7 @@ public final class TweakHooks {
 			if (server) {
 				Integer old = PqAttachments.FRAME_COLOR.get(frame);
 				PqAttachments.FRAME_COLOR.set(frame, PqItems.dye(old, List.of(dye.getDyeColor())));
-				s.consume(1, p);
+				ItemData.consume(s, 1, p);
 				l.playSound(null, e, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1, 1);
 			}
 			return InteractionResult.SUCCESS;
@@ -222,7 +220,7 @@ public final class TweakHooks {
 		}
 		if (s.is(Items.BONE_MEAL) && b.is(Blocks.SPORE_BLOSSOM) && Features.on("renewable_spores")) {
 			if (l instanceof ServerLevel sl) {
-				s.consume(1, p);
+				ItemData.consume(s, 1, p);
 				l.levelEvent(1505, pos, 15);
 				if (l.getRandom().nextInt(100) < Features.opt("renewable_spores", "chance")) Block.popResource(sl, pos, new ItemStack(Items.SPORE_BLOSSOM));
 			}
@@ -249,7 +247,7 @@ public final class TweakHooks {
 			l.setBlockAndUpdate(at, place);
 			l.playSound(null, at, place.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 0.8F);
 			l.gameEvent(p, GameEvent.BLOCK_PLACE, at);
-			s.consume(1, p);
+			ItemData.consume(s, 1, p);
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -280,21 +278,15 @@ public final class TweakHooks {
 		for (ItemStack s : items) if (!s.isEmpty() && !s.getItem().canFitInsideContainerItems()) return;
 		chest.clearContent();
 		Component name = chest.getCustomName();
-		p.getMainHandItem().consume(1, p);
-		p.getOffhandItem().consume(1, p);
+		ItemData.consume(p.getMainHandItem(), 1, p);
+		ItemData.consume(p.getOffhandItem(), 1, p);
 		l.setBlockAndUpdate(pos, Blocks.SHULKER_BOX.defaultBlockState());
 		if (l.getBlockEntity(pos) instanceof ShulkerBoxBlockEntity box) {
 			for (int i = 0; i < items.size(); i++) box.setItem(i, items.get(i));
-			if (name != null) box.applyComponentsFromItemStack(named(name));
+			if (name != null) box.setCustomName(name);
 			box.setChanged();
 		}
 		l.playSound(null, pos, SoundEvents.SHULKER_BOX_CLOSE, SoundSource.BLOCKS, 1, 1);
-	}
-
-	private static ItemStack named(Component name) {
-		ItemStack s = new ItemStack(Items.SHULKER_BOX);
-		s.set(DataComponents.CUSTOM_NAME, name);
-		return s;
 	}
 
 	// ------------------------------------------------------------ harvesting
@@ -331,7 +323,7 @@ public final class TweakHooks {
 			l.levelEvent(2001, at, Block.getId(s));
 			l.setBlock(at, next, 2);
 			l.gameEvent(p, GameEvent.BLOCK_CHANGE, at);
-			if (hoe) tool.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+			if (hoe) ItemData.hurt(tool, 1, p, InteractionHand.MAIN_HAND);
 		}
 		p.causeFoodExhaustion(0.005F);
 		return InteractionResult.SUCCESS;
@@ -350,7 +342,7 @@ public final class TweakHooks {
 			for (BlockPos at : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 0, r))) {
 				if (at.equals(pos) || !hoeable(l.getBlockState(at)) || !p.getMainHandItem().is(ItemTags.HOES)) continue;
 				p.gameMode.destroyBlock(at.immutable());
-				p.getMainHandItem().hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+				ItemData.hurt(p.getMainHandItem(), 1, p, InteractionHand.MAIN_HAND);
 			}
 		} finally {
 			BREAKING.set(false);
@@ -363,7 +355,7 @@ public final class TweakHooks {
 		ItemStack s = p.getItemInHand(hand);
 		boolean petals = s.getItem() instanceof BlockItem b && b.getBlock() instanceof PinkPetalsBlock && Features.on("petals_on_water"), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
 		if (!petals && !sponge) return InteractionResult.PASS;
-		Vec3 from = p.getEyePosition(), to = from.add(p.getViewVector(1).scale(p.blockInteractionRange()));
+		Vec3 from = p.getEyePosition(), to = from.add(p.getViewVector(1).scale(ItemData.reach(p)));
 		BlockHitResult hit = l.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, p));
 		BlockPos up = hit.getBlockPos().above();
 		if (hit.getType() != HitResult.Type.BLOCK || !l.getFluidState(hit.getBlockPos()).isSourceOfType(Fluids.WATER) || !l.getFluidState(up).isEmpty() || !l.getBlockState(up).canBeReplaced()) return InteractionResult.PASS;
@@ -398,7 +390,7 @@ public final class TweakHooks {
 			String name = g.getCustomName().getString();
 			if (name.matches("[A-Za-z0-9_]{1,16}")) {
 				ItemStack head = new ItemStack(Items.PLAYER_HEAD);
-				head.set(DataComponents.PROFILE, new ResolvableProfile(Optional.of(name), Optional.empty(), new com.mojang.authlib.properties.PropertyMap()));
+				head.getOrCreateTag().putString("SkullOwner", name);
 				g.spawnAtLocation(head);
 			}
 		}
@@ -434,16 +426,16 @@ public final class TweakHooks {
 
 	public static void compassTick(ItemStack s, ServerLevel l, Entity owner) {
 		boolean on = Features.on("compasses_work_everywhere");
-		if (on && Features.opt("compasses_work_everywhere", "hide_uncrafted") != 0 && !s.has(PqItems.ACTIVATED)) s.set(PqItems.ACTIVATED, net.minecraft.util.Unit.INSTANCE);
+		if (on && Features.opt("compasses_work_everywhere", "hide_uncrafted") != 0 && !PqItems.ACTIVATED.on(s)) PqItems.ACTIVATED.set(s, ItemData.Unit.INSTANCE);
 		if (!s.is(Items.COMPASS)) return;
 		GlobalPos to = null;
-		if (on && !s.has(DataComponents.LODESTONE_TRACKER) && owner instanceof Player p) {
+		if (on && !CompassItem.isLodestoneCompass(s) && owner instanceof Player p) {
 			if (l.dimension() == Level.END) to = GlobalPos.of(Level.END, BlockPos.ZERO);
 			else if (l.dimension() == Level.NETHER) to = PqAttachments.NETHER_PORTAL.get(p);
 		}
-		if (!Objects.equals(to, s.get(PqItems.COMPASS_TARGET))) {
-			if (to == null) s.remove(PqItems.COMPASS_TARGET);
-			else s.set(PqItems.COMPASS_TARGET, to);
+		if (!Objects.equals(to, PqItems.COMPASS_TARGET.get(s))) {
+			if (to == null) PqItems.COMPASS_TARGET.remove(s);
+			else PqItems.COMPASS_TARGET.set(s, to);
 		}
 	}
 
@@ -453,7 +445,7 @@ public final class TweakHooks {
 		if (!Features.on("automatic_recipe_unlock")) return;
 		boolean any = false;
 		for (var r : p.level().getServer().getRecipeManager().getRecipes()) {
-			if (r.value().isSpecial() || p.getRecipeBook().contains(r)) continue;
+			if (r.isSpecial() || p.getRecipeBook().contains(r)) continue;
 			p.getRecipeBook().add(r);
 			any = true;
 		}
@@ -474,8 +466,6 @@ public final class TweakHooks {
 			if (to.dimension() == Level.NETHER) PqAttachments.NETHER_PORTAL.set(p, GlobalPos.of(Level.NETHER, p.blockPosition()));
 		});
 		Hooks.SERVER_STARTING.add(s -> refresh());
-		Hooks.SERVER_STARTING.add(s -> enchantments = s.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
-		Hooks.SERVER_STOPPED.add(s -> enchantments = null);
 		Hooks.LEVEL_TICK.add(l -> {
 			if (l.getGameTime() % 10 != 0 || !Features.on("villagers_follow_emeralds")) return;
 			for (ServerPlayer p : l.players()) {
@@ -486,26 +476,28 @@ public final class TweakHooks {
 				}
 			}
 		});
-		CauldronInteraction.WATER.map().put(Items.FILLED_MAP, (state, level, pos, player, hand, stack) -> {
-			if (!Features.on("map_washing")) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		CauldronInteraction.WATER.put(Items.FILLED_MAP, (state, level, pos, player, hand, stack) -> {
+			if (!Features.on("map_washing")) return InteractionResult.PASS;
 			if (!level.isClientSide()) {
 				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.MAP), false));
 				LayeredCauldronBlock.lowerFillLevel(state, level, pos);
 				level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4F, 1.4F);
 			}
-			return ItemInteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		});
 	}
 
-	/** Burn times of our own items and of torches. Runs whenever the game builds its fuel table anew, see refresh. */
+	/** Burn times of our own items and of torches. The game builds its fuel table anew for every question. */
+	private static final Map<Item, Integer> FUELS = new HashMap<>();
+
 	public static void fuels(ObjIntConsumer<Item> out) {
-		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) out.accept(e.item(), e.json().get("fuel").getAsInt());
+		if (FUELS.isEmpty()) for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) FUELS.put(e.item(), e.json().get("fuel").getAsInt());
+		FUELS.forEach(out::accept);
 		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
 	}
 
-	/** The fuel table outlives a world, so it is dropped whenever our settings may have changed: when a world loads and on /reload. */
+	/** Whenever our settings may have changed: when a world loads and on /reload. */
 	public static void refresh() {
-		AbstractFurnaceBlockEntity.invalidateCache();
 		compost();
 	}
 

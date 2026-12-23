@@ -1,10 +1,10 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.platform.Hooks;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
@@ -65,7 +64,7 @@ public final class Inventories {
 			int max = free.stream().mapToInt(s -> s.getMaxStackSize(i)).min().orElse(0);
 			for (ItemStack m : merged) {
 				if (i.isEmpty()) break;
-				if (!ItemStack.isSameItemSameComponents(i, m) || m.getCount() >= max) continue;
+				if (!ItemStack.isSameItemSameTags(i, m) || m.getCount() >= max) continue;
 				int n = Math.min(i.getCount(), max - m.getCount());
 				m.grow(n);
 				i.shrink(n);
@@ -84,13 +83,13 @@ public final class Inventories {
 	private static final List<TagKey<Item>> TOOLS = List.of(ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS);
 
 	private static int category(ItemStack s) {
-		if (s.has(DataComponents.FOOD)) return 0;
+		if (s.isEdible()) return 0;
 		if (s.is(Items.TORCH)) return 1;
 		if (toolKind(s) >= 0) return 2;
-		if (s.has(DataComponents.TOOL) || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && Equipable.get(s) == null) return 3;
+		if (s.getItem() instanceof TieredItem || s.getItem() instanceof ShearsItem || s.getItem() instanceof TridentItem || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && Equipable.get(s) == null) return 3;
 		if (s.is(ItemTags.ARROWS)) return 4;
 		if (Equipable.get(s) != null && s.isDamageableItem()) return 5;
-		if (s.has(DataComponents.POTION_CONTENTS)) return 6;
+		if (s.getItem() instanceof PotionItem) return 6;
 		if (s.getItem() instanceof BlockItem) return 8;
 		return 7;
 	}
@@ -104,13 +103,13 @@ public final class Inventories {
 	private static final Comparator<ItemStack> ORDER = Comparator.<ItemStack>comparingInt(Inventories::category)
 		.thenComparingInt(s -> category(s) == 2 ? toolKind(s) : category(s) == 5 ? -Equipable.get(s).getEquipmentSlot().ordinal() : 0)
 		.thenComparingDouble(s -> {
-			FoodProperties f = s.get(DataComponents.FOOD);
-			return f == null ? 0 : -f.nutrition() - f.saturation() / 100.0;
+			FoodProperties f = s.getItem().getFoodProperties();
+			return f == null ? 0 : -f.getNutrition() - f.getNutrition() * f.getSaturationModifier() * 2 / 100.0;
 		})
 		.thenComparingInt(s -> s.isDamageableItem() ? -s.getMaxDamage() : 0)
 		.thenComparingInt(s -> BuiltInRegistries.ITEM.getId(s.getItem()))
-		.thenComparingInt(s -> -EnchantmentHelper.getEnchantmentsForCrafting(s).entrySet().stream().mapToInt(e -> e.getIntValue()).sum())
-		.thenComparing(s -> s.has(DataComponents.POTION_CONTENTS) ? s.getHoverName().getString() : "")
+		.thenComparingInt(s -> -ItemData.enchantments(s).values().stream().mapToInt(e -> e).sum())
+		.thenComparing(s -> s.getItem() instanceof PotionItem ? s.getHoverName().getString() : "")
 		.thenComparingInt(ItemStack::getDamageValue)
 		.thenComparingInt(s -> -s.getCount());
 
@@ -121,7 +120,7 @@ public final class Inventories {
 		List<ItemStack> kinds = to.stream().filter(Slot::hasItem).map(s -> s.getItem().copy()).toList();
 		for (Slot s : from) {
 			ItemStack in = s.getItem();
-			if (in.isEmpty() || !s.mayPickup(p) || matching && kinds.stream().noneMatch(k -> ItemStack.isSameItemSameComponents(k, in))) continue;
+			if (in.isEmpty() || !s.mayPickup(p) || matching && kinds.stream().noneMatch(k -> ItemStack.isSameItemSameTags(k, in))) continue;
 			int before = in.getCount();
 			ItemStack rest = in.copy();
 			for (int pass = 0; pass < 2 && !rest.isEmpty(); pass++) for (Slot t : to) {
@@ -144,27 +143,23 @@ public final class Inventories {
 
 	/** Remembers that a held stack ran out; the refill happens at the end of the tick, when vanilla is done with it. */
 	public static void ranOut(ServerPlayer p, InteractionHand hand, ItemStack old) {
-		if (old.isEmpty() || p.hasInfiniteMaterials() || !Features.on("automatic_tool_restock")) return;
+		if (old.isEmpty() || p.getAbilities().instabuild || !Features.on("automatic_tool_restock")) return;
 		RESTOCKS.add(new Restock(p, hand == InteractionHand.MAIN_HAND ? p.getInventory().selected : Inventory.SLOT_OFFHAND, old));
 	}
 
 	private static int likeness(ItemStack old, ItemStack s) {
 		int kind = toolKind(old);
 		if (kind >= 0 ? toolKind(s) != kind : !s.is(old.getItem())) return -1;
-		ItemEnchantments a = EnchantmentHelper.getEnchantmentsForCrafting(old), b = EnchantmentHelper.getEnchantmentsForCrafting(s);
+		Map<Enchantment, Integer> a = ItemData.enchantments(old), b = ItemData.enchantments(s);
+		Set<Enchantment> either = new HashSet<>(a.keySet());
+		either.addAll(b.keySet());
 		int score = s.is(old.getItem()) ? 50 : 0;
-		for (Holder<Enchantment> e : union(a, b)) {
-			boolean purpose = e.is(Enchantments.SILK_TOUCH) || e.is(Enchantments.FORTUNE) || e.is(Enchantments.LOOTING);
-			if (a.getLevel(e) > 0 && b.getLevel(e) > 0) score += (purpose ? 200 : 10) + b.getLevel(e);
+		for (Enchantment e : either) {
+			boolean purpose = e == Enchantments.SILK_TOUCH || e == Enchantments.BLOCK_FORTUNE || e == Enchantments.MOB_LOOTING;
+			if (a.containsKey(e) && b.containsKey(e)) score += (purpose ? 200 : 10) + b.get(e);
 			else if (purpose) score -= 100;
 		}
 		return Math.max(0, 1000 + score);
-	}
-
-	private static Set<Holder<Enchantment>> union(ItemEnchantments a, ItemEnchantments b) {
-		Set<Holder<Enchantment>> out = new HashSet<>(a.keySet());
-		out.addAll(b.keySet());
-		return out;
 	}
 
 	public static void flush() {
@@ -213,12 +208,11 @@ public final class Inventories {
 	/** Puts as much of `in` into the box as fits. */
 	public static boolean insert(ItemStack box, ItemStack in) {
 		if (in.isEmpty() || !in.getItem().canFitInsideContainerItems()) return false;
-		NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
-		box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(items);
+		NonNullList<ItemStack> items = ItemData.contents(box);
 		int before = in.getCount();
 		for (int pass = 0; pass < 2; pass++) for (int i = 0; i < 27 && !in.isEmpty(); i++) {
 			ItemStack s = items.get(i);
-			if (pass == 0 && !s.isEmpty() && ItemStack.isSameItemSameComponents(s, in)) {
+			if (pass == 0 && !s.isEmpty() && ItemStack.isSameItemSameTags(s, in)) {
 				int n = Math.min(in.getCount(), s.getMaxStackSize() - s.getCount());
 				if (n <= 0) continue;
 				s.grow(n);
@@ -226,7 +220,7 @@ public final class Inventories {
 			} else if (pass == 1 && s.isEmpty()) items.set(i, in.split(in.getMaxStackSize()));
 		}
 		if (in.getCount() == before) return false;
-		box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(items));
+		ItemData.contents(box, items);
 		return true;
 	}
 
@@ -239,7 +233,7 @@ public final class Inventories {
 				p.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 1);
 				return true;
 			}
-			if (inSlot.is(Items.LAVA_BUCKET) && !inSlot.is(carried.getItem()) && !carried.has(DataComponents.FIRE_RESISTANT) && !isBox(carried) && !(carried.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock)) {
+			if (inSlot.is(Items.LAVA_BUCKET) && !inSlot.is(carried.getItem()) && !carried.getItem().isFireResistant() && !isBox(carried) && !(carried.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock)) {
 				cursor.set(ItemStack.EMPTY);
 				p.playSound(SoundEvents.LAVA_EXTINGUISH, 0.3F, 2);
 				return true;
@@ -252,10 +246,10 @@ public final class Inventories {
 			return true;
 		}
 		// armour and elytra; what is merely worn as a hat (pumpkins, heads) stays put, and so does horse armour
-		if ((inSlot.getItem() instanceof ArmorItem || inSlot.getItem() instanceof ElytraItem) && Equipable.get(inSlot).getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR && inSlot.getCount() == 1 && slot.getContainerSlot() < 36) {
+		if ((inSlot.getItem() instanceof ArmorItem || inSlot.getItem() instanceof ElytraItem) && Equipable.get(inSlot).getEquipmentSlot().getType() == EquipmentSlot.Type.ARMOR && inSlot.getCount() == 1 && slot.getContainerSlot() < 36) {
 			EquipmentSlot to = Equipable.get(inSlot).getEquipmentSlot();
 			ItemStack worn = p.getItemBySlot(to);
-			if (EnchantmentHelper.has(worn, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) return false;
+			if (EnchantmentHelper.hasBindingCurse(worn) && !p.getAbilities().instabuild) return false;
 			p.setItemSlot(to, inSlot.copy());
 			slot.set(worn.copy());
 			return true;
@@ -275,7 +269,8 @@ public final class Inventories {
 			this.inv = inv;
 			this.slot = slot;
 			this.box = box;
-			box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(getItems());
+			NonNullList<ItemStack> items = ItemData.contents(box);
+			for (int i = 0; i < 27; i++) setItem(i, items.get(i));
 			loading = false;
 		}
 
@@ -291,7 +286,10 @@ public final class Inventories {
 		@Override
 		public void setChanged() {
 			super.setChanged();
-			if (!loading && present()) box.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(getItems()));
+			if (loading || !present()) return;
+			NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
+			for (int i = 0; i < 27; i++) items.set(i, getItem(i));
+			ItemData.contents(box, items);
 		}
 	}
 
@@ -315,7 +313,7 @@ public final class Inventories {
 		boolean any = false;
 		for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
 			ItemStack mine = p.getItemBySlot(slot), theirs = stand.getItemBySlot(slot);
-			if (mine.isEmpty() && theirs.isEmpty() || EnchantmentHelper.has(mine, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) continue;
+			if (mine.isEmpty() && theirs.isEmpty() || EnchantmentHelper.hasBindingCurse(mine) && !p.getAbilities().instabuild) continue;
 			p.setItemSlot(slot, theirs.copy());
 			stand.setItemSlot(slot, mine.copy());
 			any = true;

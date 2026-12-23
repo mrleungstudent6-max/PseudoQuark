@@ -1,41 +1,38 @@
 package io.github.pseudoquark.item;
 
-import com.mojang.serialization.MapCodec;
+import com.google.gson.JsonObject;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 /** Recipes that need code: elytra moulding and runic etching. */
 public final class PqRecipes {
-	private static final RecipeSerializer<ElytraDuplication> ELYTRA = unit(ElytraDuplication.INSTANCE);
-	private static final RecipeSerializer<RunicEtching> RUNIC = unit(RunicEtching.INSTANCE);
-	private static final RecipeSerializer<DyeFrame> DYE_FRAME = unit(DyeFrame.INSTANCE);
+	private static final RecipeSerializer<ElytraDuplication> ELYTRA = new SimpleCraftingRecipeSerializer<>((id, category) -> new ElytraDuplication(id));
+	private static final RecipeSerializer<DyeFrame> DYE_FRAME = new SimpleCraftingRecipeSerializer<>((id, category) -> new DyeFrame(id));
+	private static final RecipeSerializer<RunicEtching> RUNIC = new RecipeSerializer<>() {
+		@Override
+		public RunicEtching fromJson(ResourceLocation id, JsonObject json) {
+			return new RunicEtching(id);
+		}
+
+		@Override
+		public RunicEtching fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+			return new RunicEtching(id);
+		}
+
+		@Override
+		public void toNetwork(FriendlyByteBuf buf, RunicEtching recipe) {}
+	};
 
 	private PqRecipes() {}
-
-	private static <T extends Recipe<?>> RecipeSerializer<T> unit(T r) {
-		MapCodec<T> codec = MapCodec.unit(r);
-		StreamCodec<RegistryFriendlyByteBuf, T> stream = StreamCodec.unit(r);
-		return new RecipeSerializer<>() {
-			@Override
-			public MapCodec<T> codec() {
-				return codec;
-			}
-
-			@Override
-			public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
-				return stream;
-			}
-		};
-	}
 
 	public static void init() {
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("elytra_duplication"), ELYTRA);
@@ -44,16 +41,14 @@ public final class PqRecipes {
 	}
 
 	static class ElytraDuplication extends CustomRecipe {
-		static final ElytraDuplication INSTANCE = new ElytraDuplication();
-
-		private ElytraDuplication() {
-			super(CraftingBookCategory.EQUIPMENT);
+		private ElytraDuplication(ResourceLocation id) {
+			super(id, CraftingBookCategory.EQUIPMENT);
 		}
 
 		@Override
-		public boolean matches(CraftingInput in, Level level) {
+		public boolean matches(CraftingContainer in, Level level) {
 			int elytra = 0, scale = 0;
-			for (int i = 0; i < in.size(); i++) {
+			for (int i = 0; i < in.getContainerSize(); i++) {
 				ItemStack s = in.getItem(i);
 				if (s.is(Items.ELYTRA)) elytra++;
 				else if (s.is(Content.item("dragon_scale"))) scale++;
@@ -63,14 +58,14 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(CraftingInput in, HolderLookup.Provider registries) {
+		public ItemStack assemble(CraftingContainer in, RegistryAccess registries) {
 			return new ItemStack(Items.ELYTRA);
 		}
 
 		@Override
-		public NonNullList<ItemStack> getRemainingItems(CraftingInput in) {
-			NonNullList<ItemStack> out = NonNullList.withSize(in.size(), ItemStack.EMPTY);
-			for (int i = 0; i < in.size(); i++) if (in.getItem(i).is(Items.ELYTRA)) out.set(i, in.getItem(i).copyWithCount(1));
+		public NonNullList<ItemStack> getRemainingItems(CraftingContainer in) {
+			NonNullList<ItemStack> out = NonNullList.withSize(in.getContainerSize(), ItemStack.EMPTY);
+			for (int i = 0; i < in.getContainerSize(); i++) if (in.getItem(i).is(Items.ELYTRA)) out.set(i, in.getItem(i).copyWithCount(1));
 			return out;
 		}
 
@@ -87,16 +82,14 @@ public final class PqRecipes {
 
 	/** Item frames take dyes the way leather armour does. */
 	static class DyeFrame extends CustomRecipe {
-		static final DyeFrame INSTANCE = new DyeFrame();
-
-		private DyeFrame() {
-			super(CraftingBookCategory.MISC);
+		private DyeFrame(ResourceLocation id) {
+			super(id, CraftingBookCategory.MISC);
 		}
 
 		@Override
-		public boolean matches(CraftingInput in, Level level) {
+		public boolean matches(CraftingContainer in, Level level) {
 			int frames = 0, dyes = 0;
-			for (ItemStack s : in.items()) {
+			for (ItemStack s : in.getItems()) {
 				if (s.is(Items.ITEM_FRAME)) frames++;
 				else if (s.getItem() instanceof DyeItem) dyes++;
 				else if (!s.isEmpty()) return false;
@@ -105,15 +98,14 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(CraftingInput in, HolderLookup.Provider registries) {
+		public ItemStack assemble(CraftingContainer in, RegistryAccess registries) {
 			ItemStack out = ItemStack.EMPTY;
 			List<DyeColor> dyes = new ArrayList<>();
-			for (ItemStack s : in.items()) {
+			for (ItemStack s : in.getItems()) {
 				if (s.is(Items.ITEM_FRAME)) out = s.copyWithCount(1);
 				else if (s.getItem() instanceof DyeItem d) dyes.add(d.getDyeColor());
 			}
-			DyedItemColor old = out.get(DataComponents.DYED_COLOR);
-			if (!out.isEmpty()) out.set(DataComponents.DYED_COLOR, new DyedItemColor(PqItems.dye(old == null ? null : old.rgb(), dyes), true));
+			if (!out.isEmpty()) ItemData.dye(out, PqItems.dye(ItemData.dyed(out), dyes));
 			return out;
 		}
 
@@ -129,7 +121,16 @@ public final class PqRecipes {
 	}
 
 	static class RunicEtching implements SmithingRecipe {
-		static final RunicEtching INSTANCE = new RunicEtching();
+		private final ResourceLocation id;
+
+		private RunicEtching(ResourceLocation id) {
+			this.id = id;
+		}
+
+		@Override
+		public ResourceLocation getId() {
+			return id;
+		}
 
 		/** Rune value for an addition, or null when it is not usable. */
 		static Integer rune(ItemStack add) {
@@ -142,16 +143,16 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public boolean matches(SmithingRecipeInput in, Level level) {
-			if (!in.template().is(Content.item("runic_template")) || !(in.base().isEnchanted() || in.base().has(DataComponents.STORED_ENCHANTMENTS))) return false;
-			Integer rune = rune(in.addition());
-			return rune != null && !rune.equals(in.base().get(PqItems.RUNE));
+		public boolean matches(Container in, Level level) {
+			if (!in.getItem(0).is(Content.item("runic_template")) || ItemData.enchantments(in.getItem(1)).isEmpty()) return false;
+			Integer rune = rune(in.getItem(2));
+			return rune != null && !rune.equals(PqItems.RUNE.get(in.getItem(1)));
 		}
 
 		@Override
-		public ItemStack assemble(SmithingRecipeInput in, HolderLookup.Provider registries) {
-			ItemStack out = in.base().copyWithCount(1);
-			out.set(PqItems.RUNE, Objects.requireNonNull(rune(in.addition())));
+		public ItemStack assemble(Container in, RegistryAccess registries) {
+			ItemStack out = in.getItem(1).copyWithCount(1);
+			PqItems.RUNE.set(out, Objects.requireNonNull(rune(in.getItem(2))));
 			return out;
 		}
 
@@ -163,7 +164,7 @@ public final class PqRecipes {
 		/** Only used for slot filtering; the enchantment check happens in matches. */
 		@Override
 		public boolean isBaseIngredient(ItemStack s) {
-			return s.getItem().getDefaultMaxStackSize() == 1 || s.is(Items.ENCHANTED_BOOK);
+			return s.getItem().getMaxStackSize() == 1 || s.is(Items.ENCHANTED_BOOK);
 		}
 
 		@Override
@@ -172,7 +173,7 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack getResultItem(HolderLookup.Provider registries) {
+		public ItemStack getResultItem(RegistryAccess registries) {
 			return ItemStack.EMPTY;
 		}
 

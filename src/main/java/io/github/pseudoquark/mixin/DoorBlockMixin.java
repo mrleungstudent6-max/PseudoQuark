@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(DoorBlock.class)
 abstract class DoorBlockMixin {
-	@Inject(method = "useWithoutItem", at = @At("RETURN"))
-	private void pseudoquark$partner(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
+	@Inject(method = "use", at = @At("RETURN"))
+	private void pseudoquark$partner(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
 		if (cir.getReturnValue().consumesAction()) TweakHooks.openPartner(level, pos, level.getBlockState(pos));
 	}
 }

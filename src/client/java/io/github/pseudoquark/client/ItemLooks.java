@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.item.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.*;
 import net.minecraft.util.*;
@@ -27,10 +26,10 @@ public final class ItemLooks {
 	private static final int[] COLORS = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52, 0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
 
 	private static int fish(ItemStack s, boolean pattern) {
-		var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
-		int v = data == null ? 0 : data.copyTag().getInt("BucketVariantTag");
+		var data = s.getTag();
+		int v = data == null ? 0 : data.getInt("BucketVariantTag");
 		DyeColor c = v == 0 ? null : DyeColor.byId(v >> (pattern ? 24 : 16) & 255);
-		return FastColor.ARGB32.opaque(COLORS[c == null ? pattern ? 0 : 1 : c.getId()]);
+		return 0xFF000000 | COLORS[c == null ? pattern ? 0 : 1 : c.getId()];
 	}
 
 	/** Rune of what is being drawn right now, null for the normal glint. */
@@ -43,7 +42,7 @@ public final class ItemLooks {
 
 	/** Null when the item keeps its normal look. */
 	public static Integer rune(ItemStack s) {
-		return Features.on("runic_etching") ? s.get(PqItems.RUNE) : null;
+		return Features.on("runic_etching") ? PqItems.RUNE.get(s) : null;
 	}
 
 	private static ResourceLocation glint(String part, int rune) {
@@ -169,12 +168,12 @@ public final class ItemLooks {
 	}
 
 	private static void property(Item item, String id, ClampedItemPropertyFunction f) {
-		ItemProperties.register(item, ResourceLocation.parse(id), f);
+		ItemProperties.register(item, new ResourceLocation(id), f);
 	}
 
 	/** Compasses and clocks nobody has used yet show nothing. */
 	private static boolean hidden(ItemStack s) {
-		return Features.on("compasses_work_everywhere") && Features.opt("compasses_work_everywhere", "hide_uncrafted") != 0 && !s.has(PqItems.ACTIVATED) && !s.has(DataComponents.LODESTONE_TRACKER);
+		return Features.on("compasses_work_everywhere") && Features.opt("compasses_work_everywhere", "hide_uncrafted") != 0 && !PqItems.ACTIVATED.on(s) && !CompassItem.isLodestoneCompass(s);
 	}
 
 	/** Puts a condition in front of a vanilla property. */
@@ -188,15 +187,15 @@ public final class ItemLooks {
 		colours.accept((s, layer) -> layer == 0 ? -1 : fish(s, layer == 2), Items.TROPICAL_FISH_BUCKET);
 		// 0 is the plain bucket
 		ItemProperties.PROPERTIES.computeIfAbsent(Items.AXOLOTL_BUCKET, i -> new HashMap<>()).put(PseudoQuark.id("inhabitant"), (s, l, e, seed) -> {
-			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
-			return data == null || !Features.on("buckets_show_inhabitants") ? 0 : 1 + Math.floorMod(data.copyTag().getInt("Variant"), 5);
+			var data = s.getTag();
+			return data == null || !Features.on("buckets_show_inhabitants") ? 0 : 1 + Math.floorMod(data.getInt("Variant"), 5);
 		});
-		CompassItemPropertyFunction compass = (CompassItemPropertyFunction) ItemProperties.getProperty(new ItemStack(Items.COMPASS), ResourceLocation.withDefaultNamespace("angle"));
+		CompassItemPropertyFunction compass = (CompassItemPropertyFunction) ItemProperties.getProperty(Items.COMPASS, new ResourceLocation("angle"));
 		hide(Items.COMPASS, "angle", new CompassItemPropertyFunction((l, s, e) -> {
-			GlobalPos own = Features.on("compasses_work_everywhere") ? s.get(PqItems.COMPASS_TARGET) : null;
+			GlobalPos own = Features.on("compasses_work_everywhere") ? PqItems.COMPASS_TARGET.get(s) : null;
 			return own != null ? own : compass.compassTarget.getPos(l, s, e);
 		}));
-		hide(Items.CLOCK, "time", ItemProperties.getProperty(new ItemStack(Items.CLOCK), ResourceLocation.withDefaultNamespace("time")));
+		hide(Items.CLOCK, "time", ItemProperties.getProperty(Items.CLOCK, new ResourceLocation("time")));
 		for (var e : Features.readResource("pseudoquark_tints.json").get(0).getAsJsonObject().entrySet()) {
 			int argb = e.getValue().getAsInt();
 			colours.accept((s, layer) -> argb, Content.item(e.getKey()));

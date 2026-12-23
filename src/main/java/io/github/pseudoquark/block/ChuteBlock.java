@@ -38,7 +38,7 @@ public class ChuteBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+	public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
 		return SHAPE;
 	}
 
@@ -54,8 +54,11 @@ public class ChuteBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
-		Containers.dropContentsOnDestroy(s, now, l, pos);
+	public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moved) {
+		if (!s.is(now.getBlock()) && l.getBlockEntity(pos) instanceof Container c) {
+			Containers.dropContents(l, pos, c);
+			l.updateNeighbourForOutputSignal(pos, this);
+		}
 		super.onRemove(s, l, pos, now, moved);
 	}
 
@@ -72,7 +75,7 @@ public class ChuteBlock extends Block implements EntityBlock {
 		}
 
 		void eject() {
-			ItemStack stack = items.getFirst();
+			ItemStack stack = items.get(0);
 			if (stack.isEmpty() || !canOutput()) return;
 			ItemEntity e = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() - 0.3, worldPosition.getZ() + 0.5, stack);
 			e.setDeltaMovement(Vec3.ZERO);
@@ -109,7 +112,7 @@ public class ChuteBlock extends Block implements EntityBlock {
 
 		@Override
 		public boolean isEmpty() {
-			return items.getFirst().isEmpty();
+			return items.get(0).isEmpty();
 		}
 
 		@Override
@@ -146,16 +149,16 @@ public class ChuteBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		protected void loadAdditional(CompoundTag in, HolderLookup.Provider r) {
-			super.loadAdditional(in, r);
+		public void load(CompoundTag in) {
+			super.load(in);
 			items.clear();
-			ContainerHelper.loadAllItems(in, items, r);
+			ContainerHelper.loadAllItems(in, items);
 		}
 
 		@Override
-		protected void saveAdditional(CompoundTag out, HolderLookup.Provider r) {
-			super.saveAdditional(out, r);
-			ContainerHelper.saveAllItems(out, items, r);
+		protected void saveAdditional(CompoundTag out) {
+			super.saveAdditional(out);
+			ContainerHelper.saveAllItems(out, items);
 		}
 	}
 }

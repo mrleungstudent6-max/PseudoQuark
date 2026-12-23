@@ -99,6 +99,11 @@ public final class ItemData {
 		return Math.round(c[0] * 255) << 16 | Math.round(c[1] * 255) << 8 | Math.round(c[2] * 255);
 	}
 
+	/** The form in which this version hands colours to its renderers. */
+	public static float[] floats(int rgb) {
+		return new float[] {(rgb >> 16 & 255) / 255F, (rgb >> 8 & 255) / 255F, (rgb & 255) / 255F};
+	}
+
 	// ------------------------------------------------------------ items inside of a shulker box item
 
 	public static NonNullList<ItemStack> contents(ItemStack box) {

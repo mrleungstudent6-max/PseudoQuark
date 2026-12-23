@@ -15,8 +15,6 @@ import net.minecraft.world.item.Items;
 public class ServerClientTests implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext c) {
-		// the blurred loading screen is too slow for software rendering in this version
-		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
 		// what Mod Menu does for its settings button
 		var entries = net.fabricmc.loader.api.FabricLoader.getInstance().getEntrypointContainers("modmenu", com.terraformersmc.modmenu.api.ModMenuApi.class);
 		check(entries.stream().anyMatch(e -> e.getProvider().getMetadata().getId().equals(PseudoQuark.ID) && c.computeOnClient(mc -> e.getEntrypoint().getModConfigScreenFactory().create(null) instanceof ConfigScreen)), "no Mod Menu entry");
@@ -33,13 +31,13 @@ public class ServerClientTests implements FabricClientGameTest {
 				check(c.computeOnClient(mc -> Emotes.of(mc.player, 0) != null), "emote did not arrive");
 				c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
 				c.waitTicks(10);
-				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().getFirst()) != null), "lock is not on the server");
+				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().get(0)) != null), "lock is not on the server");
 			}
 			c.waitTicks(5);
 			try (TestServerConnection con = s.connect()) {
 				con.getClientWorld().waitForChunksDownload();
-				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().getFirst()) == null) && c.computeOnClient(mc -> Placement.get(mc.player) == null), "lock survived a reconnect");
-				check(s.computeOnServer(q -> q.getPlayerList().getPlayers().getFirst().getInventory().contains(i -> i.is(Items.DIAMOND_SWORD) && Integer.valueOf(11).equals(i.get(PqItems.RUNE)))), "rune was lost on reconnect");
+				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().get(0)) == null) && c.computeOnClient(mc -> Placement.get(mc.player) == null), "lock survived a reconnect");
+				check(s.computeOnServer(q -> q.getPlayerList().getPlayers().get(0).getInventory().items.stream().anyMatch(i -> i.is(Items.DIAMOND_SWORD) && Integer.valueOf(11).equals(PqItems.RUNE.get(i)))), "rune was lost on reconnect");
 			}
 		}
 	}

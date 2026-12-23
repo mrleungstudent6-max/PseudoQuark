@@ -1,5 +1,6 @@
 package io.github.pseudoquark.hooks;
 
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.platform.Hooks;
 import com.google.gson.*;
 import com.mojang.serialization.JsonOps;
@@ -9,7 +10,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
@@ -47,13 +47,15 @@ public final class ToolHooks {
 
 	/** The item (or enchanted book) with the tome's enchantment raised one level, or EMPTY when they do not match. */
 	public static ItemStack applyTome(ItemStack item, ItemStack tome) {
-		Holder<Enchantment> e = tome.get(PqItems.TOME);
-		if (e == null || item.isEmpty() || item.has(PqItems.TOME) || !Features.on("ancient_tomes")) return ItemStack.EMPTY;
-		int level = EnchantmentHelper.getEnchantmentsForCrafting(item).getLevel(e);
+		Enchantment e = PqItems.TOME.get(tome);
+		if (e == null || item.isEmpty() || PqItems.TOME.on(item) || !Features.on("ancient_tomes")) return ItemStack.EMPTY;
+		Map<Enchantment, Integer> all = ItemData.enchantments(item);
+		int level = all.getOrDefault(e, 0);
 		// upgrades an existing enchantment only, one step past the vanilla maximum at most
-		if (level == 0 || level > e.value().getMaxLevel()) return ItemStack.EMPTY;
+		if (level == 0 || level > e.getMaxLevel()) return ItemStack.EMPTY;
 		ItemStack out = item.copy();
-		EnchantmentHelper.updateEnchantments(out, m -> m.set(e, level + 1));
+		all.put(e, level + 1);
+		ItemData.enchantments(out, all);
 		return out;
 	}
 
@@ -109,7 +111,11 @@ public final class ToolHooks {
 	}
 
 	private static int mix(int a, int b) {
-		return a == -1 ? 0xFF000000 | b : FastColor.ARGB32.average(a, 0xFF000000 | b);
+		return a == -1 ? 0xFF000000 | b : 0xFF000000 | average(a, b, 16) | average(a, b, 8) | average(a, b, 0);
+	}
+
+	private static int average(int a, int b, int shift) {
+		return ((a >> shift & 255) + (b >> shift & 255)) / 2 << shift;
 	}
 
 	private static int crystalColor(BlockState s) {
@@ -173,9 +179,11 @@ public final class ToolHooks {
 
 	// ------------------------------------------------------------ loot
 
-	private static LootTable read(String name, RegistryOps<com.google.gson.JsonElement> registries) {
+	private static final com.google.gson.Gson LOOT = Deserializers.createLootTableSerializer().create();
+
+	private static LootTable read(String name) {
 		try (Reader r = new InputStreamReader(Objects.requireNonNull(ToolHooks.class.getResourceAsStream("/pseudoquark_inject/" + name + ".json")), StandardCharsets.UTF_8)) {
-			return LootTable.DIRECT_CODEC.parse(registries, JsonParser.parseReader(r)).getOrThrow();
+			return LOOT.fromJson(r, LootTable.class);
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
@@ -206,7 +214,7 @@ public final class ToolHooks {
 		ItemStack s = p.getItemInHand(hand);
 		if (p.isSpectator() || !s.is(Items.GLASS_BOTTLE) || l.dimension() != Level.OVERWORLD || !Features.on("bottled_cloud")) return InteractionResult.PASS;
 		double y = p.getEyeY();
-		if (y < Features.opt("bottled_cloud", "min_y") || y > Features.opt("bottled_cloud", "max_y") || p.pick(p.blockInteractionRange(), 1, true).getType() != HitResult.Type.MISS) return InteractionResult.PASS;
+		if (y < Features.opt("bottled_cloud", "min_y") || y > Features.opt("bottled_cloud", "max_y") || p.pick(ItemData.reach(p), 1, true).getType() != HitResult.Type.MISS) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
 			p.setItemInHand(hand, ItemUtils.createFilledResult(s, p, new ItemStack(Content.item("bottled_cloud"))));
 			l.playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1, 1);
@@ -219,7 +227,7 @@ public final class ToolHooks {
 		if (p.isSpectator() || !s.is(Items.BUCKET) || !(e instanceof Slime slime) || e.getType() != EntityType.SLIME || slime.getSize() != 1 || !slime.isAlive() || !Features.on("slime_bucket")) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
 			ItemStack out = new ItemStack(Content.item("slime_bucket"));
-			if (slime.hasCustomName()) out.set(DataComponents.CUSTOM_NAME, slime.getCustomName());
+			if (slime.hasCustomName()) ItemData.name(out, slime.getCustomName());
 			p.setItemInHand(hand, ItemUtils.createFilledResult(s, p, out, false));
 			l.playSound(null, slime.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
 			slime.discard();
@@ -232,7 +240,7 @@ public final class ToolHooks {
 		if (!Features.on("seed_pouch") || !PqItems.SeedPouch.isSeed(seeds)) return;
 		for (InteractionHand h : InteractionHand.values()) {
 			ItemStack pouch = p.getItemInHand(h);
-			if (pouch.getItem() instanceof PqItems.SeedPouch && pouch.has(PqItems.SEEDS)) PqItems.SeedPouch.insert(pouch, seeds);
+			if (pouch.getItem() instanceof PqItems.SeedPouch && PqItems.SEEDS.on(pouch)) PqItems.SeedPouch.insert(pouch, seeds);
 		}
 	}
 
@@ -246,18 +254,13 @@ public final class ToolHooks {
 			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level() instanceof ServerLevel l && Features.on("ambience_discs"))
 				e.spawnAtLocation(new ItemStack(Content.item("music_disc_" + DISCS.get(l.getRandom().nextInt(DISCS.size())))));
 		});
-		Hooks.EXTRA_LOOT.add((table, registries, out) -> {
-			for (String name : extra(table.getPath())) read(name, registries).pools.forEach(out);
+		Hooks.EXTRA_LOOT.add((table, out) -> {
+			for (String name : extra(table.getPath())) for (LootPool pool : read(name).pools) out.accept(pool);
 		});
 	}
 
-	/** Enchantments an item takes although vanilla would refuse. */
-	public static boolean alsoTakes(ItemStack stack, Holder<Enchantment> e) {
-		return stack.is(Content.item("pickarang")) && e.is(Enchantments.PIERCING);
-	}
-
-	/** The same where only the bare enchantment is known; answers on the server. */
+	/** Enchantments an item takes although vanilla would refuse: this version decides by the class of the item. */
 	public static boolean alsoTakes(ItemStack stack, Enchantment e) {
-		return stack.is(Content.item("pickarang")) && TweakHooks.is(e, Enchantments.PIERCING);
+		return stack.is(Content.item("pickarang")) && (e == Enchantments.PIERCING || e.category == EnchantmentCategory.DIGGER);
 	}
 }

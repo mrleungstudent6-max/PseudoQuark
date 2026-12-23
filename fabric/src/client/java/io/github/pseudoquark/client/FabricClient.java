@@ -12,9 +12,20 @@ import net.fabricmc.fabric.api.client.networking.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.fabricmc.fabric.api.client.screen.v1.*;
 import net.minecraft.client.renderer.entity.*;
+import java.util.function.*;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 
 public final class FabricClient implements ClientModInitializer {
+	/** Read on the network thread, handled on the main one. */
+	private static <T> void receive(ResourceLocation channel, Function<FriendlyByteBuf, T> read, Consumer<T> handler) {
+		ClientPlayNetworking.registerGlobalReceiver(channel, (mc, listener, buf, sender) -> {
+			T m = read.apply(buf);
+			mc.execute(() -> handler.accept(m));
+		});
+	}
+
 	@Override
 	public void onInitializeClient() {
 		PseudoQuarkClient.keys().forEach(KeyBindingHelper::registerKeyBinding);
@@ -42,8 +53,9 @@ public final class FabricClient implements ClientModInitializer {
 		});
 		ClientCommandRegistrationCallback.EVENT.register((d, access) -> PseudoQuarkClient.commands(d));
 		ClientTickEvents.END_CLIENT_TICK.register(PseudoQuarkClient::tick);
-		ClientPlayNetworking.registerGlobalReceiver(Net.State.TYPE, (state, c) -> PseudoQuarkClient.onState(state));
-		ClientPlayNetworking.registerGlobalReceiver(Net.Emote.TYPE, (e, c) -> PseudoQuarkClient.onEmote(e));
+		receive(Net.State.ID, Net.State::new, PseudoQuarkClient::onState);
+		receive(Net.Emote.ID, Net.Emote::new, PseudoQuarkClient::onEmote);
+		receive(Net.FrameColor.ID, Net.FrameColor::new, PseudoQuarkClient::onFrameColor);
 		ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(PseudoQuarkClient::disconnected));
 	}
 }

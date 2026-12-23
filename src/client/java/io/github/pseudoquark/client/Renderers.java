@@ -126,7 +126,7 @@ public final class Renderers {
 			if (!o.has("tintof") || o.get("tintof").isJsonNull()) continue;
 			String of = o.get("tintof").getAsString();
 			BlockColor tint = switch (of) {
-				case "minecraft:short_grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(l, p);
+				case "minecraft:grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(l, p);
 				case "minecraft:spruce_leaves" -> (state, l, p, i) -> FoliageColor.getEvergreenColor();
 				case "minecraft:birch_leaves" -> (state, l, p, i) -> FoliageColor.getBirchColor();
 				default -> (state, l, p, i) -> l == null || p == null ? FoliageColor.getDefaultColor() : BiomeColors.getAverageFoliageColor(l, p);

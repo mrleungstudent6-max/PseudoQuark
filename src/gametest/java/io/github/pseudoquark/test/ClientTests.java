@@ -36,8 +36,6 @@ public class ClientTests implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext c) {
-		// the blurred loading screen is too slow for software rendering in this version
-		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
 		c.runOnClient(mc -> org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit());
 		c.getInput().resizeWindow(1280, 720);
 		c.setScreen(() -> new ConfigScreen(null));
@@ -52,12 +50,12 @@ public class ClientTests implements FabricClientGameTest {
 			String[] leaves = {"frost", "marsh", "ember", "sun", "mesa"};
 			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " -58 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
 			run(w, "setblock -4 -58 -9 pseudoquark:oak_hedge", "setblock 2 -60 -8 minecraft:beacon", "fill 1 -61 -9 3 -61 -7 minecraft:iron_block", "setblock 2 -57 -8 pseudoquark:blue_corundum_cluster[facing=west]", "setblock -1 -57 -8 pseudoquark:red_corundum_cluster[facing=up]", "fill 4 -60 -9 9 -57 -9 minecraft:stone",
-				"summon minecraft:item_frame 5 -58 -8 {Facing:3b,Item:{id:\"minecraft:diamond\"}}", "summon pseudoquark:glass_item_frame 7 -58 -8 {Facing:3b,Item:{id:\"minecraft:clock\"}}", "summon pseudoquark:glass_item_frame 8 -58 -8 {Facing:3b}",
-				"summon minecraft:armor_stand 5 -60 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",count:1,components:{\"minecraft:enchantments\":{levels:{\"minecraft:protection\":1}},\"pseudoquark:rune\":14}},{id:\"minecraft:player_head\",count:1,components:{\"minecraft:profile\":{name:\"Steve\"},\"minecraft:enchantments\":{levels:{\"minecraft:binding_curse\":1}}}}]}");
+				"summon minecraft:item_frame 5 -58 -8 {Facing:3b,Item:{id:\"minecraft:diamond\",Count:1b}}", "summon pseudoquark:glass_item_frame 7 -58 -8 {Facing:3b,Item:{id:\"minecraft:clock\",Count:1b}}", "summon pseudoquark:glass_item_frame 8 -58 -8 {Facing:3b}",
+				"summon minecraft:armor_stand 5 -60 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",Count:1b,tag:{Enchantments:[{id:\"minecraft:protection\",lvl:1s}],pseudoquark:{rune:14}}},{id:\"minecraft:player_head\",Count:1b,tag:{SkullOwner:\"Steve\",Enchantments:[{id:\"minecraft:binding_curse\",lvl:1s}]}}]}");
 			for (int i = 0; i < 6; i++) run(w, "summon minecraft:cow " + (i * 2 - 6) + " -60 7 {NoAI:1b,Rotation:[" + i * 40 + "f,0f]}", "summon minecraft:pig " + (i * 2 - 5) + " -60 5 {NoAI:1b}");
-			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword[enchantments={sharpness:5},pseudoquark:rune=14]", "give @a minecraft:diamond_pickaxe[enchantments={efficiency:5},pseudoquark:rune=-2]",
-				"give @a minecraft:netherite_axe[enchantments={efficiency:5},pseudoquark:rune=5]", "give @a minecraft:tropical_fish_bucket[bucket_entity_data={BucketVariantTag:67829760}]", "give @a minecraft:axolotl_bucket[bucket_entity_data={Variant:2}]", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
-				"give @a minecraft:shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:9}},{slot:11,item:{id:\"minecraft:bread\",count:3}}]]", "give @a minecraft:enchanted_book[stored_enchantments={sharpness:3}]", "item replace entity @a armor.chest with minecraft:elytra");
+			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:14}}", "give @a minecraft:diamond_pickaxe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:-2}}",
+				"give @a minecraft:netherite_axe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:5}}", "give @a minecraft:tropical_fish_bucket{BucketVariantTag:67829760}", "give @a minecraft:axolotl_bucket{Variant:2}", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
+				"give @a minecraft:shulker_box{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:9b},{Slot:11b,id:\"minecraft:bread\",Count:3b}]}}", "give @a minecraft:enchanted_book{StoredEnchantments:[{id:sharpness,lvl:3}]}", "item replace entity @a armor.chest with minecraft:elytra");
 			w.getServer().runOnServer(s -> s.overworld().getAllEntities().forEach(e -> {
 				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) PqAttachments.FRAME_COLOR.set(f, 0x3C44AA);
 			}));
@@ -91,7 +89,8 @@ public class ClientTests implements FabricClientGameTest {
 			run(w, "gamemode survival @a");
 			c.runOnClient(mc -> mc.player.getInventory().selected = 8);
 			c.waitTicks(5);
-			run(w, "item modify entity @a weapon.mainhand {function:\"minecraft:set_count\",count:-1,add:true}", "tp @a 0.5 -60 3.5 180 40");
+			w.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0).getMainHandItem().shrink(1));
+			run(w, "tp @a 0.5 -60 3.5 180 40");
 			c.getInput().pressKey(PseudoQuarkClient.HOTBAR);
 			c.runOnClient(mc -> mc.gui.getChat().clearMessages(true));
 			c.waitTicks(5);
@@ -105,7 +104,7 @@ public class ClientTests implements FabricClientGameTest {
 			// rotation lock
 			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
 			c.waitTicks(5);
-			check(c.computeOnClient(mc -> Placement.get(mc.player) != null) && w.getServer().computeOnServer(s -> Placement.get(s.getPlayerList().getPlayers().getFirst()) != null), "rotation lock is not on both sides");
+			check(c.computeOnClient(mc -> Placement.get(mc.player) != null) && w.getServer().computeOnServer(s -> Placement.get(s.getPlayerList().getPlayers().get(0)) != null), "rotation lock is not on both sides");
 			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
 			// camera mode must not touch the world
 			c.runOnClient(mc -> CameraMode.start());
@@ -118,10 +117,10 @@ public class ClientTests implements FabricClientGameTest {
 			});
 			c.waitTicks(5);
 			c.takeScreenshot("camera");
-			String under = w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().getFirst().blockPosition().below().north()).toString());
+			String under = w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().get(0).blockPosition().below().north()).toString());
 			c.getInput().holdMouseFor(0, 20);
 			c.waitTicks(5);
-			check(under.equals(w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().getFirst().blockPosition().below().north()).toString())), "camera mode changed the world");
+			check(under.equals(w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().get(0).blockPosition().below().north()).toString())), "camera mode changed the world");
 			c.runOnClient(mc -> CameraMode.stop());
 			// inventory with tooltip
 			c.runOnClient(mc -> mc.setScreen(new InventoryScreen(mc.player)));

@@ -42,12 +42,12 @@ public class EnderWatcherBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected boolean isSignalSource(BlockState s) {
+	public boolean isSignalSource(BlockState s) {
 		return true;
 	}
 
 	@Override
-	protected int getSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
+	public int getSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
 		return s.getValue(POWER);
 	}
 
@@ -70,7 +70,7 @@ public class EnderWatcherBlock extends Block implements EntityBlock {
 			case Y -> { a = v.x; b = v.z; }
 			case Z -> { a = v.x; b = v.y; }
 		}
-		return Math.clamp(15 - (int) (Math.sqrt(a * a + b * b) / 0.7072 * 14.99), 1, 15);
+		return Mth.clamp(15 - (int) (Math.sqrt(a * a + b * b) / 0.7072 * 14.99), 1, 15);
 	}
 
 	private void watch(Level l, BlockPos pos, BlockState s) {

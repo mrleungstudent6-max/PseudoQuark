@@ -6,7 +6,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import io.github.pseudoquark.platform.*;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import io.github.pseudoquark.*;
 import java.util.*;
 import java.util.function.Predicate;
@@ -37,7 +37,7 @@ public final class WorldHooks {
 	/** Trunk of azalea trees: our wood when enabled, vanilla oak otherwise. */
 	public static final class AzaleaLog extends BlockStateProvider {
 		public static final AzaleaLog INSTANCE = new AzaleaLog();
-		public static final BlockStateProviderType<AzaleaLog> TYPE = new BlockStateProviderType<>(MapCodec.unit(INSTANCE));
+		public static final BlockStateProviderType<AzaleaLog> TYPE = new BlockStateProviderType<>(Codec.unit(INSTANCE));
 
 		@Override
 		protected BlockStateProviderType<AzaleaLog> type() {
@@ -141,13 +141,13 @@ public final class WorldHooks {
 	/** The extra drops, rolled the way the mob's own table is. */
 	private static void boxLoot(LivingEntity e, ServerLevel l, DamageSource source) {
 		LootParams.Builder b = new LootParams.Builder(l).withParameter(LootContextParams.THIS_ENTITY, e).withParameter(LootContextParams.ORIGIN, e.position()).withParameter(LootContextParams.DAMAGE_SOURCE, source)
-			.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity()).withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity());
+			.withOptionalParameter(LootContextParams.KILLER_ENTITY, source.getEntity()).withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, source.getDirectEntity());
 		if (source.getEntity() instanceof Player p) b.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, p).withLuck(p.getLuck());
-		l.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box"))).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(s));
+		l.getServer().getLootData().getLootTable(PseudoQuark.id("gameplay/monster_box")).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(s));
 	}
 
 	/** One more choice in every pool of a vanilla table, or null. */
 	public static LootPoolEntryContainer extraChoice(ResourceLocation table) {
-		return table.equals(ResourceLocation.withDefaultNamespace("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
+		return table.equals(new ResourceLocation("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
 	}
 }

@@ -3,7 +3,6 @@ package io.github.pseudoquark.fabric.mixin;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.players.PlayerList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PlayerList.class)
 abstract class PlayerListMixin {
 	@Inject(method = "placeNewPlayer", at = @At("TAIL"))
-	private void pseudoquark$join(Connection connection, ServerPlayer player, CommonListenerCookie cookie, CallbackInfo ci) {
+	private void pseudoquark$join(Connection connection, ServerPlayer player, CallbackInfo ci) {
 		Hooks.fire(Hooks.JOIN, player);
 	}
 
