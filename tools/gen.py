@@ -201,6 +201,7 @@ def sprite(rows, pal, name, kind='item'):
     save(name, a, kind)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'world.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'client.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- write
 for (n, k, p), v in tags.items(): w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})

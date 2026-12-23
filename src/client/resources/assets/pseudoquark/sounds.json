@@ -1,0 +1,66 @@
+{
+ "ambience.drips": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/drips",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.ocean": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/ocean",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.rain": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/rain",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.wind": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/wind",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.fire": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/fire",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.clock": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/clock",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.crickets": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/crickets",
+    "stream": true
+   }
+  ]
+ },
+ "ambience.packed_ice": {
+  "sounds": [
+   {
+    "name": "pseudoquark:ambience/packed_ice",
+    "stream": true
+   }
+  ]
+ }
+}

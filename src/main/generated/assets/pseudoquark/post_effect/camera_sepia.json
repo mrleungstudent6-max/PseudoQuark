@@ -1,0 +1,91 @@
+{
+ "targets": {
+  "swap": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "pseudoquark:post/camera",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main"
+    }
+   ],
+   "output": "swap",
+   "uniforms": {
+    "CameraConfig": [
+     {
+      "name": "RedMatrix",
+      "type": "vec3",
+      "value": [
+       0.393,
+       0.769,
+       0.189
+      ]
+     },
+     {
+      "name": "GreenMatrix",
+      "type": "vec3",
+      "value": [
+       0.349,
+       0.686,
+       0.168
+      ]
+     },
+     {
+      "name": "BlueMatrix",
+      "type": "vec3",
+      "value": [
+       0.272,
+       0.534,
+       0.131
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "pseudoquark:post/camera",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "swap"
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "CameraConfig": [
+     {
+      "name": "RedMatrix",
+      "type": "vec3",
+      "value": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "GreenMatrix",
+      "type": "vec3",
+      "value": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "name": "BlueMatrix",
+      "type": "vec3",
+      "value": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+package io.github.pseudoquark.test;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.pseudoquark.*;
+import io.github.pseudoquark.client.*;
+import io.github.pseudoquark.hooks.Placement;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.*;
+import net.minecraft.client.gui.screens.*;
+import net.minecraft.client.gui.screens.inventory.*;
+import net.minecraft.world.item.*;
+
+/** Drives the real client. Screenshots land in build/run/clientGameTest/screenshots. */
+public class ClientTests implements FabricClientGameTest {
+	private static void check(boolean ok, String what) {
+		if (!ok) throw new AssertionError(what);
+	}
+
+	private static void run(TestSingleplayerContext w, String... commands) {
+		for (String c : commands) w.getServer().runCommand(c);
+	}
+
+	@Override
+	public void runTest(ClientGameTestContext c) {
+		c.runOnClient(mc -> org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit());
+		c.getInput().resizeWindow(1280, 720);
+		c.setScreen(() -> new ConfigScreen(null));
+		c.waitTicks(5);
+		c.takeScreenshot("config");
+		c.setScreen(TitleScreen::new);
+		try (TestSingleplayerContext w = c.worldBuilder().create()) {
+			c.waitTicks(20);
+			run(w, "gamemode creative @a", "time set noon", "gamerule minecraft:advance_time false", "gamerule minecraft:spawn_mobs false", "tp @a 0.5 -60 0.5 180 12", "fill -14 -61 -20 14 -61 14 minecraft:grass_block");
+			String[] chests = {"oak", "spruce", "birch", "crimson", "ashen", "azalea", "trumpet", "bamboo"};
+			for (int i = 0; i < chests.length; i++) run(w, "setblock " + (i - 9) + " -60 -7 pseudoquark:" + chests[i] + "_chest[facing=south]");
+			String[] leaves = {"frost", "marsh", "ember", "sun", "mesa"};
+			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " -58 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
+			run(w, "setblock -4 -58 -9 pseudoquark:oak_hedge", "setblock 2 -60 -8 minecraft:beacon", "fill 1 -61 -9 3 -61 -7 minecraft:iron_block", "setblock 2 -57 -8 pseudoquark:blue_corundum_cluster[facing=west]", "setblock -1 -57 -8 pseudoquark:red_corundum_cluster[facing=up]", "fill 4 -60 -9 9 -57 -9 minecraft:stone",
+				"summon minecraft:item_frame 5 -58 -8 {Facing:3b,Item:{id:\"minecraft:diamond\"}}", "summon pseudoquark:glass_item_frame 7 -58 -8 {Facing:3b,Item:{id:\"minecraft:clock\"}}", "summon pseudoquark:glass_item_frame 8 -58 -8 {Facing:3b}",
+				"summon minecraft:armor_stand 5 -60 -6 {equipment:{head:{id:\"minecraft:player_head\",components:{\"minecraft:profile\":{name:\"Steve\"},\"minecraft:enchantments\":{\"minecraft:binding_curse\":1}}},chest:{id:\"minecraft:diamond_chestplate\",components:{\"minecraft:enchantments\":{\"minecraft:protection\":1},\"pseudoquark:rune\":14}}}}");
+			for (int i = 0; i < 6; i++) run(w, "summon minecraft:cow " + (i * 2 - 6) + " -60 7 {NoAI:1b,Rotation:[" + i * 40 + "f,0f]}", "summon minecraft:pig " + (i * 2 - 5) + " -60 5 {NoAI:1b}");
+			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword[enchantments={sharpness:5},pseudoquark:rune=14]", "give @a minecraft:diamond_pickaxe[enchantments={efficiency:5},pseudoquark:rune=-2]",
+				"give @a minecraft:netherite_axe[enchantments={efficiency:5},pseudoquark:rune=5]", "give @a minecraft:tropical_fish_bucket[tropical_fish/base_color=blue,tropical_fish/pattern_color=yellow]", "give @a minecraft:axolotl_bucket[axolotl/variant=gold]", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
+				"give @a minecraft:shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:9}},{slot:11,item:{id:\"minecraft:bread\",count:3}}]]", "give @a minecraft:enchanted_book[stored_enchantments={sharpness:3}]", "item replace entity @a armor.chest with minecraft:elytra");
+			w.getServer().runOnServer(s -> s.overworld().getAllEntities().forEach(e -> {
+				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) f.setAttached(PqAttachments.FRAME_COLOR, 0x3C44AA);
+			}));
+			c.waitTicks(100);
+			c.takeScreenshot("scene");
+			run(w, "tp @a 3.5 -60 -3.5 200 0");
+			c.waitTicks(10);
+			c.takeScreenshot("wall");
+			run(w, "tp @a 0.5 -60 0.5 0 12");
+			c.waitTicks(10);
+			c.takeScreenshot("animals");
+			run(w, "tp @a 0.5 -60 0.5 0 0");
+			// emotes travel to the server and back
+			c.runOnClient(mc -> {
+				mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+				PseudoQuarkClient.send(Net.EMOTE, 4, 0);
+			});
+			c.waitTicks(20);
+			check(c.computeOnClient(mc -> Emotes.of(mc.player, 0) != null), "emote did not arrive");
+			c.takeScreenshot("emote");
+			c.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+			// survival HUD, ticker, hotbar rows
+			run(w, "gamemode survival @a");
+			c.runOnClient(mc -> mc.player.getInventory().setSelectedSlot(8));
+			c.waitTicks(5);
+			run(w, "item modify entity @a weapon.mainhand {modifier:\"minecraft:set_count\",count:-1,add:true}", "tp @a 0.5 -60 3.5 180 40");
+			c.getInput().pressKey(PseudoQuarkClient.HOTBAR);
+			c.waitTicks(5);
+			check(c.computeOnClient(mc -> PqHud.rows), "hotbar rows did not open");
+			c.takeScreenshot("hud");
+			ItemStack before = c.computeOnClient(mc -> mc.player.getInventory().getItem(0).copy());
+			c.getInput().pressKey(InputConstants.KEY_1);
+			c.waitTicks(5);
+			check(c.computeOnClient(mc -> ItemStack.isSameItem(mc.player.getInventory().getItem(9), before)), "hotbar was not swapped");
+			c.runOnClient(mc -> PseudoQuarkClient.send(Net.HOTBAR, 1, 0));
+			// rotation lock
+			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
+			c.waitTicks(5);
+			check(c.computeOnClient(mc -> Placement.get(mc.player) != null) && w.getServer().computeOnServer(s -> Placement.get(s.getPlayerList().getPlayers().getFirst()) != null), "rotation lock is not on both sides");
+			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
+			// camera mode must not touch the world
+			c.runOnClient(mc -> CameraMode.start());
+			c.runOnClient(mc -> {
+				CameraMode.press(0);
+				CameraMode.press(0);
+				CameraMode.press(1);
+				CameraMode.press(1);
+				CameraMode.press(2);
+			});
+			c.waitTicks(5);
+			c.takeScreenshot("camera");
+			String under = w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().getFirst().blockPosition().below().north()).toString());
+			c.getInput().holdMouseFor(0, 20);
+			c.waitTicks(5);
+			check(under.equals(w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().getFirst().blockPosition().below().north()).toString())), "camera mode changed the world");
+			c.runOnClient(mc -> CameraMode.stop());
+			// inventory with tooltip
+			c.runOnClient(mc -> mc.gui.setScreen(new InventoryScreen(mc.player)));
+			c.waitTicks(3);
+			for (String[] t : new String[][]{{"9", "shulker"}, {"0", "sword"}, {"10", "book"}, {"7", "food"}}) {
+				int slot = Integer.parseInt(t[0]);
+				double[] at = c.computeOnClient(mc -> {
+					var s = (InventoryScreen) mc.gui.screen();
+					var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) s;
+					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.getInventory() && q.getContainerSlot() == slot).findFirst().orElseThrow();
+					double k = mc.getWindow().getGuiScale();
+					return new double[]{(acc.pseudoquark$left() + sl.x + 8) * k, (acc.pseudoquark$top() + sl.y + 8) * k};
+				});
+				c.getInput().setCursorPos(at[0], at[1]);
+				c.waitTicks(5);
+				c.takeScreenshot("tooltip_" + t[1]);
+			}
+			c.runOnClient(mc -> mc.player.closeContainer());
+			// chest: search dims, sort and transfer buttons go through the server
+			run(w, "tp @a -8.5 -60 -5.5 180 40", "item replace block -9 -60 -7 container.5 with minecraft:dirt 3", "item replace block -9 -60 -7 container.9 with minecraft:dirt 4", "item replace block -9 -60 -7 container.12 with minecraft:apple 4");
+			c.waitTicks(10);
+			c.getInput().pressKey(o -> o.keyUse);
+			c.waitForScreen(ContainerScreen.class);
+			c.runOnClient(mc -> ScreenHooks.setSearch("apple"));
+			c.waitTicks(5);
+			c.takeScreenshot("chest");
+			c.runOnClient(mc -> PseudoQuarkClient.send(Net.SORT_CONTAINER, 0, 0));
+			c.waitTicks(5);
+			check(c.computeOnClient(mc -> mc.player.containerMenu.slots.get(0).getItem().is(Items.APPLE) && mc.player.containerMenu.slots.get(1).getItem().getCount() == 7), "chest was not sorted");
+			c.runOnClient(mc -> mc.player.closeContainer());
+			// chat panel and the back key
+			c.runOnClient(mc -> mc.gui.setScreen(new ChatScreen("", false)));
+			c.waitTicks(3);
+			c.clickScreenButton("pseudoquark.emotes");
+			c.waitTicks(3);
+			c.takeScreenshot("chat");
+			c.runOnClient(mc -> mc.gui.setScreen(new ConfigScreen(null)));
+			c.waitTicks(3);
+			c.getInput().pressMouse(3);
+			c.waitTicks(3);
+			check(c.computeOnClient(mc -> mc.gui.screen() == null), "back key did not close the screen");
+			// auto walk
+			double z = c.computeOnClient(mc -> mc.player.getZ());
+			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 -60 3.5 0 0");
+			c.waitTicks(5);
+			c.runOnClient(mc -> PseudoQuarkClient.autoWalk = true);
+			c.waitTicks(20);
+			check(c.computeOnClient(mc -> mc.player.getZ()) > 4.5, "auto walk did not move");
+			c.getInput().holdKeyFor(o -> o.keyDown, 3);
+			check(!c.computeOnClient(mc -> PseudoQuarkClient.autoWalk), "auto walk did not stop");
+		}
+		check(ScreenHooks.matches(new ItemStack(Items.APPLE), "app") && !ScreenHooks.matches(new ItemStack(Items.APPLE), "\"app\"") && ScreenHooks.matches(new ItemStack(Items.APPLE), "\"apple\""), "search rules");
+	}
+}
