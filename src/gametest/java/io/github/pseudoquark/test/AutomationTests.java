@@ -31,7 +31,7 @@ public class AutomationTests {
 		h.runAfterDelay(8, () -> {
 			h.assertBlockPresent(Blocks.CHEST, 3, 1, 1);
 			ItemStack s = ((ChestBlockEntity) h.getBlockEntity(new BlockPos(3, 1, 1))).getItem(5);
-			h.assertTrue(s.is(Items.DIAMOND) && s.getCount() == 13, "contents moved: " + s);
+			Kit.assertTrue(h, s.is(Items.DIAMOND) && s.getCount() == 13, "contents moved: " + s);
 			Kit.assertNoItem(h, Items.DIAMOND);
 			h.succeed();
 		});
@@ -62,7 +62,7 @@ public class AutomationTests {
 				seen[0] |= be.saveWithoutMetadata().toString().contains("minecraft:emerald");
 		});
 		h.runAfterDelay(8, () -> {
-			h.assertTrue(seen[0], "moving block entity carries the contents in its save data");
+			Kit.assertTrue(h, seen[0], "moving block entity carries the contents in its save data");
 			h.succeed();
 		});
 	}
@@ -142,7 +142,7 @@ public class AutomationTests {
 		dispense(h, new BlockPos(1, 2, 1), Direction.EAST, Items.DIRT);
 		dispense(h, new BlockPos(1, 2, 4), Direction.EAST, Items.TNT);
 		h.runAfterDelay(10, () -> {
-			h.assertTrue(((DispenserBlockEntity) h.getBlockEntity(new BlockPos(1, 2, 1))).countItem(Items.DIRT) == 2, "dirt stays inside");
+			Kit.assertTrue(h, ((DispenserBlockEntity) h.getBlockEntity(new BlockPos(1, 2, 1))).countItem(Items.DIRT) == 2, "dirt stays inside");
 			Kit.assertNoItem(h, Items.DIRT);
 			h.assertEntityPresent(EntityType.TNT);
 			h.killAllEntities();
@@ -203,7 +203,7 @@ public class AutomationTests {
 		h.setBlock(3, 1, 4, Blocks.REDSTONE_BLOCK);
 		h.runAfterDelay(10, () -> {
 			int a = h.getBlockState(new BlockPos(2, 1, 3)).getValue(BlockStateProperties.POWER), b = h.getBlockState(new BlockPos(4, 1, 3)).getValue(BlockStateProperties.POWER);
-			h.assertTrue((a == 0) != (b == 0), "one side only: " + a + "/" + b);
+			Kit.assertTrue(h, (a == 0) != (b == 0), "one side only: " + a + "/" + b);
 			h.succeed();
 		});
 	}
@@ -218,7 +218,7 @@ public class AutomationTests {
 		h.spawn(EntityType.COW, new BlockPos(2, 1, 3));
 		h.spawn(EntityType.COW, new BlockPos(4, 1, 3));
 		h.succeedWhen(() -> {
-			h.assertTrue(Kit.entities(h, EntityType.COW).size() >= 3, "calf born");
+			Kit.assertTrue(h, Kit.entities(h, EntityType.COW).size() >= 3, "calf born");
 			h.assertEntityNotPresent(EntityType.EXPERIENCE_ORB);
 		});
 	}
@@ -240,14 +240,14 @@ public class AutomationTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void verticalSlabsMerge(GameTestHelper h) {
 		Item slab = Content.item("oak_vertical_slab");
-		var p = h.makeMockSurvivalPlayer();
+		var p = Kit.survivor(h);
 		h.setBlock(2, 1, 2, Blocks.STONE);
 		ItemStack s = new ItemStack(slab, 3);
 		p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, s);
-		h.placeAt(p, s, new BlockPos(2, 1, 2), Direction.NORTH);
+		Kit.placeAt(h, p, s, new BlockPos(2, 1, 2), Direction.NORTH);
 		BlockPos at = new BlockPos(2, 1, 1);
 		h.assertBlockPresent(Content.block("oak_vertical_slab"), at);
-		h.assertTrue(h.getBlockState(at).getValue(VerticalSlabBlock.TYPE) != VerticalSlabBlock.Type.DOUBLE, "single first");
+		Kit.assertTrue(h, h.getBlockState(at).getValue(VerticalSlabBlock.TYPE) != VerticalSlabBlock.Type.DOUBLE, "single first");
 		h.succeed();
 	}
 
@@ -256,15 +256,15 @@ public class AutomationTests {
 	public void stoolCanBeSatOn(GameTestHelper h) {
 		BlockPos at = new BlockPos(1, 1, 1);
 		h.setBlock(at, Content.block("white_stool"));
-		var p = h.makeMockSurvivalPlayer();
-		h.useBlock(at, p);
-		h.assertTrue(p.getVehicle() instanceof SeatEntity, "player sits on the stool: " + p.getVehicle());
+		var p = Kit.survivor(h);
+		Kit.useBlock(h, at, p);
+		Kit.assertTrue(h, p.getVehicle() instanceof SeatEntity, "player sits on the stool: " + p.getVehicle());
 		Entity seat = p.getVehicle();
 		h.runAfterDelay(5, () -> {
-			h.assertTrue(p.getVehicle() == seat && seat.isAlive(), "still seated");
+			Kit.assertTrue(h, p.getVehicle() == seat && seat.isAlive(), "still seated");
 			p.stopRiding();
 			h.runAfterDelay(3, () -> {
-				h.assertTrue(seat.isRemoved(), "seat is gone after standing up");
+				Kit.assertTrue(h, seat.isRemoved(), "seat is gone after standing up");
 				h.succeed();
 			});
 		});
@@ -273,9 +273,9 @@ public class AutomationTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void chickenCanBeCarried(GameTestHelper h) {
 		var chicken = h.spawn(EntityType.CHICKEN, new BlockPos(1, 1, 1));
-		var p = h.makeMockSurvivalPlayer();
+		var p = Kit.survivor(h);
 		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, chicken);
-		h.assertTrue(chicken.getVehicle() == p, "chicken sits on the player's head");
+		Kit.assertTrue(h, chicken.getVehicle() == p, "chicken sits on the player's head");
 		chicken.discard();
 		h.succeed();
 	}

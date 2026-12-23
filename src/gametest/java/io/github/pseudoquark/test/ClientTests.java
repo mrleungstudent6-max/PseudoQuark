@@ -45,7 +45,7 @@ public class ClientTests implements FabricClientGameTest {
 		try (TestSingleplayerContext w = c.worldBuilder().create()) {
 			c.waitTicks(20);
 			run(w, "gamemode creative @a", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "tp @a 0.5 -60 0.5 180 12", "fill -14 -61 -20 14 -61 14 minecraft:grass_block");
-			String[] chests = {"oak", "spruce", "birch", "crimson", "ashen", "azalea", "trumpet", "bamboo"};
+			String[] chests = {"oak", "spruce", "birch", "crimson", "ashen", "azalea", "trumpet", "mangrove"};
 			for (int i = 0; i < chests.length; i++) run(w, "setblock " + (i - 9) + " -60 -7 pseudoquark:" + chests[i] + "_chest[facing=south]");
 			String[] leaves = {"frost", "marsh", "ember", "sun", "mesa"};
 			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " -58 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
@@ -66,7 +66,7 @@ public class ClientTests implements FabricClientGameTest {
 			c.takeScreenshot("wall");
 			// blocks with see-through textures must not be drawn solid
 			c.runOnClient(mc -> io.github.pseudoquark.client.Renderers.layers((b, layer) -> check(net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()) == layer, b + " is drawn as " + net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()))));
-			String[] clear = {"blue_corundum_cluster", "red_framed_glass", "red_framed_glass_pane", "ashen_door[half=lower]", "azalea_door[half=lower]", "frost_trumpet_sapling", "potted_vine", "oak_hedge", "red_corundum", "dirty_glass", "bamboo_ladder[facing=south]", "oak_post"};
+			String[] clear = {"blue_corundum_cluster", "red_framed_glass", "red_framed_glass_pane", "ashen_door[half=lower]", "azalea_door[half=lower]", "frost_trumpet_sapling", "potted_vine", "oak_hedge", "red_corundum", "dirty_glass", "mangrove_ladder[facing=south]", "oak_post"};
 			for (int i = 0; i < clear.length; i++) run(w, "setblock " + (i - 6) + " -60 -14 pseudoquark:" + clear[i], "setblock " + (i - 6) + " -60 -15 minecraft:gold_block");
 			run(w, "tp @a 0 -60 -10 180 20");
 			c.waitTicks(20);

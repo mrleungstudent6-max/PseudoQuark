@@ -28,7 +28,6 @@ public final class ClientRunner implements ClientModInitializer {
 		if (thread == null && mc.getOverlay() == null && mc.screen != null) {
 			mc.options.pauseOnLostFocus = false;
 			mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
-			mc.options.onboardAccessibility = false;
 			mc.options.skipMultiplayerWarning = true;
 			mc.setScreen(new TitleScreen());
 			thread = new Thread(() -> run(System.getProperty("pseudoquark.clienttest")), "client tests");
@@ -69,7 +68,7 @@ public final class ClientRunner implements ClientModInitializer {
 
 	/** The server has a chest in front of its spawn point with something to sort. */
 	private static void remote(ClientGameTestContext c, String address) {
-		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, false), false));
+		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, false)));
 		c.waitFor(mc -> mc.player != null && mc.level != null && mc.screen == null, "the server");
 		c.waitTicks(100);
 		c.takeScreenshot("remote");

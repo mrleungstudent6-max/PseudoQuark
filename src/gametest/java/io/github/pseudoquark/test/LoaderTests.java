@@ -1,6 +1,8 @@
 package io.github.pseudoquark.test;
 
+import net.minecraft.world.item.crafting.RecipeType;
 import io.github.pseudoquark.*;
+import io.github.pseudoquark.item.PqItems;
 import io.github.pseudoquark.platform.BiomeRule;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
@@ -24,12 +26,12 @@ import net.minecraft.world.phys.Vec3;
 public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void axeStripsOwnLogs(GameTestHelper h) {
-		var p = h.makeMockSurvivalPlayer();
+		var p = Kit.survivor(h);
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
 		BlockPos at = new BlockPos(2, 1, 2);
 		for (String wood : List.of("ashen", "azalea", "trumpet")) {
 			h.setBlock(at, Content.block(wood + "_log"));
-			h.placeAt(p, p.getMainHandItem(), at.below(), Direction.UP);
+			Kit.placeAt(h, p, p.getMainHandItem(), at.below(), Direction.UP);
 			h.assertBlockPresent(Content.block("stripped_" + wood + "_log"), at);
 		}
 		h.succeed();
@@ -37,7 +39,7 @@ public class LoaderTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void hoeHarvestsAround(GameTestHelper h) {
-		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		ServerPlayer p = Kit.serverPlayer(h);
 		p.setGameMode(GameType.SURVIVAL);
 		p.setPos(h.absoluteVec(new Vec3(2.5, 2, 2.5)));
 		p.getInventory().clearContent();
@@ -53,7 +55,7 @@ public class LoaderTests {
 	}
 
 	private static boolean anvilTakes(GameTestHelper h, Item tool, Enchantment e) {
-		AnvilMenu m = new AnvilMenu(0, h.makeMockSurvivalPlayer().getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+		AnvilMenu m = new AnvilMenu(0, Kit.survivor(h).getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
 		ItemStack book = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(e, 1));
 		m.getSlot(0).set(new ItemStack(tool));
 		m.getSlot(1).set(book);
@@ -63,65 +65,106 @@ public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pickarangTakesPiercing(GameTestHelper h) {
 		Enchantment piercing = Enchantments.PIERCING;
-		h.assertTrue(anvilTakes(h, Content.item("pickarang"), piercing), "pickarang takes piercing");
-		h.assertTrue(!anvilTakes(h, Items.DIAMOND_PICKAXE, piercing), "other tools do not");
+		Kit.assertTrue(h, anvilTakes(h, Content.item("pickarang"), piercing), "pickarang takes piercing");
+		Kit.assertTrue(h, !anvilTakes(h, Items.DIAMOND_PICKAXE, piercing), "other tools do not");
 		h.succeed();
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void defaultComponentsAreSet(GameTestHelper h) {
-		h.assertTrue(net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.isFuel(new ItemStack(Items.TORCH)), "torches burn");
+		Kit.assertTrue(h, net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.isFuel(new ItemStack(Items.TORCH)), "torches burn");
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		var composter = net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState();
 		h.getLevel().setBlock(at, composter, 2);
-		net.minecraft.world.level.block.ComposterBlock.insertItem(null, composter, h.getLevel(), new ItemStack(Items.ROTTEN_FLESH), at);
-		h.assertTrue(h.getLevel().getBlockState(at).getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1, "rotten flesh composts");
+		net.minecraft.world.level.block.ComposterBlock.insertItem(composter, h.getLevel(), new ItemStack(Items.ROTTEN_FLESH), at);
+		Kit.assertTrue(h, h.getLevel().getBlockState(at).getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1, "rotten flesh composts");
 		h.succeed();
 	}
 
 	private static Set<Item> roll(GameTestHelper h, String table, int times) {
-		LootTable t = h.getLevel().getServer().getLootData().getLootTable(new ResourceLocation(table));
-		var sniffer = h.spawnWithNoFreeWill(EntityType.SNIFFER, 2, 2, 2);
-		LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, sniffer.position()).withParameter(LootContextParams.THIS_ENTITY, sniffer).create(LootContextParamSets.GIFT);
+		LootTable t = h.getLevel().getServer().getLootTables().get(new ResourceLocation(table));
+		var pig = h.spawnWithNoFreeWill(EntityType.PIG, 2, 2, 2);
+		LootContext.Builder context = new LootContext.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, pig.position()).withParameter(LootContextParams.THIS_ENTITY, pig);
 		Set<Item> out = new HashSet<>();
-		for (int i = 0; i < times; i++) t.getRandomItems(params, i + 1).forEach(s -> out.add(s.getItem()));
-		sniffer.discard();
+		for (int i = 0; i < times; i++) t.getRandomItems(context.withRandom(net.minecraft.util.RandomSource.create(i + 1)).create(LootContextParamSets.GIFT)).forEach(s -> out.add(s.getItem()));
+		pig.discard();
 		return out;
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lootIsExtended(GameTestHelper h) {
-		Set<Item> dug = roll(h, "gameplay/sniffer_digging", 200);
-		h.assertTrue(dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.TORCHFLOWER_SEEDS), "sniffers find " + dug);
+		Set<Item> dug = roll(h, "chests/ancient_city", 400);
+		Kit.assertTrue(h, dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.ECHO_SHARD), "ancient cities hold " + dug);
 		Set<Item> chest = roll(h, "chests/stronghold_library", 400);
-		h.assertTrue(chest.stream().anyMatch(i -> net.minecraft.core.Registry.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
+		Kit.assertTrue(h, chest.stream().anyMatch(i -> net.minecraft.core.Registry.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
 		h.succeed();
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void generatorsReachTheirBiomes(GameTestHelper h) {
 		var access = h.getLevel().registryAccess();
-		var placed = access.lookupOrThrow(Registry.PLACED_FEATURE_REGISTRY);
+		var placed = access.registryOrThrow(Registry.PLACED_FEATURE_REGISTRY);
 		int found = 0;
 		for (BiomeRule r : WorldHooks.RULES) {
 			boolean any = false;
-			for (Holder<Biome> b : access.lookupOrThrow(Registry.BIOME_REGISTRY).listElements().toList()) {
+			for (Holder<Biome> b : access.registryOrThrow(Registry.BIOME_REGISTRY).holders().toList()) {
 				if (!r.where().test(b)) continue;
 				any = true;
 				var steps = b.value().getGenerationSettings().features();
-				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().location() + " in " + b.unwrapKey().orElseThrow().location());
+				Kit.assertTrue(h, steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getHolderOrThrow(r.placed())), r.placed().location() + " in " + b.unwrapKey().orElseThrow().location());
 			}
-			h.assertTrue(any, r.placed().location() + " has a biome");
+			Kit.assertTrue(h, any, r.placed().location() + " has a biome");
 			found++;
 		}
-		h.assertTrue(found > 20, "rules are loaded");
+		Kit.assertTrue(h, found > 20, "rules are loaded");
+		h.succeed();
+	}
+
+	/** The template takes the colour first and hands it on in the two slots of this version's smithing table. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void runesGoThroughTheTemplate(GameTestHelper h) {
+		var p = Kit.serverPlayer(h);
+		var access = ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1)));
+		var recipes = h.getLevel().getRecipeManager();
+		ItemStack template = new ItemStack(Content.item("runic_template")), sword = new ItemStack(Items.DIAMOND_SWORD);
+		CraftingContainer grid = new CraftingContainer(new CraftingMenu(0, p.getInventory(), access), 2, 1);
+		grid.setItem(0, template);
+		grid.setItem(1, new ItemStack(Items.BLUE_DYE));
+		ItemStack blue = recipes.getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).orElseThrow().assemble(grid);
+		Kit.assertTrue(h, PqItems.RUNE.get(blue) != null && PqItems.glint(PqItems.RUNE.get(blue)) == DyeColor.BLUE, "blue template: " + blue.getTag());
+		for (ItemStack add : List.of(blue, template)) {
+			SmithingMenu m = new SmithingMenu(0, p.getInventory(), access);
+			m.getSlot(0).set(sword.copy());
+			m.getSlot(1).set(add.copy());
+			Kit.assertTrue(h, m.getSlot(2).getItem().isEmpty(), "plain items take no rune");
+			ItemStack sharp = sword.copy();
+			sharp.enchant(Enchantments.SHARPNESS, 1);
+			m.getSlot(0).set(sharp);
+			ItemStack out = m.getSlot(2).getItem();
+			Integer want = add == blue ? PqItems.RUNE.get(blue) : (Integer) PqItems.NO_GLINT;
+			Kit.assertTrue(h, out.is(Items.DIAMOND_SWORD) && want.equals(PqItems.RUNE.get(out)) && out.isEnchanted(), "etched: " + out.getTag());
+		}
+		// every dye leads to the glint picture of its own colour
+		for (DyeColor d : DyeColor.values()) Kit.assertTrue(h, PqItems.glint(PqItems.dye(null, List.of(d))) == d, d + " keeps its colour");
+		h.getLevel().getServer().getPlayerList().remove(p);
+		h.succeed();
+	}
+
+	/** Without a tag for it in this version, our own shelves need a hand. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void bookshelvesOfAnyWoodCount(GameTestHelper h) {
+		BlockPos at = new BlockPos(1, 1, 1), offset = new BlockPos(2, 0, 0);
+		h.setBlock(at.offset(offset), Content.block("ashen_bookshelf"));
+		Kit.assertTrue(h, net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(h.getLevel(), h.absolutePos(at), offset), "ashen shelf");
+		h.setBlock(at.offset(offset), Blocks.OAK_PLANKS);
+		Kit.assertTrue(h, !net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(h.getLevel(), h.absolutePos(at), offset), "planks");
 		h.succeed();
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void recipesFollowTheSwitches(GameTestHelper h) {
 		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.getId().getNamespace().equals(PseudoQuark.ID)).count();
-		h.assertTrue(own > 1000, "only " + own + " recipes");
+		Kit.assertTrue(h, own > 1000, "only " + own + " recipes");
 		h.succeed();
 	}
 }

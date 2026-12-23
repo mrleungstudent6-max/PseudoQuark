@@ -8,6 +8,7 @@ import java.util.concurrent.*;
 import net.fabricmc.fabric.api.client.gametest.v1.context.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.core.Registry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.*;
@@ -19,8 +20,13 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 	/** A new flat creative world. */
 	public TestSingleplayerContext create() {
 		String id = "test" + System.currentTimeMillis();
-		c.runOnClient(mc -> mc.createWorldOpenFlows().createFreshLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
-			r -> r.registryOrThrow(Registry.WORLD_PRESET_REGISTRY).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions()));
+		c.runOnClient(mc -> {
+			// this screen loads the registries together with what the mods' data packs put into them
+			CreateWorldScreen.openFresh(mc, new TitleScreen());
+			var registries = ((CreateWorldScreen) mc.screen).worldGenSettingsComponent.settings().registryAccess();
+			mc.createWorldOpenFlows().createFreshLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), registries,
+				registries.registryOrThrow(Registry.WORLD_PRESET_REGISTRY).getHolderOrThrow(WorldPresets.FLAT).value().createWorldGenSettings(1, false, false));
+		});
 		TestSingleplayerContext w = new TestWorldSave(c, id).joined();
 		w.getServer().runCommand("gamerule sendCommandFeedback false");
 		return w;

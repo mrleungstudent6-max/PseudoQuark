@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.world.entity.EquipmentSlot;
 import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.*;
+import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -134,11 +135,18 @@ public final class Tooltips {
 	}
 
 	public static void lines(ItemStack s, TooltipFlag flag, List<Component> out) {
+		if (s.is(Content.item("runic_template"))) out.add(Math.min(1, out.size()), rune(PqItems.RUNE.get(s)));
 		if (!Features.on(F)) return;
 		FoodProperties food = s.getItem().getFoodProperties();
 		if (food != null && Features.opt(F, "food") != 0) out.add(Math.min(1, out.size()), Component.translatable("pseudoquark.food", food.getNutrition(), String.format(Locale.ROOT, "%.1f", food.getNutrition() * food.getSaturationModifier() * 2)).withStyle(ChatFormatting.GOLD));
 		int ticks = Features.opt(F, "fuel") != 0 ? burnTime(s) : 0;
 		if (ticks > 0) out.add(Component.translatable("pseudoquark.fuel", String.format(Locale.ROOT, ticks % 200 == 0 ? "%.0f" : "%.1f", ticks / 200.0)).withStyle(ChatFormatting.GRAY));
+	}
+
+	/** What a template will do to the glint. */
+	private static Component rune(Integer rune) {
+		return (rune == null || rune == PqItems.NO_GLINT ? Component.translatable("pseudoquark.rune.none") : rune == PqItems.RAINBOW ? Component.translatable("pseudoquark.rune.rainbow")
+			: Component.translatable("pseudoquark.rune.color", Component.translatable("color.minecraft." + PqItems.glint(rune).getName()))).withStyle(ChatFormatting.GRAY);
 	}
 
 	private static int burnTime(ItemStack s) {

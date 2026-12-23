@@ -22,7 +22,7 @@ import net.minecraft.world.phys.*;
 public class InventoryTests {
 	@SuppressWarnings("removal")
 	private static ServerPlayer player(GameTestHelper h) {
-		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		ServerPlayer p = Kit.serverPlayer(h);
 		p.setGameMode(GameType.SURVIVAL);
 		p.setPos(h.absoluteVec(new Vec3(1.5, 2, 1.5)));
 		p.getInventory().clearContent();
@@ -52,7 +52,7 @@ public class InventoryTests {
 		chest.setItem(11, new ItemStack(Items.STONE, 40));
 		chest.setItem(20, new ItemStack(Items.BREAD, 3));
 		Net.handle(p, new Net.Act(Net.SORT_CONTAINER, 0, 0));
-		h.assertTrue(chest.getItem(0).is(Items.BREAD) && chest.getItem(1).is(Items.IRON_PICKAXE) && chest.getItem(2).getCount() == 64 && chest.getItem(3).getCount() == 16 && chest.getItem(4).isEmpty(), "sorted");
+		Kit.assertTrue(h, chest.getItem(0).is(Items.BREAD) && chest.getItem(1).is(Items.IRON_PICKAXE) && chest.getItem(2).getCount() == 64 && chest.getItem(3).getCount() == 16 && chest.getItem(4).isEmpty(), "sorted");
 		done(h, p);
 	}
 
@@ -62,7 +62,7 @@ public class InventoryTests {
 		p.getInventory().setItem(5, new ItemStack(Items.DIRT));
 		p.getInventory().setItem(30, new ItemStack(Items.APPLE));
 		Net.handle(p, new Net.Act(Net.SORT_PLAYER, 0, 0));
-		h.assertTrue(p.getInventory().getItem(5).is(Items.DIRT) && p.getInventory().getItem(9).is(Items.APPLE), "hotbar untouched");
+		Kit.assertTrue(h, p.getInventory().getItem(5).is(Items.DIRT) && p.getInventory().getItem(9).is(Items.APPLE), "hotbar untouched");
 		done(h, p);
 	}
 
@@ -75,7 +75,7 @@ public class InventoryTests {
 		p.openMenu(be);
 		Net.handle(p, new Net.Act(Net.SORT_CONTAINER, 0, 0));
 		Net.handle(p, new Net.Act(Net.EXTRACT, 0, 0));
-		h.assertTrue(be.getItem(2).getCount() == 5, "result stays");
+		Kit.assertTrue(h, be.getItem(2).getCount() == 5, "result stays");
 		done(h, p);
 	}
 
@@ -88,11 +88,11 @@ public class InventoryTests {
 		p.getInventory().setItem(10, new ItemStack(Items.STONE, 10));
 		p.getInventory().setItem(11, new ItemStack(Items.DIRT, 5));
 		Net.handle(p, new Net.Act(Net.INSERT, 1, 0));
-		h.assertTrue(chest.countItem(Items.STONE) == 70 && chest.countItem(Items.DIRT) == 0 && p.getInventory().getItem(0).getCount() == 7, "matching only, hotbar kept");
+		Kit.assertTrue(h, chest.countItem(Items.STONE) == 70 && chest.countItem(Items.DIRT) == 0 && p.getInventory().getItem(0).getCount() == 7, "matching only, hotbar kept");
 		Net.handle(p, new Net.Act(Net.INSERT, 0, 0));
-		h.assertTrue(chest.countItem(Items.DIRT) == 5, "everything");
+		Kit.assertTrue(h, chest.countItem(Items.DIRT) == 5, "everything");
 		Net.handle(p, new Net.Act(Net.EXTRACT, 0, 0));
-		h.assertTrue(chest.isEmpty() && p.getInventory().countItem(Items.STONE) == 77 && p.getInventory().countItem(Items.DIRT) == 5, "all back");
+		Kit.assertTrue(h, chest.isEmpty() && p.getInventory().countItem(Items.STONE) == 77 && p.getInventory().countItem(Items.DIRT) == 5, "all back");
 		done(h, p);
 	}
 
@@ -103,7 +103,7 @@ public class InventoryTests {
 		for (int i = 0; i < 27; i++) chest.setItem(i, new ItemStack(Items.COBBLESTONE, i == 0 ? 60 : 64));
 		p.getInventory().setItem(9, new ItemStack(Items.COBBLESTONE, 10));
 		Net.handle(p, new Net.Act(Net.INSERT, 0, 0));
-		h.assertTrue(p.getInventory().getItem(9).getCount() == 6 && chest.countItem(Items.COBBLESTONE) == 27 * 64, "rest stays");
+		Kit.assertTrue(h, p.getInventory().getItem(9).getCount() == 6 && chest.countItem(Items.COBBLESTONE) == 27 * 64, "rest stays");
 		done(h, p);
 	}
 
@@ -120,7 +120,7 @@ public class InventoryTests {
 		p.getInventory().setItem(20, diamond);
 		for (int i = 0; i < 50 && !old.isEmpty(); i++) old.hurtAndBreak(1, p, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		Inventories.flush();
-		h.assertTrue(p.getMainHandItem() == diamond && p.getInventory().getItem(20).isEmpty() && p.getInventory().getItem(12) == plain, "silk touch replaced by silk touch");
+		Kit.assertTrue(h, p.getMainHandItem() == diamond && p.getInventory().getItem(20).isEmpty() && p.getInventory().getItem(12) == plain, "silk touch replaced by silk touch");
 		done(h, p);
 	}
 
@@ -130,9 +130,9 @@ public class InventoryTests {
 		p.getInventory().setItem(2, new ItemStack(Items.STICK));
 		p.getInventory().setItem(18 + 2, new ItemStack(Items.BONE));
 		Net.handle(p, new Net.Act(Net.HOTBAR, 2, 0));
-		h.assertTrue(p.getInventory().getItem(2).is(Items.BONE) && p.getInventory().getItem(20).is(Items.STICK), "swapped");
+		Kit.assertTrue(h, p.getInventory().getItem(2).is(Items.BONE) && p.getInventory().getItem(20).is(Items.STICK), "swapped");
 		Net.handle(p, new Net.Act(Net.HOTBAR, 77, 0));
-		h.assertTrue(p.getInventory().getItem(2).is(Items.BONE), "nonsense from the client is ignored");
+		Kit.assertTrue(h, p.getInventory().getItem(2).is(Items.BONE), "nonsense from the client is ignored");
 		done(h, p);
 	}
 
@@ -148,10 +148,10 @@ public class InventoryTests {
 		p.containerMenu.setCarried(new ItemStack(Items.DIAMOND, 5));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		NonNullList<ItemStack> in = ItemData.contents(p.getInventory().getItem(9));
-		h.assertTrue(p.containerMenu.getCarried().isEmpty() && in.get(0).getCount() == 5, "in the box");
+		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && in.get(0).getCount() == 5, "in the box");
 		p.containerMenu.setCarried(new ItemStack(Items.SHULKER_BOX));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		h.assertTrue(p.containerMenu.getCarried().is(Items.SHULKER_BOX) || p.getInventory().getItem(9).is(Items.SHULKER_BOX), "boxes do not nest");
+		Kit.assertTrue(h, p.containerMenu.getCarried().is(Items.SHULKER_BOX) || p.getInventory().getItem(9).is(Items.SHULKER_BOX), "boxes do not nest");
 		p.containerMenu.setCarried(ItemStack.EMPTY);
 		done(h, p);
 	}
@@ -164,14 +164,14 @@ public class InventoryTests {
 		p.getInventory().setItem(9, box);
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		Inventories.flush();
-		h.assertTrue(p.containerMenu instanceof ShulkerBoxMenu, "opened");
+		Kit.assertTrue(h, p.containerMenu instanceof ShulkerBoxMenu, "opened");
 		p.containerMenu.clicked(find(p, 9), 0, ClickType.PICKUP, p);
-		h.assertTrue(p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9) == box, "the open box is stuck to its slot");
+		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9) == box, "the open box is stuck to its slot");
 		p.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, p);
-		h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 5 && ItemData.contents(box).stream().noneMatch(s -> s.is(Items.DIAMOND)), "moved, not copied");
+		Kit.assertTrue(h, p.getInventory().countItem(Items.DIAMOND) == 5 && ItemData.contents(box).stream().noneMatch(s -> s.is(Items.DIAMOND)), "moved, not copied");
 		p.getInventory().setItem(9, ItemStack.EMPTY);
 		p.containerMenu.clicked(find(p, 36 - 9), 0, ClickType.PICKUP, p);
-		h.assertFalse(p.containerMenu.stillValid(p), "closes when the box is gone");
+		Kit.assertFalse(h, p.containerMenu.stillValid(p), "closes when the box is gone");
 		done(h, p);
 	}
 
@@ -182,13 +182,13 @@ public class InventoryTests {
 		for (Item keep : List.of(Items.NETHERITE_INGOT, Items.SHULKER_BOX)) {
 			p.containerMenu.setCarried(new ItemStack(keep));
 			p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-			h.assertTrue(p.getInventory().getItem(9).is(keep) || p.containerMenu.getCarried().is(keep), keep + " survives");
+			Kit.assertTrue(h, p.getInventory().getItem(9).is(keep) || p.containerMenu.getCarried().is(keep), keep + " survives");
 			p.containerMenu.setCarried(ItemStack.EMPTY);
 			p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
 		}
 		p.containerMenu.setCarried(new ItemStack(Items.DIRT, 9));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		h.assertTrue(p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9).is(Items.LAVA_BUCKET), "dirt burns");
+		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9).is(Items.LAVA_BUCKET), "dirt burns");
 		done(h, p);
 	}
 
@@ -201,7 +201,7 @@ public class InventoryTests {
 		p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
 		p.setShiftKeyDown(true);
 		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, stand);
-		h.assertTrue(p.getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && stand.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "sets swapped");
+		Kit.assertTrue(h, p.getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && stand.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "sets swapped");
 		stand.discard();
 		done(h, p);
 	}
@@ -218,7 +218,7 @@ public class InventoryTests {
 		h.assertBlockProperty(new BlockPos(1, 2, 1), BlockStateProperties.HORIZONTAL_FACING, Direction.WEST);
 		h.assertBlockProperty(new BlockPos(1, 2, 1), BlockStateProperties.HALF, Half.TOP);
 		Placement.set(p, 0, 0);
-		h.assertTrue(Placement.get(p) == null, "unlocked");
+		Kit.assertTrue(h, Placement.get(p) == null, "unlocked");
 		done(h, p);
 	}
 }
