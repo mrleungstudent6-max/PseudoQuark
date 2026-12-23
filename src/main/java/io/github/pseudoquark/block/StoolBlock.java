@@ -69,8 +69,11 @@ public class StoolBlock extends Block {
 			if (!l.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty()) return InteractionResult.CONSUME;
 			SeatEntity seat = new SeatEntity(PqEntities.SEAT, l);
 			seat.setPos(pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5);
-			server.addFreshEntity(seat);
-			player.startRiding(seat);
+			if (!server.addFreshEntity(seat)) return InteractionResult.FAIL;
+			if (!player.startRiding(seat)) {
+				seat.discard();
+				return InteractionResult.FAIL;
+			}
 		}
 		return InteractionResult.SUCCESS;
 	}

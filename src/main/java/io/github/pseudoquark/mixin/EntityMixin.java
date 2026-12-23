@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.*;
 import com.llamalad7.mixinextras.injector.wrapoperation.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
+import io.github.pseudoquark.entity.SeatEntity;
 import io.github.pseudoquark.hooks.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
@@ -20,9 +21,9 @@ abstract class EntityMixin {
 		return original && !((Object) this instanceof AbstractHorse && Features.on("swimming_horses"));
 	}
 
-	/** Players normally refuse passengers; chickens on the head are the exception. */
+	/** Vanilla silently refuses vehicles that are never saved; stool seats and players with a chicken on the head are the exceptions. */
 	@ModifyExpressionValue(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
 	private boolean pseudoquark$head(boolean original, Entity vehicle) {
-		return original || (Object) this instanceof Chicken && vehicle instanceof Player && Features.on("grab_chickens");
+		return original || vehicle instanceof SeatEntity || (Object) this instanceof Chicken && vehicle instanceof Player && Features.on("grab_chickens");
 	}
 }

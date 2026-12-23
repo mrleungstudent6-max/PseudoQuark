@@ -2,10 +2,13 @@ package io.github.pseudoquark.test;
 
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.VerticalSlabBlock;
+import io.github.pseudoquark.entity.SeatEntity;
+import io.github.pseudoquark.platform.Hooks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.GameType;
@@ -246,6 +249,35 @@ public class AutomationTests {
 		BlockPos at = new BlockPos(2, 1, 1);
 		h.assertBlockPresent(Content.block("oak_vertical_slab"), at);
 		h.assertTrue(h.getBlockState(at).getValue(VerticalSlabBlock.TYPE) != VerticalSlabBlock.Type.DOUBLE, "single first");
+		h.succeed();
+	}
+
+	/** Seats are never saved, which vanilla takes as a reason to refuse riders. */
+	@GameTest
+	public void stoolCanBeSatOn(GameTestHelper h) {
+		BlockPos at = new BlockPos(1, 1, 1);
+		h.setBlock(at, Content.block("white_stool"));
+		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		h.useBlock(at, p);
+		h.assertTrue(p.getVehicle() instanceof SeatEntity, "player sits on the stool: " + p.getVehicle());
+		Entity seat = p.getVehicle();
+		h.runAfterDelay(5, () -> {
+			h.assertTrue(p.getVehicle() == seat && seat.isAlive(), "still seated");
+			p.stopRiding();
+			h.runAfterDelay(3, () -> {
+				h.assertTrue(seat.isRemoved(), "seat is gone after standing up");
+				h.succeed();
+			});
+		});
+	}
+
+	@GameTest
+	public void chickenCanBeCarried(GameTestHelper h) {
+		var chicken = h.spawn(EntityTypes.CHICKEN, new BlockPos(1, 1, 1));
+		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, chicken);
+		h.assertTrue(chicken.getVehicle() == p, "chicken sits on the player's head");
+		chicken.discard();
 		h.succeed();
 	}
 }

@@ -320,7 +320,7 @@ public final class PqItems {
 				slime.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.getYRot(), 0);
 				Component name = c.getItemInHand().get(DataComponents.CUSTOM_NAME);
 				if (name != null) slime.setCustomName(name);
-				l.addFreshEntity(slime);
+				if (!l.addFreshEntity(slime)) return InteractionResult.FAIL;
 				l.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
 				if (!p.hasInfiniteMaterials()) p.setItemInHand(c.getHand(), new ItemStack(Items.BUCKET));
 			}
@@ -375,7 +375,7 @@ public final class PqItems {
 			if (l instanceof ServerLevel server) {
 				Pickarang e = new Pickarang(l, p, s.copyWithCount(1));
 				e.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.1F, 0);
-				server.addFreshEntity(e);
+				if (!server.addFreshEntity(e)) return InteractionResult.FAIL;
 				if (!p.hasInfiniteMaterials()) p.setItemInHand(hand, ItemStack.EMPTY);
 				else p.getCooldowns().addCooldown(s, 10);
 			}
@@ -401,8 +401,8 @@ public final class PqItems {
 			GlassItemFrame f = new GlassItemFrame(l, pos, c.getClickedFace(), glowing);
 			if (!f.survives()) return InteractionResult.CONSUME;
 			if (!l.isClientSide()) {
+				if (!l.addFreshEntity(f)) return InteractionResult.FAIL;
 				f.playPlacementSound();
-				l.addFreshEntity(f);
 			}
 			c.getItemInHand().consume(1, player);
 			return InteractionResult.SUCCESS;
