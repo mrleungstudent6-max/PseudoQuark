@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:flowering_azalea_leaves",
-  "W": "pseudoquark:azalea_log"
+  "L": {
+   "item": "minecraft:flowering_azalea_leaves"
+  },
+  "W": {
+   "item": "pseudoquark:azalea_log"
+  }
  },
  "pattern": [
   "L",

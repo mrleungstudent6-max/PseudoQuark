@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "redstone",
  "ingredients": [
-  "pseudoquark:ashen_planks"
+  {
+   "item": "pseudoquark:ashen_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:ashen_button"

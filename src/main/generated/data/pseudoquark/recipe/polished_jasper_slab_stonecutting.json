@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:polished_jasper",
+ "ingredient": {
+  "item": "pseudoquark:polished_jasper"
+ },
  "result": {
   "id": "pseudoquark:polished_jasper_slab",
   "count": 2

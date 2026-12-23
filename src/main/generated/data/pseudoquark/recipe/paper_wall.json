@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "S": "minecraft:bamboo",
-  "P": "minecraft:paper"
+  "S": {
+   "item": "minecraft:bamboo"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
  },
  "pattern": [
   "SPS",

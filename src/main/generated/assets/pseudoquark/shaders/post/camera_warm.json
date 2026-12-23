@@ -1,0 +1,69 @@
+{
+ "targets": [
+  "swap"
+ ],
+ "passes": [
+  {
+   "name": "pseudoquark_camera",
+   "intarget": "minecraft:main",
+   "outtarget": "swap",
+   "uniforms": [
+    {
+     "name": "RedMatrix",
+     "values": [
+      1.08,
+      0.05,
+      0.0
+     ]
+    },
+    {
+     "name": "GreenMatrix",
+     "values": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BlueMatrix",
+     "values": [
+      0.0,
+      0.0,
+      0.82
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pseudoquark_camera",
+   "intarget": "swap",
+   "outtarget": "minecraft:main",
+   "uniforms": [
+    {
+     "name": "RedMatrix",
+     "values": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GreenMatrix",
+     "values": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BlueMatrix",
+     "values": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:violet_corundum",
-  "minecraft:honeycomb"
+  {
+   "item": "pseudoquark:violet_corundum"
+  },
+  {
+   "item": "minecraft:honeycomb"
+  }
  ],
  "result": {
   "id": "pseudoquark:waxed_violet_corundum"

@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:mesa_trumpet_leaves"
+  "#": {
+   "item": "pseudoquark:mesa_trumpet_leaves"
+  }
  },
  "pattern": [
   "##"

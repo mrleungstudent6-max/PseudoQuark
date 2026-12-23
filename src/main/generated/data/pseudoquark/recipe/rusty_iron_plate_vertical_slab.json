@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:rusty_iron_plate_slab"
+  "#": {
+   "item": "pseudoquark:rusty_iron_plate_slab"
+  }
  },
  "pattern": [
   "#",

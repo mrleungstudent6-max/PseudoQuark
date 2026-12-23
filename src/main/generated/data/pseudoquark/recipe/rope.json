@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "S": "minecraft:string"
+  "S": {
+   "item": "minecraft:string"
+  }
  },
  "pattern": [
   "SS",

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:blue_terracotta",
+ "ingredient": {
+  "item": "minecraft:blue_terracotta"
+ },
  "result": {
   "id": "pseudoquark:blue_shingle_stairs"
  }

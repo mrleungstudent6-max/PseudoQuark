@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "pseudoquark:ember_trumpet_leaves",
-  "W": "pseudoquark:trumpet_log"
+  "L": {
+   "item": "pseudoquark:ember_trumpet_leaves"
+  },
+  "W": {
+   "item": "pseudoquark:trumpet_log"
+  }
  },
  "pattern": [
   "L",

@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:white_shingle_vertical_slab"
+  {
+   "item": "pseudoquark:white_shingle_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:white_shingle_slab"

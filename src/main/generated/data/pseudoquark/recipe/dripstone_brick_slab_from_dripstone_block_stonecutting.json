@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:dripstone_block",
+ "ingredient": {
+  "item": "minecraft:dripstone_block"
+ },
  "result": {
   "id": "pseudoquark:dripstone_brick_slab",
   "count": 2

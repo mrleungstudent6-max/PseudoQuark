@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:sandstone_bricks",
+ "ingredient": {
+  "item": "pseudoquark:sandstone_bricks"
+ },
  "result": {
   "id": "pseudoquark:sandstone_brick_stairs"
  }

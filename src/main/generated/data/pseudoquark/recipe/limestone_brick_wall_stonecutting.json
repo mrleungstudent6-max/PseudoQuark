@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:limestone_bricks",
+ "ingredient": {
+  "item": "pseudoquark:limestone_bricks"
+ },
  "result": {
   "id": "pseudoquark:limestone_brick_wall"
  }

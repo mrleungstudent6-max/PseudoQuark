@@ -8,9 +8,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "D": "minecraft:diamond",
-  "W": "#minecraft:planks",
-  "H": "minecraft:diamond_pickaxe"
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "H": {
+   "item": "minecraft:diamond_pickaxe"
+  }
  },
  "pattern": [
   "DWH",

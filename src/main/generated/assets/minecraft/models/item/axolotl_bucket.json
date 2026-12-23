@@ -1,0 +1,38 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/axolotl_bucket"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "pseudoquark:inhabitant": 1
+   },
+   "model": "pseudoquark:item/axolotl_bucket_lucy"
+  },
+  {
+   "predicate": {
+    "pseudoquark:inhabitant": 2
+   },
+   "model": "pseudoquark:item/axolotl_bucket_wild"
+  },
+  {
+   "predicate": {
+    "pseudoquark:inhabitant": 3
+   },
+   "model": "pseudoquark:item/axolotl_bucket_gold"
+  },
+  {
+   "predicate": {
+    "pseudoquark:inhabitant": 4
+   },
+   "model": "pseudoquark:item/axolotl_bucket_cyan"
+  },
+  {
+   "predicate": {
+    "pseudoquark:inhabitant": 5
+   },
+   "model": "pseudoquark:item/axolotl_bucket_blue"
+  }
+ ]
+}

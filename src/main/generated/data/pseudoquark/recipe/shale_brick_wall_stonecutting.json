@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:shale_bricks",
+ "ingredient": {
+  "item": "pseudoquark:shale_bricks"
+ },
  "result": {
   "id": "pseudoquark:shale_brick_wall"
  }

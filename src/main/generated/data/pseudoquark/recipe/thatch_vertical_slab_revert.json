@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:thatch_vertical_slab"
+  {
+   "item": "pseudoquark:thatch_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:thatch_slab"

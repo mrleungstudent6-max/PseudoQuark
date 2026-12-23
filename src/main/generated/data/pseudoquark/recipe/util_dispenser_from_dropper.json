@@ -9,9 +9,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "S": "minecraft:stick",
-  "I": "minecraft:string",
-  "D": "minecraft:dropper"
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "I": {
+   "item": "minecraft:string"
+  },
+  "D": {
+   "item": "minecraft:dropper"
+  }
  },
  "pattern": [
   " SI",

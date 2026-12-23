@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:mangrove_planks"
+  "#": {
+   "item": "minecraft:mangrove_planks"
+  }
  },
  "pattern": [
   "###",

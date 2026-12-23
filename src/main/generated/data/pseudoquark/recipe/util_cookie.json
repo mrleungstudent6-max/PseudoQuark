@@ -9,8 +9,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "W": "minecraft:wheat",
-  "C": "minecraft:cocoa_beans"
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "C": {
+   "item": "minecraft:cocoa_beans"
+  }
  },
  "pattern": [
   "W ",

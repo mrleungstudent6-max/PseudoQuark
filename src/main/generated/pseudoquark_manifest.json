@@ -1747,80 +1747,6 @@
   ]
  },
  {
-  "id": "vertical_pale_oak_planks",
-  "type": "cube",
-  "copy": "minecraft:pale_oak_planks",
-  "feature": "vertical_planks",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "vertical",
-   "minecraft:pale_oak_planks"
-  ]
- },
- {
-  "id": "pale_oak_bookshelf",
-  "type": "cube",
-  "copy": "minecraft:bookshelf",
-  "feature": "variant_bookshelves",
-  "name": [
-   "bookshelf",
-   "minecraft:pale_oak_planks"
-  ]
- },
- {
-  "id": "pale_oak_ladder",
-  "type": "ladder",
-  "copy": "minecraft:ladder",
-  "feature": "variant_ladders",
-  "name": [
-   "ladder",
-   "minecraft:pale_oak_planks"
-  ]
- },
- {
-  "id": "pale_oak_chest",
-  "type": "chest",
-  "copy": "minecraft:chest",
-  "feature": "variant_chests",
-  "name": [
-   "chest",
-   "minecraft:pale_oak_planks"
-  ]
- },
- {
-  "id": "pale_oak_post",
-  "type": "post",
-  "copy": "minecraft:pale_oak_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:pale_oak_log"
-  ]
- },
- {
-  "id": "stripped_pale_oak_post",
-  "type": "post",
-  "copy": "minecraft:stripped_pale_oak_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:stripped_pale_oak_log"
-  ]
- },
- {
-  "id": "hollow_pale_oak_log",
-  "type": "hollow",
-  "copy": "minecraft:pale_oak_log",
-  "feature": "hollow_logs",
-  "name": [
-   "hollow",
-   "minecraft:pale_oak_log"
-  ]
- },
- {
   "id": "vertical_crimson_planks",
   "type": "cube",
   "copy": "minecraft:crimson_planks",
@@ -2486,36 +2412,6 @@
   "name": [
    "hedge",
    "minecraft:cherry_leaves"
-  ]
- },
- {
-  "id": "pale_oak_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:pale_oak_leaves",
-  "feature": "leaf_carpet",
-  "tintof": null,
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:pale_oak_leaves"
-  ]
- },
- {
-  "id": "pale_oak_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": null,
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:pale_oak_leaves"
   ]
  },
  {
@@ -6235,17 +6131,6 @@
   ]
  },
  {
-  "id": "pale_oak_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:pale_oak_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:pale_oak_slab",
-  "name": [
-   "vertical",
-   "minecraft:pale_oak_slab"
-  ]
- },
- {
   "id": "polished_andesite_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:polished_andesite_slab",
@@ -6386,17 +6271,6 @@
   "name": [
    "vertical",
    "minecraft:red_sandstone_slab"
-  ]
- },
- {
-  "id": "resin_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:resin_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:resin_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:resin_brick_slab"
   ]
  },
  {

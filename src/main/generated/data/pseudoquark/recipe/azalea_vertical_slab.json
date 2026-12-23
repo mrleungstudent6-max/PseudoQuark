@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:azalea_slab"
+  "#": {
+   "item": "pseudoquark:azalea_slab"
+  }
  },
  "pattern": [
   "#",

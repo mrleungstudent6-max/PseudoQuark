@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:thatch"
+  {
+   "item": "pseudoquark:thatch"
+  }
  ],
  "result": {
   "id": "minecraft:wheat",

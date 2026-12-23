@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:oxidized_cut_copper_slab",
-  "minecraft:oxidized_cut_copper_slab"
+  {
+   "item": "minecraft:oxidized_cut_copper_slab"
+  },
+  {
+   "item": "minecraft:oxidized_cut_copper_slab"
+  }
  ],
  "result": {
   "id": "minecraft:oxidized_cut_copper"

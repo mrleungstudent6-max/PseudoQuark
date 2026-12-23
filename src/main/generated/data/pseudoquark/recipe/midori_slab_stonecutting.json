@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:midori_block",
+ "ingredient": {
+  "item": "pseudoquark:midori_block"
+ },
  "result": {
   "id": "pseudoquark:midori_slab",
   "count": 2

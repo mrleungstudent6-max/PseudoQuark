@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:calcite_brick_slab"
+  "#": {
+   "item": "pseudoquark:calcite_brick_slab"
+  }
  },
  "pattern": [
   "#",

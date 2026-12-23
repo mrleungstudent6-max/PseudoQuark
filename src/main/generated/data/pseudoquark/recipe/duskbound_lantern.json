@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:duskbound_block",
-  "E": "minecraft:ender_pearl"
+  "#": {
+   "item": "pseudoquark:duskbound_block"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  }
  },
  "pattern": [
   "#",

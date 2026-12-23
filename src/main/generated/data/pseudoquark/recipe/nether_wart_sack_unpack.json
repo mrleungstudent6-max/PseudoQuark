@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:nether_wart_sack"
+  {
+   "item": "pseudoquark:nether_wart_sack"
+  }
  ],
  "result": {
   "id": "minecraft:nether_wart",

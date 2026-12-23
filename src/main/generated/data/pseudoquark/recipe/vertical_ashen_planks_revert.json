@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_ashen_planks"
+  {
+   "item": "pseudoquark:vertical_ashen_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:ashen_planks"

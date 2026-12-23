@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:duskbound_slab"
+  "#": {
+   "item": "pseudoquark:duskbound_slab"
+  }
  },
  "pattern": [
   "#",

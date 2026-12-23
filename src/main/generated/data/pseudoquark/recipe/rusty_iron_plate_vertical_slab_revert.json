@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:rusty_iron_plate_vertical_slab"
+  {
+   "item": "pseudoquark:rusty_iron_plate_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:rusty_iron_plate_slab"

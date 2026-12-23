@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:jungle_slab",
-  "minecraft:jungle_slab"
+  {
+   "item": "minecraft:jungle_slab"
+  },
+  {
+   "item": "minecraft:jungle_slab"
+  }
  ],
  "result": {
   "id": "minecraft:jungle_planks"

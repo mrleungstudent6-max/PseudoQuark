@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:polished_limestone",
+ "ingredient": {
+  "item": "pseudoquark:polished_limestone"
+ },
  "result": {
   "id": "pseudoquark:polished_limestone_slab",
   "count": 2

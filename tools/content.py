@@ -124,7 +124,7 @@ f = 'gold_bars'; save('gold_bars', grid_alpha('gold_bars', hexc('f0c93a'))); pan
 shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars', 16)
 
 # ---- wood types (own sets first so every derived family can use them)
-VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'crimson', 'warped', 'bamboo']
+VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'crimson', 'warped', 'bamboo']
 def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem', 'bamboo': 'bamboo_block'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
@@ -165,8 +165,8 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea']:
-    t = vj(f'assets/minecraft/items/{k}_leaves.json')['model'].get('tints'); LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=t[0]['value'] if t else None, f=None,
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'azalea', 'flowering_azalea']:
+    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('cherry', 'azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755, 'mangrove': 0x92C648}.get(k, 0x48B518) - (1 << 24), f=None,
         log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'cherry_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
@@ -213,8 +213,7 @@ for k, W in WOODS.items():
             a[v+d, u:u+2*(ww+d), :3] *= .6; a[v+d+h-1, u:u+2*(ww+d), :3] *= .6
             for x in (u, u+d-1, u+d, u+d+ww-1, u+d+ww, u+2*d+ww-1, u+2*d+ww, u+2*(ww+d)-1): a[v+d:v+d+h, x, :3] *= .6
         box(0, 0, W_, 5, 14); box(0, 19, W_, 10, 14); lw = 2 if not sfx else 1; a[0:5, 0:2*lw+2] = [*hexc('c8c8c8'), 255]; save(i+sfx, a, 'entity/chest')
-    chm = lambda t: {'model': {'type': 'minecraft:special', 'base': 'minecraft:item/chest', 'model': {'type': 'minecraft:chest', 'texture': P(t)}}}
-    w(A+f'items/{i}.json', chm(i)); shaped(i, wf(k, 'variant_chests'), ['###', '# #', '###'], {'#': pl}, i)
+    itemdef(i, 'minecraft:item/chest'); shaped(i, wf(k, 'variant_chests'), ['###', '# #', '###'], {'#': pl}, i)
     # posts
     for st in ('', 'stripped_'):
         l = W['strip'] if st else W['log']; i = f'{st}{k}_post'; tx = W['ltex'] if not st else (W['ltex'].replace('block/', 'block/stripped_'))
@@ -468,7 +467,7 @@ f = 'bottled_cloud'; item(f, f, 'Bottled Cloud', '瓶裝雲', type='bottled_clou
 i = 'cloud'; block(i, 'cloud', 'white_wool', f, 'Cloud', '雲', noitem=True); a = alpha(rough(i, hexc('f4f8fc'), 4), np.ones((16, 16), bool)); a[..., 3] = 170; save(i, a); model(i, 'cube_all', {'all': B(i)}); one(i)
 f = 'slime_bucket'; item(f, f, 'Bucket of Slime', '史萊姆桶', False, 'slime_bucket')
 for v in ('', '_excited'): sprite(['', '', '', '    ssssssss' if not v else '     sssss', '   sgggggggs' if not v else '    sgggggs', '  iigeggegii', '  iiiggggiii', '  ibiiiiiibi', '  ibbbbbbbbi', '   ibbbbbbi', '   ibbbbbbi', '   ibbbbbbi', '    ibbbbi', '    iiiiii'], {'s': '8fd88a', 'g': '6ab865', 'e': '1f3f1f', 'i': 'c8ccd0', 'b': '8a8e92'}, f+v); rawi(f+v)
-w(A+f'items/{f}.json', {'model': {'type': 'minecraft:condition', 'property': 'minecraft:has_component', 'component': f'{NS}:excited', 'on_true': {'type': 'minecraft:model', 'model': f'{NS}:item/{f}_excited'}, 'on_false': {'type': 'minecraft:model', 'model': f'{NS}:item/{f}'}}}); tag('item', 'c:slime_balls', P(f)); shapeless('slime_bucket_sticky_piston', f, ['minecraft:piston', P(f)], 'minecraft:sticky_piston', 1, 'redstone')
+w(A+f'models/item/{f}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': P('item/'+f)}, 'overrides': [{'predicate': {P('excited'): 1}, 'model': P(f'item/{f}_excited')}]}); tag('item', 'c:slime_balls', P(f)); shapeless('slime_bucket_sticky_piston', f, ['minecraft:piston', P(f)], 'minecraft:sticky_piston', 1, 'redstone')
 f = 'torch_arrows'; item('torch_arrow', f, 'Torch Arrow', '火把箭', type='torch_arrow'); sprite(['', '             yy', '            yoy', '           woy', '          ww', '         ww', '        w', '       w', '      w', '     w', '  f w', '  ff', ' ffff', '  fff'], {'y': 'fff08a', 'o': 'ff9a2a', 'w': '8a6a3f', 'f': 'e8e8e8'}, 'torch_arrow'); shapeless('torch_arrow', f, ['minecraft:arrow', 'minecraft:torch'], 'torch_arrow', 1, 'equipment'); tag('item', 'arrows', P('torch_arrow'))
 f = 'ancient_tomes'; item('ancient_tome', f, 'Ancient Tome', '遠古典籍', type='tome'); sprite(['', '', '     pppppppp', '    pttttttp', '   pttgggttpw', '   ptgtttgtpw', '   ptgtgtgtpw', '   ptgtttgtpw', '   pttgggttpw', '   pttttttttw', '   pppppppppw', '    wwwwwwwww', '    ppppppppp'], {'p': '4a1f5a', 't': '7a3a8a', 'g': 'f0c93a', 'w': 'e8dcc0'}, 'ancient_tome')
 f = 'dragon_scales'; item('dragon_scale', f, 'Dragon Scale', '龍鱗'); sprite(['', '', '       kk', '      kppk', '     kpqppk', '    kpqpppk', '    kpqppppk', '    kppqpppk', '     kppqppk', '     kpppppk', '      kpppk', '       kpk', '        k'], {'k': '14101a', 'p': '3a2a4a', 'q': '7a5a9a'}, 'dragon_scale'); recipe('elytra_duplication', f, {'type': f'{NS}:elytra_duplication'})
@@ -498,7 +497,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
+w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks
 tag('item', f'{NS}:wide_hoes', 'minecraft:diamond_hoe'); tag('item', f'{NS}:wide_hoes', 'minecraft:netherite_hoe')

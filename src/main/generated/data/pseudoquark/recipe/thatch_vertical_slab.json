@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:thatch_slab"
+  "#": {
+   "item": "pseudoquark:thatch_slab"
+  }
  },
  "pattern": [
   "#",

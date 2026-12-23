@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_jungle_planks"
+  {
+   "item": "pseudoquark:vertical_jungle_planks"
+  }
  ],
  "result": {
   "id": "minecraft:jungle_planks"

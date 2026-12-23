@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "W": "#minecraft:planks",
-  "S": "minecraft:stick"
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
  },
  "pattern": [
   "WWW",

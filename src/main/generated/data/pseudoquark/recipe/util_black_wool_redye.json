@@ -9,8 +9,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "#minecraft:wool",
-  "minecraft:black_dye"
+  {
+   "tag": "minecraft:wool"
+  },
+  {
+   "item": "minecraft:black_dye"
+  }
  ],
  "result": {
   "id": "minecraft:black_wool"

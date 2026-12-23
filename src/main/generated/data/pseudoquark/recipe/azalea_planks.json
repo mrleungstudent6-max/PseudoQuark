@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "#pseudoquark:azalea_logs"
+  {
+   "tag": "pseudoquark:azalea_logs"
+  }
  ],
  "result": {
   "id": "pseudoquark:azalea_planks",

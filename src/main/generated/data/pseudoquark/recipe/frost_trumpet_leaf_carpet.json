@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:frost_trumpet_leaves"
+  "#": {
+   "item": "pseudoquark:frost_trumpet_leaves"
+  }
  },
  "pattern": [
   "##"

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:blackstone",
+ "ingredient": {
+  "item": "minecraft:blackstone"
+ },
  "result": {
   "id": "pseudoquark:blackstone_bricks"
  }

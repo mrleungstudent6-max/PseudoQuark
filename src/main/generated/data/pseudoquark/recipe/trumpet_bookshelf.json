@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:trumpet_planks",
-  "X": "minecraft:book"
+  "#": {
+   "item": "pseudoquark:trumpet_planks"
+  },
+  "X": {
+   "item": "minecraft:book"
+  }
  },
  "pattern": [
   "###",

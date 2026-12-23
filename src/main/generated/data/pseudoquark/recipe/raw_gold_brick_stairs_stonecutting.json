@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:raw_gold_bricks",
+ "ingredient": {
+  "item": "pseudoquark:raw_gold_bricks"
+ },
  "result": {
   "id": "pseudoquark:raw_gold_brick_stairs"
  }

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:myalite",
+ "ingredient": {
+  "item": "pseudoquark:myalite"
+ },
  "result": {
   "id": "pseudoquark:myalite_brick_stairs"
  }

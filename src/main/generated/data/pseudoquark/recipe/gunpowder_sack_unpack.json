@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:gunpowder_sack"
+  {
+   "item": "pseudoquark:gunpowder_sack"
+  }
  ],
  "result": {
   "id": "minecraft:gunpowder",

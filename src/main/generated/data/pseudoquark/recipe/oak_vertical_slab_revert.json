@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:oak_vertical_slab"
+  {
+   "item": "pseudoquark:oak_vertical_slab"
+  }
  ],
  "result": {
   "id": "minecraft:oak_slab"

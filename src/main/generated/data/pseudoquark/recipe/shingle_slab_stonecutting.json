@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:shingles",
+ "ingredient": {
+  "item": "pseudoquark:shingles"
+ },
  "result": {
   "id": "pseudoquark:shingle_slab",
   "count": 2

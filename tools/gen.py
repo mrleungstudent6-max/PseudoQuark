@@ -39,7 +39,7 @@ def w(path, obj):
 # whatever this version does not have yet is left out of tags
 def known(kind, i):
     if not i.startswith('minecraft:') or kind not in ('block', 'item'): return True
-    return any(os.path.exists(os.path.join(V, f'assets/minecraft/{d}/{i[10:]}.json')) for d in ('blockstates', 'items'))
+    return any(os.path.exists(os.path.join(V, f'assets/minecraft/{d}/{i[10:]}.json')) for d in ('blockstates', 'models/item'))
 def vj(path): return json.load(open(os.path.join(V, path)))
 A = f'assets/{NS}/'; D = f'data/{NS}/'
 manifest, en, zh, tags = [], {}, {}, {}
@@ -49,10 +49,10 @@ def tag(kind, name, val):
 def model(name, parent, tex): w(A+f'models/block/{name}.json', {'parent': parent if ':' in parent else 'minecraft:block/'+parent, 'textures': tex})
 def rawmodel(name, m): w(A+f'models/block/{name}.json', m)
 def state(name, s): w(A+f'blockstates/{name}.json', s)
+tints = {}  # item colours, applied by the client code
 def itemdef(name, m, tint=None):
-    o = {'type': 'minecraft:model', 'model': m}
-    if tint is not None: o['tints'] = [{'type': 'minecraft:constant', 'value': tint}]
-    w(A+f'items/{name}.json', {'model': o})
+    if tint is not None: tints[name] = tint
+    if m != f'{NS}:item/{name}': w(A+f'models/item/{name}.json', {'parent': m})
 def flat(name, tex=None):
     w(A+f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': tex or f'{NS}:item/{name}'}})
     itemdef(name, f'{NS}:item/{name}')
@@ -72,8 +72,12 @@ def dropdouble(name, prop='type', val='double'):
 SHEAR = {'type': 'minecraft:any_of', 'terms': ['minecraft:tool/can_shear', 'minecraft:tool/can_silk_touch']}
 def cond(*f): return [{'condition': f'{NS}:feature', 'feature': x} for x in f]
 rcount = 0
+def ingredient(i):
+    if isinstance(i, list): return [ingredient(x) for x in i]
+    return {'tag': i[1:]} if i[0] == '#' else {'item': i}
 def recipe(name, feature, body):
     global rcount; rcount += 1
+    body = {k: {c: ingredient(i) for c, i in v.items()} if k == 'key' else ingredient(v) if k in ('ingredient', 'ingredients') else v for k, v in body.items()}
     fs = [feature] if isinstance(feature, str) else feature
     w(D+f'recipe/{name}.json', {'fabric:load_conditions': cond(*fs), **body})
 def res(i, n): return {'id': P(i), **({'count': n} if n > 1 else {})}
@@ -254,7 +258,7 @@ for f in sorted(os.listdir(os.path.join(ROOT, A+'blockstates'))):
     if a - {0, 255}: layers['translucent'].append(f[:-5])
     elif 0 in a: layers['cutout'].append(f[:-5])
 w('pseudoquark_layers.json', [layers]); print({k: len(v) for k, v in layers.items()})
-w('pseudoquark_manifest.json', manifest)
+w('pseudoquark_manifest.json', manifest); w('pseudoquark_tints.json', [tints])
 for l in ('zh_tw', 'zh_hk'): w(A+f'lang/{l}.json', zh)
 w(A+'lang/en_us.json', en)
 print(len(manifest), 'entries', rcount, 'recipes'); assert len({m['id'] for m in manifest}) == len(manifest)

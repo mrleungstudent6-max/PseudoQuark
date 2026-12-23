@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:blaze_powder_block"
+  {
+   "item": "pseudoquark:blaze_powder_block"
+  }
  ],
  "result": {
   "id": "minecraft:blaze_powder",

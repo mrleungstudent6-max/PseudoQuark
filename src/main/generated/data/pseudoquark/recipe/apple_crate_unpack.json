@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:apple_crate"
+  {
+   "item": "pseudoquark:apple_crate"
+  }
  ],
  "result": {
   "id": "minecraft:apple",

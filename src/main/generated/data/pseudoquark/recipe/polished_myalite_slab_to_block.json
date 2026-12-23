@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:polished_myalite_slab",
-  "pseudoquark:polished_myalite_slab"
+  {
+   "item": "pseudoquark:polished_myalite_slab"
+  },
+  {
+   "item": "pseudoquark:polished_myalite_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:polished_myalite"

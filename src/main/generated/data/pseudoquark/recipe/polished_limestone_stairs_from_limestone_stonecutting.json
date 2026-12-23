@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:limestone",
+ "ingredient": {
+  "item": "pseudoquark:limestone"
+ },
  "result": {
   "id": "pseudoquark:polished_limestone_stairs"
  }

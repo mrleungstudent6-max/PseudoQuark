@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:cyan_shingle_slab",
-  "pseudoquark:cyan_shingle_slab"
+  {
+   "item": "pseudoquark:cyan_shingle_slab"
+  },
+  {
+   "item": "pseudoquark:cyan_shingle_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:cyan_shingles"

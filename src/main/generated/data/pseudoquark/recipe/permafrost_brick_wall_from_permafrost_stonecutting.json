@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:permafrost",
+ "ingredient": {
+  "item": "pseudoquark:permafrost"
+ },
  "result": {
   "id": "pseudoquark:permafrost_brick_wall"
  }

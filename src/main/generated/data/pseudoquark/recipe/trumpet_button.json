@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "redstone",
  "ingredients": [
-  "pseudoquark:trumpet_planks"
+  {
+   "item": "pseudoquark:trumpet_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:trumpet_button"

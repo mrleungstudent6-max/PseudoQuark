@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:netherrack_brick_slab",
-  "pseudoquark:netherrack_brick_slab"
+  {
+   "item": "pseudoquark:netherrack_brick_slab"
+  },
+  {
+   "item": "pseudoquark:netherrack_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:netherrack_bricks"

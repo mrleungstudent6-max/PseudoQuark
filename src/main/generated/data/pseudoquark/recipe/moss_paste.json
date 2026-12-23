@@ -8,7 +8,9 @@
  "type": "minecraft:smelting",
  "cookingtime": 200,
  "experience": 0.1,
- "ingredient": "minecraft:moss_block",
+ "ingredient": {
+  "item": "minecraft:moss_block"
+ },
  "result": {
   "id": "pseudoquark:moss_paste"
  }

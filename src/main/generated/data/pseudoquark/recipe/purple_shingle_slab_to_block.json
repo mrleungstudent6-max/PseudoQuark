@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:purple_shingle_slab",
-  "pseudoquark:purple_shingle_slab"
+  {
+   "item": "pseudoquark:purple_shingle_slab"
+  },
+  {
+   "item": "pseudoquark:purple_shingle_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:purple_shingles"

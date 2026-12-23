@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:prismarine_vertical_slab"
+  {
+   "item": "pseudoquark:prismarine_vertical_slab"
+  }
  ],
  "result": {
   "id": "minecraft:prismarine_slab"

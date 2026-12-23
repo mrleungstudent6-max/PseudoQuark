@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:stick_block"
+  {
+   "item": "pseudoquark:stick_block"
+  }
  ],
  "result": {
   "id": "minecraft:stick",

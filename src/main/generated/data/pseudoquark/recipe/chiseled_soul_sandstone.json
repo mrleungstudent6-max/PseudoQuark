@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:soul_sandstone_slab"
+  "#": {
+   "item": "pseudoquark:soul_sandstone_slab"
+  }
  },
  "pattern": [
   "#",

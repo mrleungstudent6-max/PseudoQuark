@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:violet_corundum"
+  "#": {
+   "item": "pseudoquark:violet_corundum"
+  }
  },
  "pattern": [
   "###",

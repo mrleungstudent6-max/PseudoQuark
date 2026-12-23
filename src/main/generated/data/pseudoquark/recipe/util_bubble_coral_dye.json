@@ -10,8 +10,12 @@
  "category": "misc",
  "ingredients": [
   [
-   "minecraft:bubble_coral",
-   "minecraft:bubble_coral_fan"
+   {
+    "item": "minecraft:bubble_coral"
+   },
+   {
+    "item": "minecraft:bubble_coral_fan"
+   }
   ]
  ],
  "result": {

@@ -10,8 +10,12 @@
  "category": "misc",
  "ingredients": [
   [
-   "minecraft:brain_coral",
-   "minecraft:brain_coral_fan"
+   {
+    "item": "minecraft:brain_coral"
+   },
+   {
+    "item": "minecraft:brain_coral_fan"
+   }
   ]
  ],
  "result": {

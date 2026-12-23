@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:blue_nether_bricks",
+ "ingredient": {
+  "item": "pseudoquark:blue_nether_bricks"
+ },
  "result": {
   "id": "pseudoquark:blue_nether_brick_stairs"
  }

@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:ashen_slab"
+  "#": {
+   "item": "pseudoquark:ashen_slab"
+  }
  },
  "pattern": [
   "#",

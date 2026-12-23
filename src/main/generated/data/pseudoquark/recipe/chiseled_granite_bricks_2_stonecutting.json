@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:granite_bricks",
+ "ingredient": {
+  "item": "pseudoquark:granite_bricks"
+ },
  "result": {
   "id": "pseudoquark:chiseled_granite_bricks"
  }

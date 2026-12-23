@@ -9,8 +9,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "I": "minecraft:iron_ingot",
-  "L": "#minecraft:logs"
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  }
  },
  "pattern": [
   "ILI",

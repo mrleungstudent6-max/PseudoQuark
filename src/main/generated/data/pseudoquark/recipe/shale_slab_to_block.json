@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:shale_slab",
-  "pseudoquark:shale_slab"
+  {
+   "item": "pseudoquark:shale_slab"
+  },
+  {
+   "item": "pseudoquark:shale_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:shale"

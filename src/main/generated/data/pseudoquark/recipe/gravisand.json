@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "S": "minecraft:sand",
-  "E": "minecraft:ender_pearl"
+  "S": {
+   "item": "minecraft:sand"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  }
  },
  "pattern": [
   "SSS",

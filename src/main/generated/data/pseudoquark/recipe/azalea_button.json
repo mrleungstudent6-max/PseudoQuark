@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "redstone",
  "ingredients": [
-  "pseudoquark:azalea_planks"
+  {
+   "item": "pseudoquark:azalea_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:azalea_button"

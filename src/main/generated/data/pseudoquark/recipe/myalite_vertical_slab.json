@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:myalite_slab"
+  "#": {
+   "item": "pseudoquark:myalite_slab"
+  }
  },
  "pattern": [
   "#",

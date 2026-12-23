@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:sandstone_brick_slab",
-  "pseudoquark:sandstone_brick_slab"
+  {
+   "item": "pseudoquark:sandstone_brick_slab"
+  },
+  {
+   "item": "pseudoquark:sandstone_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:sandstone_bricks"

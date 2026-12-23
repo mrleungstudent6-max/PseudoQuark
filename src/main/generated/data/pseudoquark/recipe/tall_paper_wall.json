@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:paper_wall"
+  "#": {
+   "item": "pseudoquark:paper_wall"
+  }
  },
  "pattern": [
   "##",

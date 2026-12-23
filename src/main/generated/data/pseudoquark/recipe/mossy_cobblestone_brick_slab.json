@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:mossy_cobblestone_bricks"
+  "#": {
+   "item": "pseudoquark:mossy_cobblestone_bricks"
+  }
  },
  "pattern": [
   "###"

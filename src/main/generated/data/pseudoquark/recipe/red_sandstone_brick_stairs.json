@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:red_sandstone_bricks"
+  "#": {
+   "item": "pseudoquark:red_sandstone_bricks"
+  }
  },
  "pattern": [
   "#  ",

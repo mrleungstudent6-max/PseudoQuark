@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:framed_glass",
-  "D": "minecraft:blue_dye"
+  "#": {
+   "item": "pseudoquark:framed_glass"
+  },
+  "D": {
+   "item": "minecraft:blue_dye"
+  }
  },
  "pattern": [
   "###",

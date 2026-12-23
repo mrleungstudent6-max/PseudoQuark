@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "#": "minecraft:nether_bricks",
-  "S": "minecraft:nether_brick"
+  "#": {
+   "item": "minecraft:nether_bricks"
+  },
+  "S": {
+   "item": "minecraft:nether_brick"
+  }
  },
  "pattern": [
   "S#S",

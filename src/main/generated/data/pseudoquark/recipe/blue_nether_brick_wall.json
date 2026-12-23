@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:blue_nether_bricks"
+  "#": {
+   "item": "pseudoquark:blue_nether_bricks"
+  }
  },
  "pattern": [
   "###",

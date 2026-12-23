@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:light_blue_shard"
+  "#": {
+   "item": "pseudoquark:light_blue_shard"
+  }
  },
  "pattern": [
   "##",

@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:iron_plate_slab",
-  "pseudoquark:iron_plate_slab"
+  {
+   "item": "pseudoquark:iron_plate_slab"
+  },
+  {
+   "item": "pseudoquark:iron_plate_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:iron_plate"

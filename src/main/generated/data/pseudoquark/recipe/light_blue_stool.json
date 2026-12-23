@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:light_blue_wool",
-  "S": "#minecraft:wooden_slabs"
+  "#": {
+   "item": "minecraft:light_blue_wool"
+  },
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  }
  },
  "pattern": [
   "#",

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:lime_shingles",
+ "ingredient": {
+  "item": "pseudoquark:lime_shingles"
+ },
  "result": {
   "id": "pseudoquark:lime_shingle_stairs"
  }

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:diorite_bricks"
+  "#": {
+   "item": "pseudoquark:diorite_bricks"
+  }
  },
  "pattern": [
   "###"

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:diorite",
+ "ingredient": {
+  "item": "minecraft:diorite"
+ },
  "result": {
   "id": "pseudoquark:chiseled_diorite_bricks"
  }

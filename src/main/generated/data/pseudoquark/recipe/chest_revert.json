@@ -7,7 +7,9 @@
  ],
  "type": "minecraft:crafting_shapeless",
  "ingredients": [
-  "#pseudoquark:reverts_to_chest"
+  {
+   "tag": "pseudoquark:reverts_to_chest"
+  }
  ],
  "result": {
   "id": "minecraft:chest"

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:black_shingles"
+  "#": {
+   "item": "pseudoquark:black_shingles"
+  }
  },
  "pattern": [
   "###"

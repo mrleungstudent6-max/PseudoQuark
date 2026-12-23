@@ -8,11 +8,21 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:tall_paper_wall",
-  "pseudoquark:tall_paper_wall",
-  "pseudoquark:tall_paper_wall",
-  "pseudoquark:tall_paper_wall",
-  "#minecraft:saplings"
+  {
+   "item": "pseudoquark:tall_paper_wall"
+  },
+  {
+   "item": "pseudoquark:tall_paper_wall"
+  },
+  {
+   "item": "pseudoquark:tall_paper_wall"
+  },
+  {
+   "item": "pseudoquark:tall_paper_wall"
+  },
+  {
+   "tag": "minecraft:saplings"
+  }
  ],
  "result": {
   "id": "pseudoquark:blossom_paper_wall",

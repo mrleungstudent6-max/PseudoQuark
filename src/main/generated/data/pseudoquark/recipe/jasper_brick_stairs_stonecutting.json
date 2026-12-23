@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:jasper_bricks",
+ "ingredient": {
+  "item": "pseudoquark:jasper_bricks"
+ },
  "result": {
   "id": "pseudoquark:jasper_brick_stairs"
  }

@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "redstone",
  "ingredients": [
-  "#minecraft:stone_buttons",
-  "minecraft:gold_ingot"
+  {
+   "tag": "minecraft:stone_buttons"
+  },
+  {
+   "item": "minecraft:gold_ingot"
+  }
  ],
  "result": {
   "id": "pseudoquark:gold_button"

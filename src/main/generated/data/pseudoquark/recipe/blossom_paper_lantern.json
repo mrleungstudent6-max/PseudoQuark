@@ -8,11 +8,21 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:paper_lantern",
-  "pseudoquark:paper_lantern",
-  "pseudoquark:paper_lantern",
-  "pseudoquark:paper_lantern",
-  "#minecraft:saplings"
+  {
+   "item": "pseudoquark:paper_lantern"
+  },
+  {
+   "item": "pseudoquark:paper_lantern"
+  },
+  {
+   "item": "pseudoquark:paper_lantern"
+  },
+  {
+   "item": "pseudoquark:paper_lantern"
+  },
+  {
+   "tag": "minecraft:saplings"
+  }
  ],
  "result": {
   "id": "pseudoquark:blossom_paper_lantern",

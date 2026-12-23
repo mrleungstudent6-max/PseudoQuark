@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:bamboo_bundle"
+  {
+   "item": "pseudoquark:bamboo_bundle"
+  }
  ],
  "result": {
   "id": "minecraft:bamboo_block",

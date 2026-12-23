@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:jasper_slab",
-  "pseudoquark:jasper_slab"
+  {
+   "item": "pseudoquark:jasper_slab"
+  },
+  {
+   "item": "pseudoquark:jasper_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:jasper"

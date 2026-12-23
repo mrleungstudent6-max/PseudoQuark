@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:chorus_fruit_block"
+  {
+   "item": "pseudoquark:chorus_fruit_block"
+  }
  ],
  "result": {
   "id": "minecraft:chorus_fruit",

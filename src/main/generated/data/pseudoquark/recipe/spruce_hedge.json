@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:spruce_leaves",
-  "W": "minecraft:spruce_log"
+  "L": {
+   "item": "minecraft:spruce_leaves"
+  },
+  "W": {
+   "item": "minecraft:spruce_log"
+  }
  },
  "pattern": [
   "L",

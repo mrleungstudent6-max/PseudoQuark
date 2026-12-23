@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:dirt_bricks"
+  "#": {
+   "item": "pseudoquark:dirt_bricks"
+  }
  },
  "pattern": [
   "###"

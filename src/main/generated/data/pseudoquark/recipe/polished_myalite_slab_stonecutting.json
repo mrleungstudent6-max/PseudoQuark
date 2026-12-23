@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:polished_myalite",
+ "ingredient": {
+  "item": "pseudoquark:polished_myalite"
+ },
  "result": {
   "id": "pseudoquark:polished_myalite_slab",
   "count": 2

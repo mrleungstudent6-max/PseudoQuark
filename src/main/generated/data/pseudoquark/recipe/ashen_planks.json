@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "#pseudoquark:ashen_logs"
+  {
+   "tag": "pseudoquark:ashen_logs"
+  }
  ],
  "result": {
   "id": "pseudoquark:ashen_planks",

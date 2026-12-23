@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:tuff_slab",
-  "minecraft:tuff_slab"
+  {
+   "item": "minecraft:tuff_slab"
+  },
+  {
+   "item": "minecraft:tuff_slab"
+  }
  ],
  "result": {
   "id": "minecraft:tuff"

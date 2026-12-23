@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:mossy_cobblestone_bricks",
+ "ingredient": {
+  "item": "pseudoquark:mossy_cobblestone_bricks"
+ },
  "result": {
   "id": "pseudoquark:mossy_cobblestone_brick_slab",
   "count": 2

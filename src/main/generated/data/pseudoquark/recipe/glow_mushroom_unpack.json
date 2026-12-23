@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:glow_mushroom_block"
+  {
+   "item": "pseudoquark:glow_mushroom_block"
+  }
  ],
  "result": {
   "id": "pseudoquark:glow_mushroom",

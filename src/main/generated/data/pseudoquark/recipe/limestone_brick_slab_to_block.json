@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:limestone_brick_slab",
-  "pseudoquark:limestone_brick_slab"
+  {
+   "item": "pseudoquark:limestone_brick_slab"
+  },
+  {
+   "item": "pseudoquark:limestone_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:limestone_bricks"

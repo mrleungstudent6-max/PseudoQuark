@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:oxidized_cut_copper_vertical_slab"
+  {
+   "item": "pseudoquark:oxidized_cut_copper_vertical_slab"
+  }
  ],
  "result": {
   "id": "minecraft:oxidized_cut_copper_slab"

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "B": "minecraft:bamboo_block"
+  "B": {
+   "item": "minecraft:bamboo_block"
+  }
  },
  "pattern": [
   "BB",

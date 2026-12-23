@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:diorite_bricks",
+ "ingredient": {
+  "item": "pseudoquark:diorite_bricks"
+ },
  "result": {
   "id": "pseudoquark:diorite_brick_stairs"
  }

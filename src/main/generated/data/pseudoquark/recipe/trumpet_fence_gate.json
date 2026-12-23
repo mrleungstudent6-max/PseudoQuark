@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "#": "pseudoquark:trumpet_planks",
-  "S": "minecraft:stick"
+  "#": {
+   "item": "pseudoquark:trumpet_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
  },
  "pattern": [
   "S#S",

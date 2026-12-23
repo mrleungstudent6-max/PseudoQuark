@@ -9,8 +9,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "#minecraft:wool",
-  "minecraft:magenta_dye"
+  {
+   "tag": "minecraft:wool"
+  },
+  {
+   "item": "minecraft:magenta_dye"
+  }
  ],
  "result": {
   "id": "minecraft:magenta_wool"

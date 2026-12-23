@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:iron_plate"
+  "#": {
+   "item": "pseudoquark:iron_plate"
+  }
  },
  "pattern": [
   "#",

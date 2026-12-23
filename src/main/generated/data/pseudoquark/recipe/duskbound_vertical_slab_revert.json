@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:duskbound_vertical_slab"
+  {
+   "item": "pseudoquark:duskbound_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:duskbound_slab"

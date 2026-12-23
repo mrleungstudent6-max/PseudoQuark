@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:azalea_planks",
-  "X": "minecraft:book"
+  "#": {
+   "item": "pseudoquark:azalea_planks"
+  },
+  "X": {
+   "item": "minecraft:book"
+  }
  },
  "pattern": [
   "###",

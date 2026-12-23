@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:dirt",
+ "ingredient": {
+  "item": "minecraft:dirt"
+ },
  "result": {
   "id": "pseudoquark:dirt_brick_stairs"
  }

@@ -9,8 +9,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "I": "minecraft:iron_ingot",
-  "C": "#c:chests/wooden"
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "tag": "c:chests/wooden"
+  }
  },
  "pattern": [
   "ICI",

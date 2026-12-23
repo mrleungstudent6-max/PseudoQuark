@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:azalea_planks",
-  "S": "minecraft:stick"
+  "#": {
+   "item": "pseudoquark:azalea_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
  },
  "pattern": [
   "S S",

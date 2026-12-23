@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:iron_plate",
-  "W": "minecraft:water_bucket"
+  "#": {
+   "item": "pseudoquark:iron_plate"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  }
  },
  "pattern": [
   "###",

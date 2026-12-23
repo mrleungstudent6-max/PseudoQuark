@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "redstone",
  "ingredients": [
-  "minecraft:piston",
-  "pseudoquark:slime_bucket"
+  {
+   "item": "minecraft:piston"
+  },
+  {
+   "item": "pseudoquark:slime_bucket"
+  }
  ],
  "result": {
   "id": "minecraft:sticky_piston"

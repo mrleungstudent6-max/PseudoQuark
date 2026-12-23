@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:weathered_cut_copper_vertical_slab"
+  {
+   "item": "pseudoquark:weathered_cut_copper_vertical_slab"
+  }
  ],
  "result": {
   "id": "minecraft:weathered_cut_copper_slab"

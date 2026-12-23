@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_spruce_planks"
+  {
+   "item": "pseudoquark:vertical_spruce_planks"
+  }
  ],
  "result": {
   "id": "minecraft:spruce_planks"

@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:jungle_leaves",
-  "W": "minecraft:jungle_log"
+  "L": {
+   "item": "minecraft:jungle_leaves"
+  },
+  "W": {
+   "item": "minecraft:jungle_log"
+  }
  },
  "pattern": [
   "L",

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:netherrack",
+ "ingredient": {
+  "item": "minecraft:netherrack"
+ },
  "result": {
   "id": "pseudoquark:netherrack_bricks"
  }

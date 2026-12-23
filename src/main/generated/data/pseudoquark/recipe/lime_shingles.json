@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:lime_terracotta"
+  "#": {
+   "item": "minecraft:lime_terracotta"
+  }
  },
  "pattern": [
   "##",

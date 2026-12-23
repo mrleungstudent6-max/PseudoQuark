@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:diorite_brick_vertical_slab"
+  {
+   "item": "pseudoquark:diorite_brick_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:diorite_brick_slab"

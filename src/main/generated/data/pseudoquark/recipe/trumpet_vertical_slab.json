@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:trumpet_slab"
+  "#": {
+   "item": "pseudoquark:trumpet_slab"
+  }
  },
  "pattern": [
   "#",

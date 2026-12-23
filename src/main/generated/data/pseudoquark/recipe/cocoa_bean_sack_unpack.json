@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:cocoa_bean_sack"
+  {
+   "item": "pseudoquark:cocoa_bean_sack"
+  }
  ],
  "result": {
   "id": "minecraft:cocoa_beans",

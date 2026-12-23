@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:cobblestone_brick_vertical_slab"
+  {
+   "item": "pseudoquark:cobblestone_brick_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:cobblestone_brick_slab"

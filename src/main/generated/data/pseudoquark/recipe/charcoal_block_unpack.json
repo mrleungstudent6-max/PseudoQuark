@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:charcoal_block"
+  {
+   "item": "pseudoquark:charcoal_block"
+  }
  ],
  "result": {
   "id": "minecraft:charcoal",

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:sweet_berry_sack"
+  {
+   "item": "pseudoquark:sweet_berry_sack"
+  }
  ],
  "result": {
   "id": "minecraft:sweet_berries",

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:raw_gold_bricks"
+  "#": {
+   "item": "pseudoquark:raw_gold_bricks"
+  }
  },
  "pattern": [
   "###"

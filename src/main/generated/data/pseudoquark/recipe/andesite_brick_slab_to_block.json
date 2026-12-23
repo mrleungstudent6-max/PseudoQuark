@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:andesite_brick_slab",
-  "pseudoquark:andesite_brick_slab"
+  {
+   "item": "pseudoquark:andesite_brick_slab"
+  },
+  {
+   "item": "pseudoquark:andesite_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:andesite_bricks"

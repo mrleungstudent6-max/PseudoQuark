@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:jasper_bricks"
+  "#": {
+   "item": "pseudoquark:jasper_bricks"
+  }
  },
  "pattern": [
   "#  ",

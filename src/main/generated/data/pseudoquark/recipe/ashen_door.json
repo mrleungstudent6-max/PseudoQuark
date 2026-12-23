@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "key": {
-  "#": "pseudoquark:ashen_planks"
+  "#": {
+   "item": "pseudoquark:ashen_planks"
+  }
  },
  "pattern": [
   "##",

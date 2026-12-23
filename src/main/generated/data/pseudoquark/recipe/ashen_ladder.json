@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:ashen_planks",
-  "S": "minecraft:stick"
+  "#": {
+   "item": "pseudoquark:ashen_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
  },
  "pattern": [
   "S S",

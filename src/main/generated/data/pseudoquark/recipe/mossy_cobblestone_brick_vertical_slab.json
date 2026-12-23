@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:mossy_cobblestone_brick_slab"
+  "#": {
+   "item": "pseudoquark:mossy_cobblestone_brick_slab"
+  }
  },
  "pattern": [
   "#",

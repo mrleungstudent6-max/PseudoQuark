@@ -8,9 +8,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "P": "minecraft:paper",
-  "B": "minecraft:bamboo",
-  "T": "minecraft:torch"
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "B": {
+   "item": "minecraft:bamboo"
+  },
+  "T": {
+   "item": "minecraft:torch"
+  }
  },
  "pattern": [
   "PBP",

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:iron_plate",
+ "ingredient": {
+  "item": "pseudoquark:iron_plate"
+ },
  "result": {
   "id": "pseudoquark:iron_plate_stairs"
  }

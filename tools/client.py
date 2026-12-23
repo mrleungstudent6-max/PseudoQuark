@@ -24,16 +24,17 @@ a = np.zeros((32, 32, 4)); a[2, 0:12] = [120, 86, 50, 255]; a[2, 11:14] = [255, 
 a[5:10, 0:5] = [226, 226, 226, 255]; a[7, 2] = [120, 86, 50, 255]; raw('entity/torch_arrow.png', a)
 FILTERS = dict(mono=((.30, .59, .11), (.30, .59, .11), (.30, .59, .11)), sepia=((.393, .769, .189), (.349, .686, .168), (.272, .534, .131)), warm=((1.08, .05, 0), (0, 1, 0), (0, 0, .82)), cold=((.85, 0, 0), (0, 1, .02), (0, .08, 1.12)), vivid=((1.35, -.2, -.1), (-.1, 1.3, -.15), (-.1, -.2, 1.35)), faded=((.75, .15, .08), (.1, .75, .1), (.1, .15, .7)))
 MATRIX = ('RedMatrix', 'GreenMatrix', 'BlueMatrix')
-def camera_pass(a, b, m): return {'program': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': a}], 'output': b, 'uniforms': [{'name': n_, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, m)]}
+CAMERA = 'pseudoquark_camera'  # shader programs can only live in the minecraft namespace
+def camera_pass(a, b, m): return {'name': CAMERA, 'intarget': a, 'outtarget': b, 'uniforms': [{'name': n_, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, m)]}
 UNIT = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-for k, m in FILTERS.items(): w(A+f'post_effect/camera_{k}.json', {'targets': {'swap': {}}, 'passes': [camera_pass('minecraft:main', 'swap', m), camera_pass('swap', 'minecraft:main', UNIT)]})
-w(A+'shaders/post/camera.json', {'vertex': 'minecraft:post/blit', 'fragment': f'{NS}:post/camera', 'samplers': [{'name': 'InSampler'}], 'uniforms': [
+for k, m in FILTERS.items(): w(A+f'shaders/post/camera_{k}.json', {'targets': ['swap'], 'passes': [camera_pass('minecraft:main', 'swap', m), camera_pass('swap', 'minecraft:main', UNIT)]})
+w(f'assets/minecraft/shaders/program/{CAMERA}.json', {'blend': {'func': 'add', 'srcrgb': 'one', 'dstrgb': 'zero'}, 'vertex': 'blit', 'fragment': CAMERA, 'attributes': ['Position'], 'samplers': [{'name': 'DiffuseSampler'}], 'uniforms': [
     {'name': 'ProjMat', 'type': 'matrix4x4', 'count': 16, 'values': [float(x % 5 == 0) for x in range(16)]}, {'name': 'OutSize', 'type': 'float', 'count': 2, 'values': [1., 1.]},
     *({'name': n_, 'type': 'float', 'count': 3, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, UNIT))]})
-p = os.path.join(ROOT, A+'shaders/post/camera.fsh'); os.makedirs(os.path.dirname(p), exist_ok=True)
+p = os.path.join(ROOT, f'assets/minecraft/shaders/program/{CAMERA}.fsh')
 open(p, 'w').write('''#version 150
 
-uniform sampler2D InSampler;
+uniform sampler2D DiffuseSampler;
 uniform vec3 RedMatrix;
 uniform vec3 GreenMatrix;
 uniform vec3 BlueMatrix;
@@ -43,18 +44,18 @@ in vec2 texCoord;
 out vec4 fragColor;
 
 void main() {
-    vec3 c = texture(InSampler, texCoord).rgb;
+    vec3 c = texture(DiffuseSampler, texCoord).rgb;
     fragColor = vec4(clamp(vec3(dot(c, RedMatrix), dot(c, GreenMatrix), dot(c, BlueMatrix)), 0.0, 1.0), 1.0);
 }
 ''')
 # buckets: a small fish or axolotl peeks out of the vanilla bucket, coloured like the one inside
-def cond_item(i, on): w(f'assets/minecraft/items/{i}.json', {'model': {'type': 'minecraft:condition', 'property': f'{NS}:feature', 'feature': 'buckets_show_inhabitants', 'on_true': on, 'on_false': {'type': 'minecraft:model', 'model': f'minecraft:item/{i}'}}})
+def bucket(i, over): m = vj(f'assets/minecraft/models/item/{i}.json'); m['overrides'] = over; w(f'assets/minecraft/models/item/{i}.json', m)
 sprite(['', '', '   ##   ###', '   ### #####', '    #########', '   ### #####', '   ##   ###'], {'#': 'ffffff'}, 'bucket_fish_body')
 sprite(['', '', '    #   # #', '     # # # #', '    # # # #', '     # # # #', '    #   # #'], {'#': 'ffffff'}, 'bucket_fish_pattern')
 w(A+'models/item/tropical_fish_bucket.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_fish_body'), 'layer2': P('item/bucket_fish_pattern')}})
-cond_item('tropical_fish_bucket', {'type': 'minecraft:model', 'model': P('item/tropical_fish_bucket'), 'tints': [{'type': 'minecraft:constant', 'value': -1}, {'type': f'{NS}:fish', 'pattern': False}, {'type': f'{NS}:fish', 'pattern': True}]})
+bucket('tropical_fish_bucket', [{'predicate': {P('inhabitant'): 1}, 'model': P('item/tropical_fish_bucket')}])
 cases = []
 for k, c, g in (('lucy', 'f7c1d8', 'd4508f'), ('wild', '7a5a44', '4a3426'), ('gold', 'f2c53a', 'c98a1e'), ('cyan', 'e4f3f7', '3a9fc4'), ('blue', '6a72d8', 'e08a3a')):
     sprite(['', '  g        g', '  gg#####gg', '   #######', '  g#e###e#g', '  g#######g', '    #####'], {'#': c, 'g': g, 'e': '202020'}, 'bucket_axolotl_'+k)
-    w(A+f'models/item/axolotl_bucket_{k}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_axolotl_'+k)}}); cases.append({'when': k, 'model': {'type': 'minecraft:model', 'model': P(f'item/axolotl_bucket_{k}')}})
-cond_item('axolotl_bucket', {'type': 'minecraft:select', 'property': f'{NS}:axolotl', 'cases': cases, 'fallback': cases[0]['model']})
+    w(A+f'models/item/axolotl_bucket_{k}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_axolotl_'+k)}}); cases.append({'predicate': {P('inhabitant'): len(cases)+1}, 'model': P(f'item/axolotl_bucket_{k}')})
+bucket('axolotl_bucket', cases)

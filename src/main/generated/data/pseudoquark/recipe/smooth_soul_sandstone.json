@@ -8,7 +8,9 @@
  "type": "minecraft:smelting",
  "cookingtime": 200,
  "experience": 0.1,
- "ingredient": "pseudoquark:soul_sandstone",
+ "ingredient": {
+  "item": "pseudoquark:soul_sandstone"
+ },
  "result": {
   "id": "pseudoquark:smooth_soul_sandstone"
  }

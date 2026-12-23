@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_azalea_planks"
+  {
+   "item": "pseudoquark:vertical_azalea_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:azalea_planks"

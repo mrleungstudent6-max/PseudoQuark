@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:brown_terracotta",
+ "ingredient": {
+  "item": "minecraft:brown_terracotta"
+ },
  "result": {
   "id": "pseudoquark:brown_shingle_slab",
   "count": 2

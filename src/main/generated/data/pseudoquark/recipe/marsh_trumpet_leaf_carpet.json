@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:marsh_trumpet_leaves"
+  "#": {
+   "item": "pseudoquark:marsh_trumpet_leaves"
+  }
  },
  "pattern": [
   "##"

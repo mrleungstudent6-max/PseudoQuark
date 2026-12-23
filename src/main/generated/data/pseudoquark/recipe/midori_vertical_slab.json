@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:midori_slab"
+  "#": {
+   "item": "pseudoquark:midori_slab"
+  }
  },
  "pattern": [
   "#",

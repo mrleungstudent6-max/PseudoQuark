@@ -9,7 +9,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "minecraft:charcoal"
+  {
+   "item": "minecraft:charcoal"
+  }
  ],
  "result": {
   "id": "minecraft:black_dye"

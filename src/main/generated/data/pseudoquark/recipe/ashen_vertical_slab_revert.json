@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:ashen_vertical_slab"
+  {
+   "item": "pseudoquark:ashen_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:ashen_slab"

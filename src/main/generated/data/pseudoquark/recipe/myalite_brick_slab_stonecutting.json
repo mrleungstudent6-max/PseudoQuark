@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:myalite_bricks",
+ "ingredient": {
+  "item": "pseudoquark:myalite_bricks"
+ },
  "result": {
   "id": "pseudoquark:myalite_brick_slab",
   "count": 2

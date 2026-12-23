@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:polished_blackstone_slab",
-  "minecraft:polished_blackstone_slab"
+  {
+   "item": "minecraft:polished_blackstone_slab"
+  },
+  {
+   "item": "minecraft:polished_blackstone_slab"
+  }
  ],
  "result": {
   "id": "minecraft:polished_blackstone"

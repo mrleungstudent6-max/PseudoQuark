@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "#pseudoquark:trumpet_logs"
+  {
+   "tag": "pseudoquark:trumpet_logs"
+  }
  ],
  "result": {
   "id": "pseudoquark:trumpet_planks",

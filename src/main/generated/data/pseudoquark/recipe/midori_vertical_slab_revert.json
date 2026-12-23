@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:midori_vertical_slab"
+  {
+   "item": "pseudoquark:midori_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:midori_slab"

@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:dripstone_bricks",
+ "ingredient": {
+  "item": "pseudoquark:dripstone_bricks"
+ },
  "result": {
   "id": "pseudoquark:dripstone_brick_stairs"
  }

@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:cut_soul_sandstone_vertical_slab"
+  {
+   "item": "pseudoquark:cut_soul_sandstone_vertical_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:cut_soul_sandstone_slab"

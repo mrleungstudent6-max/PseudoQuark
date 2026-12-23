@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_trumpet_planks"
+  {
+   "item": "pseudoquark:vertical_trumpet_planks"
+  }
  ],
  "result": {
   "id": "pseudoquark:trumpet_planks"

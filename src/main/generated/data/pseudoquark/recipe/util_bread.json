@@ -9,7 +9,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": "minecraft:wheat"
+  "#": {
+   "item": "minecraft:wheat"
+  }
  },
  "pattern": [
   "##",

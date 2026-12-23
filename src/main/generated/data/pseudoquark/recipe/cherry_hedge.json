@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:cherry_leaves",
-  "W": "minecraft:cherry_log"
+  "L": {
+   "item": "minecraft:cherry_leaves"
+  },
+  "W": {
+   "item": "minecraft:cherry_log"
+  }
  },
  "pattern": [
   "L",

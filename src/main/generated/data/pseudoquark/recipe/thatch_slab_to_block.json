@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:thatch_slab",
-  "pseudoquark:thatch_slab"
+  {
+   "item": "pseudoquark:thatch_slab"
+  },
+  {
+   "item": "pseudoquark:thatch_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:thatch"

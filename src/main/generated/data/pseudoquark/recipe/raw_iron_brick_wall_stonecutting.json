@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:raw_iron_bricks",
+ "ingredient": {
+  "item": "pseudoquark:raw_iron_bricks"
+ },
  "result": {
   "id": "pseudoquark:raw_iron_brick_wall"
  }

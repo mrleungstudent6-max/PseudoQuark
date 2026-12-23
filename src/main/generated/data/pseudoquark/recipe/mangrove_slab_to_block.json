@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:mangrove_slab",
-  "minecraft:mangrove_slab"
+  {
+   "item": "minecraft:mangrove_slab"
+  },
+  {
+   "item": "minecraft:mangrove_slab"
+  }
  ],
  "result": {
   "id": "minecraft:mangrove_planks"

@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:polished_jasper_slab"
+  "#": {
+   "item": "pseudoquark:polished_jasper_slab"
+  }
  },
  "pattern": [
   "#",

@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_warped_planks"
+  {
+   "item": "pseudoquark:vertical_warped_planks"
+  }
  ],
  "result": {
   "id": "minecraft:warped_planks"

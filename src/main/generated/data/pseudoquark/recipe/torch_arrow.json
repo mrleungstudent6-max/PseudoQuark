@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "equipment",
  "ingredients": [
-  "minecraft:arrow",
-  "minecraft:torch"
+  {
+   "item": "minecraft:arrow"
+  },
+  {
+   "item": "minecraft:torch"
+  }
  ],
  "result": {
   "id": "pseudoquark:torch_arrow"

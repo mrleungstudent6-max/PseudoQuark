@@ -2,5 +2,13 @@
  "parent": "minecraft:item/generated",
  "textures": {
   "layer0": "pseudoquark:item/slime_bucket"
- }
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "pseudoquark:excited": 1
+   },
+   "model": "pseudoquark:item/slime_bucket_excited"
+  }
+ ]
 }

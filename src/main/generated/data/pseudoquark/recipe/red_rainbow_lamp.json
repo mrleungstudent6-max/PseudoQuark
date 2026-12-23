@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "G": "minecraft:glowstone_dust",
-  "C": "pseudoquark:red_corundum"
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "C": {
+   "item": "pseudoquark:red_corundum"
+  }
  },
  "pattern": [
   " G ",

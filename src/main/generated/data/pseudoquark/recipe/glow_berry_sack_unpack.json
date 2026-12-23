@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:glow_berry_sack"
+  {
+   "item": "pseudoquark:glow_berry_sack"
+  }
  ],
  "result": {
   "id": "minecraft:glow_berries",

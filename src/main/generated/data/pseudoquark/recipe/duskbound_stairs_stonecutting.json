@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:duskbound_block",
+ "ingredient": {
+  "item": "pseudoquark:duskbound_block"
+ },
  "result": {
   "id": "pseudoquark:duskbound_stairs"
  }

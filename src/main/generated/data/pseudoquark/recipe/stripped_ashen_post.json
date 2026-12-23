@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:stripped_ashen_log"
+  "#": {
+   "item": "pseudoquark:stripped_ashen_log"
+  }
  },
  "pattern": [
   "#",

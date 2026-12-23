@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:blaze_lantern"
+  {
+   "item": "pseudoquark:blaze_lantern"
+  }
  ],
  "result": {
   "id": "minecraft:blaze_rod",

@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:dirt_brick_slab",
-  "pseudoquark:dirt_brick_slab"
+  {
+   "item": "pseudoquark:dirt_brick_slab"
+  },
+  {
+   "item": "pseudoquark:dirt_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:dirt_bricks"

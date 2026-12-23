@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:cut_soul_sandstone",
+ "ingredient": {
+  "item": "pseudoquark:cut_soul_sandstone"
+ },
  "result": {
   "id": "pseudoquark:cut_soul_sandstone_slab",
   "count": 2

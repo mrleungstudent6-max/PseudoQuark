@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:soul_sandstone",
+ "ingredient": {
+  "item": "pseudoquark:soul_sandstone"
+ },
  "result": {
   "id": "pseudoquark:soul_sandstone_wall"
  }

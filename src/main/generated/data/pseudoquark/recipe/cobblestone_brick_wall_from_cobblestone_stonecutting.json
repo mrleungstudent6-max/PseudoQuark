@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "minecraft:cobblestone",
+ "ingredient": {
+  "item": "minecraft:cobblestone"
+ },
  "result": {
   "id": "pseudoquark:cobblestone_brick_wall"
  }

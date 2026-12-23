@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "minecraft:oak_slab",
-  "minecraft:oak_slab"
+  {
+   "item": "minecraft:oak_slab"
+  },
+  {
+   "item": "minecraft:oak_slab"
+  }
  ],
  "result": {
   "id": "minecraft:oak_planks"

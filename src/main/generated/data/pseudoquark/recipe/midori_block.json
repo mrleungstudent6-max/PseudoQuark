@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:moss_paste"
+  "#": {
+   "item": "pseudoquark:moss_paste"
+  }
  },
  "pattern": [
   "##",

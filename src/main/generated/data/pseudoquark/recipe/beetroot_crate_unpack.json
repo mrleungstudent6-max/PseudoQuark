@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:beetroot_crate"
+  {
+   "item": "pseudoquark:beetroot_crate"
+  }
  ],
  "result": {
   "id": "minecraft:beetroot",

@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:azalea_slab",
-  "pseudoquark:azalea_slab"
+  {
+   "item": "pseudoquark:azalea_slab"
+  },
+  {
+   "item": "pseudoquark:azalea_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:azalea_planks"

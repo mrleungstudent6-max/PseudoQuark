@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:dirt_bricks",
+ "ingredient": {
+  "item": "pseudoquark:dirt_bricks"
+ },
  "result": {
   "id": "pseudoquark:dirt_brick_wall"
  }

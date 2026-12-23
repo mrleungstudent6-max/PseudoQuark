@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:vertical_bamboo_planks"
+  {
+   "item": "pseudoquark:vertical_bamboo_planks"
+  }
  ],
  "result": {
   "id": "minecraft:bamboo_planks"

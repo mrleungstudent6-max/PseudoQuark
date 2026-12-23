@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "P": "minecraft:purpur_block",
-  "O": "minecraft:obsidian"
+  "P": {
+   "item": "minecraft:purpur_block"
+  },
+  "O": {
+   "item": "minecraft:obsidian"
+  }
  },
  "pattern": [
   "PPP",

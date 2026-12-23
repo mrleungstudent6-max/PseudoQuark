@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "pseudoquark:sugar_cane_block"
+  {
+   "item": "pseudoquark:sugar_cane_block"
+  }
  ],
  "result": {
   "id": "minecraft:sugar_cane",

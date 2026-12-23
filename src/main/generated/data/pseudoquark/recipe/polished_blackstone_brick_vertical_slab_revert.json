@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:polished_blackstone_brick_vertical_slab"
+  {
+   "item": "pseudoquark:polished_blackstone_brick_vertical_slab"
+  }
  ],
  "result": {
   "id": "minecraft:polished_blackstone_brick_slab"

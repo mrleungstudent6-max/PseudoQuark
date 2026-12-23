@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:tatami_block"
+  "#": {
+   "item": "pseudoquark:tatami_block"
+  }
  },
  "pattern": [
   "##"

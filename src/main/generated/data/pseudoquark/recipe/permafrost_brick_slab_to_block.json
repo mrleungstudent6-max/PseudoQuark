@@ -12,8 +12,12 @@
  "type": "minecraft:crafting_shapeless",
  "category": "building",
  "ingredients": [
-  "pseudoquark:permafrost_brick_slab",
-  "pseudoquark:permafrost_brick_slab"
+  {
+   "item": "pseudoquark:permafrost_brick_slab"
+  },
+  {
+   "item": "pseudoquark:permafrost_brick_slab"
+  }
  ],
  "result": {
   "id": "pseudoquark:permafrost_bricks"

@@ -10,8 +10,12 @@
  "category": "misc",
  "ingredients": [
   [
-   "minecraft:fire_coral",
-   "minecraft:fire_coral_fan"
+   {
+    "item": "minecraft:fire_coral"
+   },
+   {
+    "item": "minecraft:fire_coral_fan"
+   }
   ]
  ],
  "result": {

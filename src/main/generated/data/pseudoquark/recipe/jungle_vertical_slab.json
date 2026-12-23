@@ -8,7 +8,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:jungle_slab"
+  "#": {
+   "item": "minecraft:jungle_slab"
+  }
  },
  "pattern": [
   "#",

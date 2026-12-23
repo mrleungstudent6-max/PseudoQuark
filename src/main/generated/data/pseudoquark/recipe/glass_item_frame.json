@@ -8,9 +8,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": "minecraft:glass_pane",
-  "G": "minecraft:glass_pane",
-  "I": "minecraft:item_frame"
+  "#": {
+   "item": "minecraft:glass_pane"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "item": "minecraft:item_frame"
+  }
  },
  "pattern": [
   "#G#",

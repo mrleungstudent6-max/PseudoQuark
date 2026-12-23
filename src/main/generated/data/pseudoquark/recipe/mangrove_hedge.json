@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:mangrove_leaves",
-  "W": "minecraft:mangrove_log"
+  "L": {
+   "item": "minecraft:mangrove_leaves"
+  },
+  "W": {
+   "item": "minecraft:mangrove_log"
+  }
  },
  "pattern": [
   "L",

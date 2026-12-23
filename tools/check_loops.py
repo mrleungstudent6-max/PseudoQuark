@@ -13,8 +13,8 @@ def tag(t,seen=()):
     return out
 def ing(i):
     if isinstance(i,list): return set().union(*map(ing,i))
-    if isinstance(i,dict): return set()
-    return tag(i[1:]) if i[0]=='#' else {i if ':' in i else 'minecraft:'+i}
+    if isinstance(i,dict): return tag(i['tag']) if 'tag' in i else ing(i['item']) if 'item' in i else set()
+    return {i if ':' in i else 'minecraft:'+i}
 for b in (ROOT+'/src/main/generated/data/*/recipe',ROOT+'/src/main/resources/data/*/recipe',S+'/data/minecraft/recipe'):
     for f in glob.glob(b+'/**/*.json',recursive=True):
         j=json.load(open(f)); t=j.get('type','').split(':')[-1]

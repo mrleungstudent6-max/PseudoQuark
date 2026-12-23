@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "L": "minecraft:dark_oak_leaves",
-  "W": "minecraft:dark_oak_log"
+  "L": {
+   "item": "minecraft:dark_oak_leaves"
+  },
+  "W": {
+   "item": "minecraft:dark_oak_log"
+  }
  },
  "pattern": [
   "L",

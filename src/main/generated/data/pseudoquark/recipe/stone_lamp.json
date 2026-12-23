@@ -8,9 +8,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "S": "minecraft:stone",
-  "T": "minecraft:torch",
-  "G": "minecraft:glass"
+  "S": {
+   "item": "minecraft:stone"
+  },
+  "T": {
+   "item": "minecraft:torch"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
  },
  "pattern": [
   " S ",

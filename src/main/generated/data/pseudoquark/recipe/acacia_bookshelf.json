@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:acacia_planks",
-  "X": "minecraft:book"
+  "#": {
+   "item": "minecraft:acacia_planks"
+  },
+  "X": {
+   "item": "minecraft:book"
+  }
  },
  "pattern": [
   "###",

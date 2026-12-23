@@ -8,8 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:acacia_planks",
-  "S": "minecraft:stick"
+  "#": {
+   "item": "minecraft:acacia_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
  },
  "pattern": [
   "S S",

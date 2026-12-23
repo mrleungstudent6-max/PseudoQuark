@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:soul_sandstone_brick_slab"
+  "#": {
+   "item": "pseudoquark:soul_sandstone_brick_slab"
+  }
  },
  "pattern": [
   "#",

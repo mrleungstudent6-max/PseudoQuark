@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:netherrack_bricks",
+ "ingredient": {
+  "item": "pseudoquark:netherrack_bricks"
+ },
  "result": {
   "id": "pseudoquark:netherrack_brick_slab",
   "count": 2

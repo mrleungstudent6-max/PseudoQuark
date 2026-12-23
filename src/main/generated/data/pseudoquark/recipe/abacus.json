@@ -8,9 +8,15 @@
  "type": "minecraft:crafting_shaped",
  "category": "equipment",
  "key": {
-  "W": "minecraft:stick",
-  "S": "minecraft:string",
-  "I": "minecraft:iron_ingot"
+  "W": {
+   "item": "minecraft:stick"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
  },
  "pattern": [
   "WSW",

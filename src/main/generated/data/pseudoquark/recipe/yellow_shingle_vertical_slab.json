@@ -12,7 +12,9 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:yellow_shingle_slab"
+  "#": {
+   "item": "pseudoquark:yellow_shingle_slab"
+  }
  },
  "pattern": [
   "#",

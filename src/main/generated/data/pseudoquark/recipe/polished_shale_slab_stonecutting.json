@@ -6,7 +6,9 @@
   }
  ],
  "type": "minecraft:stonecutting",
- "ingredient": "pseudoquark:polished_shale",
+ "ingredient": {
+  "item": "pseudoquark:polished_shale"
+ },
  "result": {
   "id": "pseudoquark:polished_shale_slab",
   "count": 2
