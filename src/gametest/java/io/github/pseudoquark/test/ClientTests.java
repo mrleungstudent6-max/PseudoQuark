@@ -144,7 +144,23 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(10);
 			c.getInput().pressKey(o -> o.keyUse);
 			c.waitForScreen(ContainerScreen.class);
-			c.runOnClient(mc -> ScreenHooks.setSearch("apple"));
+			// typed for real: a letter that is also the inventory key must not close the chest
+			double[] box = c.computeOnClient(mc -> {
+				var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) mc.screen;
+				double k = mc.getWindow().getGuiScale();
+				return new double[] {(acc.pseudoquark$left() + acc.pseudoquark$width() - 60) * k, (acc.pseudoquark$top() + 9) * k};
+			});
+			c.getInput().setCursorPos(box[0], box[1]);
+			c.waitTicks(2);
+			c.getInput().pressMouse(0);
+			c.waitTicks(2);
+			c.runOnClient(mc -> {
+				for (char ch : "apple".toCharArray()) mc.screen.charTyped(ch, 0);
+			});
+			c.getInput().pressKey(InputConstants.KEY_E);
+			c.waitTicks(3);
+			check(c.computeOnClient(mc -> mc.screen instanceof ContainerScreen), "typing e in the search box closed the chest");
+			check(c.computeOnClient(mc -> ((ContainerScreen) mc.screen).getMenu().slots.stream().filter(q -> q.getItem().is(Items.DIRT)).allMatch(ScreenHooks::dimmed) && ((ContainerScreen) mc.screen).getMenu().slots.stream().anyMatch(q -> q.getItem().is(Items.APPLE) && !ScreenHooks.dimmed(q))), "the typed search does not work");
 			c.waitTicks(5);
 			c.takeScreenshot("chest");
 			c.runOnClient(mc -> PseudoQuarkClient.send(Net.SORT_CONTAINER, 0, 0));
