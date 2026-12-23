@@ -3,6 +3,7 @@ package io.github.pseudoquark.test;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import io.github.pseudoquark.hooks.Placement;
+import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.*;

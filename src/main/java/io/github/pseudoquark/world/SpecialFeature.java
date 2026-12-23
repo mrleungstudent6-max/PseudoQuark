@@ -23,7 +23,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
  * The hand-written generators. Every random choice comes from the feature's own RandomSource (same seed, same world) and nothing is
- * written further than 15 blocks from the origin, so chunk order does not matter.
+ * written further than 15 blocks from the origin, so chunk order matters no more than it does for vanilla decorations.
  */
 public record SpecialFeature(String kind, Optional<Block> block) implements Feature {
 	public static final MapCodec<SpecialFeature> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(

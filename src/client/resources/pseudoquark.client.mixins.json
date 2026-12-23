@@ -32,7 +32,8 @@
     "RecipeBookComponentMixin",
     "RidingEntitySoundInstanceMixin",
     "SlotWidgetMixin",
-    "SoundVolumeAccess"
+    "SoundVolumeAccess",
+    "TimeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
