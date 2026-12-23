@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.model.loading.v1.*;
+import net.fabricmc.fabric.api.client.model.ModelLoadingRegistry;
 import net.fabricmc.fabric.api.client.networking.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.fabricmc.fabric.api.client.screen.v1.*;
@@ -37,7 +37,10 @@ public final class FabricClient implements ClientModInitializer {
 		});
 		Renderers.layers(BlockRenderLayerMap.INSTANCE::putBlock);
 		Renderers.colours(ColorProviderRegistry.BLOCK::register);
-		ModelLoadingPlugin.register(c -> c.addModels(Renderers.FRAME, Renderers.FRAME_MAP));
+		ModelLoadingRegistry.INSTANCE.registerModelProvider((manager, out) -> {
+			out.accept(Renderers.FRAME);
+			out.accept(Renderers.FRAME_MAP);
+		});
 		ItemLooks.init(ColorProviderRegistry.ITEM::register);
 		Renderers.chests((item, be) -> BuiltinItemRendererRegistry.INSTANCE.register(item, (stack, mode, pose, out, light, overlay) ->
 			net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(be.get(), pose, out, light, overlay)));
@@ -46,7 +49,7 @@ public final class FabricClient implements ClientModInitializer {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			ScreenHooks.opened(screen, Screens.getButtons(screen)::add);
 			ScreenEvents.beforeRender(screen).register((s, g, x, y, t) -> ScreenHooks.beforeDraw(s));
-			ScreenEvents.afterRender(screen).register((s, g, x, y, t) -> ScreenHooks.afterDraw(s, g));
+			ScreenEvents.afterRender(screen).register((s, g, x, y, t) -> ScreenHooks.afterDraw(s, new Draw(g)));
 			ScreenEvents.remove(screen).register(ScreenHooks::closed);
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, key, scan, mods) -> !ScreenHooks.key(s, key, scan));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, x, y, button) -> !ScreenHooks.mouse(s, button));

@@ -36,7 +36,7 @@ abstract class GameRendererMixin {
 		pseudoquark$chain = null;
 		pseudoquark$loaded = wanted;
 		if (wanted != null) try {
-			pseudoquark$chain = new PostChain(minecraft.getTextureManager(), minecraft.getResourceManager(), minecraft.getMainRenderTarget(), wanted.withPath(p -> "shaders/post/" + p + ".json"));
+			pseudoquark$chain = new PostChain(minecraft.getTextureManager(), minecraft.getResourceManager(), minecraft.getMainRenderTarget(), new ResourceLocation(wanted.getNamespace(), "shaders/post/" + wanted.getPath() + ".json"));
 			pseudoquark$chain.resize(minecraft.getWindow().getWidth(), minecraft.getWindow().getHeight());
 		} catch (IOException | com.google.gson.JsonSyntaxException e) {
 			PseudoQuark.LOG.warn("Camera filter {} is broken", wanted, e);

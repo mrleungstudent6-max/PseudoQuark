@@ -36,7 +36,7 @@ public final class Microcrafting {
 	public static Recipe<?> find(List<RecipeCollection> book, List<ItemStack> wanted, Recipe<?> not) {
 		Recipe<?> any = null;
 		for (RecipeCollection c : book) for (Recipe<?> e : c.getRecipes(false)) {
-			if (e.equals(not) || e.getType() != not.getType() || wanted.stream().noneMatch(w -> ItemStack.isSame(e.getResultItem(c.registryAccess()), w))) continue;
+			if (e.equals(not) || e.getType() != not.getType() || wanted.stream().noneMatch(w -> ItemStack.isSame(e.getResultItem(), w))) continue;
 			if (c.isCraftable(e)) return e;
 			if (any == null) any = e;
 		}
@@ -47,7 +47,7 @@ public final class Microcrafting {
 		int id = Minecraft.getInstance().player.containerMenu.containerId;
 		if (menu != id) QUEUE.clear();
 		menu = id;
-		ItemStack name = recipe.getResultItem(Minecraft.getInstance().level.registryAccess());
+		ItemStack name = recipe.getResultItem();
 		if (QUEUE.size() < 16) QUEUE.push(new Step(recipe, name, List.copyOf(need), count(need)));
 	}
 

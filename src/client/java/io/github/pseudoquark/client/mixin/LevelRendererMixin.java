@@ -25,9 +25,9 @@ abstract class LevelRendererMixin {
 	}
 
 	/** Ambience discs loop without a gap and stay out of the "now playing" display. */
-	@WrapOperation(method = "playStreamingMusic", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;forRecord(Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"))
-	private SimpleSoundInstance pseudoquark$loop(SoundEvent sound, Vec3 pos, Operation<SimpleSoundInstance> op) {
-		return pseudoquark$ambience(sound) ? new SimpleSoundInstance(sound.getLocation(), SoundSource.RECORDS, 2, 1, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.LINEAR, pos.x, pos.y, pos.z, false) : op.call(sound, pos);
+	@WrapOperation(method = "playStreamingMusic", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;forRecord(Lnet/minecraft/sounds/SoundEvent;DDD)Lnet/minecraft/client/resources/sounds/SimpleSoundInstance;"))
+	private SimpleSoundInstance pseudoquark$loop(SoundEvent sound, double x, double y, double z, Operation<SimpleSoundInstance> op) {
+		return pseudoquark$ambience(sound) ? new SimpleSoundInstance(sound.getLocation(), SoundSource.RECORDS, 2, 1, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.LINEAR, x, y, z, false) : op.call(sound, x, y, z);
 	}
 
 	@WrapWithCondition(method = "playStreamingMusic", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;setNowPlaying(Lnet/minecraft/network/chat/Component;)V"))

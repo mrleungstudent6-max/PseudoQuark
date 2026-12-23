@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client.mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.llamalad7.mixinextras.injector.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
@@ -17,22 +18,23 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(Gui.class)
 abstract class GuiMixin {
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$camera(Draw g, float t, CallbackInfo ci) {
+	private void pseudoquark$camera(PoseStack pose, float t, CallbackInfo ci) {
 		if (!CameraMode.active) return;
-		CameraMode.draw(g);
+		CameraMode.draw(new Draw(pose));
 		ci.cancel();
 	}
 
 	@Inject(method = "renderHotbar", at = @At("RETURN"))
-	private void pseudoquark$aroundHotbar(float t, Draw g, CallbackInfo ci) {
+	private void pseudoquark$aroundHotbar(float t, PoseStack pose, CallbackInfo ci) {
+		Draw g = new Draw(pose);
 		PqHud.ticker(g);
 		PqHud.hotbarRows(g);
 		PqHud.elytra(g);
 	}
 
 	@Inject(method = "renderCrosshair", at = @At("RETURN"))
-	private void pseudoquark$aroundCrosshair(Draw g, CallbackInfo ci) {
-		PqHud.aroundCrosshair(g);
+	private void pseudoquark$aroundCrosshair(PoseStack pose, CallbackInfo ci) {
+		PqHud.aroundCrosshair(new Draw(pose));
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))

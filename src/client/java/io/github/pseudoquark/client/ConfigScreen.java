@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.ChatFormatting;
@@ -16,6 +17,8 @@ public class ConfigScreen extends Screen {
 	private final Screen parent;
 	private Rows rows;
 	private String filter = "";
+	/** Of the switch or box under the pointer. */
+	private List<Component> tip;
 
 	public ConfigScreen(Screen parent) {
 		super(Component.translatable("pseudoquark.config.title"));
@@ -24,8 +27,7 @@ public class ConfigScreen extends Screen {
 
 	@Override
 	protected void init() {
-		EditBox search = new EditBox(font, width / 2 - 100, 20, 200, 16, Component.translatable("pseudoquark.search"));
-		search.setHint(Component.translatable("pseudoquark.search"));
+		EditBox search = new Widgets.HintBox(font, width / 2 - 100, 20, 200, 16, Component.translatable("pseudoquark.search"));
 		search.setValue(filter);
 		search.setResponder(s -> {
 			filter = s;
@@ -35,15 +37,19 @@ public class ConfigScreen extends Screen {
 		rows = addRenderableWidget(new Rows());
 		addRenderableWidget(search);
 		rows.fill();
-		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 75, height - 25, 150, 20).build());
+		addRenderableWidget(new Button(width / 2 - 75, height - 25, 150, 20, CommonComponents.GUI_DONE, b -> onClose()));
 	}
 
 	@Override
-	public void render(Draw g, int mouseX, int mouseY, float partial) {
-		renderBackground(g);
-		super.render(g, mouseX, mouseY, partial);
+	public void render(PoseStack pose, int mouseX, int mouseY, float partial) {
+		Draw g = new Draw(pose);
+		tip = null;
+		renderBackground(pose);
+		super.render(pose, mouseX, mouseY, partial);
 		g.drawCenteredString(font, title, width / 2, 7, -1);
 		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
+		// last, so nothing covers it
+		if (tip != null && rows.isMouseOver(mouseX, mouseY)) renderComponentTooltip(pose, tip, mouseX, mouseY);
 	}
 
 	@Override
@@ -79,18 +85,17 @@ public class ConfigScreen extends Screen {
 			for (Features.Feature f : Features.all()) {
 				Component name = Component.translatable("feature.pseudoquark." + f.id);
 				if (!f.id.contains(needle) && !name.getString().toLowerCase(Locale.ROOT).contains(needle)) continue;
-				if (!f.category.equals(category)) out.add(new Row(Component.translatable("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, List.of()));
-				Tooltip tip = Tooltip.create(Component.empty().append(name).append("\n" + f.id + "\n").append(Component.translatable("pseudoquark.config.side." + f.side)).append("\n").append(Component.translatable("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY)));
-				Button toggle = Button.builder(state(f.enabled), b -> {
+				if (!f.category.equals(category)) out.add(new Row(Component.translatable("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, List.of(), null));
+				List<Component> tip = List.of(name, Component.literal(f.id), Component.translatable("pseudoquark.config.side." + f.side), Component.translatable("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY));
+				Button toggle = Widgets.button(0, 0, 44, 18, state(f.enabled), null, b -> {
 					f.enabled = !f.enabled;
 					b.setMessage(state(f.enabled));
-				}).size(44, 18).tooltip(tip).build();
-				out.add(new Row(name, 0, List.of(toggle)));
+				});
+				out.add(new Row(name, 0, List.of(toggle), tip));
 				f.options.forEach((k, v) -> {
 					EditBox box = new EditBox(font, 0, 0, 60, 16, Component.literal(k));
 					box.setMaxLength(9);
 					box.setValue(Integer.toString(v));
-					box.setTooltip(tip);
 					box.setResponder(s -> {
 						try {
 							f.options.put(k, Integer.parseInt(s.trim()));
@@ -99,7 +104,7 @@ public class ConfigScreen extends Screen {
 							box.setTextColor(0xFFFF5555);
 						}
 					});
-					out.add(new Row(Component.literal(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box)));
+					out.add(new Row(Component.literal(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
 				});
 			}
 			replaceEntries(out);
@@ -112,18 +117,23 @@ public class ConfigScreen extends Screen {
 		private final int indent;
 		private final List<AbstractWidget> widgets;
 
-		Row(Component label, int indent, List<AbstractWidget> widgets) {
+		private final List<Component> about;
+
+		Row(Component label, int indent, List<AbstractWidget> widgets, List<Component> about) {
+			this.about = about;
 			this.label = label;
 			this.indent = indent;
 			this.widgets = widgets;
 		}
 
 		@Override
-		public void render(Draw g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partial) {
-			g.drawString(font, label, left + indent, top + height / 2 - 4, -1);
+		public void render(PoseStack pose, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partial) {
+			new Draw(pose).drawString(font, label, left + indent, top + height / 2 - 4, -1);
 			for (AbstractWidget w : widgets) {
-				w.setPosition(left + width - w.getWidth(), top + (height - w.getHeight()) / 2);
-				w.render(g, mouseX, mouseY, partial);
+				w.x = left + width - w.getWidth();
+				w.y = top + (height - w.getHeight()) / 2;
+				w.render(pose, mouseX, mouseY, partial);
+				if (w.isMouseOver(mouseX, mouseY)) tip = about;
 			}
 		}
 

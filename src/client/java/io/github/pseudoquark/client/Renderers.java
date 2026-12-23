@@ -1,9 +1,10 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.mojang.math.Vector3f;
 import net.minecraft.client.renderer.*;
 import com.google.gson.*;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import io.github.pseudoquark.hooks.ToolHooks;
@@ -66,9 +67,9 @@ public final class Renderers {
 		public void render(Pickarang e, float yaw, float partial, PoseStack pose, MultiBufferSource out, int light) {
 			pose.pushPose();
 			pose.translate(0, 0.2, 0);
-			pose.mulPose(Axis.YP.rotationDegrees((e.tickCount + partial) * 40 % 360));
-			pose.mulPose(Axis.XP.rotationDegrees(90));
-			items.renderStatic(e.getItem(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level, e.getId());
+			pose.mulPose(Vector3f.YP.rotationDegrees((e.tickCount + partial) * 40 % 360));
+			pose.mulPose(Vector3f.XP.rotationDegrees(90));
+			items.renderStatic(e.getItem(), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.getId());
 			pose.popPose();
 			super.render(e, yaw, partial, pose, out, light);
 		}
@@ -92,11 +93,11 @@ public final class Renderers {
 			Direction d = e.getDirection();
 			pose.pushPose();
 			pose.translate(d.getStepX() * 0.46875 - at.x, d.getStepY() * 0.46875 - at.y, d.getStepZ() * 0.46875 - at.z);
-			pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));
-			pose.mulPose(Axis.YP.rotationDegrees(180 - e.getYRot()));
+			pose.mulPose(Vector3f.XP.rotationDegrees(e.getXRot()));
+			pose.mulPose(Vector3f.YP.rotationDegrees(180 - e.getYRot()));
 			pose.translate(0, 0, 0.5);
 			pose.scale(0.5F, 0.5F, 0.5F);
-			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level, e.getId());
+			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.getId());
 			pose.popPose();
 		}
 	}
@@ -125,7 +126,7 @@ public final class Renderers {
 			if (!o.has("tintof") || o.get("tintof").isJsonNull()) continue;
 			String of = o.get("tintof").getAsString();
 			BlockColor tint = switch (of) {
-				case "minecraft:grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(l, p);
+				case "minecraft:grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.get(0.5, 1) : BiomeColors.getAverageGrassColor(l, p);
 				case "minecraft:spruce_leaves" -> (state, l, p, i) -> FoliageColor.getEvergreenColor();
 				case "minecraft:birch_leaves" -> (state, l, p, i) -> FoliageColor.getBirchColor();
 				default -> (state, l, p, i) -> l == null || p == null ? FoliageColor.getDefaultColor() : BiomeColors.getAverageFoliageColor(l, p);

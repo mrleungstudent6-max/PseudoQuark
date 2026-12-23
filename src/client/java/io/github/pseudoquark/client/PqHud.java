@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
 import io.github.pseudoquark.item.PqItems;
@@ -106,6 +107,7 @@ public final class PqHud {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || mc.level == null) return;
+		RenderSystem.defaultBlendFunc();
 		int x = g.guiWidth() / 2, y = g.guiHeight() / 2;
 		for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
 			if (!PqItems.ABACUS.on(s)) continue;

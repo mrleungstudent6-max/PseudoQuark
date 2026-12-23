@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import com.mojang.authlib.GameProfile;
@@ -11,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.SkinManager;
 import net.minecraft.nbt.Tag;
 import java.util.UUID;
-import net.minecraft.core.UUIDUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.pseudoquark.Features;
 import net.minecraft.client.Minecraft;
@@ -61,7 +61,7 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 		if (profile == null) return;
 		SkinManager skins = Minecraft.getInstance().getSkinManager();
 		MinecraftProfileTexture own = skins.getInsecureSkinInformation(profile).get(MinecraftProfileTexture.Type.SKIN);
-		UUID id = UUIDUtil.getOrCreatePlayerUUID(profile);
+		UUID id = net.minecraft.core.UUIDUtil.getOrCreatePlayerUUID(profile);
 		ResourceLocation skin = own != null ? skins.registerTexture(own, MinecraftProfileTexture.Type.SKIN) : DefaultPlayerSkin.getDefaultSkin(id);
 		PlayerModel<ArmorStand> m = "slim".equals(own != null ? own.getMetadata("model") : DefaultPlayerSkin.getSkinModelName(id)) ? slim : wide;
 		m.young = stand.isBaby();

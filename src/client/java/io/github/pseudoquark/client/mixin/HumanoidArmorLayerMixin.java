@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(HumanoidArmorLayer.class)
 abstract class HumanoidArmorLayerMixin {
-	@Inject(method = "renderArmorPiece", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;renderGlint(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/model/HumanoidModel;)V"))
+	@Inject(method = "renderArmorPiece", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;setPartVisibility(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/world/entity/EquipmentSlot;)V"))
 	private void pseudoquark$begin(CallbackInfo ci, @Local ItemStack stack) {
 		ItemLooks.begin(ItemLooks.rune(stack));
 	}
@@ -23,10 +23,5 @@ abstract class HumanoidArmorLayerMixin {
 	@Inject(method = "renderArmorPiece", at = @At("RETURN"))
 	private void pseudoquark$end(CallbackInfo ci) {
 		ItemLooks.end();
-	}
-
-	@ModifyExpressionValue(method = "renderGlint", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorEntityGlint()Lnet/minecraft/client/renderer/RenderType;"))
-	private RenderType pseudoquark$glint(RenderType original) {
-		return ItemLooks.armorGlint(original);
 	}
 }

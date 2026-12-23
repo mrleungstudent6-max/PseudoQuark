@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.fabricmc.fabric.api.client.model.BakedModelManagerHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
@@ -20,6 +21,6 @@ public final class ClientPlatform {
 	}
 
 	public static BakedModel model(ResourceLocation id) {
-		return Minecraft.getInstance().getModelManager().getModel(id);
+		return BakedModelManagerHelper.getModel(Minecraft.getInstance().getModelManager(), id);
 	}
 }
