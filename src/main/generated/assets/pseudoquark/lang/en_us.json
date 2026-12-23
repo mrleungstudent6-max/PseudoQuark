@@ -511,7 +511,7 @@
  "key.category.pseudoquark.main": "PseudoQuark",
  "key.pseudoquark.auto_walk": "Auto Walk",
  "key.pseudoquark.camera": "Camera Mode",
- "key.pseudoquark.back": "Back",
+ "key.pseudoquark.go_back": "Back",
  "key.pseudoquark.hotbar": "Hotbar Changer",
  "key.pseudoquark.lock_rotation": "Lock Rotation",
  "key.pseudoquark.share": "Share Item",

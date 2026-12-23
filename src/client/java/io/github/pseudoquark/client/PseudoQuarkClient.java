@@ -14,7 +14,8 @@ public final class PseudoQuarkClient {
 	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(PseudoQuark.id("main"));
 	public static final KeyMapping CONFIG = key("config", InputConstants.UNKNOWN.getValue()), AUTO_WALK = key("auto_walk", InputConstants.UNKNOWN.getValue()), CAMERA = key("camera", InputConstants.UNKNOWN.getValue()),
 		HOTBAR = key("hotbar", InputConstants.KEY_Z), LOCK_ROTATION = key("lock_rotation", InputConstants.KEY_K), SHARE = key("share", InputConstants.UNKNOWN.getValue()),
-		BACK = new KeyMapping("key.pseudoquark.back", InputConstants.Type.MOUSE, 3, CATEGORY);
+		// a new id: this version renumbered the mouse buttons, so the old one was saved as the right button
+		BACK = new KeyMapping("key.pseudoquark.go_back", InputConstants.Type.MOUSE, InputConstants.MOUSE_BUTTON_4, CATEGORY);
 	private static boolean openConfig;
 	private static final List<KeyMapping> EMOTES = Net.EMOTES.stream().map(e -> key("emote." + e, InputConstants.UNKNOWN.getValue())).toList();
 	public static boolean autoWalk;

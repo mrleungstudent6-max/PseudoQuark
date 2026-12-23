@@ -511,7 +511,7 @@
  "key.category.pseudoquark.main": "PseudoQuark",
  "key.pseudoquark.auto_walk": "自動前進",
  "key.pseudoquark.camera": "拍照模式",
- "key.pseudoquark.back": "返回",
+ "key.pseudoquark.go_back": "返回",
  "key.pseudoquark.hotbar": "切換快捷列",
  "key.pseudoquark.lock_rotation": "鎖定方向",
  "key.pseudoquark.share": "分享物品",

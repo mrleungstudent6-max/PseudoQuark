@@ -124,6 +124,11 @@ public final class ScreenHooks {
 	public static boolean key(Screen screen, KeyEvent key) {
 		if (Features.on("back_button") && !screen.isInputCaptured() && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
+		// letters typed into the search box must neither close the window nor drop items
+		if (key.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && key.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB) for (Placed p : own) if (p.w instanceof EditBox b && b.canConsumeInput()) {
+			b.keyPressed(key);
+			return true;
+		}
 		Minecraft mc = Minecraft.getInstance();
 		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
 		Slot hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
