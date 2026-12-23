@@ -19,10 +19,24 @@ public final class TestInput {
 		c.waitTicks(3);
 	}
 
+	/** The handlers are private. */
+	private static void call(Object handler, String method, Object... args) {
+		try {
+			for (var m : handler.getClass().getDeclaredMethods()) if (m.getName().equals(method) && m.getParameterCount() == args.length) {
+				m.setAccessible(true);
+				m.invoke(handler, args);
+				return;
+			}
+			throw new NoSuchMethodException(method);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
 	private void key(InputConstants.Key k, int action) {
 		c.runOnClient(mc -> {
-			if (k.getType() == InputConstants.Type.MOUSE) mc.mouseHandler.onButton(mc.getWindow().handle(), new MouseButtonInfo(k.getValue(), 0), action);
-			else mc.keyboardHandler.keyPress(mc.getWindow().handle(), action, new KeyEvent(k.getValue(), 0, 0));
+			if (k.getType() == InputConstants.Type.MOUSE) call(mc.mouseHandler, "onButton", mc.getWindow().handle(), new MouseButtonInfo(k.getValue(), 0), action);
+			else call(mc.keyboardHandler, "keyPress", mc.getWindow().handle(), action, new KeyEvent(k.getValue(), 0, 0));
 		});
 	}
 
@@ -45,7 +59,7 @@ public final class TestInput {
 	}
 
 	public void pressKey(int key) {
-		hold(InputConstants.Type.KEYBOARD.getOrCreate(key), 1);
+		hold(InputConstants.Type.KEYSYM.getOrCreate(key), 1);
 	}
 
 	public void holdKeyFor(Function<Options, KeyMapping> f, int ticks) {
@@ -62,6 +76,6 @@ public final class TestInput {
 
 	public void setCursorPos(double x, double y) {
 		// the first move after a screen change only sets the reference point
-		for (int i = 0; i < 2; i++) c.runOnClient(mc -> mc.mouseHandler.onMove(mc.getWindow().handle(), x, y, 0, 0));
+		for (int i = 0; i < 2; i++) c.runOnClient(mc -> call(mc.mouseHandler, "onMove", mc.getWindow().handle(), x, y));
 	}
 }

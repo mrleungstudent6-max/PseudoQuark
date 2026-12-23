@@ -3,6 +3,6 @@
   "minVersion": "0.8.5",
   "package": "io.github.pseudoquark.forge.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["RegistryLoadMixin"],
+  "mixins": ["LootRegistriesMixin"],
   "injectors": { "defaultRequire": 1 }
 }
