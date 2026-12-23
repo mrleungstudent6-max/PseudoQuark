@@ -5,7 +5,9 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.fabricmc.fabric.api.structure.v1.FabricStructureBuilder;
+import net.fabricmc.fabric.api.tool.attribute.v1.FabricToolTags;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.loader.api.FabricLoader;
@@ -17,7 +19,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.StructureFeature;
 import net.minecraft.world.level.block.state.properties.*;
 
 /** Fabric's side of everything vanilla has no common way for. */
@@ -102,8 +106,26 @@ public final class Platform {
 		return new io.github.pseudoquark.block.SimpleBlocks.CrystalLamp(rgb, p);
 	}
 
+	/** This version has no tags that tell which tool breaks a block. */
+	public static BlockBehaviour.Properties properties(Block copy, String tool, int level) {
+		FabricBlockSettings s = FabricBlockSettings.copyOf(copy);
+		return tool == null ? s : s.breakByTool(switch (tool) {
+			case "pickaxe" -> FabricToolTags.PICKAXES;
+			case "axe" -> FabricToolTags.AXES;
+			case "shovel" -> FabricToolTags.SHOVELS;
+			case "hoe" -> FabricToolTags.HOES;
+			default -> throw new IllegalStateException("Unknown tool " + tool);
+		}, level);
+	}
+
+	/** A flat world that is loaded asks for every structure by name, so there has to be one for it. */
+	public static <C extends net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration> void structure(ResourceLocation id, StructureFeature<C> s, C config, int spacing, int separation, int salt) {
+		FabricStructureBuilder.create(id, s).step(GenerationStep.Decoration.UNDERGROUND_STRUCTURES).defaultConfig(spacing, separation, salt).superflatFeature(config).register();
+	}
+
 	public static void strippable(Block from, Block to) {
-		StrippableBlockRegistry.register(from, to);
+		if (!(AxeItem.STRIPABLES instanceof HashMap)) AxeItem.STRIPABLES = new HashMap<>(AxeItem.STRIPABLES);
+		AxeItem.STRIPABLES.put(from, to);
 	}
 
 	public static void addValid(BlockEntityType<?> type, Block b) {

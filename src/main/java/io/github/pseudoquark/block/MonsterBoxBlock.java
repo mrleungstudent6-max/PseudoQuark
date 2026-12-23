@@ -33,20 +33,20 @@ public class MonsterBoxBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
-		return new Entity(pos, s);
+	public BlockEntity newBlockEntity(BlockGetter l) {
+		return new Entity();
 	}
 
-	@Override
-	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
-		return l.isClientSide() ? null : (level, pos, state, be) -> ((Entity) be).tick((ServerLevel) level);
-	}
-
-	public static class Entity extends BlockEntity {
+	public static class Entity extends BlockEntity implements TickableBlockEntity {
 		private int fuse = -1;
 
-		public Entity(BlockPos pos, BlockState s) {
-			super(PqBlockEntities.MONSTER_BOX, pos, s);
+		public Entity() {
+			super(PqBlockEntities.MONSTER_BOX);
+		}
+
+		@Override
+		public void tick() {
+			if (level instanceof ServerLevel server) tick(server);
 		}
 
 		void tick(ServerLevel l) {

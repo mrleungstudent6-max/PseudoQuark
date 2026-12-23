@@ -1,18 +1,34 @@
 {
- "type": "minecraft:ore",
+ "type": "minecraft:decorated",
  "config": {
-  "discard_chance_on_air_exposure": 0.0,
-  "size": 64,
-  "targets": [
-   {
-    "state": {
-     "Name": "pseudoquark:permafrost"
+  "decorator": {
+   "type": "minecraft:count",
+   "config": {
+    "count": 3
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
     },
-    "target": {
-     "predicate_type": "minecraft:tag_match",
-     "tag": "minecraft:base_stone_overworld"
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:range",
+       "config": {
+        "bottom_offset": 20,
+        "top_offset": 20,
+        "maximum": 56
+       }
+      },
+      "feature": "pseudoquark:permafrost_sea_one"
+     }
     }
    }
-  ]
+  }
  }
 }

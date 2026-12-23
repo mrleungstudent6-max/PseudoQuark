@@ -18,7 +18,7 @@ public final class Reach {
 		if (!(p.getMainHandItem().getItem() instanceof BlockItem) && !(p.getOffhandItem().getItem() instanceof BlockItem)) return null;
 		BlockPos on = p.getOnPos();
 		if (mc.level.getBlockState(on).getMaterial().isReplaceable()) return null;
-		Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(ItemData.reach(p)));
+		Vec3 eye = p.getEyePosition(1), to = eye.add(p.getLookAngle().scale(ItemData.reach(p)));
 		for (Direction d : new Direction[]{p.getDirection(), Direction.DOWN}) {
 			BlockPos at = on.relative(d);
 			if (!mc.level.getBlockState(at).getMaterial().isReplaceable() || new AABB(at).clip(eye, to).isEmpty()) continue;

@@ -57,7 +57,7 @@ public class Pickarang extends ThrowableItemProjectile {
 			noPhysics = true;
 		}
 		if (!(level instanceof ServerLevel server)) {
-			if (returning) setPos(position().add(getDeltaMovement()));
+			if (returning) advance();
 			return;
 		}
 		age++;
@@ -65,7 +65,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		for (ItemEntity e : server.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(1.2))) {
 			if (e.isAlive() && cargo.size() < 27 && !e.hasPickUpDelay()) {
 				cargo.add(e.getItem().copy());
-				e.discard();
+				e.remove();
 			}
 		}
 		Entity owner = getOwner();
@@ -75,31 +75,36 @@ public class Pickarang extends ThrowableItemProjectile {
 			dropAll(server, null);
 			return;
 		}
-		Vec3 to = p.getEyePosition().subtract(0, 0.4, 0).subtract(position());
+		Vec3 to = p.getEyePosition(1).subtract(0, 0.4, 0).subtract(position());
 		if (to.lengthSqr() < 2.25) {
 			dropAll(server, p);
 			return;
 		}
 		setDeltaMovement(to.normalize().scale(Math.min(to.length(), 0.8 + ench(Enchantments.BLOCK_EFFICIENCY) * 0.12)));
-		setPos(position().add(getDeltaMovement()));
+		advance();
+	}
+
+	private void advance() {
+		Vec3 to = position().add(getDeltaMovement());
+		setPos(to.x, to.y, to.z);
 	}
 
 	private void give(ServerLevel l, Player p, ItemStack s) {
 		if (s.isEmpty()) return;
 		if (p == null) spawnAtLocation(s);
-		else if (!p.getInventory().add(s)) p.drop(s, false);
+		else if (!p.inventory.add(s)) p.drop(s, false);
 	}
 
 	private void dropAll(ServerLevel l, Player p) {
-		if (isRemoved()) return;
+		if (removed) return;
 		ItemStack self = getItem().copy();
-		if (!self.isEmpty() && !(p != null && p.getAbilities().instabuild)) {
+		if (!self.isEmpty() && !(p != null && p.abilities.instabuild)) {
 			if (p != null && p.getMainHandItem().isEmpty()) p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, self);
 			else give(l, p, self);
 		}
 		for (ItemStack s : cargo) give(l, p, s);
 		cargo.clear();
-		discard();
+		remove();
 	}
 
 	/** Nothing is lost if the entity is killed or unloaded for good. */
@@ -120,14 +125,14 @@ public class Pickarang extends ThrowableItemProjectile {
 	private void wear(ServerLevel l) {
 		ItemStack s = getItem().copy();
 		ServerPlayer user = getOwner() instanceof ServerPlayer sp ? sp : null;
-		if (user != null && user.getAbilities().instabuild) return;
+		if (user != null && user.abilities.instabuild) return;
 		if (s.hurt(1, l.getRandom(), user)) {
 			for (ItemStack c : cargo) spawnAtLocation(c);
 			cargo.clear();
 			playSound(SoundEvents.ITEM_BREAK, 1, 1);
-			discard();
+			remove();
 		}
-		if (!isRemoved()) setItem(s);
+		if (!removed) setItem(s);
 	}
 
 	@Override

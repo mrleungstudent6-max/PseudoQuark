@@ -66,22 +66,22 @@ public final class ItemLooks {
 		}
 
 		private static RenderType make(String name, RenderType.CompositeState.CompositeStateBuilder b, ResourceLocation texture) {
-			RenderType t = RenderType.create(name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 1536, b.setTextureState(new TextureStateShard(texture, true, false))
+			RenderType t = RenderType.create(name, DefaultVertexFormat.POSITION_TEX, 7, 256, b.setTextureState(new TextureStateShard(texture, true, false))
 				.setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setDepthTestState(EQUAL_DEPTH_TEST).setTransparencyState(GLINT_TRANSPARENCY).createCompositeState(false));
 			ALL_GLINTS.add(t);
 			return t;
 		}
 
 		static RenderType item(int rune) {
-			return make("pseudoquark_glint", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_GLINT_SHADER).setTexturingState(GLINT_TEXTURING), glint("", rune));
+			return make("pseudoquark_glint", RenderType.CompositeState.builder().setTexturingState(GLINT_TEXTURING), glint("", rune));
 		}
 
 		static RenderType clear(int rune) {
-			return make("pseudoquark_glint_translucent", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_GLINT_TRANSLUCENT_SHADER).setTexturingState(GLINT_TEXTURING).setOutputState(ITEM_ENTITY_TARGET), glint("", rune));
+			return make("pseudoquark_glint_translucent", RenderType.CompositeState.builder().setTexturingState(GLINT_TEXTURING).setOutputState(ITEM_ENTITY_TARGET), glint("", rune));
 		}
 
 		static RenderType armor(int rune) {
-			return make("pseudoquark_armor_glint", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_ARMOR_ENTITY_GLINT_SHADER).setTexturingState(ENTITY_GLINT_TEXTURING).setLayeringState(VIEW_OFFSET_Z_LAYERING), glint("armor_", rune));
+			return make("pseudoquark_armor_glint", RenderType.CompositeState.builder().setTexturingState(ENTITY_GLINT_TEXTURING).setLayeringState(VIEW_OFFSET_Z_LAYERING), glint("armor_", rune));
 		}
 	}
 
@@ -169,7 +169,7 @@ public final class ItemLooks {
 		return a << 24 | (int) (r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
 	}
 
-	private static void property(Item item, String id, ClampedItemPropertyFunction f) {
+	private static void property(Item item, String id, ItemPropertyFunction f) {
 		ItemProperties.register(item, new ResourceLocation(id), f);
 	}
 
@@ -180,7 +180,7 @@ public final class ItemLooks {
 
 	/** Puts a condition in front of a vanilla property. */
 	private static void hide(Item item, String id, ItemPropertyFunction shown) {
-		property(item, id, (s, l, e, seed) -> hidden(s) ? 0 : shown.call(s, l, e, seed));
+		property(item, id, (s, l, e) -> hidden(s) ? 0 : shown.call(s, l, e));
 	}
 
 	/** Where the compass has to point instead: null when it is to spin, because its target is in another dimension. */
@@ -191,13 +191,8 @@ public final class ItemLooks {
 
 	/** Item model predicates and item colours. */
 	static void init(BiConsumer<ItemColor, Item> colours) {
-		property(Items.TROPICAL_FISH_BUCKET, "pseudoquark:inhabitant", (s, l, e, seed) -> Features.on("buckets_show_inhabitants") ? 1 : 0);
+		property(Items.TROPICAL_FISH_BUCKET, "pseudoquark:inhabitant", (s, l, e) -> Features.on("buckets_show_inhabitants") ? 1 : 0);
 		colours.accept((s, layer) -> layer == 0 ? -1 : fish(s, layer == 2), Items.TROPICAL_FISH_BUCKET);
-		// 0 is the plain bucket
-		ItemProperties.PROPERTIES.computeIfAbsent(Items.AXOLOTL_BUCKET, i -> new HashMap<>()).put(PseudoQuark.id("inhabitant"), (s, l, e, seed) -> {
-			var data = s.getTag();
-			return data == null || !Features.on("buckets_show_inhabitants") ? 0 : 1 + Math.floorMod(data.getInt("Variant"), 5);
-		});
 		// CompassAngleMixin points it at a target of our own
 		hide(Items.COMPASS, "angle", ItemProperties.getProperty(Items.COMPASS, new ResourceLocation("angle")));
 		hide(Items.CLOCK, "time", ItemProperties.getProperty(Items.CLOCK, new ResourceLocation("time")));

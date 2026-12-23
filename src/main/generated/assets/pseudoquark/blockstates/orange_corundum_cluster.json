@@ -1,13 +1,11 @@
 {
  "variants": {
+  "facing=up": {
+   "model": "pseudoquark:block/orange_corundum_cluster"
+  },
   "facing=down": {
    "model": "pseudoquark:block/orange_corundum_cluster",
    "x": 180
-  },
-  "facing=east": {
-   "model": "pseudoquark:block/orange_corundum_cluster",
-   "x": 90,
-   "y": 90
   },
   "facing=north": {
    "model": "pseudoquark:block/orange_corundum_cluster",
@@ -18,13 +16,15 @@
    "x": 90,
    "y": 180
   },
-  "facing=up": {
-   "model": "pseudoquark:block/orange_corundum_cluster"
-  },
   "facing=west": {
    "model": "pseudoquark:block/orange_corundum_cluster",
    "x": 90,
    "y": 270
+  },
+  "facing=east": {
+   "model": "pseudoquark:block/orange_corundum_cluster",
+   "x": 90,
+   "y": 90
   }
  }
 }

@@ -5,7 +5,6 @@ import io.github.pseudoquark.block.VerticalSlabBlock;
 import io.github.pseudoquark.entity.SeatEntity;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.gametest.framework.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
@@ -31,7 +30,7 @@ public class AutomationTests {
 		h.runAfterDelay(8, () -> {
 			h.assertBlockPresent(Blocks.CHEST, 3, 1, 1);
 			ItemStack s = ((ChestBlockEntity) h.getBlockEntity(new BlockPos(3, 1, 1))).getItem(5);
-			Kit.assertTrue(h, s.is(Items.DIAMOND) && s.getCount() == 13, "contents moved: " + s);
+			Kit.assertTrue(h, s.getItem() == Items.DIAMOND && s.getCount() == 13, "contents moved: " + s);
 			Kit.assertNoItem(h, Items.DIAMOND);
 			h.succeed();
 		});
@@ -59,7 +58,7 @@ public class AutomationTests {
 		boolean[] seen = {false};
 		h.onEachTick(() -> {
 			if (h.getLevel().getBlockEntity(h.absolutePos(new BlockPos(3, 1, 1))) instanceof net.minecraft.world.level.block.piston.PistonMovingBlockEntity be)
-				seen[0] |= be.saveWithoutMetadata().toString().contains("minecraft:emerald");
+				seen[0] |= be.save(new net.minecraft.nbt.CompoundTag()).toString().contains("minecraft:emerald");
 		});
 		h.runAfterDelay(8, () -> {
 			Kit.assertTrue(h, seen[0], "moving block entity carries the contents in its save data");
@@ -185,7 +184,7 @@ public class AutomationTests {
 	public void obsidianPlateIgnoresMobs(GameTestHelper h) {
 		BlockPos p = new BlockPos(1, 1, 1);
 		h.setBlock(p, Content.block("obsidian_pressure_plate"));
-		h.spawnWithNoFreeWill(EntityType.PIG, p);
+		h.spawnWithNoFreeWill(EntityType.PIG, p.getX(), p.getY(), p.getZ());
 		h.runAfterDelay(20, () -> {
 			h.assertBlockProperty(p, BlockStateProperties.POWERED, false);
 			h.succeed();
@@ -210,8 +209,7 @@ public class AutomationTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 200)
 	public void troughBreedsWithoutExperience(GameTestHelper h) {
-		// the corner holds the structure block, which knows the bounds of the test
-		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) if (x + z > 0) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
+		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
 		BlockPos p = new BlockPos(3, 1, 3);
 		h.setBlock(p, Content.block("feeding_trough"));
 		((net.minecraft.world.Container) h.getLevel().getBlockEntity(h.absolutePos(p))).setItem(0, new ItemStack(Items.WHEAT, 64));
@@ -264,7 +262,7 @@ public class AutomationTests {
 			Kit.assertTrue(h, p.getVehicle() == seat && seat.isAlive(), "still seated");
 			p.stopRiding();
 			h.runAfterDelay(3, () -> {
-				Kit.assertTrue(h, seat.isRemoved(), "seat is gone after standing up");
+				Kit.assertTrue(h, seat.removed, "seat is gone after standing up");
 				h.succeed();
 			});
 		});
@@ -276,7 +274,7 @@ public class AutomationTests {
 		var p = Kit.survivor(h);
 		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, chicken);
 		Kit.assertTrue(h, chicken.getVehicle() == p, "chicken sits on the player's head");
-		chicken.discard();
+		chicken.remove();
 		h.succeed();
 	}
 }

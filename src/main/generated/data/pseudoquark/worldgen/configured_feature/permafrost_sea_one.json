@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:ore",
+ "config": {
+  "size": 64,
+  "state": {
+   "Name": "pseudoquark:permafrost"
+  },
+  "target": {
+   "predicate_type": "minecraft:tag_match",
+   "tag": "minecraft:base_stone_overworld"
+  }
+ }
+}

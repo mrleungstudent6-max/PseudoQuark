@@ -3,12 +3,12 @@ package io.github.pseudoquark.world;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.data.BuiltinRegistries;
-import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import io.github.pseudoquark.platform.BiomeRule.Place;
+import net.minecraft.world.level.levelgen.feature.ConfiguredStructureFeature;
 import io.github.pseudoquark.platform.*;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import com.mojang.serialization.Codec;
 import io.github.pseudoquark.*;
 import java.util.*;
 import java.util.function.Predicate;
@@ -22,80 +22,68 @@ import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
-import net.minecraft.world.level.levelgen.feature.stateproviders.*;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.phys.Vec3;
 
 /** Hooks generators into biomes. The selectors run when a world loads, so switches take effect with the next world load. */
 public final class WorldHooks {
-	public static final ResourceKey<Biome> WEALD = ResourceKey.create(Registry.BIOME_REGISTRY, PseudoQuark.id("glimmering_weald"));
+	public static ConfiguredStructureFeature<?, ?> WEALD;
 
 	public static final List<BiomeRule> RULES = new ArrayList<>();
-
-	/** Trunk of azalea trees: our wood when enabled, vanilla oak otherwise. */
-	public static final class AzaleaLog extends BlockStateProvider {
-		public static final AzaleaLog INSTANCE = new AzaleaLog();
-		public static final BlockStateProviderType<AzaleaLog> TYPE = new BlockStateProviderType<>(Codec.unit(INSTANCE));
-
-		@Override
-		protected BlockStateProviderType<AzaleaLog> type() {
-			return TYPE;
-		}
-
-		@Override
-		public BlockState getState(Random random, BlockPos pos) {
-			return (Features.on("azalea_wood") ? Content.block("azalea_log") : Blocks.OAK_LOG).defaultBlockState();
-		}
-	}
 
 	private WorldHooks() {}
 
 	@SafeVarargs
-	private static Predicate<Holder<Biome>> in(ResourceKey<Biome>... biomes) {
-		return b -> Arrays.stream(biomes).anyMatch(b::is);
+	private static Predicate<Place> in(ResourceKey<Biome>... biomes) {
+		return b -> Arrays.asList(biomes).contains(b.key());
 	}
 
-	private static Predicate<Holder<Biome>> tag(TagKey<Biome> t) {
-		return b -> b.is(t);
+	private static Predicate<Place> category(Biome.BiomeCategory c) {
+		return b -> b.biome().getBiomeCategory() == c;
 	}
 
-	/** Tells apart what this version has no tags for. */
-	private static boolean category(Holder<Biome> b, Biome.BiomeCategory c) {
-		return Biome.getBiomeCategory(b) == c;
+	private static void add(String feature, String placed, Decoration step, Predicate<Place> where) {
+		RULES.add(new BiomeRule(ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
 	}
 
-	private static void add(String feature, String placed, Decoration step, Predicate<Holder<Biome>> where) {
-		RULES.add(new BiomeRule(ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
+	/** Every biome of the Overworld. */
+	public static Predicate<Place> overworld() {
+		return category(Biome.BiomeCategory.NETHER).or(category(Biome.BiomeCategory.THEEND)).or(category(Biome.BiomeCategory.NONE)).negate();
+	}
+
+	/** Where the weald may lie: anywhere under dry land. */
+	public static boolean wealdBelow(Place p) {
+		return Features.on("glimmering_weald") && overworld().and(category(Biome.BiomeCategory.OCEAN).or(category(Biome.BiomeCategory.RIVER)).negate()).test(p);
 	}
 
 	private static void biomes() {
-		Predicate<Holder<Biome>> overworld = b -> !category(b, Biome.BiomeCategory.NETHER) && !category(b, Biome.BiomeCategory.THEEND) && !category(b, Biome.BiomeCategory.NONE), ocean = tag(BiomeTags.IS_OCEAN), cold = c -> c.value().getBaseTemperature() < 0.15F;
-		Predicate<Holder<Biome>> forest = tag(BiomeTags.IS_FOREST);
-		add("stone_clusters", "cluster_limestone", Decoration.UNDERGROUND_ORES, ocean.or(in(Biomes.SWAMP)));
-		add("stone_clusters", "cluster_jasper", Decoration.UNDERGROUND_ORES, tag(BiomeTags.IS_BADLANDS).or(in(Biomes.DESERT)));
+		Predicate<Place> overworld = overworld(), ocean = category(Biome.BiomeCategory.OCEAN), cold = c -> c.biome().getBaseTemperature() < 0.15F;
+		Predicate<Place> forest = category(Biome.BiomeCategory.FOREST);
+		add("stone_clusters", "cluster_limestone", Decoration.UNDERGROUND_ORES, ocean.or(category(Biome.BiomeCategory.SWAMP)));
+		add("stone_clusters", "cluster_jasper", Decoration.UNDERGROUND_ORES, category(Biome.BiomeCategory.MESA).or(category(Biome.BiomeCategory.DESERT)));
 		add("stone_clusters", "cluster_shale", Decoration.UNDERGROUND_ORES, overworld.and(cold).and(ocean.negate()));
-		add("stone_clusters", "cluster_calcite", Decoration.UNDERGROUND_ORES, tag(BiomeTags.IS_MOUNTAIN));
 		add("stone_clusters", "cluster_myalite", Decoration.UNDERGROUND_ORES, in(Biomes.END_HIGHLANDS));
-		add("permafrost", "permafrost_peaks", Decoration.UNDERGROUND_ORES, in(Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS));
+		add("permafrost", "permafrost_peaks", Decoration.UNDERGROUND_ORES, in(Biomes.SNOWY_MOUNTAINS, Biomes.MOUNTAINS, Biomes.GRAVELLY_MOUNTAINS));
 		add("permafrost", "permafrost_sea", Decoration.UNDERGROUND_ORES, in(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN));
 		add("corundum", "corundum_growth", Decoration.UNDERGROUND_DECORATION, overworld.and(ocean.negate()));
 		add("monster_boxes", "monster_box", Decoration.UNDERGROUND_DECORATION, overworld);
-		add("nether_obsidian_spikes", "obsidian_spike", Decoration.SURFACE_STRUCTURES, tag(BiomeTags.IS_NETHER));
+		add("nether_obsidian_spikes", "obsidian_spike", Decoration.SURFACE_STRUCTURES, category(Biome.BiomeCategory.NETHER));
 		add("spiral_spires", "spiral_spire", Decoration.SURFACE_STRUCTURES, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
 		add("fairy_rings", "fairy_ring_forest", Decoration.TOP_LAYER_MODIFICATION, forest);
 		add("fairy_rings", "fairy_ring_plains", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
-		add("fallen_logs", "fallen_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.FOREST, Biomes.FLOWER_FOREST));
-		add("fallen_logs", "fallen_birch", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
-		add("fallen_logs", "fallen_spruce", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_TAIGA));
-		add("fallen_logs", "fallen_jungle", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_JUNGLE));
-		add("fallen_logs", "fallen_dark_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.DARK_FOREST));
-		add("fallen_logs", "fallen_acacia", Decoration.TOP_LAYER_MODIFICATION, b -> category(b, Biome.BiomeCategory.SAVANNA));
+		add("fallen_logs", "fallen_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.FOREST, Biomes.WOODED_HILLS, Biomes.FLOWER_FOREST));
+		add("fallen_logs", "fallen_birch", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.BIRCH_FOREST, Biomes.BIRCH_FOREST_HILLS, Biomes.TALL_BIRCH_FOREST, Biomes.TALL_BIRCH_HILLS));
+		add("fallen_logs", "fallen_spruce", Decoration.TOP_LAYER_MODIFICATION, category(Biome.BiomeCategory.TAIGA));
+		add("fallen_logs", "fallen_jungle", Decoration.TOP_LAYER_MODIFICATION, category(Biome.BiomeCategory.JUNGLE));
+		add("fallen_logs", "fallen_dark_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.DARK_FOREST, Biomes.DARK_FOREST_HILLS));
+		add("fallen_logs", "fallen_acacia", Decoration.TOP_LAYER_MODIFICATION, category(Biome.BiomeCategory.SAVANNA));
 		add("chorus_vegetation", "chorus_vegetation", Decoration.VEGETAL_DECORATION, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
-		add("trumpet_wood", "frost_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.TAIGA));
-		add("trumpet_wood", "marsh_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SWAMP));
-		add("trumpet_wood", "ember_trumpet_trees", Decoration.VEGETAL_DECORATION, b -> category(b, Biome.BiomeCategory.SAVANNA));
+		add("azalea_wood", "azalea_trees", Decoration.VEGETAL_DECORATION, in(Biomes.FLOWER_FOREST, Biomes.FOREST, Biomes.JUNGLE_EDGE));
+		add("trumpet_wood", "frost_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SNOWY_TUNDRA, Biomes.SNOWY_TAIGA, Biomes.SNOWY_TAIGA_HILLS, Biomes.TAIGA));
+		add("trumpet_wood", "marsh_trumpet_trees", Decoration.VEGETAL_DECORATION, category(Biome.BiomeCategory.SWAMP));
+		add("trumpet_wood", "ember_trumpet_trees", Decoration.VEGETAL_DECORATION, category(Biome.BiomeCategory.SAVANNA));
 		add("trumpet_wood", "sun_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
-		add("trumpet_wood", "mesa_trumpet_trees", Decoration.VEGETAL_DECORATION, tag(BiomeTags.IS_BADLANDS));
+		add("trumpet_wood", "mesa_trumpet_trees", Decoration.VEGETAL_DECORATION, category(Biome.BiomeCategory.MESA));
 	}
 
 	// ------------------------------------------------------------ viaducts
@@ -131,9 +119,7 @@ public final class WorldHooks {
 
 	public static void init() {
 		Registry.register(Registry.FEATURE, PseudoQuark.id("special"), new SpecialFeature());
-		Registry.register(Registry.BLOCKSTATE_PROVIDER_TYPES, PseudoQuark.id("azalea_log"), AzaleaLog.TYPE);
-		// the game builds its worlds from what is registered in code; the data file with the same name then takes the place of this copy
-		BuiltinRegistries.register(BuiltinRegistries.BIOME, WEALD, OverworldBiomes.lushCaves());
+		WEALD = WealdStructure.register();
 		biomes();
 		Hooks.DEATH.add((e, source) -> {
 			if (e.level instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))

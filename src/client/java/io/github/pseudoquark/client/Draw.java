@@ -60,13 +60,10 @@ public record Draw(PoseStack pose) {
 		ItemRenderer items = Minecraft.getInstance().getItemRenderer();
 		float offset = items.blitOffset;
 		items.blitOffset = 0;
-		PoseStack view = RenderSystem.getModelViewStack();
-		view.pushPose();
-		view.mulPoseMatrix(pose.last().pose());
-		RenderSystem.applyModelViewMatrix();
+		RenderSystem.pushMatrix();
+		RenderSystem.multMatrix(pose.last().pose());
 		draw.accept(items);
-		view.popPose();
-		RenderSystem.applyModelViewMatrix();
+		RenderSystem.popMatrix();
 		items.blitOffset = offset;
 	}
 

@@ -10,7 +10,11 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.phys.*;
 
@@ -23,7 +27,9 @@ public class GlassItemFrame extends ItemFrame {
 	}
 
 	public GlassItemFrame(Level level, BlockPos pos, Direction d, boolean glowing) {
-		super(PqEntities.GLASS_FRAME, level, pos, d);
+		super(PqEntities.GLASS_FRAME, level);
+		this.pos = pos;
+		setDirection(d);
 		entityData.set(GLOWING, glowing);
 	}
 
@@ -67,7 +73,7 @@ public class GlassItemFrame extends ItemFrame {
 		super.tick();
 		if (!(level instanceof ServerLevel l) || tickCount % Math.max(1, Features.opt("glass_item_frames", "map_update_ticks")) != 0) return;
 		ItemStack stack = getItem();
-		if (!(stack.getItem() instanceof MapItem map) || MapItem.getMapId(stack) == null) return;
+		if (!(stack.getItem() instanceof MapItem map)) return;
 		var data = MapItem.getSavedData(stack, l);
 		if (data == null || data.locked) return;
 		for (ServerPlayer p : l.players()) if (p.distanceToSqr(this) < 64 * 64) {
@@ -76,9 +82,19 @@ public class GlassItemFrame extends ItemFrame {
 		}
 	}
 
+	public Item frameItem() {
+		return Content.item(isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame");
+	}
+
+	/** Vanilla would drop its own frame. */
 	@Override
-	protected ItemStack getFrameItemStack() {
-		return new ItemStack(Content.item(isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame"));
+	public ItemEntity spawnAtLocation(ItemLike item) {
+		return super.spawnAtLocation(item == Items.ITEM_FRAME ? frameItem() : item);
+	}
+
+	/** From the packet that announces the frame to clients. */
+	public void face(Direction d) {
+		setDirection(d);
 	}
 
 	@Override

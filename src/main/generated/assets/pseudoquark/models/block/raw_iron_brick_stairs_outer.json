@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/outer_stairs",
- "textures": {
-  "top": "pseudoquark:block/raw_iron_bricks",
-  "side": "pseudoquark:block/raw_iron_bricks",
-  "bottom": "pseudoquark:block/raw_iron_bricks"
- }
-}

@@ -9,7 +9,7 @@
  "cookingtime": 200,
  "experience": 0.1,
  "ingredient": {
-  "item": "minecraft:moss_block"
+  "item": "minecraft:vine"
  },
  "result": "pseudoquark:moss_paste"
 }

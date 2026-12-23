@@ -2,10 +2,10 @@
   "required": true,
   "minVersion": "0.8.5",
   "package": "io.github.pseudoquark.client.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_8",
   "client": [
-    "AbstractCandleBlockMixin",
     "ArmorStandRendererMixin",
+    "BannerItemMixin",
     "BeaconRendererMixin",
     "BufferSourceMixin",
     "ChestRendererMixin",
@@ -14,13 +14,16 @@
     "ContainerScreenAccess",
     "CustomHeadLayerMixin",
     "ElytraLayerMixin",
+    "EnchantmentTableBlockMixin",
+    "EntitySpawnMixin",
     "GameRendererMixin",
     "GhostIngredientAccess",
     "GuiMixin",
     "HumanoidArmorLayerMixin",
+    "ItemBarMixin",
     "ItemFrameRendererMixin",
     "ItemRendererMixin",
-    "ItemStackMixin",
+    "ItemTooltipMixin",
     "KeyboardInputMixin",
     "LayerAccess",
     "LevelRendererMixin",
@@ -35,7 +38,8 @@
     "RecipeSearchAccess",
     "RidingMinecartSoundInstanceMixin",
     "SlotWidgetMixin",
-    "SoundVolumeAccess"
+    "SoundVolumeAccess",
+    "TooltipMixin"
   ],
   "injectors": {
     "defaultRequire": 1

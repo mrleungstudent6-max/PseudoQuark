@@ -7,8 +7,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
@@ -43,10 +49,10 @@ public class TorchArrow extends AbstractArrow {
 			BlockPos pos = hit.getBlockPos().relative(hit.getDirection());
 			Direction d = hit.getDirection();
 			BlockState torch = d.getAxis().isHorizontal() ? Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, d) : Blocks.TORCH.defaultBlockState();
-			if (d != Direction.DOWN && server.getBlockState(pos).getMaterial().isReplaceable() && server.getFluidState(pos).isEmpty() && torch.canSurvive(server, pos) && mayInteract(server, pos)) {
+			if (d != Direction.DOWN && server.getBlockState(pos).getMaterial().isReplaceable() && server.getFluidState(pos).isEmpty() && torch.canSurvive(server, pos) && (getOwner() instanceof Player p ? server.mayInteract(p, pos) : getOwner() == null || server.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))) {
 				server.setBlockAndUpdate(pos, torch);
 				playSound(net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE, 0.6F, 1);
-				discard();
+				remove();
 				return;
 			}
 		}

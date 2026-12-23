@@ -24,12 +24,12 @@ public final class Microcrafting {
 	private static int count(List<ItemStack> any) {
 		Player p = Minecraft.getInstance().player;
 		int n = 0;
-		Inventory inv = p.getInventory();
+		Inventory inv = p.inventory;
 		for (int i = 0; i < inv.getContainerSize(); i++) for (ItemStack s : any) if (ItemStack.isSame(inv.getItem(i), s)) {
 			n += inv.getItem(i).getCount();
 			break;
 		}
-		for (ItemStack s : any) if (ItemStack.isSame(p.containerMenu.getCarried(), s)) return n + p.containerMenu.getCarried().getCount();
+		for (ItemStack s : any) if (ItemStack.isSame(p.inventory.getCarried(), s)) return n + p.inventory.getCarried().getCount();
 		return n;
 	}
 
@@ -60,7 +60,7 @@ public final class Microcrafting {
 			QUEUE.clear();
 			return null;
 		}
-		return count(QUEUE.peek().need) > QUEUE.peek().before && p.containerMenu.getCarried().isEmpty() ? QUEUE.pop() : null;
+		return count(QUEUE.peek().need) > QUEUE.peek().before && p.inventory.getCarried().isEmpty() ? QUEUE.pop() : null;
 	}
 
 	static void draw(Draw g, int x, int y) {

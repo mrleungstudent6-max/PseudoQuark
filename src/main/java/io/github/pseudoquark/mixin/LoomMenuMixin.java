@@ -30,7 +30,7 @@ abstract class LoomMenuMixin {
 	@Inject(method = "setupResultSlot", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$full(CallbackInfo ci) {
 		if (!Features.on("more_banner_layers")) return;
-		CompoundTag t = BlockItem.getBlockEntityData(bannerSlot.getItem());
+		CompoundTag t = bannerSlot.getItem().getTagElement("BlockEntityTag");
 		if (t == null || t.getList("Patterns", 10).size() < TweakHooks.bannerLayers()) return;
 		resultSlot.set(ItemStack.EMPTY);
 		ci.cancel();

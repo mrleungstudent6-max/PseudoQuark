@@ -8,14 +8,21 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
 import java.util.*;
 import net.minecraft.client.*;
+import io.github.pseudoquark.entity.*;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.block.Block;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.*;
 
 public final class PseudoQuarkClient {
 	private static final String CATEGORY = "key.category.pseudoquark.main";
 	public static final KeyMapping CONFIG = key("config", InputConstants.UNKNOWN.getValue()), AUTO_WALK = key("auto_walk", InputConstants.UNKNOWN.getValue()), CAMERA = key("camera", InputConstants.UNKNOWN.getValue()),
-		HOTBAR = key("hotbar", InputConstants.KEY_Z), LOCK_ROTATION = key("lock_rotation", InputConstants.KEY_K), SHARE = key("share", InputConstants.UNKNOWN.getValue()),
+		HOTBAR = key("hotbar", GLFW.GLFW_KEY_Z), LOCK_ROTATION = key("lock_rotation", GLFW.GLFW_KEY_K), SHARE = key("share", InputConstants.UNKNOWN.getValue()),
 		BACK = new KeyMapping("key.pseudoquark.back", InputConstants.Type.MOUSE, 3, CATEGORY);
 	private static boolean openConfig;
 	private static final List<KeyMapping> EMOTES = Net.EMOTES.stream().map(e -> key("emote." + e, InputConstants.UNKNOWN.getValue())).toList();
@@ -92,6 +99,28 @@ public final class PseudoQuarkClient {
 	public static void onFrameColor(Net.FrameColor c) {
 		Entity e = Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.getEntity(c.entity());
 		if (e != null) PqAttachments.FRAME_COLOR.set(e, c.rgb() == -1 ? null : (Integer) c.rgb());
+	}
+
+	/** Creates an entity of ours that the server has announced. */
+	public static void spawn(ClientLevel level, ClientboundAddEntityPacket p) {
+		Entity e = p.getType().create(level);
+		if (e == null) return;
+		e.setPacketCoordinates(p.getX(), p.getY(), p.getZ());
+		e.moveTo(p.getX(), p.getY(), p.getZ());
+		e.xRot = p.getxRot() * 360 / 256F;
+		e.yRot = p.getyRot() * 360 / 256F;
+		e.setId(p.getId());
+		e.setUUID(p.getUUID());
+		if (e instanceof RisingBlockEntity f) {
+			f.setState(Block.stateById(p.getData()));
+			f.setStartPos(f.blockPosition());
+		}
+		if (e instanceof GlassItemFrame f) {
+			f.setPos(p.getX(), p.getY(), p.getZ());
+			f.face(Direction.from3DDataValue(p.getData()));
+		}
+		if (e instanceof Projectile a) a.setOwner(level.getEntity(p.getData()));
+		level.putNonPlayerEntity(p.getId(), e);
 	}
 
 	public static void onEmote(Net.Emote e) {

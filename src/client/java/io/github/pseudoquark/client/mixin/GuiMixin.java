@@ -8,7 +8,7 @@ import io.github.pseudoquark.client.*;
 import java.util.Optional;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.gen.*;
@@ -37,8 +37,8 @@ abstract class GuiMixin {
 		PqHud.aroundCrosshair(new Draw(pose));
 	}
 
-	@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
-	private boolean pseudoquark$clearView(boolean pumpkin, @Local ItemStack stack) {
-		return pumpkin && !(Features.on("uses_for_curses") && EnchantmentHelper.hasVanishingCurse(stack));
+	@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;"))
+	private Item pseudoquark$clearView(Item worn, @Local ItemStack stack) {
+		return Features.on("uses_for_curses") && EnchantmentHelper.hasVanishingCurse(stack) ? Items.AIR : worn;
 	}
 }

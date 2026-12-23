@@ -56,7 +56,7 @@ public class TroughBlock extends Block implements EntityBlock {
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
-		return c instanceof EntityCollisionContext e && e.getEntity() instanceof Animal ? ANIMAL_SHAPE : SHAPE;
+		return LookingEntity.of(c) instanceof Animal ? ANIMAL_SHAPE : SHAPE;
 	}
 
 	@Override
@@ -90,20 +90,20 @@ public class TroughBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
-		return new Entity(pos, s);
+	public BlockEntity newBlockEntity(BlockGetter l) {
+		return new Entity();
 	}
 
-	@Override
-	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
-		return l.isClientSide() ? null : (level, pos, state, be) -> ((Entity) be).feed((ServerLevel) level);
-	}
-
-	public static class Entity extends RandomizableContainerBlockEntity {
+	public static class Entity extends RandomizableContainerBlockEntity implements TickableBlockEntity {
 		private NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY);
 
-		public Entity(BlockPos pos, BlockState s) {
-			super(PqBlockEntities.TROUGH, pos, s);
+		public Entity() {
+			super(PqBlockEntities.TROUGH);
+		}
+
+		@Override
+		public void tick() {
+			if (level instanceof ServerLevel server) feed(server);
 		}
 
 		void feed(ServerLevel l) {
@@ -162,14 +162,15 @@ public class TroughBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		protected void saveAdditional(CompoundTag out) {
-			super.saveAdditional(out);
+		public CompoundTag save(CompoundTag out) {
+			super.save(out);
 			if (!trySaveLootTable(out)) ContainerHelper.saveAllItems(out, items);
+			return out;
 		}
 
 		@Override
-		public void load(CompoundTag in) {
-			super.load(in);
+		public void load(BlockState s, CompoundTag in) {
+			super.load(s, in);
 			items = NonNullList.withSize(9, ItemStack.EMPTY);
 			if (!tryLoadLootTable(in)) ContainerHelper.loadAllItems(in, items);
 		}

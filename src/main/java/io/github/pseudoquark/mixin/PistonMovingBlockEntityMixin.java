@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(PistonMovingBlockEntity.class)
 abstract class PistonMovingBlockEntityMixin extends BlockEntity implements PistonHooks.Cargo {
@@ -18,8 +18,8 @@ abstract class PistonMovingBlockEntityMixin extends BlockEntity implements Pisto
 	@Unique
 	private CompoundTag pseudoquark$cargo;
 
-	PistonMovingBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-		super(type, pos, state);
+	PistonMovingBlockEntityMixin(BlockEntityType<?> type) {
+		super(type);
 	}
 
 	@Override
@@ -36,8 +36,8 @@ abstract class PistonMovingBlockEntityMixin extends BlockEntity implements Pisto
 	}
 
 	@Inject(method = "tick", at = @At("RETURN"))
-	private static void pseudoquark$tick(Level level, BlockPos pos, BlockState state, PistonMovingBlockEntity self, CallbackInfo ci) {
-		((PistonMovingBlockEntityMixin) (Object) self).pseudoquark$land(level);
+	private void pseudoquark$tick(CallbackInfo ci) {
+		pseudoquark$land(level);
 	}
 
 	@Inject(method = "finalTick", at = @At("RETURN"))
@@ -45,13 +45,13 @@ abstract class PistonMovingBlockEntityMixin extends BlockEntity implements Pisto
 		if (level != null) pseudoquark$land(level);
 	}
 
-	@Inject(method = "saveAdditional", at = @At("TAIL"))
-	private void pseudoquark$save(CompoundTag out, CallbackInfo ci) {
+	@Inject(method = "save", at = @At("RETURN"))
+	private void pseudoquark$save(CompoundTag out, CallbackInfoReturnable<CompoundTag> cir) {
 		if (pseudoquark$cargo != null) out.put("pseudoquark:cargo", pseudoquark$cargo);
 	}
 
 	@Inject(method = "load", at = @At("TAIL"))
-	private void pseudoquark$load(CompoundTag in, CallbackInfo ci) {
+	private void pseudoquark$load(BlockState state, CompoundTag in, CallbackInfo ci) {
 		pseudoquark$cargo = in.contains("pseudoquark:cargo") ? in.getCompound("pseudoquark:cargo") : null;
 	}
 }

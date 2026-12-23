@@ -7,10 +7,8 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.world.item.Items;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.world.item.PlayerHeadItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.SkinManager;
-import net.minecraft.nbt.Tag;
 import java.util.UUID;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.pseudoquark.Features;
@@ -32,26 +30,28 @@ import org.jetbrains.annotations.Nullable;
 public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 	private final PlayerModel<ArmorStand> wide, slim;
 
-	public StatueLayer(RenderLayerParent<ArmorStand, ArmorStandArmorModel> parent, EntityRendererProvider.Context c) {
+	public StatueLayer(RenderLayerParent<ArmorStand, ArmorStandArmorModel> parent) {
 		super(parent);
-		wide = new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER), false);
-		slim = new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+		wide = new PlayerModel<>(0, false);
+		slim = new PlayerModel<>(0, true);
 	}
 
 	/** Whom the armour stand depicts, null for all others. */
 	public static @Nullable GameProfile of(LivingEntity e) {
 		if (!(e instanceof ArmorStand) || !Features.on("uses_for_curses")) return null;
 		ItemStack head = e.getItemBySlot(EquipmentSlot.HEAD);
-		CompoundTag t = head.is(Items.PLAYER_HEAD) ? head.getTag() : null;
+		CompoundTag t = head.getItem() == Items.PLAYER_HEAD ? head.getTag() : null;
 		if (t == null || !EnchantmentHelper.hasBindingCurse(head)) return null;
-		if (t.contains(PlayerHeadItem.TAG_SKULL_OWNER, Tag.TAG_COMPOUND)) return NbtUtils.readGameProfile(t.getCompound(PlayerHeadItem.TAG_SKULL_OWNER));
+		if (t.contains("SkullOwner", 10)) return NbtUtils.readGameProfile(t.getCompound("SkullOwner"));
 		// a name the server has not looked up yet
-		String name = t.getString(PlayerHeadItem.TAG_SKULL_OWNER);
+		String name = t.getString("SkullOwner");
 		return name.isBlank() ? null : new GameProfile(null, name);
 	}
 
 	private static void turn(ModelPart part, ModelPart outer, Rotations r) {
-		part.setRotation((float) Math.toRadians(r.getX()), (float) Math.toRadians(r.getY()), (float) Math.toRadians(r.getZ()));
+		part.xRot = (float) Math.toRadians(r.getX());
+		part.yRot = (float) Math.toRadians(r.getY());
+		part.zRot = (float) Math.toRadians(r.getZ());
 		outer.copyFrom(part);
 	}
 

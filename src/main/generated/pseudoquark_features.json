@@ -242,14 +242,6 @@
   "options": {}
  },
  {
-  "id": "raw_ore_bricks",
-  "category": "building",
-  "side": "B",
-  "default": true,
-  "reload": "data",
-  "options": {}
- },
- {
   "id": "rope",
   "category": "building",
   "side": "B",
@@ -452,14 +444,6 @@
  },
  {
   "id": "back_button",
-  "category": "client",
-  "side": "C",
-  "default": true,
-  "reload": "live",
-  "options": {}
- },
- {
-  "id": "soul_candles",
   "category": "client",
   "side": "C",
   "default": true,
@@ -904,16 +888,6 @@
   "options": {}
  },
  {
-  "id": "renewable_spores",
-  "category": "tweaks",
-  "side": "S",
-  "default": true,
-  "reload": "live",
-  "options": {
-   "chance": 20
-  }
- },
- {
   "id": "safer_creatures",
   "category": "tweaks",
   "side": "S",
@@ -1002,7 +976,6 @@
    "chest_from_logs": 1,
    "redye": 1,
    "coral_dye": 1,
-   "raw_blocks": 1,
    "compact_food": 1,
    "charcoal_dye": 1,
    "shortcuts": 1,
@@ -1154,7 +1127,6 @@
    "limestone": 1,
    "jasper": 1,
    "shale": 1,
-   "calcite": 1,
    "myalite": 1
   }
  },

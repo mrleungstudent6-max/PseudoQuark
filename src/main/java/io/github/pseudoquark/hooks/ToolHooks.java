@@ -13,12 +13,12 @@ import net.minecraft.core.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.Tag;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.ai.util.RandomPos;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
@@ -35,9 +35,9 @@ import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.phys.*;
 
 public final class ToolHooks {
-	private static final TagKey<Block> REDIRECTORS = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("beacon_redirectors"));
-	private static final TagKey<Block> PIKES = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("skull_pikes")), POSTS = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("skull_pike_posts"));
-	private static final TagKey<EntityType<?>> FEARLESS = TagKey.create(Registry.ENTITY_TYPE_REGISTRY, PseudoQuark.id("ignores_skull_pikes"));
+	private static final Tag<Block> REDIRECTORS = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("beacon_redirectors"));
+	private static final Tag<Block> PIKES = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("skull_pikes")), POSTS = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("skull_pike_posts"));
+	private static final Tag<EntityType<?>> FEARLESS = net.fabricmc.fabric.api.tag.TagRegistry.entityType(PseudoQuark.id("ignores_skull_pikes"));
 	private static final List<String> DISCS = List.of("drips", "ocean", "rain", "wind", "fire", "clock", "crickets", "packed_ice");
 
 	private ToolHooks() {}
@@ -81,11 +81,11 @@ public final class ToolHooks {
 				out.add(new Beam(start, dir, 1024, color, strength));
 				return out;
 			}
-			if (level.isOutsideBuildHeight(at) || !level.isLoaded(at)) return turned.isEmpty() ? null : List.of();
+			if (Level.isOutsideBuildHeight(at) || !level.isLoaded(at)) return turned.isEmpty() ? null : List.of();
 			BlockState s = level.getBlockState(at);
 			int next = color;
 			if (s.is(REDIRECTORS)) {
-				Direction to = s.getValue(AmethystClusterBlock.FACING);
+				Direction to = s.getValue(io.github.pseudoquark.block.SimpleBlocks.Cluster.FACING);
 				if (to != dir) {
 					if (to == dir.getOpposite() || !turned.add(at.immutable()) || out.size() + 1 >= max) return List.of();
 					out.add(new Beam(start, dir, length, color, strength));
@@ -140,11 +140,11 @@ public final class ToolHooks {
 
 		@Override
 		public boolean canUse() {
-			if (mob.getRandom().nextInt(reducedTickDelay(8)) != 0 || !Features.on("skull_pikes") || mob.getType().is(FEARLESS)) return false;
+			if (mob.getRandom().nextInt(8) != 0 || !Features.on("skull_pikes") || mob.getType().is(FEARLESS)) return false;
 			BlockPos pike = nearest(mob);
 			if (pike == null) return false;
 			Vec3 v = Vec3.atCenterOf(pike);
-			to = DefaultRandomPos.getPosAway(mob, 12, 5, v);
+			to = RandomPos.getPosAvoid(mob, 12, 5, v);
 			return to != null && to.distanceToSqr(v) > mob.distanceToSqr(v);
 		}
 
@@ -169,7 +169,7 @@ public final class ToolHooks {
 			if (!l.hasChunk(cx, cz)) continue;
 			for (var e : l.getChunk(cx, cz).getBlockEntities().entrySet()) {
 				if (!(e.getValue() instanceof SkullBlockEntity) || !e.getKey().closerThan(me, r + 0.5) || !l.getBlockState(e.getKey()).is(PIKES) || !l.getBlockState(e.getKey().below()).is(POSTS)) continue;
-				BlockHitResult hit = l.clip(new ClipContext(mob.getEyePosition(), Vec3.atLowerCornerOf(e.getKey()).add(0.5, 0.25, 0.5), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mob));
+				BlockHitResult hit = l.clip(new ClipContext(mob.getEyePosition(1), Vec3.atLowerCornerOf(e.getKey()).add(0.5, 0.25, 0.5), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mob));
 				if (hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(e.getKey())) return e.getKey();
 			}
 		}
@@ -211,7 +211,7 @@ public final class ToolHooks {
 
 	private static InteractionResult useItem(Player p, Level l, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		if (p.isSpectator() || !s.is(Items.GLASS_BOTTLE) || l.dimension() != Level.OVERWORLD || !Features.on("bottled_cloud")) return InteractionResult.PASS;
+		if (p.isSpectator() || !(s.getItem() == Items.GLASS_BOTTLE) || l.dimension() != Level.OVERWORLD || !Features.on("bottled_cloud")) return InteractionResult.PASS;
 		double y = p.getEyeY();
 		if (y < Features.opt("bottled_cloud", "min_y") || y > Features.opt("bottled_cloud", "max_y") || p.pick(ItemData.reach(p), 1, true).getType() != HitResult.Type.MISS) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
@@ -223,13 +223,13 @@ public final class ToolHooks {
 
 	private static InteractionResult useEntity(Player p, Level l, InteractionHand hand, Entity e) {
 		ItemStack s = p.getItemInHand(hand);
-		if (p.isSpectator() || !s.is(Items.BUCKET) || !(e instanceof Slime slime) || e.getType() != EntityType.SLIME || slime.getSize() != 1 || !slime.isAlive() || !Features.on("slime_bucket")) return InteractionResult.PASS;
+		if (p.isSpectator() || !(s.getItem() == Items.BUCKET) || !(e instanceof Slime slime) || e.getType() != EntityType.SLIME || slime.getSize() != 1 || !slime.isAlive() || !Features.on("slime_bucket")) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
 			ItemStack out = new ItemStack(Content.item("slime_bucket"));
 			if (slime.hasCustomName()) ItemData.name(out, slime.getCustomName());
 			p.setItemInHand(hand, ItemUtils.createFilledResult(s, p, out, false));
 			l.playSound(null, slime.blockPosition(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
-			slime.discard();
+			slime.remove();
 		}
 		return InteractionResult.SUCCESS;
 	}
@@ -260,6 +260,6 @@ public final class ToolHooks {
 
 	/** Enchantments an item takes although vanilla would refuse: this version decides by the class of the item. */
 	public static boolean alsoTakes(ItemStack stack, Enchantment e) {
-		return stack.is(Content.item("pickarang")) && (e == Enchantments.PIERCING || e.category == EnchantmentCategory.DIGGER);
+		return stack.getItem() == Content.item("pickarang") && (e == Enchantments.PIERCING || e.category == EnchantmentCategory.DIGGER);
 	}
 }

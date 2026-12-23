@@ -13,7 +13,6 @@ import net.minecraft.resources.*;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
@@ -55,7 +54,7 @@ public final class Content {
 	public static Component derivedName(JsonObject j) {
 		JsonArray n = j.getAsJsonArray("name");
 		String src = n.get(1).getAsString();
-		Component inner = src.contains(":") ? ref(src).getName() : new TranslatableComponent(src);
+		Component inner = src.contains(":") ? new TranslatableComponent(ref(src).getDescriptionId()) : new TranslatableComponent(src);
 		return new TranslatableComponent("pseudoquark.derived." + n.get(0).getAsString(), inner);
 	}
 
@@ -64,28 +63,28 @@ public final class Content {
 			case "cube" -> j.has("push") ? p -> new SimpleBlocks.Pushed(PushReaction.valueOf(j.get("push").getAsString()), p) : Block::new;
 			case "pillar" -> RotatedPillarBlock::new;
 			case "slab" -> SlabBlock::new;
-			case "stairs" -> p -> new StairBlock(ref(j.get("base").getAsString()).defaultBlockState(), p);
+			case "stairs" -> p -> new SimpleBlocks.Stairs(ref(j.get("base").getAsString()).defaultBlockState(), p);
 			case "wall" -> WallBlock::new;
 			case "vslab" -> VerticalSlabBlock::new;
 			case "glass" -> GlassBlock::new;
 			case "stained_glass" -> p -> new StainedGlassBlock(DyeColor.valueOf(j.get("color").getAsString().toUpperCase(Locale.ROOT)), p);
-			case "pane" -> IronBarsBlock::new;
+			case "pane" -> SimpleBlocks.Pane::new;
 			case "fence" -> FenceBlock::new;
 			case "fence_gate" -> FenceGateBlock::new;
 			case "button" -> p -> new SimpleBlocks.TimedButton(j.has("wood"), j.get("ticks").getAsInt(), p);
-			case "plate" -> p -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, p);
+			case "plate" -> p -> new SimpleBlocks.Plate(p);
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
-			case "door" -> DoorBlock::new;
-			case "trapdoor" -> TrapDoorBlock::new;
+			case "door" -> SimpleBlocks.Door::new;
+			case "trapdoor" -> SimpleBlocks.Trapdoor::new;
 			case "leaves" -> p -> new LeavesBlock(p);
-			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
+			case "sapling" -> p -> new SimpleBlocks.Sapling(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
 			case "iron_ladder" -> SimpleBlocks.FreeLadder::new;
-			case "chest" -> p -> new ChestBlock(p, () -> BlockEntityType.CHEST);
+			case "chest" -> p -> new SimpleBlocks.Chest(p);
 			case "furnace" -> SimpleBlocks.StoneFurnace::new;
 			case "post" -> PostBlock::new;
 			case "hollow" -> SimpleBlocks.HollowLog::new;
-			case "leaf_carpet" -> CarpetBlock::new;
+			case "leaf_carpet" -> SimpleBlocks.FlatCarpet::new;
 			case "hedge" -> SimpleBlocks.Hedge::new;
 			case "grate" -> SimpleBlocks.Grate::new;
 			case "hpillar" -> SimpleBlocks.HorizontalPillar::new;
@@ -93,7 +92,7 @@ public final class Content {
 			case "potted" -> p -> new FlowerPotBlock(ref(j.get("plant").getAsString()), p);
 			case "corundum" -> p -> new CorundumBlock(true, p);
 			case "waxed_corundum" -> p -> new CorundumBlock(false, p);
-			case "cluster" -> p -> new AmethystClusterBlock(7, 3, p);
+			case "cluster" -> p -> new SimpleBlocks.Cluster(p);
 			case "crystal_lamp" -> p -> Platform.lamp(Integer.parseInt(j.get("rgb").getAsString(), 16), p);
 			case "cut_vine" -> SimpleBlocks.CutVine::new;
 			case "stool" -> StoolBlock::new;
@@ -116,7 +115,7 @@ public final class Content {
 		ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> key = ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(tree + "_tree"));
 		return new AbstractTreeGrower() {
 			@Override
-			protected Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(java.util.Random random, boolean bees) {
+			protected net.minecraft.world.level.levelgen.feature.ConfiguredFeature<net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration, ?> getConfiguredFeature(java.util.Random random, boolean bees) {
 				return null;
 			}
 
@@ -124,7 +123,10 @@ public final class Content {
 			@Override
 			public boolean growTree(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.ChunkGenerator generator, BlockPos pos, BlockState sapling, java.util.Random random) {
 				l.setBlock(pos, l.getFluidState(pos).createLegacyBlock(), 4);
-				if (l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).place(l, generator, random, pos)) return true;
+				// a copy that starts where the sapling stands; the one in the registry looks for the surface
+				var tree = ((net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration) l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).config).withDecorators(List.of());
+				tree.setFromSapling();
+				if (net.minecraft.world.level.levelgen.feature.Feature.TREE.place(l, generator, random, pos, tree)) return true;
 				l.setBlock(pos, sapling, 4);
 				return false;
 			}
@@ -133,7 +135,7 @@ public final class Content {
 
 	private static BlockBehaviour.Properties properties(String type, JsonObject j) {
 		Block copy = ref(j.get("copy").getAsString());
-		BlockBehaviour.Properties p = BlockBehaviour.Properties.copy(copy);
+		BlockBehaviour.Properties p = Platform.properties(copy, j.has("tool") ? j.get("tool").getAsString() : null, j.has("level") ? j.get("level").getAsInt() : 0);
 		p.drops = null; // the block's own table, not the one of the copied block
 		if (j.has("light")) {
 			int l = j.get("light").getAsInt();
@@ -169,13 +171,11 @@ public final class Content {
 		Block block = null;
 		Item item = null;
 		if (!j.has("item")) {
-			ResourceKey<Block> key = ResourceKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id(id));
-			block = Registry.register(Registry.BLOCK, key, factory(type, j).apply(properties(type, j)));
+			block = Registry.register(Registry.BLOCK, PseudoQuark.id(id), factory(type, j).apply(properties(type, j)));
 			if (j.has("flammable") && j.get("flammable").isJsonArray())
 				Platform.flammable(block, j.getAsJsonArray("flammable").get(0).getAsInt(), j.getAsJsonArray("flammable").get(1).getAsInt());
 		}
 		if (!j.has("noitem")) {
-			ResourceKey<Item> key = ResourceKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id(id));
 			Item.Properties p = new Item.Properties().tab(building(feature, block != null) ? BUILDING : ITEMS);
 			if (block != null) {
 				item = new PqBlockItem(block, p, j.has("name") ? j : null);
@@ -183,7 +183,7 @@ public final class Content {
 			} else {
 				item = PqItems.create(type, j, p);
 			}
-			Registry.register(Registry.ITEM, key, item);
+			Registry.register(Registry.ITEM, PseudoQuark.id(id), item);
 		}
 		ENTRIES.put(id, new Entry(id, feature, j, block, item));
 	}

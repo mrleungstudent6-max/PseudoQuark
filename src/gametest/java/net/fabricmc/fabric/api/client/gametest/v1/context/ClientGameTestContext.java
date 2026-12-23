@@ -81,7 +81,7 @@ public final class ClientGameTestContext {
 	public void takeScreenshot(String name) {
 		waitTicks(2);
 		runOnClient(mc -> {
-			try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+			try (var image = Screenshot.takeScreenshot(mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget())) {
 				image.writeToFile(Files.createDirectories(mc.gameDirectory.toPath().resolve("screenshots")).resolve(name + ".png"));
 			} catch (java.io.IOException e) {
 				throw new java.io.UncheckedIOException(e);

@@ -1,6 +1,6 @@
 # Client-only assets: tinted frames, coloured glints, camera filters, bucket overlays. All drawn here from scratch.
 for k in ('', '_map'):
-    m = vj(f'assets/minecraft/models/block/template_item_frame{k}.json')
+    m = vj(f'assets/minecraft/models/block/item_frame{k}.json')
     for e_ in m['elements']:
         for f_ in e_['faces'].values():
             if f_['texture'] == '#wood': f_['tintindex'] = 0
@@ -32,30 +32,23 @@ w(f'assets/minecraft/shaders/program/{CAMERA}.json', {'blend': {'func': 'add', '
     {'name': 'ProjMat', 'type': 'matrix4x4', 'count': 16, 'values': [float(x % 5 == 0) for x in range(16)]}, {'name': 'OutSize', 'type': 'float', 'count': 2, 'values': [1., 1.]},
     *({'name': n_, 'type': 'float', 'count': 3, 'values': [float(x) for x in v]} for n_, v in zip(MATRIX, UNIT))]})
 p = os.path.join(ROOT, f'assets/minecraft/shaders/program/{CAMERA}.fsh')
-open(p, 'w').write('''#version 150
+open(p, 'w').write('''#version 110
 
 uniform sampler2D DiffuseSampler;
 uniform vec3 RedMatrix;
 uniform vec3 GreenMatrix;
 uniform vec3 BlueMatrix;
 
-in vec2 texCoord;
-
-out vec4 fragColor;
+varying vec2 texCoord;
 
 void main() {
-    vec3 c = texture(DiffuseSampler, texCoord).rgb;
-    fragColor = vec4(clamp(vec3(dot(c, RedMatrix), dot(c, GreenMatrix), dot(c, BlueMatrix)), 0.0, 1.0), 1.0);
+    vec3 c = texture2D(DiffuseSampler, texCoord).rgb;
+    gl_FragColor = vec4(clamp(vec3(dot(c, RedMatrix), dot(c, GreenMatrix), dot(c, BlueMatrix)), 0.0, 1.0), 1.0);
 }
 ''')
-# buckets: a small fish or axolotl peeks out of the vanilla bucket, coloured like the one inside
+# buckets: a small fish peeks out of the vanilla bucket, coloured like the one inside
 def bucket(i, over): m = vj(f'assets/minecraft/models/item/{i}.json'); m['overrides'] = over; w(f'assets/minecraft/models/item/{i}.json', m)
 sprite(['', '', '   ##   ###', '   ### #####', '    #########', '   ### #####', '   ##   ###'], {'#': 'ffffff'}, 'bucket_fish_body')
 sprite(['', '', '    #   # #', '     # # # #', '    # # # #', '     # # # #', '    #   # #'], {'#': 'ffffff'}, 'bucket_fish_pattern')
 w(A+'models/item/tropical_fish_bucket.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_fish_body'), 'layer2': P('item/bucket_fish_pattern')}})
 bucket('tropical_fish_bucket', [{'predicate': {P('inhabitant'): 1}, 'model': P('item/tropical_fish_bucket')}])
-cases = []
-for k, c, g in (('lucy', 'f7c1d8', 'd4508f'), ('wild', '7a5a44', '4a3426'), ('gold', 'f2c53a', 'c98a1e'), ('cyan', 'e4f3f7', '3a9fc4'), ('blue', '6a72d8', 'e08a3a')):
-    sprite(['', '  g        g', '  gg#####gg', '   #######', '  g#e###e#g', '  g#######g', '    #####'], {'#': c, 'g': g, 'e': '202020'}, 'bucket_axolotl_'+k)
-    w(A+f'models/item/axolotl_bucket_{k}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'minecraft:item/bucket', 'layer1': P('item/bucket_axolotl_'+k)}}); cases.append({'predicate': {P('inhabitant'): len(cases)+1}, 'model': P(f'item/axolotl_bucket_{k}')})
-bucket('axolotl_bucket', cases)

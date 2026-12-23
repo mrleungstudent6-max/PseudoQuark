@@ -1,5 +1,6 @@
 package io.github.pseudoquark.world;
 
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -28,7 +29,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	public record Config(String kind, Optional<Block> block) implements FeatureConfiguration {
 		public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.STRING.fieldOf("kind").forGetter(Config::kind),
-			Registry.BLOCK.byNameCodec().optionalFieldOf("block").forGetter(Config::block)
+			Registry.BLOCK.optionalFieldOf("block").forGetter(Config::block)
 		).apply(i, Config::new));
 	}
 
@@ -39,29 +40,21 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	}
 
 	@Override
-	public boolean place(FeaturePlaceContext<Config> context) {
-		WorldGenLevel l = context.level();
-		Random r = context.random();
-		BlockPos o = context.origin();
-		return switch (context.config().kind) {
-			case "cluster" -> cluster(l, r, o, context.config().block.orElseThrow());
+	public boolean place(WorldGenLevel l, ChunkGenerator generator, Random r, BlockPos o, Config config) {
+		return switch (config.kind) {
+			case "cluster" -> cluster(l, r, o, config.block.orElseThrow());
 			case "corundum_growth" -> corundum(l, r, o);
 			case "monster_box" -> monsterBox(l, r, o);
 			case "fairy_ring" -> fairyRing(l, r, o);
-			case "fallen_log" -> fallenLog(l, r, o, context.config().block.orElseThrow());
+			case "fallen_log" -> fallenLog(l, r, o, config.block.orElseThrow());
 			case "chorus_vegetation" -> chorus(l, r, o);
 			case "spiral_spire" -> spire(l, r, o);
 			case "obsidian_spike" -> spike(l, r, o);
-			case "weald_floor" -> wealdFloor(l, r, o);
-			case "weald_giant" -> {
-				BlockPos f = floor(l, o, 12);
-				yield f != null && deep(l.getBlockState(f.below())) && io.github.pseudoquark.block.SimpleBlocks.GlowMushroom.growGiant(l, f, r);
-			}
-			default -> throw new IllegalStateException("Unknown generator " + context.config().kind);
+			default -> throw new IllegalStateException("Unknown generator " + config.kind);
 		};
 	}
 
-	private static boolean deep(BlockState s) {
+	static boolean deep(BlockState s) {
 		return s.is(BlockTags.BASE_STONE_OVERWORLD);
 	}
 
@@ -71,7 +64,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		BlockPos.MutableBlockPos p = from.mutable();
 		for (int i = 0; i < depth; i++) {
 			p.move(Direction.DOWN);
-			if (p.getY() <= l.getMinBuildHeight()) return null;
+			if (p.getY() <= 0) return null;
 			BlockState s = l.getBlockState(p);
 			if (s.isAir()) continue;
 			return s.isFaceSturdy(l, p, Direction.UP) ? p.above() : null;
@@ -89,7 +82,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		BlockState s = b.defaultBlockState();
 		for (BlockPos p : BlockPos.betweenClosed(o.offset(-max, -max, -max), o.offset(max, max, max))) {
 			double x = (p.getX() - o.getX()) / rx, y = (p.getY() - o.getY()) / ry, z = (p.getZ() - o.getZ()) / rz;
-			if (x * x + y * y + z * z > 0.82 + 0.18 * Math.sin(p.getX() * 0.7 + a) * Math.cos(p.getZ() * 0.6 + p.getY() * 0.5 + c) || l.isOutsideBuildHeight(p)) continue;
+			if (x * x + y * y + z * z > 0.82 + 0.18 * Math.sin(p.getX() * 0.7 + a) * Math.cos(p.getZ() * 0.6 + p.getY() * 0.5 + c) || Level.isOutsideBuildHeight(p)) continue;
 			BlockState old = l.getBlockState(p);
 			if (end ? !old.is(Blocks.END_STONE) : !deep(old)) continue;
 			l.setBlock(p, s, 2);
@@ -112,7 +105,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 			if (h == 0) continue;
 			for (Direction d : Direction.Plane.HORIZONTAL) {
 				BlockPos side = p.below().relative(d);
-				if (r.nextInt(3) == 0 && l.isEmptyBlock(side)) l.setBlock(side, cluster.defaultBlockState().setValue(AmethystClusterBlock.FACING, d), 2);
+				if (r.nextInt(3) == 0 && l.isEmptyBlock(side)) l.setBlock(side, cluster.defaultBlockState().setValue(io.github.pseudoquark.block.SimpleBlocks.Cluster.FACING, d), 2);
 			}
 		}
 		return true;
@@ -155,14 +148,14 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		// even ground without water or trees in the way
 		for (int i = 0; i < n; i++) {
 			BlockPos p = o.relative(d, i);
-			if (!l.getBlockState(p).getMaterial().isReplaceable() || !l.getFluidState(p).isEmpty() || !l.getBlockState(p.below()).is(BlockTags.DIRT) && !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) return false;
+			if (!l.getBlockState(p).getMaterial().isReplaceable() || !l.getFluidState(p).isEmpty() || !isDirt(l.getBlockState(p.below()).getBlock())) return false;
 		}
 		for (int i = 0; i < n; i++) {
 			BlockPos p = o.relative(d, i);
 			l.setBlock(p, log.defaultBlockState().setValue(BlockStateProperties.AXIS, d.getAxis()), 2);
 			if (!l.isEmptyBlock(p.above()) && !l.getBlockState(p.above()).getMaterial().isReplaceable()) continue;
 			int pick = r.nextInt(10);
-			if (pick < 5) l.setBlock(p.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
+			if (pick < 5 && Features.on("leaf_carpet")) l.setBlock(p.above(), Content.block("oak_leaf_carpet").defaultBlockState(), 2);
 			else if (pick == 5) l.setBlock(p.above(), (r.nextBoolean() ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM).defaultBlockState(), 2);
 			else l.setBlock(p.above(), Blocks.AIR.defaultBlockState(), 2);
 		}
@@ -205,7 +198,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	private static boolean spike(WorldGenLevel l, Random r, BlockPos o) {
 		BlockPos.MutableBlockPos p = o.mutable();
 		if (!l.getFluidState(p).is(FluidTags.LAVA)) return false;
-		while (p.getY() > l.getMinBuildHeight() + 2 && l.getFluidState(p).is(FluidTags.LAVA)) p.move(Direction.DOWN);
+		while (p.getY() > 0 + 2 && l.getFluidState(p).is(FluidTags.LAVA)) p.move(Direction.DOWN);
 		boolean big = r.nextInt(5) == 0;
 		int base = p.getY() - 1, top = o.getY() + (big ? 9 + r.nextInt(6) : 2 + r.nextInt(6)), crying = Features.opt("nether_obsidian_spikes", "crying_percent");
 		double width = big ? 5.5 : 2.5 + r.nextDouble() * 1.5, leanX = (r.nextDouble() - 0.5) * 4, leanZ = (r.nextDouble() - 0.5) * 4;
@@ -232,17 +225,5 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 			}
 		}
 		return true;
-	}
-
-	private static boolean wealdFloor(WorldGenLevel l, Random r, BlockPos o) {
-		boolean any = false;
-		BlockState s = Content.block("glow_mushroom").defaultBlockState();
-		for (int i = 0; i < 10; i++) {
-			BlockPos p = floor(l, o.offset(r.nextInt(9) - 4, 0, r.nextInt(9) - 4), 10);
-			if (p == null || !s.canSurvive(l, p)) continue;
-			l.setBlock(p, s, 2);
-			any = true;
-		}
-		return any;
 	}
 }

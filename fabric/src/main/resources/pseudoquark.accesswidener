@@ -1,9 +1,7 @@
 accessWidener	v2	named
 accessible	field	net/minecraft/world/entity/item/FallingBlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;
 accessible	field	net/minecraft/world/level/storage/loot/LootTable	pools	[Lnet/minecraft/world/level/storage/loot/LootPool;
-accessible	method	net/minecraft/world/level/levelgen/feature/stateproviders/BlockStateProviderType	<init>	(Lcom/mojang/serialization/Codec;)V
 accessible	field	net/minecraft/world/entity/Mob	goalSelector	Lnet/minecraft/world/entity/ai/goal/GoalSelector;
-accessible	class	net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
 accessible	field	net/minecraft/world/entity/LivingEntity	jumping	Z
 accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$Properties	drops	Lnet/minecraft/resources/ResourceLocation;
 accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$Properties	material	Lnet/minecraft/world/level/material/Material;
@@ -15,6 +13,14 @@ accessible	field	net/minecraft/client/renderer/item/ItemProperties	PROPERTIES	Lj
 accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
 mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
 accessible	class	net/minecraft/client/renderer/RenderType$CompositeRenderType
-accessible	method	net/minecraft/client/renderer/RenderType	create	(Ljava/lang/String;Lcom/mojang/blaze3d/vertex/VertexFormat;Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;ILnet/minecraft/client/renderer/RenderType$CompositeState;)Lnet/minecraft/client/renderer/RenderType$CompositeRenderType;
+accessible	method	net/minecraft/client/renderer/RenderType	create	(Ljava/lang/String;Lcom/mojang/blaze3d/vertex/VertexFormat;IILnet/minecraft/client/renderer/RenderType$CompositeState;)Lnet/minecraft/client/renderer/RenderType$CompositeRenderType;
 accessible	class	net/minecraft/client/renderer/RenderType$CompositeState
 accessible	class	net/minecraft/client/renderer/RenderType$CompositeState$CompositeStateBuilder
+accessible	field	net/minecraft/world/level/storage/loot/LootPool	entries	[Lnet/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer;
+mutable	field	net/minecraft/world/level/storage/loot/LootPool	entries	[Lnet/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer;
+accessible	field	net/minecraft/world/item/AxeItem	STRIPABLES	Ljava/util/Map;
+mutable	field	net/minecraft/world/item/AxeItem	STRIPABLES	Ljava/util/Map;
+accessible	field	net/minecraft/world/inventory/Slot	slot	I
+accessible	field	net/minecraft/world/level/block/entity/BlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;
+accessible	method	net/minecraft/world/entity/Entity	getOnPos	()Lnet/minecraft/core/BlockPos;
+accessible	method	net/minecraft/client/renderer/item/ItemProperties	register	(Lnet/minecraft/world/item/Item;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/item/ItemPropertyFunction;)V

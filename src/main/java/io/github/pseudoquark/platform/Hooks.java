@@ -2,7 +2,6 @@ package io.github.pseudoquark.platform;
 
 import java.util.*;
 import java.util.function.*;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.core.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -38,7 +37,7 @@ public final class Hooks {
 
 	public interface ItemClick {
 		/** True when the click has been dealt with. */
-		boolean click(ItemStack inSlot, Slot slot, ItemStack carried, SlotAccess cursor, ClickAction action, Player p);
+		boolean click(ItemStack inSlot, Slot slot, ItemStack carried, Consumer<ItemStack> cursor, boolean secondary, Player p);
 	}
 
 	public interface ExtraLoot {
@@ -94,8 +93,8 @@ public final class Hooks {
 		AFTER_BREAK.forEach(h -> h.broken(l, p, pos, state));
 	}
 
-	public static boolean itemClick(ItemStack inSlot, Slot slot, ItemStack carried, SlotAccess cursor, ClickAction action, Player p) {
-		for (ItemClick h : ITEM_CLICK) if (h.click(inSlot, slot, carried, cursor, action, p)) return true;
+	public static boolean itemClick(ItemStack inSlot, Slot slot, ItemStack carried, Consumer<ItemStack> cursor, boolean secondary, Player p) {
+		for (ItemClick h : ITEM_CLICK) if (h.click(inSlot, slot, carried, cursor, secondary, p)) return true;
 		return false;
 	}
 

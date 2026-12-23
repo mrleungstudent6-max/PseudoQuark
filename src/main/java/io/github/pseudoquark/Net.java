@@ -6,6 +6,7 @@ import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
+import java.util.function.*;
 import io.github.pseudoquark.platform.Platform;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -52,7 +53,21 @@ public final class Net {
 		public static final ResourceLocation ID = PseudoQuark.id("features");
 
 		public State(FriendlyByteBuf b) {
-			this(b.readMap(FriendlyByteBuf::readUtf, FriendlyByteBuf::readBoolean), b.readMap(FriendlyByteBuf::readUtf, FriendlyByteBuf::readVarInt));
+			this(read(b, FriendlyByteBuf::readBoolean), read(b, FriendlyByteBuf::readVarInt));
+		}
+
+		private static <V> Map<String, V> read(FriendlyByteBuf b, Function<FriendlyByteBuf, V> value) {
+			Map<String, V> out = new HashMap<>();
+			for (int n = b.readVarInt(); n > 0; n--) out.put(b.readUtf(32767), value.apply(b));
+			return out;
+		}
+
+		private static <V> void write(FriendlyByteBuf b, Map<String, V> all, BiConsumer<FriendlyByteBuf, V> value) {
+			b.writeVarInt(all.size());
+			all.forEach((k, v) -> {
+				b.writeUtf(k);
+				value.accept(b, v);
+			});
 		}
 
 		static State now() {
@@ -73,8 +88,8 @@ public final class Net {
 
 		@Override
 		public void write(FriendlyByteBuf b) {
-			b.writeMap(on, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeBoolean);
-			b.writeMap(options, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt);
+			write(b, on, FriendlyByteBuf::writeBoolean);
+			write(b, options, FriendlyByteBuf::writeVarInt);
 		}
 	}
 

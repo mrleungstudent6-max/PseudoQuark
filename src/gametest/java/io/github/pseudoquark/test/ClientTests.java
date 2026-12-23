@@ -1,6 +1,6 @@
 package io.github.pseudoquark.test;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import io.github.pseudoquark.hooks.Placement;
@@ -44,38 +44,48 @@ public class ClientTests implements FabricClientGameTest {
 		c.setScreen(TitleScreen::new);
 		try (TestSingleplayerContext w = c.worldBuilder().create()) {
 			c.waitTicks(20);
-			run(w, "gamemode creative @a", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "tp @a 0.5 -60 0.5 180 12", "fill -14 -61 -20 14 -61 14 minecraft:grass_block");
+			run(w, "gamemode creative @a", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "tp @a 0.5 4 0.5 180 12", "fill -14 3 -20 14 3 14 minecraft:grass_block");
 			String[] chests = {"oak", "spruce", "birch", "crimson", "ashen", "azalea", "trumpet", "warped"};
-			for (int i = 0; i < chests.length; i++) run(w, "setblock " + (i - 9) + " -60 -7 pseudoquark:" + chests[i] + "_chest[facing=south]");
+			for (int i = 0; i < chests.length; i++) run(w, "setblock " + (i - 9) + " 4 -7 pseudoquark:" + chests[i] + "_chest[facing=south]");
 			String[] leaves = {"frost", "marsh", "ember", "sun", "mesa"};
-			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " -58 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
-			run(w, "setblock -4 -58 -9 pseudoquark:oak_hedge", "setblock 2 -60 -8 minecraft:beacon", "fill 1 -61 -9 3 -61 -7 minecraft:iron_block", "setblock 2 -57 -8 pseudoquark:blue_corundum_cluster[facing=west]", "setblock -1 -57 -8 pseudoquark:red_corundum_cluster[facing=up]", "fill 4 -60 -9 9 -57 -9 minecraft:stone",
-				"summon minecraft:item_frame 5 -58 -8 {Facing:3b,Item:{id:\"minecraft:diamond\",Count:1b}}", "summon pseudoquark:glass_item_frame 7 -58 -8 {Facing:3b,Item:{id:\"minecraft:clock\",Count:1b}}", "summon pseudoquark:glass_item_frame 8 -58 -8 {Facing:3b}",
-				"summon minecraft:armor_stand 5 -60 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",Count:1b,tag:{Enchantments:[{id:\"minecraft:protection\",lvl:1s}],pseudoquark:{rune:11546150}}},{id:\"minecraft:player_head\",Count:1b,tag:{SkullOwner:\"Steve\",Enchantments:[{id:\"minecraft:binding_curse\",lvl:1s}]}}]}");
-			for (int i = 0; i < 6; i++) run(w, "summon minecraft:cow " + (i * 2 - 6) + " -60 7 {NoAI:1b,Rotation:[" + i * 40 + "f,0f]}", "summon minecraft:pig " + (i * 2 - 5) + " -60 5 {NoAI:1b}");
-			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:11546150}}", "give @a minecraft:diamond_pickaxe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:-2}}",
-				"give @a minecraft:netherite_axe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:8439583}}", "give @a minecraft:tropical_fish_bucket{BucketVariantTag:67829760}", "give @a minecraft:axolotl_bucket{Variant:2}", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
-				"give @a minecraft:shulker_box{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:9b},{Slot:11b,id:\"minecraft:bread\",Count:3b}]}}", "give @a minecraft:enchanted_book{StoredEnchantments:[{id:sharpness,lvl:3}]}", "item replace entity @a armor.chest with minecraft:elytra");
+			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " 6 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
+			run(w, "setblock -4 6 -9 pseudoquark:oak_hedge", "setblock 2 4 -8 minecraft:beacon", "fill 1 3 -9 3 3 -7 minecraft:iron_block", "setblock 2 7 -8 pseudoquark:blue_corundum_cluster[facing=west]", "setblock -1 7 -8 pseudoquark:red_corundum_cluster[facing=up]", "fill 4 4 -9 9 7 -9 minecraft:stone",
+				"summon minecraft:item_frame 5 6 -8 {Facing:3b,Item:{id:\"minecraft:diamond\",Count:1b}}", "summon pseudoquark:glass_item_frame 7 6 -8 {Facing:3b,Item:{id:\"minecraft:clock\",Count:1b}}", "summon pseudoquark:glass_item_frame 8 6 -8 {Facing:3b}",
+				"summon minecraft:armor_stand 5 4 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",Count:1b,tag:{Enchantments:[{id:\"minecraft:protection\",lvl:1s}],pseudoquark:{rune:11546150}}},{id:\"minecraft:player_head\",Count:1b,tag:{SkullOwner:\"Steve\",Enchantments:[{id:\"minecraft:binding_curse\",lvl:1s}]}}]}");
+			for (int i = 0; i < 6; i++) run(w, "summon minecraft:cow " + (i * 2 - 6) + " 4 7 {NoAI:1b,Rotation:[" + i * 40 + "f,0f]}", "summon minecraft:pig " + (i * 2 - 5) + " 4 5 {NoAI:1b}");
+			run(w, "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:11546150}}", "give @a minecraft:diamond_pickaxe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:-2}}",
+				"give @a minecraft:netherite_axe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:8439583}}", "give @a minecraft:tropical_fish_bucket{BucketVariantTag:67829760}", "give @a pseudoquark:slime_bucket", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
+				"give @a minecraft:shulker_box{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:9b},{Slot:11b,id:\"minecraft:bread\",Count:3b}]}}", "give @a minecraft:enchanted_book{StoredEnchantments:[{id:sharpness,lvl:3}]}", "replaceitem entity @a armor.chest minecraft:elytra");
 			w.getServer().runOnServer(s -> s.overworld().getAllEntities().forEach(e -> {
 				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) PqAttachments.FRAME_COLOR.set(f, 0x3C44AA);
 			}));
 			c.waitTicks(100);
 			c.takeScreenshot("scene");
-			run(w, "tp @a 3.5 -60 -3.5 200 0");
+			run(w, "tp @a 3.5 4 -3.5 200 0");
 			c.waitTicks(10);
 			c.takeScreenshot("wall");
 			// blocks with see-through textures must not be drawn solid
 			c.runOnClient(mc -> io.github.pseudoquark.client.Renderers.layers((b, layer) -> check(net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()) == layer, b + " is drawn as " + net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()))));
 			String[] clear = {"blue_corundum_cluster", "red_framed_glass", "red_framed_glass_pane", "ashen_door[half=lower]", "azalea_door[half=lower]", "frost_trumpet_sapling", "potted_vine", "oak_hedge", "red_corundum", "dirty_glass", "warped_ladder[facing=south]", "oak_post"};
-			for (int i = 0; i < clear.length; i++) run(w, "setblock " + (i - 6) + " -60 -14 pseudoquark:" + clear[i], "setblock " + (i - 6) + " -60 -15 minecraft:gold_block");
-			run(w, "tp @a 0 -60 -10 180 20");
+			for (int i = 0; i < clear.length; i++) run(w, "setblock " + (i - 6) + " 4 -14 pseudoquark:" + clear[i], "setblock " + (i - 6) + " 4 -15 minecraft:gold_block");
+			run(w, "tp @a 0 4 -10 180 20");
 			c.waitTicks(20);
 			c.takeScreenshot("layers");
-			run(w, "fill -7 -60 -15 7 -59 -14 minecraft:air");
-			run(w, "tp @a 0.5 -60 0.5 0 12");
+			run(w, "fill -7 4 -15 7 5 -14 minecraft:air");
+			// both woods' doors, two closed and one open each
+			String[] doors = {"ashen,-5,left,false", "ashen,-4,right,false", "ashen,-2,left,true", "azalea,0,left,false", "azalea,1,right,false", "azalea,3,right,true"};
+			run(w, "fill -6 3 -14 4 3 -14 minecraft:stone");
+			for (String d : doors) for (String half : new String[]{"lower", "upper"}) {
+				String[] v = d.split(",");
+				run(w, "setblock " + v[1] + (half.equals("lower") ? " 4" : " 5") + " -14 pseudoquark:" + v[0] + "_door[facing=north,half=" + half + ",hinge=" + v[2] + ",open=" + v[3] + "]");
+			}
+			c.waitTicks(10);
+			c.takeScreenshot("doors");
+			run(w, "fill -7 4 -15 7 5 -14 minecraft:air", "fill -6 3 -14 4 3 -14 minecraft:grass_block");
+			run(w, "tp @a 0.5 4 0.5 0 12");
 			c.waitTicks(10);
 			c.takeScreenshot("animals");
-			run(w, "tp @a 0.5 -60 0.5 0 0");
+			run(w, "tp @a 0.5 4 0.5 0 0");
 			// emotes travel to the server and back
 			c.runOnClient(mc -> {
 				mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
@@ -87,19 +97,19 @@ public class ClientTests implements FabricClientGameTest {
 			c.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 			// survival HUD, ticker, hotbar rows
 			run(w, "gamemode survival @a");
-			c.runOnClient(mc -> mc.player.getInventory().selected = 8);
+			c.runOnClient(mc -> mc.player.inventory.selected = 8);
 			c.waitTicks(5);
 			w.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0).getMainHandItem().shrink(1));
-			run(w, "tp @a 0.5 -60 3.5 180 40");
+			run(w, "tp @a 0.5 4 3.5 180 40");
 			c.getInput().pressKey(PseudoQuarkClient.HOTBAR);
 			c.runOnClient(mc -> mc.gui.getChat().clearMessages(true));
 			c.waitTicks(5);
 			check(c.computeOnClient(mc -> PqHud.rows), "hotbar rows did not open");
 			c.takeScreenshot("hud");
-			ItemStack before = c.computeOnClient(mc -> mc.player.getInventory().getItem(0).copy());
-			c.getInput().pressKey(InputConstants.KEY_1);
+			ItemStack before = c.computeOnClient(mc -> mc.player.inventory.getItem(0).copy());
+			c.getInput().pressKey(GLFW.GLFW_KEY_1);
 			c.waitTicks(5);
-			check(c.computeOnClient(mc -> ItemStack.isSame(mc.player.getInventory().getItem(9), before)), "hotbar was not swapped");
+			check(c.computeOnClient(mc -> ItemStack.isSame(mc.player.inventory.getItem(9), before)), "hotbar was not swapped");
 			c.runOnClient(mc -> PseudoQuarkClient.send(Net.HOTBAR, 1, 0));
 			// rotation lock
 			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);
@@ -130,7 +140,7 @@ public class ClientTests implements FabricClientGameTest {
 				double[] at = c.computeOnClient(mc -> {
 					var s = (InventoryScreen) mc.screen;
 					var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) s;
-					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.getInventory() && q.getContainerSlot() == slot).findFirst().orElseThrow();
+					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.inventory && q.slot == slot).findFirst().orElseThrow();
 					double k = mc.getWindow().getGuiScale();
 					return new double[]{(acc.pseudoquark$left() + sl.x + 8) * k, (acc.pseudoquark$top() + sl.y + 8) * k};
 				});
@@ -140,7 +150,7 @@ public class ClientTests implements FabricClientGameTest {
 			}
 			c.runOnClient(mc -> mc.player.closeContainer());
 			// chest: search dims, sort and transfer buttons go through the server
-			run(w, "tp @a -8.5 -60 -5.5 180 40", "item replace block -9 -60 -7 container.5 with minecraft:dirt 3", "item replace block -9 -60 -7 container.9 with minecraft:dirt 4", "item replace block -9 -60 -7 container.12 with minecraft:apple 4");
+			run(w, "tp @a -8.5 4 -5.5 180 40", "replaceitem block -9 4 -7 container.5 minecraft:dirt 3", "replaceitem block -9 4 -7 container.9 minecraft:dirt 4", "replaceitem block -9 4 -7 container.12 minecraft:apple 4");
 			c.waitTicks(10);
 			c.getInput().pressKey(o -> o.keyUse);
 			c.waitForScreen(ContainerScreen.class);
@@ -157,15 +167,15 @@ public class ClientTests implements FabricClientGameTest {
 			c.runOnClient(mc -> {
 				for (char ch : "apple".toCharArray()) mc.screen.charTyped(ch, 0);
 			});
-			c.getInput().pressKey(InputConstants.KEY_E);
+			c.getInput().pressKey(GLFW.GLFW_KEY_E);
 			c.waitTicks(3);
 			check(c.computeOnClient(mc -> mc.screen instanceof ContainerScreen), "typing e in the search box closed the chest");
-			check(c.computeOnClient(mc -> ((ContainerScreen) mc.screen).getMenu().slots.stream().filter(q -> q.getItem().is(Items.DIRT)).allMatch(ScreenHooks::dimmed) && ((ContainerScreen) mc.screen).getMenu().slots.stream().anyMatch(q -> q.getItem().is(Items.APPLE) && !ScreenHooks.dimmed(q))), "the typed search does not work");
+			check(c.computeOnClient(mc -> ((ContainerScreen) mc.screen).getMenu().slots.stream().filter(q -> q.getItem().getItem() == Items.DIRT).allMatch(ScreenHooks::dimmed) && ((ContainerScreen) mc.screen).getMenu().slots.stream().anyMatch(q -> q.getItem().getItem() == Items.APPLE && !ScreenHooks.dimmed(q))), "the typed search does not work");
 			c.waitTicks(5);
 			c.takeScreenshot("chest");
 			c.runOnClient(mc -> PseudoQuarkClient.send(Net.SORT_CONTAINER, 0, 0));
 			c.waitTicks(5);
-			check(c.computeOnClient(mc -> mc.player.containerMenu.slots.get(0).getItem().is(Items.APPLE) && mc.player.containerMenu.slots.get(1).getItem().getCount() == 7), "chest was not sorted");
+			check(c.computeOnClient(mc -> mc.player.containerMenu.slots.get(0).getItem().getItem() == Items.APPLE && mc.player.containerMenu.slots.get(1).getItem().getCount() == 7), "chest was not sorted");
 			c.runOnClient(mc -> mc.player.closeContainer());
 			// chat panel and the back key
 			c.runOnClient(mc -> mc.setScreen(new ChatScreen("")));
@@ -179,13 +189,13 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(3);
 			check(c.computeOnClient(mc -> mc.screen == null), "back key did not close the screen");
 			// sit down with a real click, get up by sneaking
-			run(w, "tp @a 0.5 -60 0.5 0 20", "setblock 0 -60 3 pseudoquark:white_stool");
+			run(w, "tp @a 0.5 4 0.5 0 20", "setblock 0 4 3 pseudoquark:white_stool");
 			c.waitTicks(10);
 			sit(c);
 			// the config command, typed into the chat
 			c.runOnClient(mc -> mc.setScreen(new ChatScreen("/PseudoQuarkconfig")));
 			c.waitTicks(3);
-			c.getInput().pressKey(InputConstants.KEY_RETURN);
+			c.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
 			c.waitTicks(5);
 			check(c.computeOnClient(mc -> mc.screen instanceof ConfigScreen), "the command did not open the config screen");
 			c.runOnClient(mc -> mc.screen.onClose());
@@ -193,7 +203,7 @@ public class ClientTests implements FabricClientGameTest {
 			check(c.computeOnClient(mc -> mc.screen == null), "config screen did not close");
 			// auto walk
 			double z = c.computeOnClient(mc -> mc.player.getZ());
-			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 -60 3.5 0 0");
+			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 4 3.5 0 0");
 			c.waitTicks(5);
 			c.runOnClient(mc -> PseudoQuarkClient.autoWalk = true);
 			c.waitTicks(20);

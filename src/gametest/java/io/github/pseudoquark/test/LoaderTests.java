@@ -7,7 +7,6 @@ import io.github.pseudoquark.platform.BiomeRule;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -41,8 +40,8 @@ public class LoaderTests {
 	public void hoeHarvestsAround(GameTestHelper h) {
 		ServerPlayer p = Kit.serverPlayer(h);
 		p.setGameMode(GameType.SURVIVAL);
-		p.setPos(h.absoluteVec(new Vec3(2.5, 2, 2.5)));
-		p.getInventory().clearContent();
+		Kit.move(p, h.absoluteVec(new Vec3(2.5, 2, 2.5)));
+		p.inventory.clearContent();
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
 		for (BlockPos b : BlockPos.betweenClosed(1, 1, 1, 3, 1, 3)) {
 			h.setBlock(b, Blocks.GRASS_BLOCK);
@@ -55,7 +54,7 @@ public class LoaderTests {
 	}
 
 	private static boolean anvilTakes(GameTestHelper h, Item tool, Enchantment e) {
-		AnvilMenu m = new AnvilMenu(0, Kit.survivor(h).getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+		AnvilMenu m = new AnvilMenu(0, Kit.survivor(h).inventory, ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
 		ItemStack book = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(e, 1));
 		m.getSlot(0).set(new ItemStack(tool));
 		m.getSlot(1).set(book);
@@ -87,7 +86,7 @@ public class LoaderTests {
 		LootContext.Builder context = new LootContext.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, pig.position()).withParameter(LootContextParams.THIS_ENTITY, pig);
 		Set<Item> out = new HashSet<>();
 		for (int i = 0; i < times; i++) t.getRandomItems(context.withRandom(new Random(i + 1)).create(LootContextParamSets.GIFT)).forEach(s -> out.add(s.getItem()));
-		pig.discard();
+		pig.remove();
 		return out;
 	}
 
@@ -102,15 +101,16 @@ public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void generatorsReachTheirBiomes(GameTestHelper h) {
 		var access = h.getLevel().registryAccess();
-		var placed = access.registryOrThrow(Registry.PLACED_FEATURE_REGISTRY);
+		var placed = access.registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY);
 		int found = 0;
 		for (BiomeRule r : WorldHooks.RULES) {
 			boolean any = false;
-			for (Holder<Biome> b : access.registryOrThrow(Registry.BIOME_REGISTRY).holders().toList()) {
-				if (!r.where().test(b)) continue;
+			for (var e : access.registryOrThrow(Registry.BIOME_REGISTRY).entrySet()) {
+				Biome b = e.getValue();
+				if (!r.where().test(new BiomeRule.Place(e.getKey(), b))) continue;
 				any = true;
-				var steps = b.value().getGenerationSettings().features();
-				Kit.assertTrue(h, steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getHolderOrThrow(r.placed())), r.placed().location() + " in " + b.unwrapKey().orElseThrow().location());
+				var steps = b.getGenerationSettings().features();
+				Kit.assertTrue(h, steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).stream().anyMatch(f -> f.get() == placed.get(r.placed())), r.placed().location() + " in " + e.getKey().location());
 			}
 			Kit.assertTrue(h, any, r.placed().location() + " has a biome");
 			found++;
@@ -126,13 +126,13 @@ public class LoaderTests {
 		var access = ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1)));
 		var recipes = h.getLevel().getRecipeManager();
 		ItemStack template = new ItemStack(Content.item("runic_template")), sword = new ItemStack(Items.DIAMOND_SWORD);
-		CraftingContainer grid = new CraftingContainer(new CraftingMenu(0, p.getInventory(), access), 2, 1);
+		CraftingContainer grid = new CraftingContainer(new CraftingMenu(0, p.inventory, access), 2, 1);
 		grid.setItem(0, template);
 		grid.setItem(1, new ItemStack(Items.BLUE_DYE));
 		ItemStack blue = recipes.getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).orElseThrow().assemble(grid);
 		Kit.assertTrue(h, PqItems.RUNE.get(blue) != null && PqItems.glint(PqItems.RUNE.get(blue)) == DyeColor.BLUE, "blue template: " + blue.getTag());
 		for (ItemStack add : List.of(blue, template)) {
-			SmithingMenu m = new SmithingMenu(0, p.getInventory(), access);
+			SmithingMenu m = new SmithingMenu(0, p.inventory, access);
 			m.getSlot(0).set(sword.copy());
 			m.getSlot(1).set(add.copy());
 			Kit.assertTrue(h, m.getSlot(2).getItem().isEmpty(), "plain items take no rune");
@@ -141,7 +141,7 @@ public class LoaderTests {
 			m.getSlot(0).set(sharp);
 			ItemStack out = m.getSlot(2).getItem();
 			Integer want = add == blue ? PqItems.RUNE.get(blue) : (Integer) PqItems.NO_GLINT;
-			Kit.assertTrue(h, out.is(Items.DIAMOND_SWORD) && want.equals(PqItems.RUNE.get(out)) && out.isEnchanted(), "etched: " + out.getTag());
+			Kit.assertTrue(h, out.getItem() == Items.DIAMOND_SWORD && want.equals(PqItems.RUNE.get(out)) && out.isEnchanted(), "etched: " + out.getTag());
 		}
 		// every dye leads to the glint picture of its own colour
 		for (DyeColor d : DyeColor.values()) Kit.assertTrue(h, PqItems.glint(PqItems.dye(null, List.of(d))) == d, d + " keeps its colour");
@@ -154,14 +154,32 @@ public class LoaderTests {
 		h.succeed();
 	}
 
+	/** What the best offer of an enchanting table with a ring of these blocks around it costs. */
+	private static int power(GameTestHelper h, Block ring) {
+		BlockPos table = new BlockPos(3, 1, 3);
+		h.setBlock(table, Blocks.ENCHANTING_TABLE);
+		for (int x = 1; x <= 5; x++) for (int z = 1; z <= 5; z++) if (x == 1 || x == 5 || z == 1 || z == 5) h.setBlock(x, 1, z, ring);
+		EnchantmentMenu m = new EnchantmentMenu(0, Kit.survivor(h).inventory, ContainerLevelAccess.create(h.getLevel(), h.absolutePos(table)));
+		m.getSlot(0).set(new ItemStack(Items.DIAMOND_SWORD));
+		return m.costs[2];
+	}
+
 	/** Without a tag for it in this version, our own shelves need a hand. */
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void bookshelvesOfAnyWoodCount(GameTestHelper h) {
-		BlockPos at = new BlockPos(1, 1, 1), offset = new BlockPos(2, 0, 0);
-		h.setBlock(at.offset(offset), Content.block("ashen_bookshelf"));
-		Kit.assertTrue(h, net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(h.getLevel(), h.absolutePos(at), offset), "ashen shelf");
-		h.setBlock(at.offset(offset), Blocks.OAK_PLANKS);
-		Kit.assertTrue(h, !net.minecraft.world.level.block.EnchantmentTableBlock.isValidBookShelf(h.getLevel(), h.absolutePos(at), offset), "planks");
+		Kit.assertTrue(h, power(h, Content.block("ashen_bookshelf")) >= 30, "ashen shelves");
+		Kit.assertTrue(h, power(h, Blocks.OAK_PLANKS) < 10, "planks");
+		h.succeed();
+	}
+
+	/** What is made of our own stone passes its tool on to slabs, stairs and walls. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void toolsFitOwnBlocks(GameTestHelper h) {
+		ItemStack pick = new ItemStack(Items.WOODEN_PICKAXE);
+		for (String b : List.of("limestone", "limestone_slab", "limestone_vertical_slab", "limestone_wall", "limestone_brick_stairs", "red_corundum", "duskbound_block")) {
+			var s = Content.block(b).defaultBlockState();
+			Kit.assertTrue(h, s.requiresCorrectToolForDrops() && !ItemStack.EMPTY.isCorrectToolForDrops(s) && pick.isCorrectToolForDrops(s) != b.startsWith("dusk"), b + " and a wooden pickaxe");
+		}
 		h.succeed();
 	}
 

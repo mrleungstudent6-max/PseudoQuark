@@ -43,7 +43,7 @@ public final class Features {
 
 	public static JsonArray readResource(String name) {
 		try (Reader r = new InputStreamReader(Objects.requireNonNull(Features.class.getResourceAsStream("/" + name)), StandardCharsets.UTF_8)) {
-			return JsonParser.parseReader(r).getAsJsonArray();
+			return new JsonParser().parse(r).getAsJsonArray();
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
@@ -85,17 +85,18 @@ public final class Features {
 		Path p = file();
 		if (Files.exists(p)) {
 			try {
-				JsonObject root = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
+				JsonObject root = new JsonParser().parse(Files.readString(p)).getAsJsonObject();
 				int version = root.has("version") ? root.get("version").getAsInt() : 0;
 				if (version != CONFIG_VERSION) PseudoQuark.LOG.warn("Config version {} -> {}: known settings are kept, new ones use defaults", version, CONFIG_VERSION);
 				JsonObject fs = root.getAsJsonObject("features");
-				for (String key : fs.keySet()) {
+				for (Map.Entry<String, JsonElement> e : fs.entrySet()) {
+					String key = e.getKey();
 					Feature f = ALL.get(key);
 					if (f == null) {
 						PseudoQuark.LOG.warn("Ignoring unknown feature '{}' in config", key);
 						continue;
 					}
-					JsonObject o = fs.getAsJsonObject(key);
+					JsonObject o = e.getValue().getAsJsonObject();
 					if (o.has("enabled")) f.enabled = o.get("enabled").getAsBoolean();
 					for (String k : f.options.keySet()) if (o.has(k)) f.options.put(k, o.get(k).getAsInt());
 				}

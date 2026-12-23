@@ -3,7 +3,6 @@ package io.github.pseudoquark.test;
 import com.mojang.authlib.GameProfile;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.network.Connection;
@@ -43,8 +42,12 @@ final class Kit {
 		};
 	}
 
+	static void move(Entity e, Vec3 to) {
+		e.setPos(to.x, to.y, to.z);
+	}
+
 	static ServerPlayer serverPlayer(GameTestHelper h) {
-		ServerPlayer p = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "test-mock-player")) {
+		ServerPlayer p = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "test-mock-player"), new net.minecraft.server.level.ServerPlayerGameMode(h.getLevel())) {
 			@Override
 			public boolean isSpectator() {
 				return false;
@@ -55,7 +58,7 @@ final class Kit {
 				return true;
 			}
 		};
-		// the player list's own way asks for a profile cache, which the test server of this version lacks
+		// without all the packets of the player list's own way
 		new ServerGamePacketListenerImpl(h.getLevel().getServer(), new Connection(PacketFlow.SERVERBOUND), p);
 		h.getLevel().getServer().getPlayerList().getPlayers().add(p);
 		h.getLevel().addNewPlayer(p);
@@ -80,7 +83,7 @@ final class Kit {
 	}
 
 	private static boolean dropped(GameTestHelper h, Item item) {
-		return entities(h, EntityType.ITEM).stream().map(ItemEntity::getItem).anyMatch(s -> s.is(item));
+		return entities(h, EntityType.ITEM).stream().map(ItemEntity::getItem).anyMatch(s -> s.getItem() == item);
 	}
 
 	static void assertItem(GameTestHelper h, Item item) {

@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
 
 /** Passive end-rod shaped tool head; see PistonHooks for the breaking logic. */
-public class IronRodBlock extends RodBlock {
+public class IronRodBlock extends EndRodBlock {
 	public IronRodBlock(BlockBehaviour.Properties p) {
 		super(p);
 		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
@@ -38,6 +38,10 @@ public class IronRodBlock extends RodBlock {
 	public BlockState getStateForPlacement(BlockPlaceContext c) {
 		return defaultBlockState().setValue(FACING, c.getClickedFace());
 	}
+
+	/** No sparkles. */
+	@Override
+	public void animateTick(BlockState s, Level l, BlockPos pos, java.util.Random r) {}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {

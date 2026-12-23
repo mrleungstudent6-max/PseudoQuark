@@ -1,6 +1,34 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "obsidian_spike"
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 5
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:range",
+       "config": {
+        "bottom_offset": 31,
+        "top_offset": 31,
+        "maximum": 32
+       }
+      },
+      "feature": "pseudoquark:obsidian_spike_one"
+     }
+    }
+   }
+  }
  }
 }

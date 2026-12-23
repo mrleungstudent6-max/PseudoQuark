@@ -23,7 +23,7 @@ public class SeatEntity extends Entity {
 		super.tick();
 		if (level.isClientSide()) return;
 		BlockState s = level.getBlockState(blockPosition());
-		if (!isVehicle() || !(s.getBlock() instanceof StoolBlock) && !s.is(Blocks.MOVING_PISTON)) discard();
+		if (!isVehicle() || !(s.getBlock() instanceof StoolBlock) && !s.is(Blocks.MOVING_PISTON)) remove();
 	}
 
 	@Override

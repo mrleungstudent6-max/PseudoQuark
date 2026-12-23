@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:decorated",
+ "config": {
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 60
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:heightmap_world_surface",
+       "config": {}
+      },
+      "feature": "pseudoquark:fairy_ring"
+     }
+    }
+   }
+  }
+ }
+}

@@ -28,7 +28,6 @@ building|more_potted_plants|B|1|live|More Potted Plants|更多盆栽
 building|more_stone_variants|B|1|data|More Stone Variants|更多石材變體
 building|nether_brick_fence_gate|B|1|data|Nether Brick Fence Gate|地獄磚柵欄門
 building|rainbow_lamps|B|1|data|Rainbow Lamps|彩虹燈
-building|raw_ore_bricks|B|1|data|Raw Ore Bricks|原礦磚
 building|rope|B|1|data|Rope|繩索|max_length=64
 building|shear_vine_tips|S|1|live|Shear Vine Tips|修剪藤蔓尖端
 building|shingles|B|1|data|Shingles|屋瓦
@@ -53,7 +52,6 @@ client|improved_tooltips|C|1|live|Improved Tooltips|改良提示|food=1;shulker=
 client|long_range_pick_block|B|1|live|Long Range Pick Block|遠距離選取方塊|range=200
 client|microcrafting_helper|C|1|live|Microcrafting Helper|微合成助手
 client|back_button|C|1|live|Mouse 4 as Back|側鍵返回
-client|soul_candles|C|1|live|Soul Candles|靈魂蠟燭
 client|usage_ticker|C|1|live|Usage Ticker|使用提示|duration=60
 client|uses_for_curses|C|1|live|Uses for Curses|詛咒用途
 client|variant_animal_textures|C|1|live|Variant Animal Textures|動物外觀變體|rare_chance=64
@@ -102,7 +100,6 @@ tweaks|pat_the_dogs|S|1|live|Pat the Dogs|撫摸狗狗|cats=1
 tweaks|pig_litters|S|1|live|Pig Litters|豬隻多胎|min=2;max=3;golden_max=5
 tweaks|poison_potato_usage|S|1|live|Poison Potato Usage|毒馬鈴薯用途|chance=50
 tweaks|reacharound_placing|B|1|live|Reacharound Placing|邊緣放置
-tweaks|renewable_spores|S|1|live|Renewable Spores|可再生孢子花|chance=20
 tweaks|safer_creatures|S|1|live|Safer Creatures|更安全的生物|height_reduction=5
 tweaks|scaffolding_substitution|S|1|live|Scaffolding Substitution|鷹架延伸放置|max_bounces=1
 tweaks|shulker_packing|S|1|live|Shulker Packing|界伏盒打包
@@ -112,7 +109,7 @@ tweaks|slimes_to_magma_cubes|S|1|live|Slimes to Magma Cubes|史萊姆變岩漿�
 tweaks|snow_golem_player_heads|S|1|live|Snow Golem Player Heads|雪人玩家頭顱
 tweaks|sponges_on_water|B|1|live|Sponges on the Water|水面海綿
 tweaks|swimming_horses|B|1|live|Swimming Horses|會游泳的馬
-tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;raw_blocks=1;compact_food=1;charcoal_dye=1;shortcuts=1;breath_consumes_bottle=1;torch_fuel=1;compost_rotten=1
+tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;compact_food=1;charcoal_dye=1;shortcuts=1;breath_consumes_bottle=1;torch_fuel=1;compost_rotten=1
 tweaks|vexes_die_with_masters|S|1|live|Vexes Die With Their Masters|惱鬼隨主死亡
 tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨綠寶石
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民
@@ -128,7 +125,7 @@ world|nether_obsidian_spikes|S|1|restart|Nether Obsidian Spikes|下界黑曜石�
 world|new_stone_types|B|1|data|New Stone Types|新石材
 world|no_more_lava_pockets|S|1|restart|No More Lava Pockets|移除隱藏熔岩袋
 world|permafrost|B|1|restart|Permafrost|永凍土
-world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈|rarity=4;size=11;limestone=1;jasper=1;shale=1;calcite=1;myalite=1
+world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈|rarity=4;size=11;limestone=1;jasper=1;shale=1;myalite=1
 world|spiral_spires|S|1|restart|Spiral Spires|螺旋尖塔
 world|trumpet_wood|B|1|restart|Trumpet Wood|喇叭花木
 world|myalite_viaducts|B|1|live|Myalite Viaducts|糜稜岩導軌|max_length=24

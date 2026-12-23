@@ -15,6 +15,11 @@ public class RisingBlockEntity extends FallingBlockEntity {
 		super(type, level);
 	}
 
+	/** Clients learn it from the packet that announces the entity. */
+	public void setState(BlockState s) {
+		blockState = s;
+	}
+
 	public static void rise(ServerLevel level, BlockPos pos, BlockState state) {
 		RisingBlockEntity e = new RisingBlockEntity(PqEntities.GRAVISAND, level);
 		e.blockState = state;
@@ -24,6 +29,7 @@ public class RisingBlockEntity extends FallingBlockEntity {
 		e.yo = e.getY();
 		e.zo = e.getZ();
 		e.setStartPos(e.blockPosition());
+		e.time = 1;
 		level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), 3);
 		level.addFreshEntity(e);
 	}
@@ -38,10 +44,10 @@ public class RisingBlockEntity extends FallingBlockEntity {
 			BlockPos pos = new BlockPos(getX(), getY() + 0.1, getZ());
 			if (getY() < server.getMaxBuildHeight() && server.getBlockState(pos).getMaterial().isReplaceable()) server.setBlockAndUpdate(pos, getBlockState());
 			else spawnAtLocation(getBlockState().getBlock());
-			discard();
+			remove();
 		} else if (time > 600) {
 			spawnAtLocation(getBlockState().getBlock());
-			discard();
+			remove();
 		}
 	}
 }

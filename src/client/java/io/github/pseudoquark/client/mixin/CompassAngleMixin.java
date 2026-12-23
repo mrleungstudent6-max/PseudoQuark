@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 /** The needle of the compass is worked out in a nameless class in this version. */
 @Mixin(targets = "net.minecraft.client.renderer.item.ItemProperties$2")
 abstract class CompassAngleMixin {
-	@ModifyExpressionValue(method = "unclampedCall", at = {
+	@ModifyExpressionValue(method = "call", at = {
 		@At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/item/ItemProperties$2;getSpawnPosition(Lnet/minecraft/client/multiplayer/ClientLevel;)Lnet/minecraft/core/BlockPos;"),
 		@At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/item/ItemProperties$2;getLodestonePosition(Lnet/minecraft/world/level/Level;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/core/BlockPos;")
 	})

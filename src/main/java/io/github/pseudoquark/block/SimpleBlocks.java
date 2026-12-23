@@ -89,6 +89,7 @@ public final class SimpleBlocks {
 			super(p);
 		}
 
+		@net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
 		@Override
 		public void animateTick(BlockState s, Level level, BlockPos pos, Random r) {
 			super.animateTick(s, level, pos, r);
@@ -135,7 +136,7 @@ public final class SimpleBlocks {
 
 		@Override
 		public BlockState getStateForPlacement(BlockPlaceContext c) {
-			return super.getStateForPlacement(c).setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).isSourceOfType(Fluids.WATER));
+			return super.getStateForPlacement(c).setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).getType() == Fluids.WATER);
 		}
 
 		@Override
@@ -145,13 +146,13 @@ public final class SimpleBlocks {
 
 		@Override
 		public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
-			if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+			if (s.getValue(WATERLOGGED)) l.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 			return super.updateShape(s, d, ns, l, pos, np);
 		}
 	}
 
 	public static class Hedge extends FenceBlock {
-		public static final TagKey<Block> HEDGES = TagKey.create(net.minecraft.core.Registry.BLOCK_REGISTRY, PseudoQuark.id("hedges"));
+		public static final Tag<Block> HEDGES = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("hedges"));
 
 		public Hedge(BlockBehaviour.Properties p) {
 			super(p);
@@ -178,7 +179,7 @@ public final class SimpleBlocks {
 
 		@Override
 		public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
-			return c instanceof EntityCollisionContext e && (e.getEntity() instanceof ItemEntity || e.getEntity() instanceof ExperienceOrb) ? Shapes.empty() : SHAPE;
+			return LookingEntity.of(c) instanceof ItemEntity || LookingEntity.of(c) instanceof ExperienceOrb ? Shapes.empty() : SHAPE;
 		}
 
 		@Override
@@ -221,7 +222,137 @@ public final class SimpleBlocks {
 		}
 	}
 
-	public static class HorizontalCarpet extends CarpetBlock {
+	// vanilla keeps these constructors to itself
+
+	public static class Stairs extends StairBlock {
+		public Stairs(BlockState base, BlockBehaviour.Properties p) {
+			super(base, p);
+		}
+	}
+
+	public static class Plate extends PressurePlateBlock {
+		public Plate(BlockBehaviour.Properties p) {
+			super(Sensitivity.EVERYTHING, p);
+		}
+	}
+
+	public static class Sapling extends SaplingBlock {
+		public Sapling(net.minecraft.world.level.block.grower.AbstractTreeGrower tree, BlockBehaviour.Properties p) {
+			super(tree, p);
+		}
+	}
+
+	public static class Chest extends ChestBlock {
+		public Chest(BlockBehaviour.Properties p) {
+			super(p, () -> BlockEntityType.CHEST);
+		}
+	}
+
+	public static class Pane extends IronBarsBlock {
+		public Pane(BlockBehaviour.Properties p) {
+			super(p);
+		}
+	}
+
+	public static class Door extends DoorBlock {
+		public Door(BlockBehaviour.Properties p) {
+			super(p);
+		}
+	}
+
+	public static class Trapdoor extends TrapDoorBlock {
+		public Trapdoor(BlockBehaviour.Properties p) {
+			super(p);
+		}
+	}
+
+	/** Vanilla's carpet comes with a colour of wool in this version. */
+	public static class FlatCarpet extends Block {
+		private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1, 16);
+
+		public FlatCarpet(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		@Override
+		public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+			return SHAPE;
+		}
+
+		@Override
+		public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+			return s.canSurvive(l, pos) ? super.updateShape(s, d, ns, l, pos, np) : Blocks.AIR.defaultBlockState();
+		}
+
+		@Override
+		public boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
+			return !l.isEmptyBlock(pos.below());
+		}
+	}
+
+	/** A crystal on any side of a block. */
+	public static class Cluster extends Block implements SimpleWaterloggedBlock {
+		public static final DirectionProperty FACING = BlockStateProperties.FACING;
+		public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+		private static final Map<Direction, VoxelShape> SHAPES = Map.of(
+			Direction.UP, Block.box(3, 0, 3, 13, 7, 13), Direction.DOWN, Block.box(3, 9, 3, 13, 16, 13),
+			Direction.NORTH, Block.box(3, 3, 9, 13, 13, 16), Direction.SOUTH, Block.box(3, 3, 0, 13, 13, 7),
+			Direction.EAST, Block.box(0, 3, 3, 7, 13, 13), Direction.WEST, Block.box(9, 3, 3, 16, 13, 13));
+
+		public Cluster(BlockBehaviour.Properties p) {
+			super(p);
+			registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
+		}
+
+		@Override
+		protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+			b.add(FACING, WATERLOGGED);
+		}
+
+		@Override
+		public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext c) {
+			return SHAPES.get(s.getValue(FACING));
+		}
+
+		@Override
+		public boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) {
+			BlockPos on = pos.relative(s.getValue(FACING).getOpposite());
+			return l.getBlockState(on).isFaceSturdy(l, on, s.getValue(FACING));
+		}
+
+		@Override
+		public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+			if (s.getValue(WATERLOGGED)) l.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+			return d == s.getValue(FACING).getOpposite() && !s.canSurvive(l, pos) ? Blocks.AIR.defaultBlockState() : s;
+		}
+
+		@Override
+		public BlockState getStateForPlacement(BlockPlaceContext c) {
+			return defaultBlockState().setValue(FACING, c.getClickedFace()).setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).getType() == Fluids.WATER);
+		}
+
+		@Override
+		public BlockState rotate(BlockState s, Rotation r) {
+			return s.setValue(FACING, r.rotate(s.getValue(FACING)));
+		}
+
+		@Override
+		public BlockState mirror(BlockState s, Mirror m) {
+			return s.setValue(FACING, m.mirror(s.getValue(FACING)));
+		}
+
+		@Override
+		public FluidState getFluidState(BlockState s) {
+			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
+		}
+
+		@Override
+		public PushReaction getPistonPushReaction(BlockState s) {
+			return PushReaction.DESTROY;
+		}
+	}
+
+	public static class HorizontalCarpet extends FlatCarpet {
 		public HorizontalCarpet(BlockBehaviour.Properties p) {
 			super(p);
 		}
@@ -242,15 +373,15 @@ public final class SimpleBlocks {
 		}
 	}
 
-	/** Grows on deepslate and other deep stone, whatever the light level. */
+	/** Grows on stone and soil, whatever the light level. */
 	public static class GlowMushroom extends BushBlock implements BonemealableBlock {
-			public GlowMushroom(BlockBehaviour.Properties p) {
+		public GlowMushroom(BlockBehaviour.Properties p) {
 			super(p);
 		}
 
 		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos pos) {
-			return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.DIRT) || s.is(Content.block("glow_mushroom_block"));
+			return s.is(BlockTags.BASE_STONE_OVERWORLD) || super.mayPlaceOn(s, l, pos) || s.is(Content.block("glow_mushroom_block"));
 		}
 
 		@Override
@@ -310,7 +441,7 @@ public final class SimpleBlocks {
 
 		@Override
 		public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
-			l.scheduleTick(pos, this, 200);
+			l.getBlockTicks().scheduleTick(pos, this, 200);
 		}
 
 		@Override
@@ -336,12 +467,12 @@ public final class SimpleBlocks {
 
 		/** Refills an empty bottle if the player has one. */
 		private static void giveBack(Player player) {
-			if (player.getAbilities().instabuild) return;
-			Inventory inv = player.getInventory();
+			if (player.abilities.instabuild) return;
+			Inventory inv = player.inventory;
 			for (int i = 0; i < inv.getContainerSize(); i++) {
-				if (inv.getItem(i).is(Items.GLASS_BOTTLE)) {
+				if (inv.getItem(i).getItem() == Items.GLASS_BOTTLE) {
 					inv.getItem(i).shrink(1);
-					inv.placeItemBackInInventory(new ItemStack(Content.item("bottled_cloud")));
+					inv.placeItemBackInInventory(player.level, new ItemStack(Content.item("bottled_cloud")));
 					return;
 				}
 			}

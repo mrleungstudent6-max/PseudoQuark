@@ -18,14 +18,12 @@ for col in COLORS: shapeless(f'util_{col}_wool_redye', f, ['#minecraft:wool', f'
 shaped('util_bread', f, ['##', '# '], {'#': 'minecraft:wheat'}, 'minecraft:bread', 1, 'misc'); shaped('util_paper', f, ['##', '# '], {'#': 'minecraft:sugar_cane'}, 'minecraft:paper', 3, 'misc'); shaped('util_cookie', f, ['W ', 'CW'], {'W': 'minecraft:wheat', 'C': 'minecraft:cocoa_beans'}, 'minecraft:cookie', 8, 'misc')
 shapeless('util_black_dye_charcoal', f, ['minecraft:charcoal'], 'minecraft:black_dye', 1, 'misc')
 for k, d in (('tube', 'blue'), ('brain', 'pink'), ('bubble', 'purple'), ('fire', 'red'), ('horn', 'yellow')): shapeless(f'util_{k}_coral_dye', f, [[f'minecraft:{k}_coral', f'minecraft:{k}_coral_fan']], f'minecraft:{d}_dye', 1, 'misc')
-for k in ('iron', 'gold', 'copper'):
-    smelt(f'util_raw_{k}_block', f, f'minecraft:raw_{k}_block', f'minecraft:{k}_block', 6, 1800); smelt(f'util_raw_{k}_block_blasting', f, f'minecraft:raw_{k}_block', f'minecraft:{k}_block', 6, 900, 'blasting')
 shaped('util_hopper_logs', f, ['ILI', 'ILI', ' I '], {'I': 'minecraft:iron_ingot', 'L': '#minecraft:logs'}, 'minecraft:hopper', 1, 'redstone'); shaped('util_repeater', f, ['R R', 'SRS', '###'], {'R': 'minecraft:redstone', 'S': 'minecraft:stick', '#': 'minecraft:stone'}, 'minecraft:repeater', 1, 'redstone')
 shaped('util_dispenser_from_dropper', f, [' SI', 'SDI', ' SI'], {'S': 'minecraft:stick', 'I': 'minecraft:string', 'D': 'minecraft:dropper'}, 'minecraft:dispenser', 1, 'redstone')
 for k in ('chest', 'hopper', 'furnace', 'tnt'): 
     if k == 'chest': shaped('util_chest_minecart', f, ['ICI', 'III'], {'I': 'minecraft:iron_ingot', 'C': ['minecraft:chest', 'minecraft:trapped_chest']}, 'minecraft:chest_minecart', 1, 'equipment')
 # every utility recipe group has its own switch
-GROUPS = [('chest_from_logs', '_chest_from_logs'), ('redye', '_redye'), ('coral_dye', '_coral_dye'), ('raw_blocks', 'util_raw_'), ('compact_food', ('util_bread', 'util_paper', 'util_cookie')), ('charcoal_dye', 'charcoal'), ('shortcuts', '')]
+GROUPS = [('chest_from_logs', '_chest_from_logs'), ('redye', '_redye'), ('coral_dye', '_coral_dye'), ('compact_food', ('util_bread', 'util_paper', 'util_cookie')), ('charcoal_dye', 'charcoal'), ('shortcuts', '')]
 for f_ in set(glob.glob(os.path.join(ROOT, D, 'recipes', '*.json'))) - _r0:
     b = os.path.basename(f_)[:-5]; j = json.load(open(f_))
     g = next(g for g, m in GROUPS if any(x in b for x in ((m,) if isinstance(m, str) else m)))

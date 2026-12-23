@@ -1,6 +1,30 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "chorus_vegetation"
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 2
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:heightmap",
+       "config": {}
+      },
+      "feature": "pseudoquark:chorus_vegetation_one"
+     }
+    }
+   }
+  }
  }
 }

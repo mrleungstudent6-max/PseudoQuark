@@ -14,13 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ThrownEnderpearl.class)
 abstract class ThrownEnderpearlMixin {
-	@Inject(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;isRemoved()Z"))
+	@Inject(method = "onHit", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/projectile/ThrownEnderpearl;removed:Z"))
 	private void pseudoquark$viaduct(HitResult hit, CallbackInfo ci) {
 		ThrownEnderpearl self = (ThrownEnderpearl) (Object) this;
 		Level l = self.level;
 		if (l.isClientSide() || !(hit instanceof BlockHitResult b) || !l.getBlockState(b.getBlockPos()).is(Content.block("myalite_crystal"))) return;
 		// the thrower goes wherever the pearl is
 		Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(l, b.getBlockPos(), l.getRandom());
-		if (out != null) self.setPos(out);
+		if (out != null) self.setPos(out.x, out.y, out.z);
 	}
 }

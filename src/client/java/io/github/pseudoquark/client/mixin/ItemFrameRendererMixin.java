@@ -24,7 +24,7 @@ abstract class ItemFrameRendererMixin {
 	/** A dyed frame uses a grey model and gets its colour from the three factors below. */
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/world/entity/decoration/ItemFrame;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/ModelManager;getModel(Lnet/minecraft/client/resources/model/ModelResourceLocation;)Lnet/minecraft/client/resources/model/BakedModel;"))
 	private BakedModel pseudoquark$grey(BakedModel vanilla, @Local(argsOnly = true) ItemFrame e) {
-		BakedModel model = pseudoquark$dye(e) == null ? null : ClientPlatform.model(e.getItem().is(Items.FILLED_MAP) ? Renderers.FRAME_MAP : Renderers.FRAME);
+		BakedModel model = pseudoquark$dye(e) == null ? null : ClientPlatform.model(e.getItem().getItem() == Items.FILLED_MAP ? Renderers.FRAME_MAP : Renderers.FRAME);
 		return model == null ? vanilla : model;
 	}
 

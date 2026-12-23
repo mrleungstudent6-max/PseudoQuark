@@ -26,17 +26,17 @@ abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 	}
 
 	@Inject(method = "tick", at = @At("RETURN"))
-	private static void pseudoquark$redirect(Level level, BlockPos pos, BlockState state, BeaconBlockEntity be, CallbackInfo ci) {
-		BeaconBlockEntityMixin self = (BeaconBlockEntityMixin) (Object) be;
-		if (level.getGameTime() % 10 == 0) self.pseudoquark$beams = ToolHooks.trace(level, pos);
-		if (self.pseudoquark$beams == null) return;
+	private void pseudoquark$redirect(CallbackInfo ci) {
+		BeaconBlockEntity be = (BeaconBlockEntity) (Object) this;
+		if (be.getLevel().getGameTime() % 10 == 0) pseudoquark$beams = ToolHooks.trace(be.getLevel(), be.getBlockPos());
+		if (pseudoquark$beams == null) return;
 		// vanilla decides on effects and activation by whether there are any sections
-		if (self.pseudoquark$beams.isEmpty()) self.beamSections = List.of();
-		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBlockEntity.BeaconBeamSection(io.github.pseudoquark.item.ItemData.floats(self.pseudoquark$beams.get(0).color())));
+		if (pseudoquark$beams.isEmpty()) beamSections = List.of();
+		else if (beamSections.isEmpty()) beamSections = List.of(new BeaconBlockEntity.BeaconBeamSection(io.github.pseudoquark.item.ItemData.floats(pseudoquark$beams.get(0).color())));
 	}
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
-	private static BlockState pseudoquark$unlitLamp(BlockState state) {
+	private BlockState pseudoquark$unlitLamp(BlockState state) {
 		return state.getBlock() instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !state.getValue(RedstoneLampBlock.LIT) ? Blocks.GLASS.defaultBlockState() : state;
 	}
 }

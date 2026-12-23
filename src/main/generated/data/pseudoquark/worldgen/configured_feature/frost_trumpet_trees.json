@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:decorated",
+ "config": {
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 9
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": "pseudoquark:frost_trumpet_tree"
+   }
+  }
+ }
+}

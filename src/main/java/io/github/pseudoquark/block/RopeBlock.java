@@ -60,7 +60,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext c) {
-		return defaultBlockState().setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).isSourceOfType(Fluids.WATER));
+		return defaultBlockState().setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).getType() == Fluids.WATER);
 	}
 
 	@Override
@@ -70,7 +70,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
-		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+		if (s.getValue(WATERLOGGED)) l.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return d == Direction.UP && !canSurvive(s, l, pos) ? Blocks.AIR.defaultBlockState() : s;
 	}
 
@@ -89,22 +89,22 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	/** Moves the block at `from` one cell, or reports false when it has to stay. */
 	private static boolean moveLoad(Level l, BlockPos from, BlockPos to) {
 		BlockState load = l.getBlockState(from);
-		if (load.isAir() || load.hasBlockEntity() || load.getDestroySpeed(l, from) < 0 || load.getPistonPushReaction() != PushReaction.NORMAL) return false;
+		if (load.isAir() || load.getBlock().isEntityBlock() || load.getDestroySpeed(l, from) < 0 || load.getPistonPushReaction() != PushReaction.NORMAL) return false;
 		FluidState into = l.getFluidState(to);
 		l.setBlock(from, l.getFluidState(from).createLegacyBlock(), 3);
 		BlockState placed = Block.updateFromNeighbourShapes(load, l, to);
-		if (placed.hasProperty(WATERLOGGED)) placed = placed.setValue(WATERLOGGED, into.isSourceOfType(Fluids.WATER));
+		if (placed.hasProperty(WATERLOGGED)) placed = placed.setValue(WATERLOGGED, into.getType() == Fluids.WATER);
 		l.setBlock(to, placed, 3);
 		return true;
 	}
 
 	public boolean extend(Level l, BlockPos pos) {
 		BlockPos end = end(l, pos), next = end.below();
-		if (next.getY() < l.getMinBuildHeight() || length(l, end) >= Features.opt("rope", "max_length")) return false;
+		if (next.getY() < 0 || length(l, end) >= Features.opt("rope", "max_length")) return false;
 		if (!l.getBlockState(next).getMaterial().isReplaceable()) {
-			if (!l.getBlockState(next.below()).getMaterial().isReplaceable() || next.below().getY() < l.getMinBuildHeight() || !moveLoad(l, next, next.below())) return false;
+			if (!l.getBlockState(next.below()).getMaterial().isReplaceable() || next.below().getY() < 0 || !moveLoad(l, next, next.below())) return false;
 		}
-		l.setBlock(next, defaultBlockState().setValue(WATERLOGGED, l.getFluidState(next).isSourceOfType(Fluids.WATER)), 3);
+		l.setBlock(next, defaultBlockState().setValue(WATERLOGGED, l.getFluidState(next).getType() == Fluids.WATER), 3);
 		l.playSound(null, next, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
 		return true;
 	}
@@ -120,7 +120,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	@Override
 	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		ItemStack stack = player.getItemInHand(hand);
-		if (stack.is(asItem()) && !player.isSecondaryUseActive()) {
+		if (stack.getItem() == asItem() && !player.isSecondaryUseActive()) {
 			if (l.isClientSide()) return InteractionResult.SUCCESS;
 			if (!extend(l, pos)) return InteractionResult.FAIL;
 			ItemData.consume(stack, 1, player);
@@ -128,7 +128,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 		}
 		if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 		if (!player.mayBuild()) return InteractionResult.PASS;
-		if (!l.isClientSide() && retract(l, pos) && !player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(this));
+		if (!l.isClientSide() && retract(l, pos) && !player.abilities.instabuild) player.inventory.placeItemBackInInventory(l, new ItemStack(this));
 		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 }

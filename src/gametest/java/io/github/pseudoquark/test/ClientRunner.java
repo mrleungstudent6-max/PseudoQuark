@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.client.multiplayer.ServerData;
 
 /** Runs the client tests: -Dpseudoquark.clienttest=all, a class name, or host:port for a client on a running server. */
 public final class ClientRunner implements ClientModInitializer {
@@ -68,7 +68,7 @@ public final class ClientRunner implements ClientModInitializer {
 
 	/** The server has a chest in front of its spawn point with something to sort. */
 	private static void remote(ClientGameTestContext c, String address) {
-		c.runOnClient(mc -> ConnectScreen.startConnecting(new TitleScreen(), mc, ServerAddress.parseString(address), new ServerData("test", address, false)));
+		c.runOnClient(mc -> mc.setScreen(new ConnectScreen(new TitleScreen(), mc, new ServerData("test", address, false))));
 		c.waitFor(mc -> mc.player != null && mc.level != null && mc.screen == null, "the server");
 		c.waitTicks(100);
 		c.takeScreenshot("remote");
@@ -86,8 +86,8 @@ public final class ClientRunner implements ClientModInitializer {
 		c.waitTicks(20);
 		check(c.computeOnClient(mc -> Placement.get(mc.player) != null), "no answer to the rotation lock");
 		c.runOnClient(mc -> {
-			mc.player.setYRot(0);
-			mc.player.setXRot(20);
+			mc.player.yRot = 0;
+			mc.player.xRot = 20;
 		});
 		c.waitTicks(5);
 		ClientTests.sit(c);

@@ -29,7 +29,7 @@ public final class Emotes {
 		float[] p = PLAYING.get(e.getId());
 		if (p == null) return null;
 		float t = (e.level.getGameTime() & 0xFFFFF) - p[1] + partial;
-		if (t < 0 || t > (p[0] == 11 ? DANCE : LENGTH) || e.isRemoved()) {
+		if (t < 0 || t > (p[0] == 11 ? DANCE : LENGTH) || e.removed) {
 			PLAYING.remove(e.getId());
 			return null;
 		}

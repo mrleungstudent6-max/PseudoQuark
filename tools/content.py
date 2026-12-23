@@ -51,7 +51,7 @@ def family(id, f, kinds, tex=None, names=None, cutfrom=(), derive=None):
             for k, sfx, c in (('t', '_stairs', 1), ('s', '_slab', 2), ('w', '_wall', 1)):
                 if k in kinds: cut(s+sfx+q, f, src, s+sfx, c)
 def copyable(id):
-    e = next(m for m in manifest if m['id'] == id); return e['copy'] in rtag('mineable/pickaxe')
+    return own_tools[id][0] == 'pickaxe'
 def stoneset(id, f, copy, n, z, c, base=None, brick=None, kinds='stw', extra=True, tex=None):
     """bricks + chiseled + pillar out of `base`"""
     brick = brick or id+'_bricks'; src = base or P(id)
@@ -85,10 +85,10 @@ woodc = hexc('8a6a3f')
 for i, n, z, src, c in [('apple_crate', 'Apple Crate', '蘋果箱', 'apple', 'd42a2a'), ('golden_apple_crate', 'Golden Apple Crate', '金蘋果箱', 'golden_apple', 'f3cf3c'), ('potato_crate', 'Potato Crate', '馬鈴薯箱', 'potato', 'c8a24b'),
     ('carrot_crate', 'Carrot Crate', '胡蘿蔔箱', 'carrot', 'f08a1d'), ('golden_carrot_crate', 'Golden Carrot Crate', '金胡蘿蔔箱', 'golden_carrot', 'f0b83c'), ('beetroot_crate', 'Beetroot Crate', '甜菜根箱', 'beetroot', '8f2430'),
     ('cocoa_bean_sack', 'Cocoa Bean Sack', '可可豆袋', 'cocoa_beans', '7a4524'), ('nether_wart_sack', 'Nether Wart Sack', '地獄疙瘩袋', 'nether_wart', '8c1f22'), ('gunpowder_sack', 'Gunpowder Sack', '火藥袋', 'gunpowder', '6d6d6d'),
-    ('glow_berry_sack', 'Glow Berry Sack', '螢光莓袋', 'glow_berries', 'f0a93a'), ('sweet_berry_sack', 'Sweet Berry Sack', '甜莓袋', 'sweet_berries', 'b3202a')]:
+    ('sweet_berry_sack', 'Sweet Berry Sack', '甜莓袋', 'sweet_berries', 'b3202a')]:
     fr = hexc('b89a6a') if 'sack' in i else woodc
     save(i+'_top', crate(i, fr, hexc(c), 'powder' not in i)); save(i+'_side', sack(i, fr) if 'sack' in i else crateside(i, fr))
-    cratebox(i, 'brown_wool' if 'sack' in i else 'oak_planks', f, n, z, **({'light': 14} if i.startswith('glow_b') else {})); nine(i, 'minecraft:'+src)
+    cratebox(i, 'brown_wool' if 'sack' in i else 'oak_planks', f, n, z); nine(i, 'minecraft:'+src)
 tag('block', 'beacon_base_blocks', P('golden_apple_crate'))
 
 f = 'duskbound_blocks'; c = hexc('5a3f7d')
@@ -102,15 +102,14 @@ def pane(id, copy, f, tex, edge, n=None, z=None, derive=None, bars=False, **kw):
     block(id, 'pane', copy, f, n, z, derive=derive, **kw); src = 'iron_bars' if bars else 'glass_pane'
     if bars:
         for v in ('post', 'post_ends', 'cap', 'cap_alt', 'side', 'side_alt'): model(f'{id}_{v}', f'iron_bars_{v}', {'particle': tex, 'bars': tex, 'edge': tex})
-        tag('block', 'bars', P(id))
     else:
         for v in ('post', 'side', 'side_alt', 'noside', 'noside_alt'): model(f'{id}_{v}', f'template_glass_pane_{v}', {'pane': tex, 'edge': edge})
     clone('blockstates', src, id, [(f'minecraft:block/{src}', mid(id))]); flat(id, tex)
 f = 'framed_glass'
-save('framed_glass', frame_glass('framed_glass', None)); cube('framed_glass', 'glass', f, 'Framed Glass', '鐵框玻璃', hard=[3, 10], type_='glass')
-manifest[-1]['type'] = 'glass'; tag('block', 'mineable/pickaxe', P('framed_glass'))
+save('framed_glass', frame_glass('framed_glass', None)); cube('framed_glass', 'glass', f, 'Framed Glass', '鐵框玻璃', hard=[3, 10], mine='pickaxe')
+manifest[-1]['type'] = 'glass'
 shaped('framed_glass', f, ['IGI', 'GGG', 'IGI'], {'I': 'minecraft:iron_ingot', 'G': 'minecraft:glass'}, 'framed_glass', 8)
-pane('framed_glass_pane', 'glass_pane', f, B('framed_glass'), B('framed_glass'), 'Framed Glass Pane', '鐵框玻璃片', hard=[3, 10]); drop('framed_glass_pane'); tag('block', 'mineable/pickaxe', P('framed_glass_pane'))
+pane('framed_glass_pane', 'glass_pane', f, B('framed_glass'), B('framed_glass'), 'Framed Glass Pane', '鐵框玻璃片', hard=[3, 10], mine='pickaxe'); drop('framed_glass_pane')
 shaped('framed_glass_pane', f, ['###', '###'], {'#': P('framed_glass')}, 'framed_glass_pane', 16)
 for col in COLORS:
     i = col+'_framed_glass'; save(i, frame_glass(i, None, RGB[col])); block(i, 'stained_glass', col+'_stained_glass', f, derive=('framed_glass', CNAME(col)), color=col, hard=[3, 10], mine='pickaxe')
@@ -162,9 +161,8 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'azalea', 'flowering_azalea']:
-    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755}.get(k, 0x48B518) - (1 << 24), f=None,
-        log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak']:
+    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint={'spruce': 0x619961, 'birch': 0x80A755}.get(k, 0x48B518) - (1 << 24), f=None, log=f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'oak_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
     s = k+'_sapling'; lt = vj('data/minecraft/loot_tables/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
@@ -230,7 +228,7 @@ recipe('chest_revert', 'variant_chests', {'type': 'minecraft:crafting_shapeless'
 
 for k, L in LEAVES.items():
     fs = lambda f: [f] if not L['f'] else [f, L['f']]
-    lf = [x for x in fs('')[1:]]; logf = ['azalea_wood'] if 'azalea_log' in L['log'] else []
+    lf = [x for x in fs('')[1:]]
     ti = {'tintindex': 0} if L['tint'] is not None else {}
     i = k+'_leaf_carpet'; block(i, 'leaf_carpet', L['id'], 'leaf_carpet', derive=('carpet', L['id']), tintof=L['id'] if ti else None, flammable=[30, 60])
     rawmodel(i, {'parent': 'minecraft:block/block', 'textures': {'particle': L['tex'], 'a': L['tex']}, 'elements': [{'from': [0]*3, 'to': [16, 1, 16], 'faces': {d: {'texture': '#a', **({'uv': [0, 0, 16, 16]} if d in ('up', 'down') else {'uv': [0, 15, 16, 16]}), **({'cullface': d} if d != 'up' else {}), **ti} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}]})
@@ -243,7 +241,7 @@ for k, L in LEAVES.items():
     rawmodel(i+'_side', {'parent': 'minecraft:block/block', 'textures': lt, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 4], 'faces': fc('#a', al)}]})
     rawmodel(i+'_inventory', {'parent': 'minecraft:block/fence_inventory', 'textures': {**lt, 'texture': L['tex']}, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 16], 'faces': fc('#a', al)}, {'from': [6, 0, 6], 'to': [10, 3, 10], 'faces': fc('#l', al)}]})
     clone('blockstates', 'oak_fence', i, [('minecraft:block/oak_fence', mid(i))]); itemdef(i, mid(i+'_inventory'), L['tint']); drop(i)
-    shaped(i, ['hedges']+lf+logf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i))
+    shaped(i, ['hedges']+lf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i))
 
 f = 'industrial_palette'; ic, rc = hexc('9a9ea2'), hexc('9a5a3a')
 for i, n, z, c in (('iron_plate', 'Iron Plate', '鐵板', ic), ('rusty_iron_plate', 'Rusty Iron Plate', '生鏽鐵板', rc)):
@@ -278,7 +276,7 @@ i = 'tatami_block'; save(i, layered(i, hexc('b7b56a'), 4)); save(i+'_side', laye
 shaped(i, f, ['BB', 'BB'], {'B': P('bamboo_bundle')}, i, 2)
 i = 'tatami_carpet'; block(i, 'hcarpet', 'white_carpet', f, 'Woven Bamboo Mat', '竹蓆'); model(i, 'carpet', {'wool': B('tatami_block')}); state(i, {'variants': {'axis=x': {'model': mid(i), 'y': 90}, 'axis=z': {'model': mid(i)}}}); itemdef(i, mid(i)); drop(i); shaped(i, f, ['##'], {'#': P('tatami_block')}, i, 3)
 
-f = 'midori'; c = hexc('4f7a35'); item('moss_paste', f, 'Moss Paste', '苔蘚糊'); smelt('moss_paste', f, 'minecraft:moss_block', 'moss_paste')
+f = 'midori'; c = hexc('4f7a35'); item('moss_paste', f, 'Moss Paste', '苔蘚糊'); smelt('moss_paste', f, 'minecraft:vine', 'moss_paste')
 save('midori_block', bricks('midori_block', c, 16, 8)); cube('midori_block', 'purpur_block', f, 'Midori Block', '翠綠方塊'); shaped('midori_block', f, ['##', '##'], {'#': P('moss_paste')}, 'midori_block', 4); family('midori_block', f, 'stw', names=('Midori', '翠綠'))
 save('midori_pillar', pillar('midori_pillar', c)); column('midori_pillar', 'purpur_block', f, 'Midori Pillar', '翠綠柱', B('midori_pillar'), B('midori_block')); shaped('midori_pillar', f, ['#', '#'], {'#': P('midori_slab')}, 'midori_pillar'); cut('midori_pillar', f, P('midori_block'), 'midori_pillar')
 
@@ -299,15 +297,13 @@ for p, t in {'grass': 'grass', 'beetroots': 'beetroots_stage3', 'sweet_berry_bus
 en[f'{NS}.derived.potted'] = 'Potted %s'; zh[f'{NS}.derived.potted'] = '%s盆栽'
 
 f = 'more_stone_variants'
-for k, z in (('granite', '花崗岩'), ('diorite', '閃長岩'), ('andesite', '安山岩'), ('dripstone', '鐘乳石')): stoneset(k, f, k if k != 'dripstone' else 'dripstone_block', k.title(), z, avg(k if k != 'dripstone' else 'dripstone_block'), f'minecraft:{k if k != "dripstone" else "dripstone_block"}')
-stoneset('calcite', f, 'calcite', 'Calcite', '方解石', avg('calcite'), 'minecraft:calcite')
+for k, z in (('granite', '花崗岩'), ('diorite', '閃長岩'), ('andesite', '安山岩')): stoneset(k, f, k, k.title(), z, avg(k), f'minecraft:{k}')
 STONES = {'limestone': ('Limestone', '石灰岩', 'c9b99a', rough), 'jasper': ('Jasper', '碧玉', '9a4632', rough), 'shale': ('Shale', '頁岩', '6f8794', layered), 'myalite': ('Myalite', '糜稜岩', '8a6aa8', layered)}
 for k, (n, z, c, fn) in STONES.items():
     f = 'new_stone_types'; c = hexc(c); save(k, fn(k, c)); kw = {'dragonproof': True} if k == 'myalite' else {}
     cube(k, 'andesite', f, n, z, **kw); family(k, f, 'stw', names=(n, z)); save('polished_'+k, polished('polished_'+k, c)); cube('polished_'+k, 'polished_andesite', f, 'Polished '+n, '磨製'+z, **kw)
     shaped('polished_'+k, f, ['##', '##'], {'#': P(k)}, 'polished_'+k, 4); cut('polished_'+k, f, P(k), 'polished_'+k); family('polished_'+k, f, 'st', names=('Polished '+n, '磨製'+z), cutfrom=(P(k),)); stoneset(k, f, 'andesite', n, z, c)
-    for t_ in ('base_stone_overworld', 'stone_ore_replaceables'): 
-        if k != 'myalite': tag('block', t_, P(k))
+    if k != 'myalite': tag('block', 'base_stone_overworld', P(k))
     if k == 'myalite':
         for m in [m['id'] for m in manifest if 'myalite' in m['id']]: tag('block', 'dragon_immune', P(m))
 f = 'permafrost'; c = hexc('9fc6d8'); save(f, rough(f, c, 10)); cube(f, 'stone', f, 'Permafrost', '永凍土'); stoneset(f, f, 'stone', 'Permafrost', '永凍土', c, extra=False)
@@ -324,20 +320,16 @@ for k, h in CC.items():
         a = rough(nm, c, 10); 
         for t_ in range(16): a[t_, (t_*2) % 16] = c*.6+110; a[t_, (15-t_) % 16] *= .82
         a[[0, 15]] *= .85; a[:, [0, 15]] *= .85; o = alpha(a, np.ones((16, 16), bool)); o[..., 3] = 200; return o
-    i = k+'_corundum'; save(i, crystal(i)); block(i, 'corundum', 'amethyst_block', f, n+' Corundum', CZ[k]+'剛玉', light=11, rgb=h); model(i, 'cube_all', {'all': B(i)}); one(i); itemdef(i, mid(i)); drop(i); tag('item', f'{NS}:corundum', P(i)); tag('block', f'{NS}:corundum', P(i))
-    j = 'waxed_'+i; block(j, 'waxed_corundum', 'amethyst_block', f, 'Waxed '+n+' Corundum', '上蠟'+CZ[k]+'剛玉', light=11, rgb=h); model(j, 'cube_all', {'all': B(i)}); one(j); itemdef(j, mid(j)); drop(j); shapeless(j, f, [P(i), 'minecraft:honeycomb'], j); tag('block', f'{NS}:corundum', P(j))
+    i = k+'_corundum'; save(i, crystal(i)); block(i, 'corundum', 'sea_lantern', f, n+' Corundum', CZ[k]+'剛玉', light=11, rgb=h, mine='pickaxe'); model(i, 'cube_all', {'all': B(i)}); one(i); itemdef(i, mid(i)); drop(i); tag('item', f'{NS}:corundum', P(i)); tag('block', f'{NS}:corundum', P(i))
+    j = 'waxed_'+i; block(j, 'waxed_corundum', 'sea_lantern', f, 'Waxed '+n+' Corundum', '上蠟'+CZ[k]+'剛玉', light=11, rgb=h, mine='pickaxe'); model(j, 'cube_all', {'all': B(i)}); one(j); itemdef(j, mid(j)); drop(j); shapeless(j, f, [P(i), 'minecraft:honeycomb'], j); tag('block', f'{NS}:corundum', P(j))
     j = i+'_cluster'; a = np.zeros((16, 16, 4)); r = rng(j)
     for x0, hh in ((7, 13), (3, 8), (11, 9), (5, 10), (9, 6)):
         for y in range(16-hh, 16):
             a[y, x0:x0+2] = [*np.clip(c*(1 if (y+x0) % 3 else .7)+30, 0, 255), 255]
-    save(j, a); block(j, 'cluster', 'amethyst_cluster', f, n+' Corundum Cluster', CZ[k]+'剛玉簇', light=7, rgb=h); model(j, 'cross', {'cross': B(j)}); clone('blockstates', 'amethyst_cluster', j, [('minecraft:block/amethyst_cluster', mid(j))]); flat(j, B(j)); drop(j)
+    save(j, a); block(j, 'cluster', 'sea_lantern', f, n+' Corundum Cluster', CZ[k]+'剛玉簇', light=7, rgb=h, hard=[1.5, 1.5], mine='pickaxe'); model(j, 'cross', {'cross': B(j)}); state(j, {'variants': {f'facing={d}': {'model': mid(j), **r_} for d, r_ in (('up', {}), ('down', {'x': 180}), ('north', {'x': 90}), ('south', {'x': 90, 'y': 180}), ('west', {'x': 90, 'y': 270}), ('east', {'x': 90, 'y': 90}))}}); flat(j, B(j)); drop(j)
     j = i+'_pane'; pane(j, 'glass_pane', f, B(i), B(i), n+' Corundum Pane', CZ[k]+'剛玉窗格', light=11, mine='pickaxe'); drop(j); shaped(j, f, ['###', '###'], {'#': P(i)}, j, 16)
     j = k+'_rainbow_lamp'; g = 'rainbow_lamps'; block(j, 'crystal_lamp', 'redstone_lamp', g, n+' Crystal Lamp', CZ[k]+'水晶燈', rgb=h); save(j, lamp(j, hexc('4a4a50'), c*.45)); save(j+'_on', lamp(j, hexc('4a4a50'), c*.8+50))
     model(j, 'cube_all', {'all': B(j)}); model(j+'_on', 'cube_all', {'all': B(j+'_on')}); state(j, {'variants': {'lit=false': {'model': mid(j)}, 'lit=true': {'model': mid(j+'_on')}}}); itemdef(j, mid(j+'_on')); drop(j); shaped(j, [f, g], [' G ', 'GCG', ' G '], {'G': 'minecraft:glowstone_dust', 'C': P(i)}, j)
-
-f = 'raw_ore_bricks'
-for k, z in (('iron', '鐵'), ('gold', '金'), ('copper', '銅')):
-    i = f'raw_{k}_bricks'; save(i, bricks(i, avg(f'raw_{k}_block'))); cube(i, f'raw_{k}_block', f, f'Raw {k.title()} Bricks', f'{z}原礦磚'); shaped(i, f, ['##', '##'], {'#': f'minecraft:raw_{k}_block'}, i, 4); shapeless(i+'_unpack', f, [P(i)], f'minecraft:raw_{k}', 9, 'misc'); family(i, f, 'stw', names=(f'Raw {k.title()} Brick', f'{z}原礦磚'))
 
 f = 'shingles'
 for col in [None]+COLORS:
@@ -373,7 +365,7 @@ i = f = 'sturdy_stone'; save(i, polished(i, avg('stone')*.95)); cube(i, 'stone',
 i = f = 'thatch'; save(i, layered(i, hexc('c9a94a'), 9)); cube(i, 'hay_block', f, 'Thatch', '茅草', flammable=[60, 20]); shaped(i, f, ['##', '##'], {'#': 'minecraft:wheat'}, i); shapeless(i+'_unpack', f, [P(i)], 'minecraft:wheat', 4, 'misc'); family(i, f, 'st', names=('Thatch', '茅草'))
 
 f = 'variant_furnaces'
-for k, n, z, src in (('deepslate', 'Deepslate', '深板岩', 'cobbled_deepslate'), ('blackstone', 'Blackstone', '黑石', 'blackstone')):
+for k, n, z, src in (('blackstone', 'Blackstone', '黑石', 'blackstone'),):
     i = k+'_furnace'; c = avg(src); block(i, 'furnace', 'furnace', f, n+' Furnace', z+'熔爐'); save(i+'_side', polished(i+'s', c)); save(i+'_top', polished(i+'t', c))
     for v, g in (('', None), ('_on', 'ffb03a'), ('_soul', '4ae0e8')):
         a = polished(i, c); a[3:6, 3:13] = c*.4; a[9:14, 3:13] = c*.35
@@ -403,7 +395,7 @@ f = 'glass_item_frames'
 for i, n, z in (('glass_item_frame', 'Glass Item Frame', '玻璃物品展示框'), ('glowing_glass_item_frame', 'Glowing Glass Item Frame', '發光玻璃物品展示框')):
     g = 'glow' in i; a = np.zeros((16, 16, 4)); a[2:14, 2:14] = [*(hexc('d8f0f5') if not g else hexc('c8ffe8')), 90]; a[[2, 13], 2:14, 3] = 255; a[2:14, [2, 13], 3] = 255; save(i, a, 'item'); item(i, f, n, z, True, i)
     save(i, a); rawmodel(i, {'textures': {'particle': B(i), 'a': B(i)}, 'elements': [{'from': [2, 2, 15.5], 'to': [14, 14, 16], 'faces': {'north': {'texture': '#a', 'uv': [2, 2, 14, 14]}, 'south': {'texture': '#a', 'uv': [2, 2, 14, 14]}}}]})
-shaped('glass_item_frame', f, ['#G#', 'GIG', '#G#'], {'#': 'minecraft:glass_pane', 'G': 'minecraft:glass_pane', 'I': 'minecraft:item_frame'}, 'glass_item_frame', 1, 'misc'); shapeless('glowing_glass_item_frame', f, [P('glass_item_frame'), 'minecraft:glow_ink_sac'], 'glowing_glass_item_frame', 1, 'misc')
+shaped('glass_item_frame', f, ['#G#', 'GIG', '#G#'], {'#': 'minecraft:glass_pane', 'G': 'minecraft:glass_pane', 'I': 'minecraft:item_frame'}, 'glass_item_frame', 1, 'misc'); shapeless('glowing_glass_item_frame', f, [P('glass_item_frame'), 'minecraft:glowstone_dust'], 'glowing_glass_item_frame', 1, 'misc')
 
 # ================================================================ AUTOMATION
 f = 'chute'; i = f; save(i, planks(i, hexc('8a6a3f'))); block(i, 'chute', 'oak_planks', f, 'Chute', '滑槽'); al = ('north', 'south', 'east', 'west', 'up', 'down')
@@ -446,7 +438,7 @@ for i, n, z, cc in (('chorus_weeds', 'Chorus Weeds', '歌萊雜草', '9a6aa0'), 
         x = r.integers(2, 14); h = r.integers(6, 15)
         for y in range(h): a[15-y, int(np.clip(x + round(np.sin(y/2+x)*(1.6 if 'twist' in i else .6)), 0, 15))] = [*np.clip(hexc(cc)+r.normal(0, 16), 0, 255), 255]
     save(i, a); block(i, 'chorus_plant', 'crimson_roots', f, n, z); model(i, 'cross', {'cross': B(i)}); one(i); flat(i, B(i)); drop(i, cond=SHEAR)
-f = 'myalite_viaducts'; i = 'myalite_crystal'; a = rough(i, hexc('c98af0'), 12); a = alpha(a, np.ones((16, 16), bool)); a[..., 3] = 200; a[[0, 15], :, :3] += 40; a[:, [0, 15], :3] += 40; save(i, a); block(i, 'glass', 'amethyst_block', f, 'Myalite Crystal', '糜稜岩水晶', light=8, dragonproof=True); model(i, 'cube_all', {'all': B(i)}); one(i); itemdef(i, mid(i)); drop(i); tag('block', 'dragon_immune', P(i))
+f = 'myalite_viaducts'; i = 'myalite_crystal'; a = rough(i, hexc('c98af0'), 12); a = alpha(a, np.ones((16, 16), bool)); a[..., 3] = 200; a[[0, 15], :, :3] += 40; a[:, [0, 15], :3] += 40; save(i, a); block(i, 'glass', 'sea_lantern', f, 'Myalite Crystal', '糜稜岩水晶', light=8, hard=[1.5, 1.5], dragonproof=True, mine='pickaxe'); model(i, 'cube_all', {'all': B(i)}); one(i); itemdef(i, mid(i)); drop(i); tag('block', 'dragon_immune', P(i))
 
 # ================================================================ ITEMS
 sprite(['', '', '       gg', '      gbg', '    rrrbrr', '   rrwrrrrr', '   rwrrprrr', '   rrrpprrr', '   rprrrrrr', '   rrrrwrpr', '    rrrrrr', '     rrrr'], {'g': '5a8a4a', 'b': '6b4a2b', 'r': 'b04ad0', 'w': 'f0c8ff', 'p': '7a2a9a'}, 'enchanted_fruit')
@@ -512,7 +504,5 @@ ench = sorted('protection fire_protection feather_falling blast_protection proje
 tomes = [{'type': 'minecraft:item', 'name': P('ancient_tome'), 'modifier': [{'type': 'minecraft:set_nbt', 'tag': '{pseudoquark:{tome:"minecraft:%s"}}' % e}]} for e in ench]
 inject('tome_dungeon', .2, tomes); inject('tome_library', .4, tomes)
 for n_, c_ in (('dungeon', .3), ('temple', .3), ('fortress', .25)): inject('rune_'+n_, c_, [{'type': 'minecraft:item', 'name': P('runic_template')}])
-for b_ in ('small_amethyst_bud', 'medium_amethyst_bud', 'large_amethyst_bud'): pass
-tag('block', f'{NS}:beacon_redirectors', 'minecraft:amethyst_cluster')
 for m in manifest:
     if m.get('type') == 'cluster': tag('block', f'{NS}:beacon_redirectors', P(m['id']))

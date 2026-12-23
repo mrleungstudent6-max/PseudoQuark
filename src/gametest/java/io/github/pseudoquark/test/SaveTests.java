@@ -17,8 +17,8 @@ public class SaveTests implements FabricClientGameTest {
 	}
 
 	static void scene(TestServerContext s) {
-		for (String c : new String[]{"tp @a 0.5 -60 0.5 180 40", "setblock 0 -60 -2 pseudoquark:oak_chest[facing=south]", "item replace block 0 -60 -2 container.5 with minecraft:dirt 3", "item replace block 0 -60 -2 container.9 with minecraft:dirt 4",
-			"setblock 3 -60 -3 pseudoquark:blue_corundum_cluster[facing=up]", "summon pseudoquark:glass_item_frame 3 -60 -4 {Facing:1b,Item:{id:\"minecraft:clock\",Count:1b}}", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:11}}", "summon minecraft:cow 2 -60 -2 {NoAI:1b}"}) s.runCommand(c);
+		for (String c : new String[]{"tp @a 0.5 4 0.5 180 40", "setblock 0 4 -2 pseudoquark:oak_chest[facing=south]", "replaceitem block 0 4 -2 container.5 minecraft:dirt 3", "replaceitem block 0 4 -2 container.9 minecraft:dirt 4",
+			"setblock 3 4 -3 pseudoquark:blue_corundum_cluster[facing=up]", "summon pseudoquark:glass_item_frame 3 4 -4 {Facing:1b,Item:{id:\"minecraft:clock\",Count:1b}}", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:11}}", "summon minecraft:cow 2 4 -2 {NoAI:1b}"}) s.runCommand(c);
 	}
 
 	static void sortChest(ClientGameTestContext c) {
@@ -48,9 +48,9 @@ public class SaveTests implements FabricClientGameTest {
 		try (TestSingleplayerContext w = save.open()) {
 			c.waitTicks(60);
 			c.takeScreenshot("all_off");
-			check(w.getServer().computeOnServer(q -> q.overworld().getBlockEntity(new BlockPos(0, -60, -2)) instanceof net.minecraft.world.Container k && k.getItem(0).getCount() == 7), "chest contents were lost");
+			check(w.getServer().computeOnServer(q -> q.overworld().getBlockEntity(new BlockPos(0, 4, -2)) instanceof net.minecraft.world.Container k && k.getItem(0).getCount() == 7), "chest contents were lost");
 			check(w.getServer().computeOnServer(q -> {
-				for (var e : q.overworld().getAllEntities()) if (e instanceof io.github.pseudoquark.entity.GlassItemFrame g && g.getItem().is(Items.CLOCK)) return true;
+				for (var e : q.overworld().getAllEntities()) if (e instanceof io.github.pseudoquark.entity.GlassItemFrame g && g.getItem().getItem() == Items.CLOCK) return true;
 				return false;
 			}), "glass frame was lost");
 			c.runOnClient(mc -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));

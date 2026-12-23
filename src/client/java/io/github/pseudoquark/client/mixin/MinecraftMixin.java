@@ -6,6 +6,9 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.pseudoquark.entity.GlassItemFrame;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
 import org.spongepowered.asm.mixin.*;
@@ -42,11 +45,17 @@ abstract class MinecraftMixin {
 		if (hit != null) hitResult = hit;
 	}
 
+	/** The glass frames count as vanilla's own. */
+	@ModifyExpressionValue(method = "pickBlock", at = @At(value = "FIELD", target = "Lnet/minecraft/world/item/Items;ITEM_FRAME:Lnet/minecraft/world/item/Item;"))
+	private Item pseudoquark$glassFrame(Item vanilla) {
+		return hitResult instanceof EntityHitResult && ((EntityHitResult) hitResult).getEntity() instanceof GlassItemFrame ? ((GlassItemFrame) ((EntityHitResult) hitResult).getEntity()).frameItem() : vanilla;
+	}
+
 	/** The game picks whatever is aimed at, so it only has to be told about the block further away. */
 	@Inject(method = "pickBlock", at = @At("HEAD"))
 	private void pseudoquark$farPick(CallbackInfo ci) {
 		if (hitResult != null && hitResult.getType() != HitResult.Type.MISS || player == null || !Features.on("long_range_pick_block")) return;
-		Vec3 eye = player.getEyePosition();
+		Vec3 eye = player.getEyePosition(1);
 		BlockHitResult hit = player.level.clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(Features.opt("long_range_pick_block", "range"))), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 		if (hit.getType() != HitResult.Type.BLOCK) return;
 		hitResult = hit;

@@ -1,4 +1,9 @@
 {
+ "textures": {
+  "particle": "pseudoquark:block/tinted_frame",
+  "wood": "pseudoquark:block/tinted_frame",
+  "back": "minecraft:block/item_frame"
+ },
  "elements": [
   {
    "from": [
@@ -288,10 +293,5 @@
     }
    }
   }
- ],
- "textures": {
-  "particle": "pseudoquark:block/tinted_frame",
-  "wood": "pseudoquark:block/tinted_frame",
-  "back": "minecraft:block/item_frame"
- }
+ ]
 }

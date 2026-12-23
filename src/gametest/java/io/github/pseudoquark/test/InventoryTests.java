@@ -6,7 +6,6 @@ import io.github.pseudoquark.hooks.*;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
@@ -24,8 +23,8 @@ public class InventoryTests {
 	private static ServerPlayer player(GameTestHelper h) {
 		ServerPlayer p = Kit.serverPlayer(h);
 		p.setGameMode(GameType.SURVIVAL);
-		p.setPos(h.absoluteVec(new Vec3(1.5, 2, 1.5)));
-		p.getInventory().clearContent();
+		Kit.move(p, h.absoluteVec(new Vec3(1.5, 2, 1.5)));
+		p.inventory.clearContent();
 		return p;
 	}
 
@@ -52,17 +51,17 @@ public class InventoryTests {
 		chest.setItem(11, new ItemStack(Items.STONE, 40));
 		chest.setItem(20, new ItemStack(Items.BREAD, 3));
 		Net.handle(p, new Net.Act(Net.SORT_CONTAINER, 0, 0));
-		Kit.assertTrue(h, chest.getItem(0).is(Items.BREAD) && chest.getItem(1).is(Items.IRON_PICKAXE) && chest.getItem(2).getCount() == 64 && chest.getItem(3).getCount() == 16 && chest.getItem(4).isEmpty(), "sorted");
+		Kit.assertTrue(h, chest.getItem(0).getItem() == Items.BREAD && chest.getItem(1).getItem() == Items.IRON_PICKAXE && chest.getItem(2).getCount() == 64 && chest.getItem(3).getCount() == 16 && chest.getItem(4).isEmpty(), "sorted");
 		done(h, p);
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void hotbarIsNotSortedByDefault(GameTestHelper h) {
 		ServerPlayer p = player(h);
-		p.getInventory().setItem(5, new ItemStack(Items.DIRT));
-		p.getInventory().setItem(30, new ItemStack(Items.APPLE));
+		p.inventory.setItem(5, new ItemStack(Items.DIRT));
+		p.inventory.setItem(30, new ItemStack(Items.APPLE));
 		Net.handle(p, new Net.Act(Net.SORT_PLAYER, 0, 0));
-		Kit.assertTrue(h, p.getInventory().getItem(5).is(Items.DIRT) && p.getInventory().getItem(9).is(Items.APPLE), "hotbar untouched");
+		Kit.assertTrue(h, p.inventory.getItem(5).getItem() == Items.DIRT && p.inventory.getItem(9).getItem() == Items.APPLE, "hotbar untouched");
 		done(h, p);
 	}
 
@@ -84,15 +83,15 @@ public class InventoryTests {
 		ServerPlayer p = player(h);
 		ChestBlockEntity chest = open(h, p);
 		chest.setItem(0, new ItemStack(Items.STONE, 60));
-		p.getInventory().setItem(0, new ItemStack(Items.STONE, 7));
-		p.getInventory().setItem(10, new ItemStack(Items.STONE, 10));
-		p.getInventory().setItem(11, new ItemStack(Items.DIRT, 5));
+		p.inventory.setItem(0, new ItemStack(Items.STONE, 7));
+		p.inventory.setItem(10, new ItemStack(Items.STONE, 10));
+		p.inventory.setItem(11, new ItemStack(Items.DIRT, 5));
 		Net.handle(p, new Net.Act(Net.INSERT, 1, 0));
-		Kit.assertTrue(h, chest.countItem(Items.STONE) == 70 && chest.countItem(Items.DIRT) == 0 && p.getInventory().getItem(0).getCount() == 7, "matching only, hotbar kept");
+		Kit.assertTrue(h, chest.countItem(Items.STONE) == 70 && chest.countItem(Items.DIRT) == 0 && p.inventory.getItem(0).getCount() == 7, "matching only, hotbar kept");
 		Net.handle(p, new Net.Act(Net.INSERT, 0, 0));
 		Kit.assertTrue(h, chest.countItem(Items.DIRT) == 5, "everything");
 		Net.handle(p, new Net.Act(Net.EXTRACT, 0, 0));
-		Kit.assertTrue(h, chest.isEmpty() && p.getInventory().countItem(Items.STONE) == 77 && p.getInventory().countItem(Items.DIRT) == 5, "all back");
+		Kit.assertTrue(h, chest.isEmpty() && p.inventory.countItem(Items.STONE) == 77 && p.inventory.countItem(Items.DIRT) == 5, "all back");
 		done(h, p);
 	}
 
@@ -101,9 +100,9 @@ public class InventoryTests {
 		ServerPlayer p = player(h);
 		ChestBlockEntity chest = open(h, p);
 		for (int i = 0; i < 27; i++) chest.setItem(i, new ItemStack(Items.COBBLESTONE, i == 0 ? 60 : 64));
-		p.getInventory().setItem(9, new ItemStack(Items.COBBLESTONE, 10));
+		p.inventory.setItem(9, new ItemStack(Items.COBBLESTONE, 10));
 		Net.handle(p, new Net.Act(Net.INSERT, 0, 0));
-		Kit.assertTrue(h, p.getInventory().getItem(9).getCount() == 6 && chest.countItem(Items.COBBLESTONE) == 27 * 64, "rest stays");
+		Kit.assertTrue(h, p.inventory.getItem(9).getCount() == 6 && chest.countItem(Items.COBBLESTONE) == 27 * 64, "rest stays");
 		done(h, p);
 	}
 
@@ -116,43 +115,43 @@ public class InventoryTests {
 		diamond.enchant(silk, 1);
 		old.setDamageValue(old.getMaxDamage() - 1);
 		p.setItemInHand(InteractionHand.MAIN_HAND, old);
-		p.getInventory().setItem(12, plain);
-		p.getInventory().setItem(20, diamond);
+		p.inventory.setItem(12, plain);
+		p.inventory.setItem(20, diamond);
 		for (int i = 0; i < 50 && !old.isEmpty(); i++) old.hurtAndBreak(1, p, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		Inventories.flush();
-		Kit.assertTrue(h, p.getMainHandItem() == diamond && p.getInventory().getItem(20).isEmpty() && p.getInventory().getItem(12) == plain, "silk touch replaced by silk touch");
+		Kit.assertTrue(h, p.getMainHandItem() == diamond && p.inventory.getItem(20).isEmpty() && p.inventory.getItem(12) == plain, "silk touch replaced by silk touch");
 		done(h, p);
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void rowSwapKeepsItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
-		p.getInventory().setItem(2, new ItemStack(Items.STICK));
-		p.getInventory().setItem(18 + 2, new ItemStack(Items.BONE));
+		p.inventory.setItem(2, new ItemStack(Items.STICK));
+		p.inventory.setItem(18 + 2, new ItemStack(Items.BONE));
 		Net.handle(p, new Net.Act(Net.HOTBAR, 2, 0));
-		Kit.assertTrue(h, p.getInventory().getItem(2).is(Items.BONE) && p.getInventory().getItem(20).is(Items.STICK), "swapped");
+		Kit.assertTrue(h, p.inventory.getItem(2).getItem() == Items.BONE && p.inventory.getItem(20).getItem() == Items.STICK, "swapped");
 		Net.handle(p, new Net.Act(Net.HOTBAR, 77, 0));
-		Kit.assertTrue(h, p.getInventory().getItem(2).is(Items.BONE), "nonsense from the client is ignored");
+		Kit.assertTrue(h, p.inventory.getItem(2).getItem() == Items.BONE, "nonsense from the client is ignored");
 		done(h, p);
 	}
 
 	private static int find(ServerPlayer p, int invSlot) {
-		for (int i = 0; i < p.containerMenu.slots.size(); i++) if (p.containerMenu.slots.get(i).container == p.getInventory() && p.containerMenu.slots.get(i).getContainerSlot() == invSlot) return i;
+		for (int i = 0; i < p.containerMenu.slots.size(); i++) if (p.containerMenu.slots.get(i).container == p.inventory && p.containerMenu.slots.get(i).slot == invSlot) return i;
 		return -1;
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void shulkerBoxAcceptsItemsByClick(GameTestHelper h) {
 		ServerPlayer p = player(h);
-		p.getInventory().setItem(9, new ItemStack(Items.SHULKER_BOX));
-		p.containerMenu.setCarried(new ItemStack(Items.DIAMOND, 5));
+		p.inventory.setItem(9, new ItemStack(Items.SHULKER_BOX));
+		p.inventory.setCarried(new ItemStack(Items.DIAMOND, 5));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		NonNullList<ItemStack> in = ItemData.contents(p.getInventory().getItem(9));
-		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && in.get(0).getCount() == 5, "in the box");
-		p.containerMenu.setCarried(new ItemStack(Items.SHULKER_BOX));
+		NonNullList<ItemStack> in = ItemData.contents(p.inventory.getItem(9));
+		Kit.assertTrue(h, p.inventory.getCarried().isEmpty() && in.get(0).getCount() == 5, "in the box");
+		p.inventory.setCarried(new ItemStack(Items.SHULKER_BOX));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		Kit.assertTrue(h, p.containerMenu.getCarried().is(Items.SHULKER_BOX) || p.getInventory().getItem(9).is(Items.SHULKER_BOX), "boxes do not nest");
-		p.containerMenu.setCarried(ItemStack.EMPTY);
+		Kit.assertTrue(h, p.inventory.getCarried().getItem() == Items.SHULKER_BOX || p.inventory.getItem(9).getItem() == Items.SHULKER_BOX, "boxes do not nest");
+		p.inventory.setCarried(ItemStack.EMPTY);
 		done(h, p);
 	}
 
@@ -161,15 +160,15 @@ public class InventoryTests {
 		ServerPlayer p = player(h);
 		ItemStack box = new ItemStack(Items.SHULKER_BOX);
 		Inventories.insert(box, new ItemStack(Items.DIAMOND, 5));
-		p.getInventory().setItem(9, box);
+		p.inventory.setItem(9, box);
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		Inventories.flush();
 		Kit.assertTrue(h, p.containerMenu instanceof ShulkerBoxMenu, "opened");
 		p.containerMenu.clicked(find(p, 9), 0, ClickType.PICKUP, p);
-		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9) == box, "the open box is stuck to its slot");
+		Kit.assertTrue(h, p.inventory.getCarried().isEmpty() && p.inventory.getItem(9) == box, "the open box is stuck to its slot");
 		p.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, p);
-		Kit.assertTrue(h, p.getInventory().countItem(Items.DIAMOND) == 5 && ItemData.contents(box).stream().noneMatch(s -> s.is(Items.DIAMOND)), "moved, not copied");
-		p.getInventory().setItem(9, ItemStack.EMPTY);
+		Kit.assertTrue(h, p.inventory.countItem(Items.DIAMOND) == 5 && ItemData.contents(box).stream().noneMatch(s -> s.getItem() == Items.DIAMOND), "moved, not copied");
+		p.inventory.setItem(9, ItemStack.EMPTY);
 		p.containerMenu.clicked(find(p, 36 - 9), 0, ClickType.PICKUP, p);
 		Kit.assertFalse(h, p.containerMenu.stillValid(p), "closes when the box is gone");
 		done(h, p);
@@ -178,17 +177,17 @@ public class InventoryTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lavaBucketSparesFireproofItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
-		p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
+		p.inventory.setItem(9, new ItemStack(Items.LAVA_BUCKET));
 		for (Item keep : List.of(Items.NETHERITE_INGOT, Items.SHULKER_BOX)) {
-			p.containerMenu.setCarried(new ItemStack(keep));
+			p.inventory.setCarried(new ItemStack(keep));
 			p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-			Kit.assertTrue(h, p.getInventory().getItem(9).is(keep) || p.containerMenu.getCarried().is(keep), keep + " survives");
-			p.containerMenu.setCarried(ItemStack.EMPTY);
-			p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
+			Kit.assertTrue(h, p.inventory.getItem(9).getItem() == keep || p.inventory.getCarried().getItem() == keep, keep + " survives");
+			p.inventory.setCarried(ItemStack.EMPTY);
+			p.inventory.setItem(9, new ItemStack(Items.LAVA_BUCKET));
 		}
-		p.containerMenu.setCarried(new ItemStack(Items.DIRT, 9));
+		p.inventory.setCarried(new ItemStack(Items.DIRT, 9));
 		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
-		Kit.assertTrue(h, p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9).is(Items.LAVA_BUCKET), "dirt burns");
+		Kit.assertTrue(h, p.inventory.getCarried().isEmpty() && p.inventory.getItem(9).getItem() == Items.LAVA_BUCKET, "dirt burns");
 		done(h, p);
 	}
 
@@ -201,8 +200,8 @@ public class InventoryTests {
 		p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
 		p.setShiftKeyDown(true);
 		Hooks.useEntity(p, h.getLevel(), InteractionHand.MAIN_HAND, stand);
-		Kit.assertTrue(h, p.getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE) && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && stand.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "sets swapped");
-		stand.discard();
+		Kit.assertTrue(h, p.getItemBySlot(EquipmentSlot.CHEST).getItem() == Items.DIAMOND_CHESTPLATE && p.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && stand.getItemBySlot(EquipmentSlot.HEAD).getItem() == Items.IRON_HELMET && stand.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), "sets swapped");
+		stand.remove();
 		done(h, p);
 	}
 
@@ -210,7 +209,7 @@ public class InventoryTests {
 	public void lockedRotationApplies(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		h.setBlock(1, 1, 1, Blocks.STONE);
-		p.setPos(h.absoluteVec(new Vec3(3.5, 2, 3.5)));
+		Kit.move(p, h.absoluteVec(new Vec3(3.5, 2, 3.5)));
 		Placement.set(p, Direction.WEST.get3DDataValue() + 1, 2);
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_STAIRS));
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));

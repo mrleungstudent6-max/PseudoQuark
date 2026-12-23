@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generates every data-driven asset (block manifest, models, loot, recipes, tags, textures).
 usage: gen.py <dir holding extracted vanilla assets/ and data/>
-The jar of this version holds no worldgen files: data/minecraft/worldgen comes from the server's data generator (net.minecraft.data.Main --reports)
 Vanilla JSON is only used as a template; vanilla textures are referenced by id, never copied."""
 import json, os, sys, shutil, glob, re, zlib
 import numpy as np
@@ -14,7 +13,7 @@ def P(i): return i if ':' in i else f'{NS}:{i}'
 def B(i):  # block texture/model id
     n, p = P(i).split(':'); return f'{n}:block/{p}'
 # loot is described in the short form of newer versions; this spells it out the way this version reads it
-PREDICATES = {'can_shear': {'items': ['minecraft:shears']}, 'can_silk_touch': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
+PREDICATES = {'can_shear': {'item': 'minecraft:shears'}, 'can_silk_touch': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
 def predicate(c):
     if isinstance(c, str): return {'condition': 'minecraft:match_tool', 'predicate': PREDICATES[c.split('/')[1]]}
     if 'type' not in c: return c
@@ -104,7 +103,14 @@ def rtag(p):
             out |= rtag(v[11:]) if v.startswith('#') else {v}
         _vt[p] = out
     return _vt[p]
-INHERIT = ['mineable/pickaxe', 'mineable/axe', 'mineable/shovel', 'mineable/hoe', 'needs_stone_tool', 'needs_iron_tool', 'needs_diamond_tool', 'dragon_immune']
+INHERIT = ['dragon_immune']
+# there are no tags for tools yet: (tool, level) by the name of the copied block, own copies pass theirs on
+TOOLS = [(r'glass|_wool|carpet|glowstone|_lamp|sea_lantern|repeater|flower_pot|roots', None, 0), (r'leaves|hay_block', 'hoe', 0), (r'^(sand|dirt)$', 'shovel', 0), (r'^obsidian$', 'pickaxe', 3), (r'^iron_block$', 'pickaxe', 1),
+    (r'^(oak|spruce|birch|jungle|acacia|dark_oak|crimson|warped|stripped)_|bookshelf|mushroom|^chest$|ladder|^vine$', 'axe', 0), (r'', 'pickaxe', 0)]
+own_tools = {}
+def tooling(c):
+    n, p = c.split(':')
+    return own_tools[p] if n == NS else next((t, l) for r, t, l in TOOLS if re.search(r, p))
 def block(id, type, copy, feature, name=None, zhname=None, derive=None, mine=None, **kw):
     """derive=(key, translation key of the source thing) -> composed runtime name"""
     e = {'id': id, 'type': type, 'copy': copy if ':' in copy else 'minecraft:'+copy, 'feature': feature, **kw}
@@ -113,8 +119,10 @@ def block(id, type, copy, feature, name=None, zhname=None, derive=None, mine=Non
     manifest.append(e)
     c = e['copy']
     for t in INHERIT:
-        if c in rtag(t) and not (mine and t.startswith('mineable')): tag('block', t, P(id))
-    if mine: tag('block', 'mineable/'+mine, P(id))
+        if c in rtag(t): tag('block', t, P(id))
+    t, l = (mine, 0) if mine else tooling(c); own_tools[id] = t, l
+    if t: e['tool'] = t
+    if l: e['level'] = l
 def item(id, feature, name, zhname, tex=True, type='item', **kw):
     manifest.append({'id': id, 'type': type, 'feature': feature, 'item': True, **kw})
     en[f'item.{NS}.{id}'] = name; zh[f'item.{NS}.{id}'] = zhname

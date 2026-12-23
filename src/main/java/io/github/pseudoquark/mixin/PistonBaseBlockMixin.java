@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(PistonBaseBlock.class)
 abstract class PistonBaseBlockMixin {
-	@ModifyExpressionValue(method = "isPushable", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;hasBlockEntity()Z"))
+	@ModifyExpressionValue(method = "isPushable", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;isEntityBlock()Z"))
 	private static boolean pseudoquark$tileEntities(boolean original, @Local(argsOnly = true) BlockState state) {
 		return original && !PistonHooks.movable(state);
 	}
@@ -28,11 +28,10 @@ abstract class PistonBaseBlockMixin {
 		return toPush;
 	}
 
-	@WrapOperation(method = "moveBlocks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/piston/MovingPistonBlock;newMovingBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;ZZ)Lnet/minecraft/world/level/block/entity/BlockEntity;", ordinal = 0))
-	private BlockEntity pseudoquark$load(BlockPos pos, BlockState moving, BlockState moved, Direction d, boolean extending, boolean source, Operation<BlockEntity> op, @Share("cargo") LocalRef<Map<BlockPos, CompoundTag>> cargo) {
-		BlockEntity be = op.call(pos, moving, moved, d, extending, source);
+	@WrapOperation(method = "moveBlocks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;)V", ordinal = 0))
+	private void pseudoquark$load(Level level, BlockPos pos, BlockEntity be, Operation<Void> op, @Local(argsOnly = true) Direction d, @Local(argsOnly = true) boolean extending, @Share("cargo") LocalRef<Map<BlockPos, CompoundTag>> cargo) {
 		CompoundTag tag = cargo.get().get(pos.relative(extending ? d.getOpposite() : d));
 		if (tag != null) ((PistonHooks.Cargo) be).pseudoquark$setCargo(tag);
-		return be;
+		op.call(level, pos, be);
 	}
 }

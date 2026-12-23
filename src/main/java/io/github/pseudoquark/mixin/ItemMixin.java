@@ -16,7 +16,7 @@ abstract class ItemMixin {
 	/** Clocks have no class of their own. */
 	@Inject(method = "inventoryTick", at = @At("HEAD"))
 	private void pseudoquark$clock(ItemStack stack, Level level, Entity owner, int slot, boolean held, CallbackInfo ci) {
-		if (stack.is(Items.CLOCK) && level instanceof ServerLevel server) TweakHooks.compassTick(stack, server, owner);
+		if (stack.getItem() == Items.CLOCK && level instanceof ServerLevel server) TweakHooks.compassTick(stack, server, owner);
 	}
 
 	@ModifyReturnValue(method = "allowdedIn", at = @At("RETURN"))

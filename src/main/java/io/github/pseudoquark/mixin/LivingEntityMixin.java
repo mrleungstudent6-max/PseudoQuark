@@ -30,7 +30,7 @@ abstract class LivingEntityMixin extends Entity {
 
 	@ModifyReturnValue(method = "onClimbable", at = @At("RETURN"))
 	private boolean pseudoquark$hollow(boolean original) {
-		return original || !isSpectator() && BuildingHooks.climbsHollow(getFeetBlockState());
+		return original || !isSpectator() && BuildingHooks.climbsHollow(((LivingEntity) (Object) this).getFeetBlockState());
 	}
 
 	@WrapOperation(method = "trapdoorUsableAsLadder", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))

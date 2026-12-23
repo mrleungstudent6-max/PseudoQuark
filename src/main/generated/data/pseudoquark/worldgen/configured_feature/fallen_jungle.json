@@ -1,7 +1,30 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "fallen_log",
-  "block": "minecraft:jungle_log"
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 14
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:heightmap_world_surface",
+       "config": {}
+      },
+      "feature": "pseudoquark:fallen_jungle_one"
+     }
+    }
+   }
+  }
  }
 }

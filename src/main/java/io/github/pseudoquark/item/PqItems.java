@@ -8,6 +8,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
 import java.util.function.*;
+import io.github.pseudoquark.hooks.Inventories;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
@@ -39,8 +40,24 @@ public final class PqItems {
 	/** Marker: registered, but only obtainable with data (never listed bare in the creative tab). */
 	public interface Hidden {}
 
+	/** Reacts to clicks in menus while it is held or lies in a slot. */
+	public interface Clickable {
+		boolean overrideStackedOnOther(ItemStack self, Slot slot, boolean secondary, Player player);
+
+		boolean overrideOtherStackedOnMe(ItemStack self, ItemStack other, Slot slot, boolean secondary, Player player, Consumer<ItemStack> carried);
+	}
+
+	/** Shows a bar of its own where others show their wear. */
+	public interface Barred {
+		boolean isBarVisible(ItemStack s);
+
+		int getBarWidth(ItemStack s);
+
+		int getBarColor(ItemStack s);
+	}
+
 	public record Seeds(Item item, int count) {
-		public static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(Registry.ITEM.byNameCodec().fieldOf("item").forGetter(Seeds::item), ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Seeds::count)).apply(i, Seeds::new));
+		public static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(Registry.ITEM.fieldOf("item").forGetter(Seeds::item), Codec.intRange(1, Integer.MAX_VALUE).fieldOf("count").forGetter(Seeds::count)).apply(i, Seeds::new));
 	}
 
 	/** Search progress of a quill: step -1 = finished without result. */
@@ -51,7 +68,7 @@ public final class PqItems {
 	public static final ItemData.Key<GlobalPos> ABACUS = new ItemData.Key<>("abacus", GlobalPos.CODEC);
 	public static final ItemData.Key<Seeds> SEEDS = new ItemData.Key<>("seeds", Seeds.CODEC);
 	public static final ItemData.Key<ItemData.Unit> EXCITED = new ItemData.Key<>("excited", ItemData.UNIT);
-	public static final ItemData.Key<Enchantment> TOME = new ItemData.Key<>("tome", Registry.ENCHANTMENT.byNameCodec());
+	public static final ItemData.Key<Enchantment> TOME = new ItemData.Key<>("tome", Registry.ENCHANTMENT);
 	public static final ItemData.Key<Quill> QUILL = new ItemData.Key<>("quill", Quill.CODEC);
 	/** Portal a compass points to outside the Overworld. */
 	public static final ItemData.Key<GlobalPos> COMPASS_TARGET = new ItemData.Key<>("compass_target", GlobalPos.CODEC);
@@ -138,7 +155,11 @@ public final class PqItems {
 
 		@Override
 		public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity e) {
-			if (level instanceof ServerLevel s) ExperienceOrb.award(s, e.position(), 2 + s.getRandom().nextInt(4));
+			if (level instanceof ServerLevel s) for (int left = 2 + s.getRandom().nextInt(4); left > 0;) {
+				int n = ExperienceOrb.getExperienceValue(left);
+				left -= n;
+				s.addFreshEntity(new ExperienceOrb(s, e.getX(), e.getY(), e.getZ(), n));
+			}
 			return super.finishUsingItem(stack, level, e);
 		}
 	}
@@ -181,16 +202,16 @@ public final class PqItems {
 			Player player = c.getPlayer();
 			if (player == null || !Features.on("trowel")) return InteractionResult.PASS;
 			List<Integer> slots = new ArrayList<>();
-			for (int i = 0; i < 9; i++) if (player.getInventory().getItem(i).getItem() instanceof BlockItem) slots.add(i);
+			for (int i = 0; i < 9; i++) if (player.inventory.getItem(i).getItem() instanceof BlockItem) slots.add(i);
 			if (slots.isEmpty()) return InteractionResult.PASS;
 			if (c.getLevel().isClientSide()) return InteractionResult.SUCCESS;
-			ItemStack stack = player.getInventory().getItem(slots.get(c.getLevel().getRandom().nextInt(slots.size())));
+			ItemStack stack = player.inventory.getItem(slots.get(c.getLevel().getRandom().nextInt(slots.size())));
 			// goes through Item.useOn so that other mods' placement rules, orientation and consumption stay in charge
 			return stack.useOn(new UseOnContext(c.getLevel(), player, c.getHand(), stack, new BlockHitResult(c.getClickLocation(), c.getClickedFace(), c.getClickedPos(), c.isInside())));
 		}
 	}
 
-	public static class SeedPouch extends Item {
+	public static class SeedPouch extends Item implements Clickable, Barred {
 		SeedPouch(Properties p) {
 			super(p);
 		}
@@ -203,7 +224,7 @@ public final class PqItems {
 		public static boolean insert(ItemStack pouch, ItemStack seeds) {
 			if (!isSeed(seeds)) return false;
 			Seeds in = SEEDS.get(pouch);
-			if (in != null && !seeds.is(in.item())) return false;
+			if (in != null && !(seeds.getItem() == in.item())) return false;
 			int have = in == null ? 0 : in.count(), n = Math.min(seeds.getCount(), Features.opt("seed_pouch", "max_items") - have);
 			if (n <= 0) return false;
 			SEEDS.set(pouch, new Seeds(seeds.getItem(), have + n));
@@ -221,12 +242,12 @@ public final class PqItems {
 		}
 
 		@Override
-		public boolean overrideStackedOnOther(ItemStack self, Slot slot, ClickAction action, Player player) {
-			if (action != ClickAction.SECONDARY || !Features.on("seed_pouch") || !slot.allowModification(player)) return false;
+		public boolean overrideStackedOnOther(ItemStack self, Slot slot, boolean secondary, Player player) {
+			if (!secondary || !Features.on("seed_pouch") || !Inventories.modifiable(slot, player)) return false;
 			if (slot.getItem().isEmpty()) {
 				ItemStack out = extract(self, 64);
 				if (out.isEmpty()) return false;
-				ItemStack rest = slot.safeInsert(out);
+				ItemStack rest = Inventories.insert(slot, out);
 				if (!rest.isEmpty()) insert(self, rest);
 				return true;
 			}
@@ -234,11 +255,13 @@ public final class PqItems {
 		}
 
 		@Override
-		public boolean overrideOtherStackedOnMe(ItemStack self, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess carried) {
-			if (action != ClickAction.SECONDARY || !Features.on("seed_pouch") || !slot.allowModification(player)) return false;
+		public boolean overrideOtherStackedOnMe(ItemStack self, ItemStack other, Slot slot, boolean secondary, Player player, Consumer<ItemStack> carried) {
+			if (!secondary || !Features.on("seed_pouch") || !Inventories.modifiable(slot, player)) return false;
 			if (!other.isEmpty()) return insert(self, other);
 			ItemStack out = extract(self, 64);
-			return !out.isEmpty() && carried.set(out);
+			if (out.isEmpty()) return false;
+			carried.accept(out);
+			return true;
 		}
 
 		@Override
@@ -281,11 +304,6 @@ public final class PqItems {
 			Seeds in = SEEDS.get(s);
 			if (in != null) out.add(new TranslatableComponent("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
 		}
-
-		@Override
-		public boolean canFitInsideContainerItems() {
-			return true;
-		}
 	}
 
 	static class BottledCloud extends Item {
@@ -311,7 +329,7 @@ public final class PqItems {
 
 		@Override
 		public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
-			return result(l, p, hand, place(l, p, hand, new BlockPos(p.getEyePosition().add(p.getViewVector(1).scale(3)))));
+			return result(l, p, hand, place(l, p, hand, new BlockPos(p.getEyePosition(1).add(p.getViewVector(1).scale(3)))));
 		}
 	}
 
@@ -324,7 +342,7 @@ public final class PqItems {
 		public void inventoryTick(ItemStack s, Level level, Entity owner, int slot, boolean held) {
 			if (!(level instanceof ServerLevel l)) return;
 			if (owner.tickCount % 20 != 0) return;
-			ChunkPos c = owner.chunkPosition();
+			ChunkPos c = new ChunkPos(owner.blockPosition());
 			boolean slime = l.dimension() == Level.OVERWORLD && WorldgenRandom.seedSlimeChunk(c.x, c.z, l.getSeed(), 987234911L).nextInt(10) == 0;
 			if (slime && !EXCITED.on(s)) EXCITED.set(s, ItemData.Unit.INSTANCE);
 			else if (!slime) EXCITED.remove(s);
@@ -340,12 +358,12 @@ public final class PqItems {
 				slime.setSize(1, true);
 				slime.setPersistenceRequired();
 				BlockPos pos = c.getClickedPos().relative(c.getClickedFace());
-				slime.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.getYRot(), 0);
+				slime.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.yRot, 0);
 				Component name = ItemData.customName(c.getItemInHand());
 				if (name != null) slime.setCustomName(name);
 				if (!l.addFreshEntity(slime)) return InteractionResult.FAIL;
 				l.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
-				if (!p.getAbilities().instabuild) p.setItemInHand(c.getHand(), new ItemStack(Items.BUCKET));
+				if (!p.abilities.instabuild) p.setItemInHand(c.getHand(), new ItemStack(Items.BUCKET));
 			}
 			return InteractionResult.sidedSuccess(c.getLevel().isClientSide());
 		}
@@ -406,7 +424,7 @@ public final class PqItems {
 
 		@Override
 		public boolean isValidRepairItem(ItemStack s, ItemStack with) {
-			return with.is(Items.DIAMOND);
+			return with.getItem() == Items.DIAMOND;
 		}
 
 		@Override
@@ -419,9 +437,9 @@ public final class PqItems {
 			ItemStack s = p.getItemInHand(hand);
 			if (l instanceof ServerLevel server) {
 				Pickarang e = new Pickarang(l, p, ItemData.copy(s, 1));
-				e.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.1F, 0);
+				e.shootFromRotation(p, p.xRot, p.yRot, 0, 1.1F, 0);
 				if (!server.addFreshEntity(e)) return InteractionResult.FAIL;
-				if (!p.getAbilities().instabuild) p.setItemInHand(hand, ItemStack.EMPTY);
+				if (!p.abilities.instabuild) p.setItemInHand(hand, ItemStack.EMPTY);
 				else p.getCooldowns().addCooldown(this, 10);
 			}
 			p.playSound(SoundEvents.SNOWBALL_THROW, 0.5F, 0.6F);
@@ -433,7 +451,7 @@ public final class PqItems {
 		private final boolean glowing;
 
 		FrameItem(Properties p, boolean glowing) {
-			super(EntityType.ITEM_FRAME, p);
+			super(p);
 			this.glowing = glowing;
 		}
 
@@ -487,15 +505,15 @@ public final class PqItems {
 			BlockPos o = q.origin().orElse(p.blockPosition());
 			int radius = Features.opt("pathfinder_maps", "radius") / SPACING, total = (2 * radius + 1) * (2 * radius + 1), step = q.step();
 			int perTick = Math.max(1, total / Math.max(1, Features.opt("pathfinder_maps", "search_ticks")));
-			ResourceKey<Biome> key = ResourceKey.create(Registry.BIOME_REGISTRY, q.biome());
+			Biome wanted = l.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY).get(q.biome());
 			for (int i = 0; i < perTick && step < total; i++, step++) {
 				BlockPos at = spiral(o, step);
-				if (!l.getUncachedNoiseBiome(at.getX() >> 2, 16, at.getZ() >> 2).is(key)) continue;
+				if (l.getUncachedNoiseBiome(at.getX() >> 2, 16, at.getZ() >> 2) != wanted) continue;
 				ItemStack map = MapItem.create(l, at.getX(), at.getZ(), (byte) 2, true, true);
 				MapItem.renderBiomePreviewMap(l, map);
 				MapItemSavedData.addTargetDecoration(map, at, "+", MapDecoration.Type.RED_X);
 				ItemData.name(map, new TranslatableComponent("pseudoquark.quill.map", biomeName(q.biome())).withStyle(s2 -> s2.withItalic(false)));
-				Inventory inv = p.getInventory();
+				Inventory inv = p.inventory;
 				for (int j = 0; j < inv.getContainerSize(); j++) if (inv.getItem(j) == s) {
 					inv.setItem(j, map);
 					p.playSound(SoundEvents.PLAYER_LEVELUP, 0.5F, 1.4F);
@@ -510,12 +528,6 @@ public final class PqItems {
 				return;
 			}
 			QUILL.set(s, new Quill(q.biome(), Optional.of(o), step));
-		}
-
-		/** The search is kept in the tag, which must not make the hand bob every tick. */
-		@Override
-		public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack old, ItemStack now) {
-			return false;
 		}
 	}
 }

@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(Animal.class)
-abstract class AnimalMixin extends AgeableMob {
-	AnimalMixin(EntityType<? extends AgeableMob> type, Level level) {
+abstract class AnimalMixin extends AgableMob {
+	AnimalMixin(EntityType<? extends AgableMob> type, Level level) {
 		super(type, level);
 	}
 

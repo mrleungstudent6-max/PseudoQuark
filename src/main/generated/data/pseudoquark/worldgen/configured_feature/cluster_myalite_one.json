@@ -1,0 +1,7 @@
+{
+ "type": "pseudoquark:special",
+ "config": {
+  "kind": "cluster",
+  "block": "pseudoquark:myalite"
+ }
+}

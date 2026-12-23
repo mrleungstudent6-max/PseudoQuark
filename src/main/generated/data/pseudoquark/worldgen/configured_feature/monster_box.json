@@ -1,6 +1,34 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "monster_box"
+  "decorator": {
+   "type": "minecraft:count",
+   "config": {
+    "count": 4
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:range",
+       "config": {
+        "bottom_offset": 5,
+        "top_offset": 5,
+        "maximum": 41
+       }
+      },
+      "feature": "pseudoquark:monster_box_one"
+     }
+    }
+   }
+  }
  }
 }

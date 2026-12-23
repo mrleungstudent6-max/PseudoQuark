@@ -42,7 +42,7 @@ public class CorundumBlock extends HalfTransparentBlock {
 		if (!grows || pos.getY() > 24 || !Features.on("corundum") || r.nextInt(5) != 0) return;
 		int max = Features.opt("corundum", "max_height"), height = 1;
 		if (!l.isEmptyBlock(pos.above())) return;
-		while (height < max && l.getBlockState(pos.below(height)).is(TagKey.create(net.minecraft.core.Registry.BLOCK_REGISTRY, PseudoQuark.id("corundum")))) height++;
+		while (height < max && l.getBlockState(pos.below(height)).is(net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("corundum")))) height++;
 		if (height < max) l.setBlockAndUpdate(pos.above(), defaultBlockState());
 		else l.setBlockAndUpdate(pos.above(), cluster(this).defaultBlockState());
 	}
@@ -56,13 +56,14 @@ public class CorundumBlock extends HalfTransparentBlock {
 	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		String id = net.minecraft.core.Registry.BLOCK.getKey(this).getPath();
 		ItemStack stack = player.getItemInHand(hand);
-		boolean wax = grows && stack.is(Items.HONEYCOMB), strip = !grows && stack.getItem() instanceof AxeItem;
+		boolean wax = grows && stack.getItem() == Items.HONEYCOMB, strip = !grows && stack.getItem() instanceof AxeItem;
 		if (!wax && !strip) return super.use(s, l, pos, player, hand, hit);
 		if (!l.isClientSide()) {
 			l.setBlockAndUpdate(pos, Content.block(wax ? "waxed_" + id : id.substring(6)).defaultBlockState());
 			if (wax) ItemData.consume(stack, 1, player);
 			else ItemData.hurt(stack, 1, player, hand);
-			l.levelEvent(wax ? 3003 : 3004, pos, 0);
+			l.playSound(null, pos, wax ? SoundEvents.HONEY_BLOCK_PLACE : SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1, 1);
+			((ServerLevel) l).sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.4, 0.4, 0.4, 0);
 		}
 		return InteractionResult.sidedSuccess(l.isClientSide());
 	}

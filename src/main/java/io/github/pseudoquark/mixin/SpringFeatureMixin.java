@@ -17,8 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class SpringFeatureMixin {
 	/** A lava spring without any opening is one of the hidden pockets in netherrack. */
 	@Inject(method = "place", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$noPocket(FeaturePlaceContext<SpringConfiguration> context, CallbackInfoReturnable<Boolean> cir) {
-		SpringConfiguration c = context.config();
-		if (c.holeCount == 0 && c.state.is(FluidTags.LAVA) && c.validBlocks.contains(Blocks.NETHERRACK.builtInRegistryHolder()) && Features.on("no_more_lava_pockets")) cir.setReturnValue(false);
+	private void pseudoquark$noPocket(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, java.util.Random random, net.minecraft.core.BlockPos pos, SpringConfiguration c, CallbackInfoReturnable<Boolean> cir) {
+		if (c.holeCount == 0 && c.state.is(FluidTags.LAVA) && c.validBlocks.contains(Blocks.NETHERRACK) && Features.on("no_more_lava_pockets")) cir.setReturnValue(false);
 	}
 }

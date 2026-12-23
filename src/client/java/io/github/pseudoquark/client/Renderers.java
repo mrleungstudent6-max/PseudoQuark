@@ -9,7 +9,8 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import io.github.pseudoquark.hooks.ToolHooks;
 import java.util.*;
-import java.util.function.BiConsumer;
+import java.util.function.*;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.entity.*;
@@ -28,8 +29,8 @@ public final class Renderers {
 	private Renderers() {}
 
 	private static class SeatRenderer extends EntityRenderer<SeatEntity> {
-		SeatRenderer(EntityRendererProvider.Context c) {
-			super(c);
+		SeatRenderer(EntityRenderDispatcher dispatcher, ItemRenderer items) {
+			super(dispatcher);
 		}
 
 		@Override
@@ -39,8 +40,8 @@ public final class Renderers {
 	}
 
 	private static class TorchArrowRenderer extends ArrowRenderer<TorchArrow> {
-		TorchArrowRenderer(EntityRendererProvider.Context c) {
-			super(c);
+		TorchArrowRenderer(EntityRenderDispatcher dispatcher, ItemRenderer items) {
+			super(dispatcher);
 		}
 
 		@Override
@@ -53,9 +54,9 @@ public final class Renderers {
 	private static class PickarangRenderer extends EntityRenderer<Pickarang> {
 		private final ItemRenderer items;
 
-		PickarangRenderer(EntityRendererProvider.Context c) {
-			super(c);
-			items = c.getItemRenderer();
+		PickarangRenderer(EntityRenderDispatcher dispatcher, ItemRenderer items) {
+			super(dispatcher);
+			this.items = items;
 		}
 
 		@Override
@@ -69,35 +70,36 @@ public final class Renderers {
 			pose.translate(0, 0.2, 0);
 			pose.mulPose(Vector3f.YP.rotationDegrees((e.tickCount + partial) * 40 % 360));
 			pose.mulPose(Vector3f.XP.rotationDegrees(90));
-			items.renderStatic(e.getItem(), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.getId());
+			items.renderStatic(e.getItem(), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out);
 			pose.popPose();
 			super.render(e, yaw, partial, pose, out, light);
 		}
 	}
 
 	/** Shows nothing but the item, as the entity counts as invisible; the glass itself only appears while the frame is empty. */
-	private static class GlassFrameRenderer extends ItemFrameRenderer<GlassItemFrame> {
+	private static class GlassFrameRenderer extends ItemFrameRenderer {
 		private final ItemRenderer items;
 
-		GlassFrameRenderer(EntityRendererProvider.Context c) {
-			super(c);
-			items = c.getItemRenderer();
+		GlassFrameRenderer(EntityRenderDispatcher dispatcher, ItemRenderer items) {
+			super(dispatcher, items);
+			this.items = items;
 		}
 
 		@Override
-		public void render(GlassItemFrame e, float yaw, float partial, PoseStack pose, MultiBufferSource out, int light) {
-			if (e.isGlowing()) light = LightTexture.FULL_BRIGHT;
+		public void render(ItemFrame frame, float yaw, float partial, PoseStack pose, MultiBufferSource out, int light) {
+			GlassItemFrame e = (GlassItemFrame) frame;
+			if (e.isGlowing()) light = 0xF000F0;
 			super.render(e, yaw, partial, pose, out, light);
 			if (!e.getItem().isEmpty()) return;
 			Vec3 at = getRenderOffset(e, partial);
 			Direction d = e.getDirection();
 			pose.pushPose();
 			pose.translate(d.getStepX() * 0.46875 - at.x, d.getStepY() * 0.46875 - at.y, d.getStepZ() * 0.46875 - at.z);
-			pose.mulPose(Vector3f.XP.rotationDegrees(e.getXRot()));
-			pose.mulPose(Vector3f.YP.rotationDegrees(180 - e.getYRot()));
+			pose.mulPose(Vector3f.XP.rotationDegrees(e.xRot));
+			pose.mulPose(Vector3f.YP.rotationDegrees(180 - e.yRot));
 			pose.translate(0, 0, 0.5);
 			pose.scale(0.5F, 0.5F, 0.5F);
-			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.getId());
+			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemTransforms.TransformType.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out);
 			pose.popPose();
 		}
 	}
@@ -106,7 +108,11 @@ public final class Renderers {
 	public static void chests(BiConsumer<Item, java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntity>> out) {
 		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) {
 			String id = e.getAsJsonObject().get("id").getAsString();
-			if (Content.block(id) instanceof ChestBlock b) out.accept(Content.item(id), com.google.common.base.Suppliers.memoize(() -> b.newBlockEntity(BlockPos.ZERO, b.defaultBlockState())));
+			if (Content.block(id) instanceof ChestBlock b) out.accept(Content.item(id), com.google.common.base.Suppliers.memoize(() -> {
+				net.minecraft.world.level.block.entity.BlockEntity be = b.newBlockEntity(null);
+				be.blockState = b.defaultBlockState();
+				return be;
+			}));
 		}
 	}
 
@@ -151,12 +157,12 @@ public final class Renderers {
 	}
 
 	public interface EntityRegistrar {
-		<T extends net.minecraft.world.entity.Entity> void add(net.minecraft.world.entity.EntityType<T> type, EntityRendererProvider<T> renderer);
+		<T extends net.minecraft.world.entity.Entity> void add(net.minecraft.world.entity.EntityType<T> type, BiFunction<EntityRenderDispatcher, ItemRenderer, EntityRenderer<? super T>> renderer);
 	}
 
 	public static void entities(EntityRegistrar out) {
 		out.add(PqEntities.SEAT, SeatRenderer::new);
-		out.add(PqEntities.GRAVISAND, FallingBlockRenderer::new);
+		out.add(PqEntities.GRAVISAND, (dispatcher, items) -> new FallingBlockRenderer(dispatcher));
 		out.add(PqEntities.TORCH_ARROW, TorchArrowRenderer::new);
 		out.add(PqEntities.PICKARANG, PickarangRenderer::new);
 		out.add(PqEntities.GLASS_FRAME, GlassFrameRenderer::new);

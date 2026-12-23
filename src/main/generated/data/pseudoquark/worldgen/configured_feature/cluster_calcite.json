@@ -1,7 +1,0 @@
-{
- "type": "pseudoquark:special",
- "config": {
-  "kind": "cluster",
-  "block": "minecraft:calcite"
- }
-}

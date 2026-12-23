@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
 
 /** While any member of a connected group is powered the whole group drops, or floats up when it cannot drop. */
-public class GravisandBlock extends Block implements Fallable {
+public class GravisandBlock extends Block {
 	private static final int MAX_GROUP = 256;
 
 	public GravisandBlock(BlockBehaviour.Properties p) {
@@ -37,12 +37,12 @@ public class GravisandBlock extends Block implements Fallable {
 
 	@Override
 	public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
-		if (!l.isClientSide()) l.scheduleTick(pos, this, 2);
+		if (!l.isClientSide()) l.getBlockTicks().scheduleTick(pos, this, 2);
 	}
 
 	@Override
 	public void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
-		if (l.hasNeighborSignal(pos)) l.scheduleTick(pos, this, 2);
+		if (l.hasNeighborSignal(pos)) l.getBlockTicks().scheduleTick(pos, this, 2);
 	}
 
 	@Override
@@ -64,11 +64,19 @@ public class GravisandBlock extends Block implements Fallable {
 		order.sort(Comparator.comparingInt(BlockPos::getY));
 		List<BlockPos> stuck = new ArrayList<>();
 		for (BlockPos p : order) {
-			if (p.getY() > l.getMinBuildHeight() && FallingBlock.isFree(l.getBlockState(p.below()))) FallingBlockEntity.fall(l, p, l.getBlockState(p));
+			if (p.getY() > 0 && FallingBlock.isFree(l.getBlockState(p.below()))) fall(l, p);
 			else stuck.add(p);
 		}
 		Collections.reverse(stuck);
 		for (BlockPos p : stuck) if (p.getY() < l.getMaxBuildHeight() - 1 && FallingBlock.isFree(l.getBlockState(p.above()))) RisingBlockEntity.rise(l, p, l.getBlockState(p));
+	}
+
+	/** This version's falling block only leaves its place a tick later; the rest of the group must not wait for it. */
+	private static void fall(ServerLevel l, BlockPos p) {
+		FallingBlockEntity e = new FallingBlockEntity(l, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, l.getBlockState(p));
+		e.time = 1;
+		l.removeBlock(p, false);
+		l.addFreshEntity(e);
 	}
 
 	@Override

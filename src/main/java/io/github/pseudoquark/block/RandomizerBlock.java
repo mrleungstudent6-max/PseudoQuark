@@ -80,12 +80,12 @@ public class RandomizerBlock extends Block {
 
 	@Override
 	public void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
-		if (!l.isClientSide() && input(l, pos, s) != (s.getValue(OUTPUT) != Output.NONE) && !l.getBlockTicks().willTickThisTick(pos, this)) l.scheduleTick(pos, this, 2);
+		if (!l.isClientSide() && input(l, pos, s) != (s.getValue(OUTPUT) != Output.NONE) && !l.getBlockTicks().willTickThisTick(pos, this)) l.getBlockTicks().scheduleTick(pos, this, 2);
 	}
 
 	@Override
 	public void onPlace(BlockState s, Level l, BlockPos pos, BlockState old, boolean moved) {
-		if (!old.is(this) && !l.isClientSide() && input(l, pos, s)) l.scheduleTick(pos, this, 1);
+		if (!old.is(this) && !l.isClientSide() && input(l, pos, s)) l.getBlockTicks().scheduleTick(pos, this, 1);
 	}
 
 	@Override

@@ -15,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class PigMixin {
 	@ModifyReturnValue(method = "isFood", at = @At("RETURN"))
 	private boolean pseudoquark$golden(boolean original, ItemStack stack) {
-		return original || stack.is(Items.GOLDEN_CARROT) && Features.on("pig_litters");
+		return original || stack.getItem() == Items.GOLDEN_CARROT && Features.on("pig_litters");
 	}
 }

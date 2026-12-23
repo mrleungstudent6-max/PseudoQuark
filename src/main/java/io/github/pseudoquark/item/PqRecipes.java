@@ -38,8 +38,8 @@ public final class PqRecipes {
 			int elytra = 0, scale = 0;
 			for (int i = 0; i < in.getContainerSize(); i++) {
 				ItemStack s = in.getItem(i);
-				if (s.is(Items.ELYTRA)) elytra++;
-				else if (s.is(Content.item("dragon_scale"))) scale++;
+				if (s.getItem() == Items.ELYTRA) elytra++;
+				else if (s.getItem() == Content.item("dragon_scale")) scale++;
 				else if (!s.isEmpty()) return false;
 			}
 			return elytra == 1 && scale == 1;
@@ -53,7 +53,7 @@ public final class PqRecipes {
 		@Override
 		public NonNullList<ItemStack> getRemainingItems(CraftingContainer in) {
 			NonNullList<ItemStack> out = NonNullList.withSize(in.getContainerSize(), ItemStack.EMPTY);
-			for (int i = 0; i < in.getContainerSize(); i++) if (in.getItem(i).is(Items.ELYTRA)) out.set(i, ItemData.copy(in.getItem(i), 1));
+			for (int i = 0; i < in.getContainerSize(); i++) if (in.getItem(i).getItem() == Items.ELYTRA) out.set(i, ItemData.copy(in.getItem(i), 1));
 			return out;
 		}
 
@@ -79,7 +79,7 @@ public final class PqRecipes {
 			int frames = 0, dyes = 0;
 			for (int i = 0; i < in.getContainerSize(); i++) {
 				ItemStack s = in.getItem(i);
-				if (s.is(Items.ITEM_FRAME)) frames++;
+				if (s.getItem() == Items.ITEM_FRAME) frames++;
 				else if (s.getItem() instanceof DyeItem) dyes++;
 				else if (!s.isEmpty()) return false;
 			}
@@ -92,7 +92,7 @@ public final class PqRecipes {
 			List<DyeColor> dyes = new ArrayList<>();
 			for (int i = 0; i < in.getContainerSize(); i++) {
 				ItemStack s = in.getItem(i);
-				if (s.is(Items.ITEM_FRAME)) out = ItemData.copy(s, 1);
+				if (s.getItem() == Items.ITEM_FRAME) out = ItemData.copy(s, 1);
 				else if (s.getItem() instanceof DyeItem d) dyes.add(d.getDyeColor());
 			}
 			if (!out.isEmpty()) ItemData.dye(out, PqItems.dye(ItemData.dyed(out), dyes));
@@ -112,7 +112,7 @@ public final class PqRecipes {
 
 	/** Rune value for an addition, or null when it is not usable. */
 	static Integer rune(ItemStack add) {
-		if (add.is(Items.BLAZE_POWDER)) return PqItems.RAINBOW;
+		if (add.getItem() == Items.BLAZE_POWDER) return PqItems.RAINBOW;
 		if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, List.of(dye.getDyeColor()));
 		String id = Registry.ITEM.getKey(add.getItem()).getPath();
 		Content.Entry e = Content.ENTRIES.get(id);
@@ -139,7 +139,7 @@ public final class PqRecipes {
 				if (s.isEmpty()) continue;
 				Integer r = rune(s);
 				if (r != null && rune == null) rune = r;
-				else if (r == null && template == null && s.is(Content.item("runic_template"))) template = s;
+				else if (r == null && template == null && s.getItem() == Content.item("runic_template")) template = s;
 				else return ItemStack.EMPTY;
 			}
 			if (template == null || rune == null) return ItemStack.EMPTY;
@@ -184,12 +184,7 @@ public final class PqRecipes {
 
 		@Override
 		public boolean isAdditionIngredient(ItemStack s) {
-			return s.is(Content.item("runic_template"));
-		}
-
-		@Override
-		public boolean isIncomplete() {
-			return false;
+			return s.getItem() == Content.item("runic_template");
 		}
 
 		@Override

@@ -17,10 +17,11 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public final class BuildingHooks {
 	/** Further bookshelves that feed an enchanting table. */
-	public static final TagKey<Block> BOOKSHELVES = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("bookshelves"));
+	public static final Tag<Block> BOOKSHELVES = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("bookshelves"));
 
 	private BuildingHooks() {}
 
@@ -58,7 +59,7 @@ public final class BuildingHooks {
 
 	/** Sneaking against a low opening makes the player crawl. */
 	public static boolean wantsToCrawl(Player p) {
-		if (!p.isShiftKeyDown() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) return false;
+		if (!p.isShiftKeyDown() || p.isPassenger() || p.isInWater() || p.abilities.flying) return false;
 		Direction d = p.getDirection();
 		BlockPos ahead = new BlockPos(p.position().add(d.getStepX() * 0.6, 0.2, d.getStepZ() * 0.6));
 		if (ahead.equals(p.blockPosition())) return false;
@@ -80,10 +81,12 @@ public final class BuildingHooks {
 			ItemStack stack = player.getItemInHand(hand);
 			BlockPos pos = hit.getBlockPos();
 			BlockState s = level.getBlockState(pos);
-			if (stack.is(Items.SHEARS) && s.is(Blocks.VINE) && !level.getBlockState(pos.below()).is(Blocks.VINE) && Features.on("shear_vine_tips") && player.mayBuild() && level.mayInteract(player, pos)) {
+			if (stack.getItem() == Items.SHEARS && s.is(Blocks.VINE) && !level.getBlockState(pos.below()).is(Blocks.VINE) && Features.on("shear_vine_tips") && player.mayBuild() && level.mayInteract(player, pos)) {
 				if (!level.isClientSide()) {
-					level.setBlock(pos, Content.block("cut_vine").withPropertiesOf(s), 3);
-					level.playSound(null, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1, 1);
+					BlockState cut = Content.block("cut_vine").defaultBlockState();
+					for (BooleanProperty side : VineBlock.PROPERTY_BY_DIRECTION.values()) cut = cut.setValue(side, s.getValue(side));
+					level.setBlock(pos, cut, 3);
+					level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1, 1);
 					ItemData.hurt(stack, 1, player, hand);
 				}
 				return InteractionResult.SUCCESS;

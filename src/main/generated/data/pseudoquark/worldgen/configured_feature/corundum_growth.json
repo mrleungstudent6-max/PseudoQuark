@@ -1,6 +1,34 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "corundum_growth"
+  "decorator": {
+   "type": "minecraft:count",
+   "config": {
+    "count": 4
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:range",
+       "config": {
+        "bottom_offset": 8,
+        "top_offset": 8,
+        "maximum": 31
+       }
+      },
+      "feature": "pseudoquark:corundum_growth_one"
+     }
+    }
+   }
+  }
  }
 }

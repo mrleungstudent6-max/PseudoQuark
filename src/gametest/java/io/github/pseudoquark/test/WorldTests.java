@@ -4,7 +4,6 @@ import java.util.Random;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.world.WorldHooks;
 import net.minecraft.core.*;
-import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.*;
@@ -39,7 +38,7 @@ public class WorldTests {
 	public void saplingsGrowTheirOwnTree(GameTestHelper h) {
 		var features = h.getLevel().registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY);
 		for (String k : new String[]{"ashen", "frost_trumpet", "marsh_trumpet", "ember_trumpet", "sun_trumpet", "mesa_trumpet"}) {
-			var f = features.getHolderOrThrow(ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(k + "_tree"))).value();
+			var f = features.getOptional(PseudoQuark.id(k + "_tree")).get();
 			BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
 			h.setBlock(3, 1, 3, Blocks.DIRT);
 			boolean grown = false;

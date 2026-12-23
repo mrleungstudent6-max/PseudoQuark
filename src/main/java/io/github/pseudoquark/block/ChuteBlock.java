@@ -42,14 +42,8 @@ public class ChuteBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState s) {
-		return new Entity(pos, s);
-	}
-
-	@Override
-	@SuppressWarnings("unchecked")
-	public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
-		return l.isClientSide() ? null : (level, pos, state, be) -> ((Entity) be).eject();
+	public BlockEntity newBlockEntity(BlockGetter l) {
+		return new Entity();
 	}
 
 	@Override
@@ -61,11 +55,16 @@ public class ChuteBlock extends Block implements EntityBlock {
 		super.onRemove(s, l, pos, now, moved);
 	}
 
-	public static class Entity extends BlockEntity implements WorldlyContainer {
+	public static class Entity extends BlockEntity implements TickableBlockEntity, WorldlyContainer {
 		private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
 
-		public Entity(BlockPos pos, BlockState s) {
-			super(PqBlockEntities.CHUTE, pos, s);
+		public Entity() {
+			super(PqBlockEntities.CHUTE);
+		}
+
+		@Override
+		public void tick() {
+			if (!level.isClientSide()) eject();
 		}
 
 		public boolean canOutput() {
@@ -148,16 +147,17 @@ public class ChuteBlock extends Block implements EntityBlock {
 		}
 
 		@Override
-		public void load(CompoundTag in) {
-			super.load(in);
+		public void load(BlockState s, CompoundTag in) {
+			super.load(s, in);
 			items.clear();
 			ContainerHelper.loadAllItems(in, items);
 		}
 
 		@Override
-		protected void saveAdditional(CompoundTag out) {
-			super.saveAdditional(out);
+		public CompoundTag save(CompoundTag out) {
+			super.save(out);
 			ContainerHelper.saveAllItems(out, items);
+			return out;
 		}
 	}
 }

@@ -11,7 +11,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /** Everything read from or kept on an item stack goes through here: in this version all of it lives in the stack's NBT tag. */
 public final class ItemData {
@@ -57,7 +56,7 @@ public final class ItemData {
 	}
 
 	public static boolean same(ItemStack a, ItemStack b) {
-		return ItemStack.isSameItemSameTags(a, b);
+		return a.getItem() == b.getItem() && ItemStack.tagMatches(a, b);
 	}
 
 	public static ItemStack copy(ItemStack s, int n) {
@@ -84,7 +83,7 @@ public final class ItemData {
 
 	public static void enchantments(ItemStack s, Map<Enchantment, Integer> all) {
 		// vanilla adds to what a book already holds
-		if (s.is(Items.ENCHANTED_BOOK)) s.removeTagKey(EnchantedBookItem.TAG_STORED_ENCHANTMENTS);
+		if (s.getItem() == Items.ENCHANTED_BOOK) s.removeTagKey("StoredEnchantments");
 		EnchantmentHelper.setEnchantments(all, s);
 	}
 
@@ -92,12 +91,12 @@ public final class ItemData {
 
 	/** RGB, or null when not dyed. */
 	public static Integer dyed(ItemStack s) {
-		CompoundTag t = s.getTagElement(ItemStack.TAG_DISPLAY);
-		return t != null && t.contains(ItemStack.TAG_COLOR, Tag.TAG_ANY_NUMERIC) ? (Integer) t.getInt(ItemStack.TAG_COLOR) : null;
+		CompoundTag t = s.getTagElement("display");
+		return t != null && t.contains("color", 99) ? (Integer) t.getInt("color") : null;
 	}
 
 	public static void dye(ItemStack s, int rgb) {
-		s.getOrCreateTagElement(ItemStack.TAG_DISPLAY).putInt(ItemStack.TAG_COLOR, rgb);
+		s.getOrCreateTagElement("display").putInt("color", rgb);
 	}
 
 	public static int rgb(DyeColor d) {
@@ -114,24 +113,25 @@ public final class ItemData {
 
 	public static NonNullList<ItemStack> contents(ItemStack box) {
 		NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
-		CompoundTag t = BlockItem.getBlockEntityData(box);
+		CompoundTag t = box.getTagElement("BlockEntityTag");
 		if (t != null) ContainerHelper.loadAllItems(t, items);
 		return items;
 	}
 
 	/** An emptied box is like a new one. */
 	public static void contents(ItemStack box, NonNullList<ItemStack> items) {
-		CompoundTag old = BlockItem.getBlockEntityData(box), t = old == null ? new CompoundTag() : old.copy();
+		CompoundTag old = box.getTagElement("BlockEntityTag"), t = old == null ? new CompoundTag() : old.copy();
 		t.remove("Items");
 		t.remove("id");
 		ContainerHelper.saveAllItems(t, items, false);
-		BlockItem.setBlockEntityData(box, BlockEntityType.SHULKER_BOX, t);
+		if (t.isEmpty()) box.removeTagKey("BlockEntityTag");
+		else box.getOrCreateTag().put("BlockEntityTag", t);
 	}
 
 	// ------------------------------------------------------------ wear and use
 
 	public static boolean creative(LivingEntity e) {
-		return e instanceof Player p && p.getAbilities().instabuild;
+		return e instanceof Player p && p.abilities.instabuild;
 	}
 
 	public static void consume(ItemStack s, int n, LivingEntity user) {
@@ -144,6 +144,6 @@ public final class ItemData {
 
 	/** How far a player reaches; a fixed value in this version. */
 	public static double reach(Player p) {
-		return p.getAbilities().instabuild ? 5 : 4.5;
+		return p.abilities.instabuild ? 5 : 4.5;
 	}
 }

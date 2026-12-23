@@ -1,6 +1,30 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "spiral_spire"
+  "decorator": {
+   "type": "minecraft:chance",
+   "config": {
+    "chance": 90
+   }
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:square",
+     "config": {}
+    },
+    "feature": {
+     "type": "minecraft:decorated",
+     "config": {
+      "decorator": {
+       "type": "minecraft:heightmap",
+       "config": {}
+      },
+      "feature": "pseudoquark:spiral_spire_one"
+     }
+    }
+   }
+  }
  }
 }

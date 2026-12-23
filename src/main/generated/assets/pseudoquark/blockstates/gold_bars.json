@@ -7,10 +7,10 @@
   },
   {
    "when": {
-    "north": "false",
     "west": "false",
+    "east": "false",
     "south": "false",
-    "east": "false"
+    "north": "false"
    },
    "apply": {
     "model": "pseudoquark:block/gold_bars_post"
@@ -18,10 +18,10 @@
   },
   {
    "when": {
-    "north": "true",
     "west": "false",
+    "east": "false",
     "south": "false",
-    "east": "false"
+    "north": "true"
    },
    "apply": {
     "model": "pseudoquark:block/gold_bars_cap"
@@ -29,10 +29,10 @@
   },
   {
    "when": {
-    "north": "false",
     "west": "false",
+    "east": "true",
     "south": "false",
-    "east": "true"
+    "north": "false"
    },
    "apply": {
     "model": "pseudoquark:block/gold_bars_cap",
@@ -41,10 +41,10 @@
   },
   {
    "when": {
-    "north": "false",
     "west": "false",
+    "east": "false",
     "south": "true",
-    "east": "false"
+    "north": "false"
    },
    "apply": {
     "model": "pseudoquark:block/gold_bars_cap_alt"
@@ -52,10 +52,10 @@
   },
   {
    "when": {
-    "north": "false",
     "west": "true",
+    "east": "false",
     "south": "false",
-    "east": "false"
+    "north": "false"
    },
    "apply": {
     "model": "pseudoquark:block/gold_bars_cap_alt",

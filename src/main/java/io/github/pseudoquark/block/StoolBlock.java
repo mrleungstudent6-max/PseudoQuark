@@ -70,7 +70,7 @@ public class StoolBlock extends Block {
 			seat.setPos(pos.getX() + 0.5, pos.getY() + 0.35, pos.getZ() + 0.5);
 			if (!server.addFreshEntity(seat)) return InteractionResult.FAIL;
 			if (!player.startRiding(seat)) {
-				seat.discard();
+				seat.remove();
 				return InteractionResult.FAIL;
 			}
 		}

@@ -1,7 +1,5 @@
 package io.github.pseudoquark.client;
 
-import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.entity.MobType;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,13 +10,11 @@ import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.*;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.saveddata.maps.*;
@@ -28,7 +24,7 @@ public final class Tooltips {
 	private static final String F = "improved_tooltips";
 	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
 
-	public record Picture(ItemStack stack) implements TooltipComponent {}
+	public record Picture(ItemStack stack) {}
 
 	private record Stat(ItemStack icon, String text) {}
 
@@ -41,7 +37,7 @@ public final class Tooltips {
 	}
 
 	private static List<ItemStack> suitable(ItemStack s) {
-		if (!s.is(Items.ENCHANTED_BOOK)) return List.of();
+		if (s.getItem() != Items.ENCHANTED_BOOK) return List.of();
 		Set<Enchantment> all = ItemData.enchantments(s).keySet();
 		return GEAR.stream().map(ItemStack::new).filter(i -> all.stream().anyMatch(e -> e.canEnchant(i))).toList();
 	}
@@ -65,43 +61,39 @@ public final class Tooltips {
 	}
 
 	/** Called for items without a vanilla tooltip picture. */
-	public static Optional<TooltipComponent> picture(ItemStack s) {
+	public static Optional<Picture> picture(ItemStack s) {
 		if (!Features.on(F)) return Optional.empty();
-		boolean any = Features.opt(F, "shulker") != 0 && !contents(s).isEmpty() || Features.opt(F, "map") != 0 && MapItem.getMapId(s) != null || Features.opt(F, "enchanted_book") != 0 && !suitable(s).isEmpty() || !stats(s).isEmpty();
+		boolean any = Features.opt(F, "shulker") != 0 && !contents(s).isEmpty() || Features.opt(F, "map") != 0 && s.getItem() == Items.FILLED_MAP || Features.opt(F, "enchanted_book") != 0 && !suitable(s).isEmpty() || !stats(s).isEmpty();
 		return any ? Optional.of(new Picture(s)) : Optional.empty();
 	}
 
-	private static class View implements ClientTooltipComponent {
+	public static final class View {
 		private final List<ItemStack> grid;
 		private final List<Stat> stats;
-		private final Integer map;
 		private final MapItemSavedData data;
 
 		View(ItemStack s) {
 			List<ItemStack> g = Features.opt(F, "shulker") != 0 ? contents(s) : List.of();
 			grid = g.isEmpty() && Features.opt(F, "enchanted_book") != 0 ? suitable(s) : g;
 			stats = stats(s);
-			map = Features.opt(F, "map") != 0 ? MapItem.getMapId(s) : null;
-			data = map == null || Minecraft.getInstance().level == null ? null : MapItem.getSavedData(map, Minecraft.getInstance().level);
+			data = Features.opt(F, "map") == 0 || s.getItem() != Items.FILLED_MAP || Minecraft.getInstance().level == null ? null : MapItem.getSavedData(s, Minecraft.getInstance().level);
 		}
 
-		@Override
 		public int getHeight() {
 			return (grid.isEmpty() ? 0 : (grid.size() + 8) / 9 * 18 + 2) + (stats.isEmpty() ? 0 : 12) + (data == null ? 0 : 68);
 		}
 
-		@Override
 		public int getWidth(Font font) {
 			int w = 0;
 			for (Stat s : stats) w += 15 + font.width(s.text);
 			return Math.max(Math.max(w, Math.min(9, grid.size()) * 18), data == null ? 0 : 66);
 		}
 
-		@Override
-		public void renderImage(Font font, int x, int y, PoseStack pose, ItemRenderer items, int z) {
+		public void renderImage(Font font, int x, int y, PoseStack pose) {
 			Draw g = new Draw(pose);
 			pose.pushPose();
-			pose.translate(0, 0, z);
+			// where the text of a tooltip lies
+			pose.translate(0, 0, 400);
 			draw(font, x, y, g);
 			pose.popPose();
 		}
@@ -129,14 +121,14 @@ public final class Tooltips {
 			g.pose().pushPose();
 			g.pose().translate(x + 1, y + 1, 0F);
 			g.pose().scale(0.5F, 0.5F, 1);
-			Minecraft.getInstance().gameRenderer.getMapRenderer().render(g.pose(), g.bufferSource(), map, data, true, 0xF000F0);
+			Minecraft.getInstance().gameRenderer.getMapRenderer().render(g.pose(), g.bufferSource(), data, true, 0xF000F0);
 			g.flush();
 			g.pose().popPose();
 		}
 	}
 
 	public static void lines(ItemStack s, TooltipFlag flag, List<Component> out) {
-		if (s.is(Content.item("runic_template"))) out.add(Math.min(1, out.size()), rune(PqItems.RUNE.get(s)));
+		if (s.getItem() == Content.item("runic_template")) out.add(Math.min(1, out.size()), rune(PqItems.RUNE.get(s)));
 		if (!Features.on(F)) return;
 		FoodProperties food = s.getItem().getFoodProperties();
 		if (food != null && Features.opt(F, "food") != 0) out.add(Math.min(1, out.size()), new TranslatableComponent("pseudoquark.food", food.getNutrition(), String.format(Locale.ROOT, "%.1f", food.getNutrition() * food.getSaturationModifier() * 2)).withStyle(ChatFormatting.GOLD));
@@ -154,7 +146,38 @@ public final class Tooltips {
 		return Minecraft.getInstance().level == null ? 0 : net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(s.getItem(), 0);
 	}
 
-	public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent view(Picture p) {
+	// ------------------------------------------------------------ this version only knows tooltips of text
+
+	/** The picture of the item whose tooltip is being drawn. */
+	private static View showing;
+	private static int left, top;
+
+	public static void begin(ItemStack s) {
+		showing = picture(s).map(Tooltips::view).orElse(null);
+	}
+
+	public static void end() {
+		showing = null;
+	}
+
+	/** Makes room below the name with empty lines, and works out where they will be. */
+	public static List<? extends FormattedCharSequence> widen(Font font, List<? extends FormattedCharSequence> lines, int x, int y, int screenWidth, int screenHeight) {
+		if (showing == null || lines.isEmpty()) return lines;
+		List<FormattedCharSequence> out = new ArrayList<>(lines);
+		FormattedCharSequence space = FormattedCharSequence.forward(" ".repeat((showing.getWidth(font) + 3) / 4), Style.EMPTY);
+		for (int i = 0; i < (showing.getHeight() + 9) / 10; i++) out.add(1, space);
+		int w = out.stream().mapToInt(font::width).max().orElse(0), h = 8 + (out.size() > 1 ? 2 + (out.size() - 1) * 10 : 0);
+		// the same sums as in Screen.renderTooltip
+		left = x + 12 + w > screenWidth ? x - 16 - w : x + 12;
+		top = (y - 12 + h + 6 > screenHeight ? screenHeight - h - 6 : y - 12) + 12;
+		return out;
+	}
+
+	public static void drawPicture(Font font, PoseStack pose) {
+		if (showing != null) showing.renderImage(font, left, top, pose);
+	}
+
+	public static View view(Picture p) {
 		return new View(p.stack);
 	}
 }

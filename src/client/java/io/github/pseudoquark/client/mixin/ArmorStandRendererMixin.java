@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(ArmorStandRenderer.class)
 abstract class ArmorStandRendererMixin {
 	@Inject(method = "<init>", at = @At("RETURN"))
-	private void pseudoquark$statue(EntityRendererProvider.Context c, CallbackInfo ci) {
-		((LayerAccess) this).pseudoquark$add(new StatueLayer((ArmorStandRenderer) (Object) this, c));
+	private void pseudoquark$statue(EntityRenderDispatcher dispatcher, CallbackInfo ci) {
+		((LayerAccess) this).pseudoquark$add(new StatueLayer((ArmorStandRenderer) (Object) this));
 	}
 
 	@Inject(method = "getRenderType(Lnet/minecraft/world/entity/decoration/ArmorStand;ZZZ)Lnet/minecraft/client/renderer/RenderType;", at = @At("HEAD"), cancellable = true)

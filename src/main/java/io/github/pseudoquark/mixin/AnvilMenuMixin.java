@@ -30,7 +30,7 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 
 	/** Whatever comes out without a second item has merely been renamed. The slots are empty by the time of the wear step. */
 	@Inject(method = "onTake", at = @At("HEAD"))
-	private void pseudoquark$remember(Player player, ItemStack carried, CallbackInfo ci) {
+	private void pseudoquark$remember(Player player, ItemStack carried, CallbackInfoReturnable<ItemStack> cir) {
 		pseudoquark$cosmetic = inputSlots.getItem(1).isEmpty() && Features.on("cosmetic_anvil");
 	}
 

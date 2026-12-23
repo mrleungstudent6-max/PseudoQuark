@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "pseudoquark:block/raw_gold_bricks",
-  "side": "pseudoquark:block/raw_gold_bricks",
-  "bottom": "pseudoquark:block/raw_gold_bricks"
- }
-}

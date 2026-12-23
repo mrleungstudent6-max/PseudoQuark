@@ -1,7 +1,23 @@
 {
- "type": "pseudoquark:special",
+ "type": "minecraft:decorated",
  "config": {
-  "kind": "cluster",
-  "block": "pseudoquark:shale"
+  "decorator": {
+   "type": "minecraft:square",
+   "config": {}
+  },
+  "feature": {
+   "type": "minecraft:decorated",
+   "config": {
+    "decorator": {
+     "type": "minecraft:range",
+     "config": {
+      "bottom_offset": 5,
+      "top_offset": 5,
+      "maximum": 61
+     }
+    },
+    "feature": "pseudoquark:cluster_shale_one"
+   }
+  }
  }
 }

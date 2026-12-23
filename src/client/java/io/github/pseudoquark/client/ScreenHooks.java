@@ -136,7 +136,7 @@ public final class ScreenHooks {
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
 		Minecraft mc = Minecraft.getInstance();
 		// letters typed into the search box must neither close the window nor drop items
-		if (key != InputConstants.KEY_ESCAPE && key != InputConstants.KEY_TAB) for (Placed p : own) if (p.w instanceof EditBox b && b.canConsumeInput()) {
+		if (key != org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE && key != org.lwjgl.glfw.GLFW.GLFW_KEY_TAB) for (Placed p : own) if (p.w instanceof EditBox b && b.canConsumeInput()) {
 			b.keyPressed(key, scan, 0);
 			return true;
 		}

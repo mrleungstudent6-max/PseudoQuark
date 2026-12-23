@@ -2,6 +2,7 @@ package io.github.pseudoquark.client;
 
 import net.minecraft.network.chat.TranslatableComponent;
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import io.github.pseudoquark.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -14,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Photo mode: replaces the HUD and swallows every action key, so nothing in the world can be touched. */
 public final class CameraMode {
 	private static final List<String> FILTERS = List.of("", "mono", "sepia", "warm", "cold", "vivid", "faded");
-	private static final int[] KEYS = {InputConstants.KEY_1, InputConstants.KEY_2, InputConstants.KEY_3, InputConstants.KEY_RETURN};
+	private static final int[] KEYS = {GLFW.GLFW_KEY_1, GLFW.GLFW_KEY_2, GLFW.GLFW_KEY_3, GLFW.GLFW_KEY_ENTER};
 	private static final boolean[] DOWN = new boolean[4];
 	public static boolean active;
 	public static int filter, frame, grid;
@@ -50,7 +51,7 @@ public final class CameraMode {
 			if (now && !DOWN[i]) press(i);
 			DOWN[i] = now;
 		}
-		if (shoot > 0 && --shoot == 0) Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(), text -> mc.execute(() -> mc.gui.getChat().addMessage(text)));
+		if (shoot > 0 && --shoot == 0) Screenshot.grab(mc.gameDirectory, mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(), text -> mc.execute(() -> mc.gui.getChat().addMessage(text)));
 	}
 
 	public static void press(int i) {

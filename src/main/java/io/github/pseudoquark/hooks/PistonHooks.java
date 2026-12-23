@@ -8,7 +8,7 @@ import io.github.pseudoquark.block.*;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.Tag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class PistonHooks {
-	public static final TagKey<Block> IMMOVABLE = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("piston_immovable_tile_entities"));
+	public static final Tag<Block> IMMOVABLE = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("piston_immovable_tile_entities"));
 
 	/** Implemented by the moving piston block entity: block entity data riding along with the moved state. */
 	public interface Cargo {
@@ -38,7 +38,7 @@ public final class PistonHooks {
 		for (BlockPos pos : toPush) {
 			BlockEntity be = level.getBlockEntity(pos);
 			if (be == null) continue;
-			out.put(pos.immutable(), be.saveWithoutMetadata());
+			out.put(pos.immutable(), be.save(new CompoundTag()));
 			level.removeBlockEntity(pos);
 		}
 		return out;
@@ -48,20 +48,24 @@ public final class PistonHooks {
 	public static void land(Level level, BlockPos pos, BlockState moved, CompoundTag tag) {
 		BlockState now = level.getBlockState(pos);
 		if (now.is(moved.getBlock()) && level.getBlockEntity(pos) != null) {
-			load(level, level.getBlockEntity(pos), tag);
+			load(now, level.getBlockEntity(pos), tag);
 			level.getBlockEntity(pos).setChanged();
 			if (!level.isClientSide()) level.sendBlockUpdated(pos, now, now, 2);
 		} else if (!level.isClientSide() && moved.getBlock() instanceof EntityBlock e) {
-			BlockEntity be = e.newBlockEntity(pos, moved);
+			BlockEntity be = e.newBlockEntity(level);
 			if (be == null) return;
-			be.setLevel(level);
-			load(level, be, tag);
+			be.setLevelAndPosition(level, pos);
+			load(moved, be, tag);
 			spill(level, pos, be);
 		}
 	}
 
-	private static void load(Level level, BlockEntity be, CompoundTag tag) {
-		be.load(tag);
+	private static void load(BlockState state, BlockEntity be, CompoundTag tag) {
+		// the saved place is the old one
+		tag.putInt("x", be.getBlockPos().getX());
+		tag.putInt("y", be.getBlockPos().getY());
+		tag.putInt("z", be.getBlockPos().getZ());
+		be.load(state, tag);
 	}
 
 	/** What the block entity would leave behind if its block had been broken. */
@@ -88,14 +92,14 @@ public final class PistonHooks {
 	}
 
 	private static boolean holds(Level level, BlockPos pos, BlockState s, Direction face) {
-		return !s.isAir() && !(s.getBlock() instanceof ChainBlock) && (s.isFaceSturdy(level, pos, face, SupportType.CENTER) || s.getBlock() instanceof PostBlock || s.getBlock() instanceof LanternBlock);
+		return !s.isAir() && !(s.getBlock() instanceof ChainBlock) && (s.isFaceSturdy(level, pos, face, SupportType.CENTER) || s.getBlock() instanceof PostBlock || s.getBlock() instanceof Lantern);
 	}
 
 	/** The rod in front crushes what it is pushed into. */
 	public static boolean drills(Level level, BlockPos target, Direction push) {
 		if (!Features.on("iron_rod")) return false;
 		BlockState rod = level.getBlockState(target.relative(push.getOpposite())), s = level.getBlockState(target);
-		return rod.getBlock() instanceof IronRodBlock && rod.getValue(RodBlock.FACING) == push && !s.isAir() && s.getDestroySpeed(level, target) >= 0
-			&& s.getPistonPushReaction() != PushReaction.BLOCK && (!s.hasBlockEntity() || movable(s)) && !(s.getBlock() instanceof PistonBaseBlock && s.getValue(PistonBaseBlock.EXTENDED));
+		return rod.getBlock() instanceof IronRodBlock && rod.getValue(IronRodBlock.FACING) == push && !s.isAir() && s.getDestroySpeed(level, target) >= 0
+			&& s.getPistonPushReaction() != PushReaction.BLOCK && (!s.getBlock().isEntityBlock() || movable(s)) && !(s.getBlock() instanceof PistonBaseBlock && s.getValue(PistonBaseBlock.EXTENDED));
 	}
 }

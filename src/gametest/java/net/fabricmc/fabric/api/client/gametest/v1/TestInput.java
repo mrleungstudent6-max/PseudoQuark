@@ -1,5 +1,6 @@
 package net.fabricmc.fabric.api.client.gametest.v1;
 
+import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -14,7 +15,7 @@ public final class TestInput {
 	}
 
 	public void resizeWindow(int w, int h) {
-		c.runOnClient(mc -> mc.getWindow().setWindowed(w, h));
+		c.runOnClient(mc -> GLFW.glfwSetWindowSize(mc.getWindow().getWindow(), w, h));
 		c.waitTicks(3);
 	}
 

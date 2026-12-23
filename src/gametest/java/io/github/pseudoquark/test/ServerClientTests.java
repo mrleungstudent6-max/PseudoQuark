@@ -37,7 +37,7 @@ public class ServerClientTests implements FabricClientGameTest {
 			try (TestServerConnection con = s.connect()) {
 				con.getClientWorld().waitForChunksDownload();
 				check(s.computeOnServer(q -> Placement.get(q.getPlayerList().getPlayers().get(0)) == null) && c.computeOnClient(mc -> Placement.get(mc.player) == null), "lock survived a reconnect");
-				check(s.computeOnServer(q -> q.getPlayerList().getPlayers().get(0).getInventory().items.stream().anyMatch(i -> i.is(Items.DIAMOND_SWORD) && Integer.valueOf(11).equals(PqItems.RUNE.get(i)))), "rune was lost on reconnect");
+				check(s.computeOnServer(q -> q.getPlayerList().getPlayers().get(0).inventory.items.stream().anyMatch(i -> i.getItem() == Items.DIAMOND_SWORD && Integer.valueOf(11).equals(PqItems.RUNE.get(i)))), "rune was lost on reconnect");
 			}
 		}
 	}

@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import io.github.pseudoquark.client.Draw;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.*;
 
@@ -34,10 +33,10 @@ public class ConfigScreen extends Screen {
 			rows.fill();
 		});
 		// the list paints the strips above and below itself, so it comes first
-		rows = addRenderableWidget(new Rows());
-		addRenderableWidget(search);
+		rows = addWidget(new Rows());
+		addButton(search);
 		rows.fill();
-		addRenderableWidget(new Button(width / 2 - 75, height - 25, 150, 20, CommonComponents.GUI_DONE, b -> onClose()));
+		addButton(new Button(width / 2 - 75, height - 25, 150, 20, CommonComponents.GUI_DONE, b -> onClose()));
 	}
 
 	@Override
@@ -45,6 +44,7 @@ public class ConfigScreen extends Screen {
 		Draw g = new Draw(pose);
 		tip = null;
 		renderBackground(pose);
+		rows.render(pose, mouseX, mouseY, partial);
 		super.render(pose, mouseX, mouseY, partial);
 		g.drawCenteredString(font, title, width / 2, 7, -1);
 		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, new TranslatableComponent("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
@@ -99,7 +99,7 @@ public class ConfigScreen extends Screen {
 					box.setResponder(s -> {
 						try {
 							f.options.put(k, Integer.parseInt(s.trim()));
-							box.setTextColor(EditBox.DEFAULT_TEXT_COLOR);
+							box.setTextColor(0xE0E0E0);
 						} catch (NumberFormatException e) {
 							box.setTextColor(0xFFFF5555);
 						}
@@ -139,11 +139,6 @@ public class ConfigScreen extends Screen {
 
 		@Override
 		public List<? extends GuiEventListener> children() {
-			return widgets;
-		}
-
-		@Override
-		public List<? extends NarratableEntry> narratables() {
 			return widgets;
 		}
 	}

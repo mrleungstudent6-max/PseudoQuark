@@ -4,6 +4,7 @@ import net.minecraft.network.chat.TranslatableComponent;
 import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
+import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import net.minecraft.client.Minecraft;
@@ -28,7 +29,7 @@ public final class PqHud {
 
 	private static int total(Player p, ItemStack s) {
 		int n = 0;
-		for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (ItemStack.isSameItemSameTags(p.getInventory().getItem(i), s)) n += p.getInventory().getItem(i).getCount();
+		for (int i = 0; i < p.inventory.getContainerSize(); i++) if (ItemData.same(p.inventory.getItem(i), s)) n += p.inventory.getItem(i).getCount();
 		return n;
 	}
 
@@ -39,7 +40,7 @@ public final class PqHud {
 			if (LEFT[i] > 0) LEFT[i]--;
 			if (old != null && !old.isEmpty() && Features.on("usage_ticker")) {
 				boolean used = now.isEmpty() ? old.getCount() == 1 : ItemStack.isSame(now, old) && (now.getCount() < old.getCount() || now.getDamageValue() > old.getDamageValue());
-				if (used && !mc.player.getAbilities().instabuild) {
+				if (used && !mc.player.abilities.instabuild) {
 					SHOWN[i] = now.isEmpty() ? old : now.copy();
 					LEFT[i] = Math.max(1, Features.opt("usage_ticker", "duration"));
 				} else if (!now.isEmpty() && !ItemStack.isSame(now, old)) LEFT[i] = 0;
@@ -72,7 +73,7 @@ public final class PqHud {
 			g.renderOutline(x - 14, y, 196, 22, 0xFF909090);
 			g.drawString(mc.font, Integer.toString(r), x - 9, y + 7, 0xFFFFE060);
 			for (int i = 0; i < 9; i++) {
-				ItemStack s = mc.player.getInventory().getItem(r * 9 + i);
+				ItemStack s = mc.player.inventory.getItem(r * 9 + i);
 				g.renderItem(s, x + 3 + i * 20, y + 3);
 				g.renderItemDecorations(mc.font, s, x + 3 + i * 20, y + 3);
 			}

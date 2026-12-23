@@ -53,19 +53,19 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 	private static boolean links(BlockState self, Direction d, BlockState n) {
 		if (d.getAxis() == self.getValue(AXIS)) return false;
 		if (n.getBlock() instanceof ChainBlock) return n.getValue(ChainBlock.AXIS) == d.getAxis();
-		return d == Direction.DOWN && n.getBlock() instanceof LanternBlock && n.getValue(LanternBlock.HANGING);
+		return d == Direction.DOWN && n.getBlock() instanceof Lantern && n.getValue(Lantern.HANGING);
 	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext c) {
-		BlockState s = defaultBlockState().setValue(AXIS, c.getClickedFace().getAxis()).setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).isSourceOfType(Fluids.WATER));
+		BlockState s = defaultBlockState().setValue(AXIS, c.getClickedFace().getAxis()).setValue(WATERLOGGED, c.getLevel().getFluidState(c.getClickedPos()).getType() == Fluids.WATER);
 		for (Direction d : Direction.values()) s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), links(s, d, c.getLevel().getBlockState(c.getClickedPos().relative(d))));
 		return s;
 	}
 
 	@Override
 	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
-		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+		if (s.getValue(WATERLOGGED)) l.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), links(s, d, ns));
 	}
 
@@ -81,7 +81,8 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public BlockState rotate(BlockState s, Rotation r) {
-		BlockState out = RotatedPillarBlock.rotatePillar(s, r);
+		Direction.Axis a = s.getValue(AXIS);
+		BlockState out = r == Rotation.CLOCKWISE_90 || r == Rotation.COUNTERCLOCKWISE_90 ? s.setValue(AXIS, a == Direction.Axis.X ? Direction.Axis.Z : a == Direction.Axis.Z ? Direction.Axis.X : a) : s;
 		for (Direction d : Direction.Plane.HORIZONTAL) out = out.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(r.rotate(d)), s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)));
 		return out;
 	}

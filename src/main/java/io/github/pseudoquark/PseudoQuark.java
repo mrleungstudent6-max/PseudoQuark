@@ -1,12 +1,12 @@
 package io.github.pseudoquark;
 
 import net.minecraft.resources.ResourceLocation;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 public final class PseudoQuark {
 	public static final String ID = "pseudoquark";
-	public static final Logger LOG = LoggerFactory.getLogger("PseudoQuark");
+	public static final Logger LOG = LogManager.getLogger("PseudoQuark");
 
 	private PseudoQuark() {}
 

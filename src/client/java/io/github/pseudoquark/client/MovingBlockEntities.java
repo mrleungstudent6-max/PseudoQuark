@@ -3,7 +3,7 @@ package io.github.pseudoquark.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
@@ -15,11 +15,12 @@ public final class MovingBlockEntities {
 
 	public static void render(PistonMovingBlockEntity moving, float partial, PoseStack pose, MultiBufferSource out, int light, int overlay) {
 		BlockState s = moving.getMovedState();
-		if (!s.hasBlockEntity() || moving.isSourcePiston() || moving.getLevel() == null || !(s.getBlock() instanceof EntityBlock b)) return;
-		BlockEntity be = b.newBlockEntity(moving.getBlockPos(), s);
+		if (!s.getBlock().isEntityBlock() || moving.isSourcePiston() || moving.getLevel() == null || !(s.getBlock() instanceof EntityBlock b)) return;
+		BlockEntity be = b.newBlockEntity(moving.getLevel());
 		if (be == null) return;
-		be.setLevel(moving.getLevel());
-		BlockEntityRenderer<BlockEntity> r = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(be);
+		be.setLevelAndPosition(moving.getLevel(), moving.getBlockPos());
+		be.blockState = s;
+		BlockEntityRenderer<BlockEntity> r = BlockEntityRenderDispatcher.instance.getRenderer(be);
 		if (r == null) return;
 		pose.pushPose();
 		pose.translate(moving.getXOff(partial), moving.getYOff(partial), moving.getZOff(partial));

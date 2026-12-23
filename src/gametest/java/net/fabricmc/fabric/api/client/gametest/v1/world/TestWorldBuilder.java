@@ -21,11 +21,11 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 	public TestSingleplayerContext create() {
 		String id = "test" + System.currentTimeMillis();
 		c.runOnClient(mc -> {
-			var registries = RegistryAccess.BUILTIN.get();
-			var structures = registries.registryOrThrow(Registry.STRUCTURE_SET_REGISTRY);
-			var flat = new FlatLevelSource(structures, FlatLevelGeneratorSettings.getDefault(registries.registryOrThrow(Registry.BIOME_REGISTRY), structures));
+			var registries = RegistryAccess.builtin();
+			var biomes = registries.registryOrThrow(Registry.BIOME_REGISTRY);
+			var dimensions = DimensionType.defaultDimensions(registries.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY), biomes, registries.registryOrThrow(Registry.NOISE_GENERATOR_SETTINGS_REGISTRY), 1);
 			mc.createLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), registries,
-				new WorldGenSettings(1, false, false, WorldGenSettings.withOverworld(registries.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY), DimensionType.defaultDimensions(registries, 1), flat)));
+				new WorldGenSettings(1, false, false, WorldGenSettings.withOverworld(registries.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY), dimensions, new FlatLevelSource(FlatLevelGeneratorSettings.getDefault(biomes)))));
 		});
 		TestSingleplayerContext w = new TestWorldSave(c, id).joined();
 		w.getServer().runCommand("gamerule sendCommandFeedback false");

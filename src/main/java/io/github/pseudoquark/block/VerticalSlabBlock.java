@@ -90,13 +90,13 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 			double x = c.getClickLocation().x - pos.getX() - 0.5, z = c.getClickLocation().z - pos.getZ() - 0.5;
 			side = Math.abs(x) > Math.abs(z) ? (x > 0 ? Direction.EAST : Direction.WEST) : (z > 0 ? Direction.SOUTH : Direction.NORTH);
 		}
-		return defaultBlockState().setValue(TYPE, Type.of(side)).setValue(WATERLOGGED, c.getLevel().getFluidState(pos).isSourceOfType(Fluids.WATER));
+		return defaultBlockState().setValue(TYPE, Type.of(side)).setValue(WATERLOGGED, c.getLevel().getFluidState(pos).getType() == Fluids.WATER);
 	}
 
 	@Override
 	public boolean canBeReplaced(BlockState s, BlockPlaceContext c) {
 		Direction side = s.getValue(TYPE).side;
-		if (side == null || !c.getItemInHand().is(asItem())) return false;
+		if (side == null || !(c.getItemInHand().getItem() == asItem())) return false;
 		if (c.replacingClickedOnBlock()) return c.getClickedFace() == side.getOpposite();
 		Vec3 v = c.getClickLocation().subtract(Vec3.atCenterOf(c.getClickedPos()));
 		return v.dot(Vec3.atLowerCornerOf(side.getNormal())) < 0;
@@ -114,7 +114,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
-		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+		if (s.getValue(WATERLOGGED)) l.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return super.updateShape(s, d, ns, l, pos, np);
 	}
 

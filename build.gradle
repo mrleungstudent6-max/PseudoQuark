@@ -1,3 +1,8 @@
+import javax.inject.Inject
+import net.fabricmc.loom.task.AbstractRunTask
+import org.objectweb.asm.*
+import org.objectweb.asm.Type
+
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
@@ -13,17 +18,36 @@ repositories {
 	// for more information about repositories.
 }
 
+// Loom cannot split the merged jar of this version, so the client's source set is made here; checkSides guards the border
+sourceSets {
+	client {
+		compileClasspath += main.compileClasspath + main.output
+	}
+	gametest {
+		compileClasspath += client.compileClasspath + client.output
+	}
+}
+
 loom {
-	splitEnvironmentSourceSets()
 	accessWidenerPath = file('fabric/src/main/resources/pseudoquark.accesswidener')
 
 	mods {
 		"pseudoquark" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
+			modFiles.from(layout.buildDirectory.dir('mod'))
+		}
+		"pseudoquark-test" {
+			sourceSet sourceSets.gametest
 		}
 	}
 }
+
+// this version's resource loader sees one directory of each mod only
+def whole = tasks.register('wholeMod', Sync) {
+	from sourceSets.main.output, sourceSets.client.output
+	into layout.buildDirectory.dir('mod')
+}
+sourceSets.client.runtimeClasspath = files(whole) + configurations.runtimeClasspath
+sourceSets.gametest.runtimeClasspath += sourceSets.client.runtimeClasspath
 
 // src holds what all loaders share, fabric what only Fabric needs; forge and neoforge are builds of their own
 sourceSets {
@@ -34,26 +58,80 @@ sourceSets {
 	client.java.srcDir 'fabric/src/client/java'
 	// the two interfaces of Mod Menu's API that ModMenuEntry needs; not packaged
 	modmenu.java.srcDir 'fabric/src/modmenu/java'
-	modmenu.compileClasspath += client.compileClasspath
+	modmenu.compileClasspath += main.compileClasspath
 }
 
 // ./gradlew runGameTest (server) and ./gradlew runClientGameTest
-fabricApi {
-	configureTests {
-		createSourceSet = true
-		modId = 'pseudoquark-test'
-		enableGameTests = true
-		enableClientGameTests = true
-		eula = true
+// This version has no test framework: TestRunner and ClientRunner do the work. -Pservertest=... and -Pclienttest=... pick a test (or the address of a server)
+loom.runs {
+	client {
+		source sourceSets.client
+	}
+	gameTest {
+		server()
+		source sourceSets.gametest
+		runDir 'build/run/gameTest'
+		property 'pseudoquark.servertest', project.findProperty('servertest') ?: 'all'
+	}
+	clientGameTest {
+		client()
+		source sourceSets.gametest
+		runDir 'build/run/clientGameTest'
+		property 'pseudoquark.clienttest', project.findProperty('clienttest') ?: 'all'
 	}
 }
 
-// Fabric's API runs no client tests in this version; ClientRunner does. -Pclienttest=... picks a test or the address of a server
-loom.runs.configureEach {
-	if (name == 'clientGameTest') property 'pseudoquark.clienttest', project.findProperty('clienttest') ?: 'all'
+// The game runs on Java 8. The source is written for a newer one and JvmDowngrader rewrites the classes: every compiled class at once,
+// so that all runs and tests use what is shipped, and what they need of the newer library goes into the jar under our own name.
+configurations {
+	downgrader
+	downgraderApi
+}
+
+abstract class Downgrader {
+	@Inject abstract ExecOperations getExec()
+
+	void run(FileCollection tool, File launcher, List<String> arguments) {
+		exec.javaexec {
+			executable launcher
+			classpath tool
+			mainClass = 'xyz.wagyourtail.jvmdg.cli.Main'
+			args arguments
+		}
+	}
+}
+
+def modern = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+[compileJava, compileClientJava, compileGametestJava].each { task ->
+	def tool = configurations.downgrader, api = configurations.downgraderApi, with = objects.newInstance(Downgrader), scratch = layout.buildDirectory.dir("downgrade/${task.name}"), files = objects.newInstance(FileTools)
+	task.options.incremental = false
+	task.inputs.files(tool, api)
+	task.doLast {
+		def classes = it.destinationDirectory.get().asFile, out = scratch.get().asFile
+		files.fs.delete { delete out }
+		with.run(tool, modern.get().executablePath.asFile, ['-c', '52', '-a', api.singleFile.path, 'downgrade', '-t', classes.path, out.path, '-cp', it.classpath.files.findAll { f -> f.exists() }.join(File.pathSeparator)])
+		files.fs.sync {
+			from out
+			into classes
+		}
+	}
+}
+
+interface FileTools {
+	@Inject FileSystemOperations getFs()
+}
+
+tasks.withType(AbstractRunTask).configureEach {
+	javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(8) }
 }
 
 dependencies {
+	downgrader "xyz.wagyourtail.jvmdowngrader:jvmdowngrader:${project.jvmdowngrader_version}"
+	downgraderApi("xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:${project.jvmdowngrader_version}") { transitive = false }
+	def stubs = "xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:${project.jvmdowngrader_version}:downgraded-8"
+	clientCompileOnly(stubs) { transitive = false }
+	gametestCompileOnly(stubs) { transitive = false }
+	localRuntime(stubs) { transitive = false }
 	gametestRuntimeOnly files(sourceSets.modmenu.java.classesDirectory)
 
 	// To change the versions see the gradle.properties file
@@ -77,7 +155,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 17
+	it.options.release = it.name == 'compileModmenuJava' ? 8 : 17
 }
 
 java {
@@ -89,7 +167,17 @@ java {
 	toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+sourcesJar {
+	from sourceSets.client.allSource
+}
+
 jar {
+	from sourceSets.client.output
+	from({ zipTree(configurations.downgrader.files.find { it.name.startsWith('jvmdowngrader-') }) }) {
+		include 'LICENSE.md', 'license/LGPLv2.1.md'
+		into 'META-INF/licenses/jvmdowngrader'
+	}
+
 	def projectName = project.name
 	inputs.property "projectName", projectName
 
@@ -121,3 +209,75 @@ tasks.withType(AbstractArchiveTask).configureEach {
 	def suffix = project.jar_suffix
 	archiveFileName = archiveClassifier.map { c -> "fabric-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
 }
+
+// what the finished jar is made of
+remapJar {
+	destinationDirectory = layout.buildDirectory.dir('unshaded')
+}
+
+def shadeStubs = tasks.register('shadeStubs') {
+	group = 'build'
+	description = 'Puts the parts of the newer Java library that the classes need into the jar, under a name of our own'
+	def tool = configurations.downgrader, api = configurations.downgraderApi, with = objects.newInstance(Downgrader), input = remapJar.archiveFile, output = layout.buildDirectory.dir('libs').flatMap { it.file(remapJar.archiveFileName) }
+	inputs.files(tool, api, input)
+	outputs.file(output)
+	doLast {
+		// nothing is written into single classes: mixins must not grow methods
+		with.run(tool, modern.get().executablePath.asFile, ['-c', '52', '-a', api.singleFile.path, '--disable-inlining', 'shade', '-p', 'io/github/pseudoquark/jvmdg', '-t', input.get().asFile.path, output.get().asFile.path])
+	}
+}
+assemble.dependsOn shadeStubs
+
+// main runs on the server too: it must not touch anything that only the client has
+def checkSides = tasks.register('checkSides') {
+	group = 'verification'
+	def classes = sourceSets.main.output.classesDirs, game = sourceSets.main.compileClasspath
+	inputs.files(classes, game)
+	dependsOn classes
+	doLast {
+		def clientOnly = new HashSet<String>(), parents = [:]
+		def isClient = { String type, AnnotationVisitor next, Closure found -> type != 'Lnet/fabricmc/api/Environment;' ? null : new AnnotationVisitor(Opcodes.ASM9) {
+			@Override void visitEnum(String n, String d, String v) { if (v == 'CLIENT') found() }
+		} }
+		game.files.findAll { it.name.endsWith('.jar') && it.name.contains('minecraft') }.each { f ->
+			new java.util.zip.ZipFile(f).withCloseable { zip -> zip.entries().findAll { it.name.endsWith('.class') }.each { e ->
+				String owner
+				new ClassReader(zip.getInputStream(e)).accept(new ClassVisitor(Opcodes.ASM9) {
+					@Override void visit(int v, int a, String n, String s, String sup, String[] i) { owner = n; parents[n] = [sup] + i.toList() }
+					@Override AnnotationVisitor visitAnnotation(String d, boolean v) { isClient(d, null) { clientOnly << owner } }
+					@Override FieldVisitor visitField(int a, String n, String d, String s, Object v) { new FieldVisitor(Opcodes.ASM9) { @Override AnnotationVisitor visitAnnotation(String t, boolean x) { isClient(t, null) { clientOnly << owner + '.' + n } } } }
+					@Override MethodVisitor visitMethod(int a, String n, String d, String s, String[] x) { new MethodVisitor(Opcodes.ASM9) { @Override AnnotationVisitor visitAnnotation(String t, boolean y) { isClient(t, null) { clientOnly << owner + '.' + n + d } } } }
+				}, ClassReader.SKIP_CODE)
+			} }
+		}
+		assert clientOnly.size() > 1000
+		def bad = new TreeSet<String>()
+		classes.asFileTree.matching { include '**/*.class' }.each { f ->
+			String owner
+			boolean ours // the method being read is marked as the client's itself
+			def targets = [] // of a mixin; what it injects into has to be there as well
+			def inject = { d -> new AnnotationVisitor(Opcodes.ASM9) {
+				@Override AnnotationVisitor visitArray(String n) { n != 'method' ? null : new AnnotationVisitor(Opcodes.ASM9) {
+					@Override void visit(String x, Object v) { targets.each { t -> clientOnly.findAll { it == t + '.' + v || it.startsWith(t + '.' + v + '(') }.each { bad << "$owner injects into $it".toString() } } }
+				} }
+			} }
+			def type = { String t -> if (!ours && t in clientOnly) bad << "$owner uses $t".toString() }
+			def member = { String o, String m -> for (def todo = [o]; todo;) { def c = todo.pop(); if (!ours && c + '.' + m in clientOnly) bad << "$owner uses $c.$m".toString(); todo.addAll((parents[c] ?: []).findAll()) } }
+			new ClassReader(f.bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+				@Override void visit(int v, int a, String n, String s, String sup, String[] i) { owner = n; type(sup); i.each(type) }
+				@Override AnnotationVisitor visitAnnotation(String d, boolean v) { d != 'Lorg/spongepowered/asm/mixin/Mixin;' ? null : new AnnotationVisitor(Opcodes.ASM9) {
+					@Override AnnotationVisitor visitArray(String n) { new AnnotationVisitor(Opcodes.ASM9) { @Override void visit(String x, Object o) { targets << (o instanceof Type ? o.internalName : o.toString().replace('.', '/')) } } }
+				} }
+				@Override MethodVisitor visitMethod(int a, String n, String d, String s, String[] x) { ours = false; new MethodVisitor(Opcodes.ASM9) {
+					@Override AnnotationVisitor visitAnnotation(String t, boolean y) { isClient(t, null) { ours = true } ?: inject(t) }
+					@Override void visitMethodInsn(int op, String o, String m, String desc, boolean itf) { type(o); member(o, m + desc) }
+					@Override void visitFieldInsn(int op, String o, String m, String desc) { type(o); member(o, m) }
+					@Override void visitTypeInsn(int op, String t) { type(t) }
+					@Override void visitInvokeDynamicInsn(String m, String desc, Handle h, Object... args) { args.findAll { it instanceof Handle }.each { type(it.owner); member(it.owner, it.name + it.desc) } }
+				} }
+			}, 0)
+		}
+		if (bad) throw new GradleException('Only the client has these:\n' + bad.join('\n'))
+	}
+}
+check.dependsOn checkSides
