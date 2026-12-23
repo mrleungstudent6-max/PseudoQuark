@@ -14,17 +14,45 @@ PART = {
 S5 = '方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚'
 S2 = S5 + '；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚'
 S1 = S2 + '；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動'
+S4 = S1 + '；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）'
+P4 = S4 + '；淺色橡木與樹脂系列'
+P2 = P4 + '；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆'
+P9 = P2 + '；竹與櫻花系列；盆栽沒有粉紅花簇與瓶子草；沒有鍛造模板，所以符文蝕刻的步驟不同；沒有嗅探獸，灰燼樹苗改在古城箱子'
+P8 = P9.replace('古城箱子', '要塞圖書館箱子') + '；紅樹與泥巴系列；`/locatebiome` 要在地底用才找得到微光林地（`/execute positioned ~ 5 ~ run locatebiome pseudoquark:glimmering_weald`）'
+P6 = P9.replace('古城箱子', '要塞圖書館箱子') + '；紅樹與泥巴系列；滴水石、方解石、粗礦磚、深板岩與切製銅系列；靈魂蠟燭、可再生孢子；杜鵑葉的地毯與樹籬；微光林地是地底洞穴結構，用 `/locate pseudoquark:glimmering_weald` 找'
 VERSIONS = [
  ('main', '26.4.1', 25, '0.170.1+26.4.1', '68.0.1', '26.4.1.5-beta', '—'),
  ('26.3', '26.3', 25, '0.170.0+26.3', '66.1.13', '26.3.0.119', S5),
  ('26.2', '26.2', 25, '0.161.2+26.2', '65.1.10', '26.2.0.95', S2),
  ('26.1.2', '26.1.2', 25, '0.155.5+26.1.2', '64.1.8', '26.1.2.130', S1),
  ('1.21.11', '1.21.11', 21, '0.141.7+1.21.11', '61.2.6', '21.11.48', S1),
+ ('1.21.4', '1.21.4', 21, '0.119.4+1.21.4', '54.1.6', '21.4.161', S4),
+ ('1.21.1', '1.21.1', 21, '0.116.19+1.21.1', None, None, P4),
+ ('1.20.1', '1.20.1', 17, '0.92.13+1.20.1', None, None, P2),
+ ('1.19.2', '1.19.2', 17, '0.77.0+1.19.2', None, None, P9),
+ ('1.18.2', '1.18.2', 17, '0.77.0+1.18.2', None, None, P8),
+ ('1.16.5', '1.16.5', 8, '0.42.0+1.16', None, None, P6),
 ]
 MC = re.search(r'^minecraft_version=(.*)$', open(os.path.join(R, 'gradle.properties')).read(), re.M)[1].strip()
 _, _, JAVA, FAPI, FORGE, NEO, LACKS = next(v for v in VERSIONS if v[1] == MC)
+ALL = bool(FORGE)
+LOADERS = f'''
+| Forge | `forge-{MC}-pseudoquark-*.jar` | Forge {FORGE} 或以上 |
+| NeoForge | `neoforge-{MC}-pseudoquark-*.jar` | NeoForge {NEO} 或以上 |''' if ALL else ''
+MULTI = '''多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
+
+Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確認，這是 Forge 的一般行為，每個世界只問一次。''' if ALL else '多人遊戲時，伺服器與所有玩家都要安裝。'
+DEV = '''共用程式在 `src/`；`fabric/`、`forge/`、`neoforge/` 只放各載入器的薄轉接層，`forgelike/` 是 Forge 與 NeoForge 共用的部分。
+
+| | Fabric | Forge | NeoForge |
+|---|---|---|---|
+| 建置 | `./gradlew build` | `./gradlew -p forge build` | `./gradlew -p neoforge build` |
+| 伺服器測試 | `./gradlew runGameTest` | `./gradlew -p forge runGametestGameTestServer` | `./gradlew -p neoforge runGametest` |
+| 客戶端測試 | `./gradlew runClientGameTest` | `./gradlew -p forge runGametestClient -Pclienttest=all` | `./gradlew -p neoforge runClientTest` |
+
+jar 在各自的 `build/libs/`。執行 Gradle 需要 Java 25。建置 Forge 版時，ForgeGradle 除了 Java 25 還需要一份 JDK 8；找不到時加上 `-Porg.gradle.java.installations.paths=<JDK 8 路徑>,<JDK 25 路徑>`。''' if ALL else '''共用程式在 `src/`，`fabric/` 只放載入器的薄轉接層。建置用 `./gradlew build`，伺服器測試用 `./gradlew runGameTest`，客戶端測試用 `./gradlew runClientGameTest`。執行 Gradle 需要 Java 25，jar 在 `build/libs/`。'''
 URL = 'https://github.com/mrleungstudent6-max/PseudoQuark/tree/'
-table = ''.join(f'| {"**" + v + "**（本分支）" if v == MC else v} | [`{b}`]({URL}{b}) | {j} | {f} | {n} | {a} | {l} |\n' for b, v, j, a, f, n, l in VERSIONS)
+table = ''.join(f'| {"**" + v + "**（本分支）" if v == MC else v} | [`{b}`]({URL}{b}) | {j} | {f or "—"} | {n or "—"} | {a} | {l} |\n' for b, v, j, a, f, n, l in VERSIONS)
 rows = [l.rstrip('\n').split('|') for l in open(os.path.join(R, 'tools/features.txt'), encoding='utf-8') if l.strip() and l[0] != '#']
 t = ''
 for c, n in CAT.items():
@@ -35,11 +63,11 @@ for c, n in CAT.items():
         t += f'| {r[6]} {r[5]} | `{r[1]}` | {SIDE[r[2]]} | {RELOAD[r[4]]} | {o} | {PART.get(r[1], "")} |\n'
 open(os.path.join(R, 'README.md'), 'w', encoding='utf-8').write(f'''# PseudoQuark
 
-Minecraft Java **{MC}** 模組，支援 **Fabric、Forge、NeoForge**：{len(rows)} 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **{MC}** 模組，支援 **{'Fabric、Forge、NeoForge' if ALL else 'Fabric'}**：{len(rows)} 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch mod for Minecraft {MC} (Fabric, Forge, NeoForge) with {len(rows)} independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft {MC} ({'Fabric, Forge, NeoForge' if ALL else 'Fabric'}) with {len(rows)} independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 支援版本
 
@@ -50,17 +78,13 @@ Minecraft Java **{MC}** 模組，支援 **Fabric、Forge、NeoForge**：{len(row
 {table}
 ## 安裝
 
-需要 Java {JAVA}。按載入器選一個 jar 放進 `mods/`，不要混用：
+需要 Java {JAVA}。{'按載入器選一個 jar 放進 `mods/`，不要混用：' if ALL else '這個版本只有 Fabric。把 jar 放進 `mods/`：'}
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `fabric-{MC}-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) {FAPI} |
-| Forge | `forge-{MC}-pseudoquark-*.jar` | Forge {FORGE} 或以上 |
-| NeoForge | `neoforge-{MC}-pseudoquark-*.jar` | NeoForge {NEO} 或以上 |
+| Fabric | `fabric-{MC}-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) {FAPI} |{LOADERS}
 
-多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
-
-Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確認，這是 Forge 的一般行為，每個世界只問一次。
+{MULTI}
 
 ## 設定
 
@@ -80,15 +104,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 {t}
 ## 開發
 
-共用程式在 `src/`；`fabric/`、`forge/`、`neoforge/` 只放各載入器的薄轉接層，`forgelike/` 是 Forge 與 NeoForge 共用的部分。
-
-| | Fabric | Forge | NeoForge |
-|---|---|---|---|
-| 建置 | `./gradlew build` | `./gradlew -p forge build` | `./gradlew -p neoforge build` |
-| 伺服器測試 | `./gradlew runGameTest` | `./gradlew -p forge runGametestGameTestServer` | `./gradlew -p neoforge runGametest` |
-| 客戶端測試 | `./gradlew runClientGameTest` | `./gradlew -p forge runGametestClient -Pclienttest=all` | `./gradlew -p neoforge runClientTest` |
-
-jar 在各自的 `build/libs/`。執行 Gradle 需要 Java 25。建置 Forge 版時，ForgeGradle 除了 Java 25 還需要一份 JDK 8；找不到時加上 `-Porg.gradle.java.installations.paths=<JDK 8 路徑>,<JDK 25 路徑>`。
+{DEV}
 
 `src/main/generated` 由 `tools/gen.py <解壓的原版 jar>` 產生，不要手動修改。`tools/check_ids.py` 檢查功能 ID，`tools/check_loops.py <解壓的原版 jar>` 檢查配方有沒有兩步增益循環。
 

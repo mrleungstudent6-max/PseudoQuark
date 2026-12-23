@@ -1,14 +1,14 @@
 # PseudoQuark
 
-Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **1.16.5** 模組，支援 **Fabric**：130 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch mod for Minecraft 1.21.11 (Fabric, Forge, NeoForge) with 136 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft 1.16.5 (Fabric) with 130 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 支援版本
 
-每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.21.11-pseudoquark-….jar`）。下表的載入器版本是最低要求。
+每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.16.5-pseudoquark-….jar`）。下表的載入器版本是最低要求。
 
 | Minecraft | 分支 | Java | Forge | NeoForge | Fabric API | 比 26.4.1 少了（原版沒有對應材料） |
 |---|---|---|---|---|---|---|
@@ -16,25 +16,27 @@ Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 �
 | 26.3 | [`26.3`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.3) | 25 | 66.1.13 | 26.3.0.119 | 0.170.0+26.3 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚 |
 | 26.2 | [`26.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.2) | 25 | 65.1.10 | 26.2.0.95 | 0.161.2+26.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚 |
 | 26.1.2 | [`26.1.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.1.2) | 25 | 64.1.8 | 26.1.2.130 | 0.155.5+26.1.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
-| **1.21.11**（本分支） | [`1.21.11`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.11) | 21 | 61.2.6 | 21.11.48 | 0.141.7+1.21.11 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
+| 1.21.11 | [`1.21.11`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.11) | 21 | 61.2.6 | 21.11.48 | 0.141.7+1.21.11 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
+| 1.21.4 | [`1.21.4`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.4) | 21 | 54.1.6 | 21.4.161 | 0.119.4+1.21.4 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge） |
+| 1.21.1 | [`1.21.1`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.1) | 21 | — | — | 0.116.19+1.21.1 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列 |
+| 1.20.1 | [`1.20.1`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.20.1) | 17 | — | — | 0.92.13+1.20.1 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆 |
+| 1.19.2 | [`1.19.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.19.2) | 17 | — | — | 0.77.0+1.19.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆；竹與櫻花系列；盆栽沒有粉紅花簇與瓶子草；沒有鍛造模板，所以符文蝕刻的步驟不同；沒有嗅探獸，灰燼樹苗改在古城箱子 |
+| 1.18.2 | [`1.18.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.18.2) | 17 | — | — | 0.77.0+1.18.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆；竹與櫻花系列；盆栽沒有粉紅花簇與瓶子草；沒有鍛造模板，所以符文蝕刻的步驟不同；沒有嗅探獸，灰燼樹苗改在要塞圖書館箱子；紅樹與泥巴系列；`/locatebiome` 要在地底用才找得到微光林地（`/execute positioned ~ 5 ~ run locatebiome pseudoquark:glimmering_weald`） |
+| **1.16.5**（本分支） | [`1.16.5`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.16.5) | 8 | — | — | 0.42.0+1.16 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列；凝灰岩、磨製凝灰岩與凝灰岩磚的直立半磚；書卷沒有緻密、破甲與風爆；竹與櫻花系列；盆栽沒有粉紅花簇與瓶子草；沒有鍛造模板，所以符文蝕刻的步驟不同；沒有嗅探獸，灰燼樹苗改在要塞圖書館箱子；紅樹與泥巴系列；滴水石、方解石、粗礦磚、深板岩與切製銅系列；靈魂蠟燭、可再生孢子；杜鵑葉的地毯與樹籬；微光林地是地底洞穴結構，用 `/locate pseudoquark:glimmering_weald` 找 |
 
 ## 安裝
 
-需要 Java 21。按載入器選一個 jar 放進 `mods/`，不要混用：
+需要 Java 8。這個版本只有 Fabric。把 jar 放進 `mods/`：
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `fabric-1.21.11-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.141.7+1.21.11 |
-| Forge | `forge-1.21.11-pseudoquark-*.jar` | Forge 61.2.6 或以上 |
-| NeoForge | `neoforge-1.21.11-pseudoquark-*.jar` | NeoForge 21.11.48 或以上 |
+| Fabric | `fabric-1.16.5-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.42.0+1.16 |
 
-多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
-
-Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確認，這是 Forge 的一般行為，每個世界只問一次。
+多人遊戲時，伺服器與所有玩家都要安裝。
 
 ## 設定
 
-- 遊戲內：「選項」畫面的 **PQ** 按鈕，或在按鍵設定綁定「開啟設定」。可搜尋，並會標示需要重載的項目。
+- 遊戲內：「選項」畫面的 **PQ** 按鈕、在聊天欄輸入 `/PseudoQuarkconfig`（全小寫也可以）、在按鍵設定綁定「開啟設定」，或（Fabric）裝了 [Mod Menu](https://modrinth.com/mod/modmenu) 時按模組列表的設定按鈕。可搜尋，並會標示需要重載的項目。
 - 檔案：`config/pseudoquark.json`。未知的功能會忽略並在日誌警告；檔案損壞時會備份成 `pseudoquark.json.broken` 再用預設值。
 - 連到伺服器時，非客戶端功能一律跟隨伺服器的設定。
 - 關閉某功能後，它的配方、掉落、生成與互動會停用；已放置的方塊仍然保留，舊存檔可以照常載入。
@@ -82,12 +84,10 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 樹葉地毯 Leaf Carpet | `leaf_carpet` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 翠綠方塊 Midori | `midori` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 更多磚塊 More Brick Types | `more_brick_types` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 更多泥磚 More Mud Blocks | `more_mud_blocks` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 更多盆栽 More Potted Plants | `more_potted_plants` | 兩邊 | 即時 |  |  |
 | 更多石材變體 More Stone Variants | `more_stone_variants` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 地獄磚柵欄門 Nether Brick Fence Gate | `nether_brick_fence_gate` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 彩虹燈 Rainbow Lamps | `rainbow_lamps` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 原礦磚 Raw Ore Bricks | `raw_ore_bricks` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 繩索 Rope | `rope` | 兩邊 | `/reload` 或重開世界 | `max_length=64` |  |
 | 修剪藤蔓尖端 Shear Vine Tips | `shear_vine_tips` | 伺服器 | 即時 |  |  |
 | 屋瓦 Shingles | `shingles` | 兩邊 | `/reload` 或重開世界 |  |  |
@@ -117,7 +117,6 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 遠距離選取方塊 Long Range Pick Block | `long_range_pick_block` | 兩邊 | 即時 | `range=200` |  |
 | 微合成助手 Microcrafting Helper | `microcrafting_helper` | 客戶端 | 即時 |  |  |
 | 側鍵返回 Mouse 4 as Back | `back_button` | 客戶端 | 即時 |  |  |
-| 靈魂蠟燭 Soul Candles | `soul_candles` | 客戶端 | 即時 |  |  |
 | 使用提示 Usage Ticker | `usage_ticker` | 客戶端 | 即時 | `duration=60` |  |
 | 詛咒用途 Uses for Curses | `uses_for_curses` | 客戶端 | 即時 |  |  |
 | 動物外觀變體 Variant Animal Textures | `variant_animal_textures` | 客戶端 | 即時 | `rare_chance=64` |  |
@@ -178,11 +177,9 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 更多旗幟圖層 More Banner Layers | `more_banner_layers` | 兩邊 | 即時 | `layers=16` |  |
 | 裝飾不損鐵砧 No Anvil Durability on Cosmetics | `cosmetic_anvil` | 伺服器 | 即時 |  |  |
 | 撫摸狗狗 Pat the Dogs | `pat_the_dogs` | 伺服器 | 即時 | `cats=1` |  |
-| 水面花瓣 Petals on Water | `petals_on_water` | 兩邊 | 即時 |  |  |
 | 豬隻多胎 Pig Litters | `pig_litters` | 伺服器 | 即時 | `min=2`, `max=3`, `golden_max=5` |  |
 | 毒馬鈴薯用途 Poison Potato Usage | `poison_potato_usage` | 伺服器 | 即時 | `chance=50` |  |
 | 邊緣放置 Reacharound Placing | `reacharound_placing` | 兩邊 | 即時 |  |  |
-| 可再生孢子花 Renewable Spores | `renewable_spores` | 伺服器 | 即時 | `chance=20` |  |
 | 更安全的生物 Safer Creatures | `safer_creatures` | 伺服器 | 即時 | `height_reduction=5` |  |
 | 鷹架延伸放置 Scaffolding Substitution | `scaffolding_substitution` | 伺服器 | 即時 | `max_bounces=1` |  |
 | 界伏盒打包 Shulker Packing | `shulker_packing` | 伺服器 | 即時 |  |  |
@@ -192,7 +189,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 雪人玩家頭顱 Snow Golem Player Heads | `snow_golem_player_heads` | 伺服器 | 即時 |  |  |
 | 水面海綿 Sponges on the Water | `sponges_on_water` | 兩邊 | 即時 |  |  |
 | 會游泳的馬 Swimming Horses | `swimming_horses` | 兩邊 | 即時 |  |  |
-| 便利配方 Utility Recipes | `utility_recipes` | 伺服器 | `/reload` 或重開世界 | `chest_from_logs=1`, `redye=1`, `coral_dye=1`, `raw_blocks=1`, `compact_food=1`, `charcoal_dye=1`, `shortcuts=1`, `breath_consumes_bottle=1`, `torch_fuel=1`, `compost_rotten=1` |  |
+| 便利配方 Utility Recipes | `utility_recipes` | 伺服器 | `/reload` 或重開世界 | `chest_from_logs=1`, `redye=1`, `coral_dye=1`, `compact_food=1`, `charcoal_dye=1`, `shortcuts=1`, `breath_consumes_bottle=1`, `torch_fuel=1`, `compost_rotten=1` |  |
 | 惱鬼隨主死亡 Vexes Die With Their Masters | `vexes_die_with_masters` | 伺服器 | 即時 |  |  |
 | 村民跟隨綠寶石 Villagers Follow Emeralds | `villagers_follow_emeralds` | 伺服器 | 即時 |  |  |
 | 普通難度殭屍村民 Zombie Villagers on Normal | `zombie_villagers_on_normal` | 伺服器 | 即時 |  |  |
@@ -203,7 +200,6 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 |---|---|---|---|---|---|
 | 灰燼木 Ashen Wood | `ashen_wood` | 兩邊 | `/reload` 或重開世界 |  | 沒有告示牌及船 |
 | 杜鵑木 Azalea Wood | `azalea_wood` | 兩邊 | `/reload` 或重開世界 |  | 沒有告示牌及船；杜鵑樹苗與樹葉沿用原版 |
-| 櫻花水面花瓣 Cherry Grove Water Petals | `cherry_grove_water_petals` | 伺服器 | 重啟遊戲（只影響新區塊） | `clusters=3`, `size=4`, `leaf_litter=0` |  |
 | 歌萊植被 Chorus Vegetation | `chorus_vegetation` | 兩邊 | 重啟遊戲（只影響新區塊） | `teleport_range=8`, `endermite_chance=5` |  |
 | 剛玉 Corundum | `corundum` | 兩邊 | 重啟遊戲（只影響新區塊） | `max_height=4` |  |
 | 仙女環 Fairy Rings | `fairy_rings` | 伺服器 | 重啟遊戲（只影響新區塊） | `diamond_percent=30` |  |
@@ -214,22 +210,14 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 新石材 New Stone Types | `new_stone_types` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 移除隱藏熔岩袋 No More Lava Pockets | `no_more_lava_pockets` | 伺服器 | 重啟遊戲（只影響新區塊） |  |  |
 | 永凍土 Permafrost | `permafrost` | 兩邊 | 重啟遊戲（只影響新區塊） |  |  |
-| 石材礦脈 Stone Clusters | `stone_clusters` | 伺服器 | 重啟遊戲（只影響新區塊） | `rarity=4`, `size=11`, `limestone=1`, `jasper=1`, `shale=1`, `calcite=1`, `myalite=1` |  |
+| 石材礦脈 Stone Clusters | `stone_clusters` | 伺服器 | 重啟遊戲（只影響新區塊） | `rarity=4`, `size=11`, `limestone=1`, `jasper=1`, `shale=1`, `myalite=1` |  |
 | 螺旋尖塔 Spiral Spires | `spiral_spires` | 伺服器 | 重啟遊戲（只影響新區塊） |  |  |
 | 喇叭花木 Trumpet Wood | `trumpet_wood` | 兩邊 | 重啟遊戲（只影響新區塊） |  | 沒有告示牌及船 |
 | 糜稜岩導軌 Myalite Viaducts | `myalite_viaducts` | 兩邊 | 即時 | `max_length=24` |  |
 
 ## 開發
 
-共用程式在 `src/`；`fabric/`、`forge/`、`neoforge/` 只放各載入器的薄轉接層，`forgelike/` 是 Forge 與 NeoForge 共用的部分。
-
-| | Fabric | Forge | NeoForge |
-|---|---|---|---|
-| 建置 | `./gradlew build` | `./gradlew -p forge build` | `./gradlew -p neoforge build` |
-| 伺服器測試 | `./gradlew runGameTest` | `./gradlew -p forge runGametestGameTestServer` | `./gradlew -p neoforge runGametest` |
-| 客戶端測試 | `./gradlew runClientGameTest` | `./gradlew -p forge runGametestClient -Pclienttest=all` | `./gradlew -p neoforge runClientTest` |
-
-jar 在各自的 `build/libs/`。執行 Gradle 需要 Java 25。建置 Forge 版時，ForgeGradle 除了 Java 25 還需要一份 JDK 8；找不到時加上 `-Porg.gradle.java.installations.paths=<JDK 8 路徑>,<JDK 25 路徑>`。
+共用程式在 `src/`，`fabric/` 只放載入器的薄轉接層。建置用 `./gradlew build`，伺服器測試用 `./gradlew runGameTest`，客戶端測試用 `./gradlew runClientGameTest`。執行 Gradle 需要 Java 25，jar 在 `build/libs/`。
 
 `src/main/generated` 由 `tools/gen.py <解壓的原版 jar>` 產生，不要手動修改。`tools/check_ids.py` 檢查功能 ID，`tools/check_loops.py <解壓的原版 jar>` 檢查配方有沒有兩步增益循環。
 
