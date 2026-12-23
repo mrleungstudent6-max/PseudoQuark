@@ -52,6 +52,7 @@ public final class ForgeClient {
 		ScreenEvent.MouseButtonPressed.Pre.BUS.addListener(e -> {
 			return ScreenHooks.mouse(e.getScreen(), e.getInfo());
 		});
+		RegisterClientCommandsEvent.BUS.addListener(e -> PseudoQuarkClient.commands(e.getDispatcher()));
 		TickEvent.ClientTickEvent.Post.BUS.addListener(e -> PseudoQuarkClient.tick(Minecraft.getInstance()));
 		ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(e -> Minecraft.getInstance().execute(PseudoQuarkClient::disconnected));
 	}
