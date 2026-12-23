@@ -1,24 +1,24 @@
 package io.github.pseudoquark.platform;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.*;
 import io.github.pseudoquark.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.world.*;
 import net.neoforged.neoforge.event.*;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.*;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.*;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -63,12 +63,6 @@ public final class NeoForgeMain {
 			e.register(NeoForgeRegistries.Keys.CONDITION_CODECS, PseudoQuark.id("feature"), () -> FeatureCondition.CODEC);
 			e.register(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, PseudoQuark.id("features"), () -> Features.CODEC);
 		});
-		mod.addListener(ModifyDefaultComponentsEvent.class, e -> Common.defaults(new Common.Defaults() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				e.modify(item, (b, c, i) -> b.set(type, value));
-			}
-		}));
 		mod.addListener(RegisterPayloadHandlersEvent.class, e -> {
 			PayloadRegistrar r = e.registrar("1").optional();
 			r.playToServer(Net.Act.TYPE, Net.Act.CODEC, (act, c) -> Net.handle((ServerPlayer) c.player(), act));
@@ -94,6 +88,9 @@ public final class NeoForgeMain {
 			if (r == InteractionResult.PASS) return;
 			e.setCancellationResult(r);
 			e.setCanceled(true);
+		});
+		game.addListener(BlockEvent.BlockToolModificationEvent.class, e -> {
+			if (e.getItemAbility() == ItemAbilities.AXE_STRIP && Stripping.of(e.getState()) != null) e.setFinalState(Stripping.of(e.getState()));
 		});
 		game.addListener(ItemStackedOnOtherEvent.class, e -> {
 			if (Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
@@ -127,6 +124,12 @@ public final class NeoForgeMain {
 		game.addListener(LevelTickEvent.Post.class, e -> {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
-		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), e.getRegistries(), e.getTable()));
+		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+			@Override
+			@SuppressWarnings("unchecked")
+			public <T> java.util.Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+				return (java.util.Optional<HolderGetter<T>>) e.getRegistries().<T>lookup(key);
+			}
+		}), e.getTable()));
 	}
 }

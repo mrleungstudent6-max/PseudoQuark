@@ -22,7 +22,7 @@ public final class TestInput {
 	private void key(InputConstants.Key k, int action) {
 		c.runOnClient(mc -> {
 			if (k.getType() == InputConstants.Type.MOUSE) mc.mouseHandler.onButton(mc.getWindow().handle(), new MouseButtonInfo(k.getValue(), 0), action);
-			else mc.keyboardHandler.keyPress(mc.getWindow().handle(), action, new KeyEvent(k.getValue(), 0, 0, false));
+			else mc.keyboardHandler.keyPress(mc.getWindow().handle(), action, new KeyEvent(k.getValue(), 0, 0));
 		});
 	}
 
