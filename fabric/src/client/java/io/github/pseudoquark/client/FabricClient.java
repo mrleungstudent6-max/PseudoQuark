@@ -2,6 +2,7 @@ package io.github.pseudoquark.client;
 
 import io.github.pseudoquark.*;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -23,6 +24,7 @@ public final class FabricClient implements ClientModInitializer {
 				EntityRendererRegistry.register(type, renderer);
 			}
 		});
+		Renderers.layers(BlockRenderLayerMap.INSTANCE::putBlock);
 		Renderers.colours(ColorProviderRegistry.BLOCK::register);
 		ModelLoadingPlugin.register(c -> c.addModels(Renderers.FRAME, Renderers.FRAME_MAP));
 		ItemLooks.init();

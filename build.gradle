@@ -72,7 +72,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21; it.options.compilerArgs += ['-Xmaxerrs','2000'] //TMP
+	it.options.release = 21
 }
 
 java {

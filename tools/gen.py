@@ -233,6 +233,27 @@ for (n, k, p), v in tags.items():
     if n == 'minecraft' and not os.path.exists(os.path.join(V, f'data/minecraft/tags/{k}/{p}.json')): print('no vanilla tag', k, p); continue
     for x in [x for x in v if isinstance(x, str) and not known(k, x)]: print('not in this version:', k, p, x); v.remove(x)
     w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
+# this version draws every block solid unless it is told otherwise: read it off the textures
+def textures(m):
+    out, at = {}, m
+    while at:
+        k, _, n = at.partition(':') if ':' in at else ('minecraft', ':', at)
+        f = next((f for f in (os.path.join(ROOT, f'assets/{k}/models/{n}.json'), os.path.join(V, f'assets/{k}/models/{n}.json')) if os.path.exists(f)), None)
+        if not f: break
+        j = json.load(open(f)); out = {**j.get('textures', {}), **out}; at = j.get('parent')
+    return {t for t in out.values() if not t.startswith('#')}
+def opacity(t):
+    k, _, n = t.partition(':') if ':' in t else ('minecraft', ':', t)
+    f = next((f for f in (os.path.join(ROOT, f'assets/{k}/textures/{n}.png'), os.path.join(V, f'assets/{k}/textures/{n}.png')) if os.path.exists(f)), None)
+    if not f: print('no texture', t); return set()
+    return set(np.unique(np.array(Image.open(f).convert('RGBA'))[..., 3]).tolist())
+def models(o): return [o['model']] if isinstance(o, dict) and isinstance(o.get('model'), str) else [m for x in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else []) for m in models(x)]
+layers = {'cutout': [], 'translucent': []}
+for f in sorted(os.listdir(os.path.join(ROOT, A+'blockstates'))):
+    a = {x for m in set(models(json.load(open(os.path.join(ROOT, A+'blockstates', f))))) for t in textures(m) for x in opacity(t)}
+    if a - {0, 255}: layers['translucent'].append(f[:-5])
+    elif 0 in a: layers['cutout'].append(f[:-5])
+w('pseudoquark_layers.json', [layers]); print({k: len(v) for k, v in layers.items()})
 w('pseudoquark_manifest.json', manifest)
 for l in ('zh_tw', 'zh_hk'): w(A+f'lang/{l}.json', zh)
 w(A+'lang/en_us.json', en)

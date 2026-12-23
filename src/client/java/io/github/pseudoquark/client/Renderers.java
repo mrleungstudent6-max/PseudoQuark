@@ -1,6 +1,6 @@
 package io.github.pseudoquark.client;
 
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.*;
 import com.google.gson.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -11,7 +11,6 @@ import java.util.*;
 import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
-import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.*;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -142,6 +141,13 @@ public final class Renderers {
 			};
 			out.accept(tint, Content.block(o.get("id").getAsString()));
 		}
+	}
+
+	/** Blocks are drawn solid in this version unless the game is told otherwise. */
+	public static void layers(BiConsumer<Block, RenderType> out) {
+		JsonObject o = Features.readResource("pseudoquark_layers.json").get(0).getAsJsonObject();
+		o.getAsJsonArray("cutout").forEach(e -> out.accept(Content.block(e.getAsString()), RenderType.cutout()));
+		o.getAsJsonArray("translucent").forEach(e -> out.accept(Content.block(e.getAsString()), RenderType.translucent()));
 	}
 
 	public interface EntityRegistrar {

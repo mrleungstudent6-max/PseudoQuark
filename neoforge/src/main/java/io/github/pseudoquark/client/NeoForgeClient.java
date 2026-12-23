@@ -22,6 +22,7 @@ public final class NeoForgeClient {
 					e.registerEntityRenderer(type, renderer);
 				}
 			});
+			Renderers.layers((block, type) -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(block, type));
 			ItemLooks.init();
 		});
 		mod.addListener(RegisterKeyMappingsEvent.class, e -> PseudoQuarkClient.keys().forEach(e::register));

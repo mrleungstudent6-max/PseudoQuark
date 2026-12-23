@@ -83,8 +83,9 @@ public class ClientTests implements FabricClientGameTest {
 			run(w, "gamemode survival @a");
 			c.runOnClient(mc -> mc.player.getInventory().selected = 8);
 			c.waitTicks(5);
-			run(w, "item modify entity @a weapon.mainhand {type:\"minecraft:set_count\",count:-1,add:true}", "tp @a 0.5 -60 3.5 180 40");
+			run(w, "item modify entity @a weapon.mainhand {function:\"minecraft:set_count\",count:-1,add:true}", "tp @a 0.5 -60 3.5 180 40");
 			c.getInput().pressKey(PseudoQuarkClient.HOTBAR);
+			c.runOnClient(mc -> mc.gui.getChat().clearMessages(true));
 			c.waitTicks(5);
 			check(c.computeOnClient(mc -> PqHud.rows), "hotbar rows did not open");
 			c.takeScreenshot("hud");
