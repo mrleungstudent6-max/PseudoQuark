@@ -406,4 +406,25 @@ public class TweakTests {
 		h.assertTrue(found, "trade is offered");
 		h.succeed();
 	}
+
+	/** With hide_uncrafted on, a carried clock or compass counts as used and works again. */
+	@GameTest
+	public void carriedClocksAndCompassesWork(GameTestHelper h) {
+		var options = Features.get("compasses_work_everywhere").options;
+		int before = options.get("hide_uncrafted");
+		try {
+			for (int on = 0; on < 2; on++) {
+				options.put("hide_uncrafted", on);
+				for (Item i : List.of(Items.CLOCK, Items.COMPASS, Items.RECOVERY_COMPASS)) {
+					ItemStack s = new ItemStack(i);
+					Player p = player(h, s);
+					s.inventoryTick(h.getLevel(), p, EquipmentSlot.MAINHAND);
+					h.assertTrue(s.has(PqItems.ACTIVATED) == (on == 1), i + " activated is wrong with hide_uncrafted=" + on);
+				}
+			}
+		} finally {
+			options.put("hide_uncrafted", before);
+		}
+		h.succeed();
+	}
 }

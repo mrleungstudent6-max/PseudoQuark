@@ -26,6 +26,7 @@
     "FlowerPotBlockMixin",
     "FuelValuesMixin",
     "ItemEntityMixin",
+    "ItemMixin",
     "ItemStackMixin",
     "LadderBlockMixin",
     "LivingEntityMixin",
