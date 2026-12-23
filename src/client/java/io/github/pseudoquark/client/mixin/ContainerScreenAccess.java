@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.*;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.gen.*;
@@ -25,6 +25,6 @@ public interface ContainerScreenAccess {
 	@Accessor("imageHeight")
 	int pseudoquark$height();
 
-	@Invoker("getHoveredSlot")
-	SlotWidget pseudoquark$hovered();
+	@Accessor("hoveredSlot")
+	Slot pseudoquark$hovered();
 }

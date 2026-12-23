@@ -6282,17 +6282,6 @@
   ]
  },
  {
-  "id": "calcite_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:calcite_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:calcite_slab",
-  "name": [
-   "vertical",
-   "minecraft:calcite_slab"
-  ]
- },
- {
   "id": "cherry_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:cherry_slab",
@@ -6744,17 +6733,6 @@
   ]
  },
  {
-  "id": "packed_ice_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:packed_ice_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:packed_ice_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:packed_ice_brick_slab"
-  ]
- },
- {
   "id": "pale_oak_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:pale_oak_slab",
@@ -6818,28 +6796,6 @@
   "name": [
    "vertical",
    "minecraft:polished_blackstone_slab"
-  ]
- },
- {
-  "id": "polished_calcite_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:polished_calcite_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:polished_calcite_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:polished_calcite_brick_slab"
-  ]
- },
- {
-  "id": "polished_calcite_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:polished_calcite_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:polished_calcite_slab",
-  "name": [
-   "vertical",
-   "minecraft:polished_calcite_slab"
   ]
  },
  {
@@ -7093,17 +7049,6 @@
   "name": [
    "vertical",
    "minecraft:smooth_stone_slab"
-  ]
- },
- {
-  "id": "snow_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:snow_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:snow_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:snow_brick_slab"
   ]
  },
  {

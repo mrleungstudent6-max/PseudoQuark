@@ -249,7 +249,7 @@ public final class TweakHooks {
 		if (!place.canSurvive(l, at)) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
 			l.setBlockAndUpdate(at, place);
-			place.getSounds(l).placeSound().ifPresent(sound -> l.playSound(null, at, sound.value(), SoundSource.BLOCKS, 1, 0.8F));
+			l.playSound(null, at, place.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 0.8F);
 			l.gameEvent(p, GameEvent.BLOCK_PLACE, at);
 			s.consume(1, p);
 		}

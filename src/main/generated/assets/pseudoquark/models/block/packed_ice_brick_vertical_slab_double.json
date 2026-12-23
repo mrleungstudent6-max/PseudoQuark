@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "minecraft:block/packed_ice_bricks",
-  "side": "minecraft:block/packed_ice_bricks",
-  "bottom": "minecraft:block/packed_ice_bricks"
- }
-}

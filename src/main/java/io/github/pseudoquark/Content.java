@@ -113,7 +113,7 @@ public final class Content {
 
 	private static TreeGrower grower(String tree) {
 		var key = ResourceKey.create(Registries.FEATURE, PseudoQuark.id(tree + "_tree"));
-		return new TreeGrower(WeightedList.of(key), WeightedList.of(), WeightedList.of(), key);
+		return new TreeGrower(PseudoQuark.id(tree).toString(), WeightedList.of(key), WeightedList.of(), WeightedList.of(), key);
 	}
 
 	private static BlockBehaviour.Properties properties(String type, JsonObject j) {

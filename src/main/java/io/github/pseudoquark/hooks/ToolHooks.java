@@ -94,7 +94,7 @@ public final class ToolHooks {
 				}
 				next = mix(color, crystalColor(s));
 			} else if (s.getBlock() instanceof BeaconBeamBlock b && !(b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !s.getValue(RedstoneLampBlock.LIT))) {
-				next = mix(color, b.getColor());
+				next = mix(color, io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b));
 				if (s.getBlock() instanceof StainedGlassBlock || s.getBlock() instanceof StainedGlassPaneBlock) strength = Math.max(0.25F, strength * 0.75F);
 			} else if (s.getLightDampening() >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
 			if (next != color) {
@@ -173,9 +173,9 @@ public final class ToolHooks {
 
 	// ------------------------------------------------------------ loot
 
-	private static LootTable read(String name, HolderGetter.Provider registries) {
+	private static LootTable read(String name, RegistryOps<com.google.gson.JsonElement> registries) {
 		try (Reader r = new InputStreamReader(Objects.requireNonNull(ToolHooks.class.getResourceAsStream("/pseudoquark_inject/" + name + ".json")), StandardCharsets.UTF_8)) {
-			return LootTable.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), JsonParser.parseReader(r)).getOrThrow();
+			return LootTable.DIRECT_CODEC.parse(registries, JsonParser.parseReader(r)).getOrThrow();
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}

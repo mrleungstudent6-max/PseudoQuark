@@ -38,8 +38,8 @@ public class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		super.extractRenderState(g);
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
+		super.extractRenderState(g, mouseX, mouseY, partial);
 		g.centeredText(font, title, width / 2, 7, -1);
 		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.centeredText(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
 	}
@@ -112,11 +112,11 @@ public class ConfigScreen extends Screen {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor g, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float partial) {
 			g.text(font, label, getContentX() + indent, getContentYMiddle() - 4, -1);
 			for (AbstractWidget w : widgets) {
 				w.setPosition(getContentRight() - w.getWidth(), getContentYMiddle() - w.getHeight() / 2);
-				w.extractRenderState(g);
+				w.extractRenderState(g, mouseX, mouseY, partial);
 			}
 		}
 

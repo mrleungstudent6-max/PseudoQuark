@@ -78,7 +78,7 @@ public final class Platform {
 	}
 
 	public static WoodType wood(Identifier id) {
-		return WoodTypeBuilder.copyOf(WoodType.OAK).build(id, BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build());
+		return WoodTypeBuilder.copyOf(WoodType.OAK).build(id, BlockSetTypeBuilder.copyOf(BlockSetType.OAK).build(id));
 	}
 
 	/** Slime, honey and whatever the loader counts as such. */

@@ -1,7 +1,6 @@
 package io.github.pseudoquark.hooks;
 
 import io.github.pseudoquark.platform.*;
-import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.*;
 import java.util.*;
@@ -22,34 +21,28 @@ public final class BuildingHooks {
 	private BuildingHooks() {}
 
 	/** Fallback for block items without a behaviour of their own: place, or keep the item. */
-	private enum PlaceAny implements DispenseBehavior {
-		INSTANCE;
+	private static final class PlaceAny extends ShulkerBoxDispenseBehavior {
+		static final PlaceAny INSTANCE = new PlaceAny();
 
 		@Override
-		public DispenseResult execute(BlockSource source, ItemStack stack) {
+		protected ItemStack execute(BlockSource source, ItemStack stack) {
 			BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-			if (stack.getItem() instanceof BlockItem b && b.getBlock() instanceof RopeBlock rope && source.level().getBlockState(front).is(rope)) {
-				if (!rope.extend(source.level(), front)) return DispenseResult.stoppingFailure();
-				stack.shrink(1);
-				return DispenseResult.success(stack);
+			if (SulfurCubeBlockDispenseItemBehavior.dispenseBlock(source.level(), front, stack)) {
+				setSuccess(true);
+				return stack;
 			}
-			DispenseResult r = PlaceBlockDispenseBehavior.INSTANCE.execute(source, stack);
-			return r.shouldStop() ? r : DispenseResult.stoppingFailure();
-		}
-
-		@Override
-		public MapCodec<? extends DispenseBehavior> codec() {
-			return PlaceBlockDispenseBehavior.MAP_CODEC;
+			if (stack.getItem() instanceof BlockItem b && b.getBlock() instanceof RopeBlock rope && source.level().getBlockState(front).is(rope)) {
+				setSuccess(rope.extend(source.level(), front));
+				if (isSuccess()) stack.shrink(1);
+				return stack;
+			}
+			return super.execute(source, stack);
 		}
 	}
 
-	public static List<DispenseBehavior> dispense(ItemStack stack, List<DispenseBehavior> original) {
+	public static DispenseItemBehavior dispense(ItemStack stack, DispenseItemBehavior original) {
 		if (!Features.on("dispensers_place_blocks") || !(stack.getItem() instanceof BlockItem) || stack.getItem() instanceof GameMasterBlockItem) return original;
-		for (DispenseBehavior b : original) if (!(b instanceof DropItemDispenseBehavior || b instanceof EquipSulfurCubeDispenseBehavior)) return original;
-		List<DispenseBehavior> out = new ArrayList<>(original);
-		out.removeIf(b -> b instanceof DropItemDispenseBehavior);
-		out.add(PlaceAny.INSTANCE);
-		return out;
+		return original.getClass() == DefaultDispenseItemBehavior.class || original instanceof SulfurCubeBlockDispenseItemBehavior ? PlaceAny.INSTANCE : original;
 	}
 
 	/** Ladders may hang from a ladder of the same orientation. */

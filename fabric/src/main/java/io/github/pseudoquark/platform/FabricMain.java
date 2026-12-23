@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.resource.conditions.v1.*;
 import net.fabricmc.fabric.api.util.*;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
@@ -33,7 +34,7 @@ public final class FabricMain implements ModInitializer {
 		}
 
 		@Override
-		public boolean test(HolderGetter.Provider registries) {
+		public boolean test(RegistryOps.RegistryInfoLookup registries) {
 			return PseudoQuark.enabled(feature, option);
 		}
 	}
@@ -61,7 +62,7 @@ public final class FabricMain implements ModInitializer {
 		ServerTickEvents.END_LEVEL_TICK.register(l -> Hooks.fire(Hooks.LEVEL_TICK, l));
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
 			if (!source.isBuiltin()) return;
-			Hooks.extraLoot(key.identifier(), registries, p -> builder.pool(p));
+			Hooks.extraLoot(key.identifier(), RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, registries), p -> builder.pool(p));
 			var extra = WorldHooks.extraChoice(key.identifier());
 			if (extra != null) builder.modifyPools(p -> p.add(extra));
 		});

@@ -104,11 +104,11 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	protected FluidState getFluidState(BlockState s) {
-		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 	}
 
 	@Override
-	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter l, BlockPos pos, BlockState s, FluidState f) {
+	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter l, BlockPos pos, BlockState s, Fluid f) {
 		return s.getValue(TYPE) != Type.DOUBLE && SimpleWaterloggedBlock.super.canPlaceLiquid(user, l, pos, s, f);
 	}
 

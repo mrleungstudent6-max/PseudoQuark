@@ -9,7 +9,7 @@ import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.*;
 import net.minecraft.client.gui.components.*;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.inventory.*;
@@ -126,9 +126,9 @@ public final class ScreenHooks {
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
 		Minecraft mc = Minecraft.getInstance();
 		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
-		SlotWidget hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
-		if (!combo || screen.isInputCaptured() || hovered == null || !hovered.slot().hasItem() || !Features.on("item_sharing")) return false;
-		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered.slot()), 0);
+		Slot hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
+		if (!combo || screen.isInputCaptured() || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
+		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered), 0);
 		return true;
 	}
 
@@ -153,7 +153,7 @@ public final class ScreenHooks {
 
 	private static AbstractButton find(List<? extends GuiEventListener> in, String text) {
 		for (GuiEventListener e : in) {
-			if (e instanceof AbstractButton b && b.active && b.isVisible() && b.getMessage().getString().equals(text)) return b;
+			if (e instanceof AbstractButton b && b.active && b.visible && b.getMessage().getString().equals(text)) return b;
 			if (e instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && find(c.children(), text) instanceof AbstractButton b) return b;
 		}
 		return null;
@@ -165,13 +165,13 @@ public final class ScreenHooks {
 		for (int i = 0; i < Net.EMOTES.size(); i++) {
 			int n = i;
 			Button b = Button.builder(Component.translatable("emote.pseudoquark." + Net.EMOTES.get(i)), q -> PseudoQuarkClient.send(Net.EMOTE, n, 0)).bounds(x + i % 3 * 52, y - 68 + i / 3 * 17, 50, 15).build();
-			b.setVisible(emotePanel);
+			b.visible = emotePanel;
 			panel.add(b);
 		}
 		panel.forEach(add);
 		add.accept(Button.builder(Component.translatable("pseudoquark.emotes"), q -> {
 			emotePanel = !emotePanel;
-			panel.forEach(b -> b.setVisible(emotePanel));
+			panel.forEach(b -> b.visible = emotePanel);
 		}).bounds(x + 104, y + 2, 50, 15).build());
 	}
 

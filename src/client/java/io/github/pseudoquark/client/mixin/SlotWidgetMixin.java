@@ -1,28 +1,17 @@
 package io.github.pseudoquark.client.mixin;
 
-import com.llamalad7.mixinextras.injector.*;
-import com.llamalad7.mixinextras.sugar.Local;
-import io.github.pseudoquark.*;
-import io.github.pseudoquark.client.*;
+import io.github.pseudoquark.client.ScreenHooks;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.*;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.gen.*;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(SlotWidget.class)
+@Mixin(AbstractContainerScreen.class)
 abstract class SlotWidgetMixin {
-	@Shadow
-	@Final
-	private Slot slot;
-
-	@Inject(method = "extractWidgetRenderState", at = @At("RETURN"))
-	private void pseudoquark$dim(GuiGraphicsExtractor g, CallbackInfo ci) {
-		if (!slot.isActive() || !ScreenHooks.dimmed(slot)) return;
-		AbstractWidget self = (AbstractWidget) (Object) this;
-		g.fill(self.getX() + 1, self.getY() + 1, self.getX() + 17, self.getY() + 17, 0xB0202020);
+	@Inject(method = "extractSlot", at = @At("RETURN"))
+	private void pseudoquark$dim(GuiGraphicsExtractor g, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+		if (slot.isActive() && ScreenHooks.dimmed(slot)) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xB0202020);
 	}
 }

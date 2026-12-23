@@ -6,7 +6,7 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import java.util.List;
 import net.minecraft.client.ClientRecipeBook;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.screens.recipebook.*;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import org.spongepowered.asm.mixin.*;
@@ -30,9 +30,9 @@ abstract class RecipeBookComponentMixin {
 	private void tryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipe, boolean useMaxItems) {}
 
 	@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$makeIngredient(SlotWidget widget, CallbackInfo ci) {
-		if (widget == null || widget.slot().hasItem() || lastRecipe == null || lastRecipeCollection == null || !Features.on("microcrafting_helper")) return;
-		if (!(((GhostSlotsAccess) ghostSlots).pseudoquark$ingredients().get(widget.slot()) instanceof GhostSlotAccess ghost) || ghost.pseudoquark$result()) return;
+	private void pseudoquark$makeIngredient(Slot slot, CallbackInfo ci) {
+		if (slot == null || slot.hasItem() || lastRecipe == null || lastRecipeCollection == null || !Features.on("microcrafting_helper")) return;
+		if (!(((GhostSlotsAccess) ghostSlots).pseudoquark$ingredients().get(slot) instanceof GhostSlotAccess ghost) || ghost.pseudoquark$result()) return;
 		Microcrafting.Found found = Microcrafting.find(book.getCollections(), ghost.pseudoquark$items(), lastRecipe);
 		if (found == null) return;
 		Microcrafting.push(lastRecipeCollection, lastRecipe, ghost.pseudoquark$items());

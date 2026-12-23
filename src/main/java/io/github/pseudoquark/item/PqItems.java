@@ -330,7 +330,8 @@ public final class PqItems {
 
 	static class TorchArrowItem extends ArrowItem {
 		TorchArrowItem(Properties p) {
-			super(p.dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE));
+			super(p);
+			DispenserBlock.registerProjectileBehavior(this);
 		}
 
 		@Override
@@ -444,7 +445,7 @@ public final class PqItems {
 			ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, q.biome());
 			for (int i = 0; i < perTick && step < total; i++, step++) {
 				BlockPos at = spiral(o, step);
-				if (!l.getUncachedBiome(at.getX(), 64, at.getZ()).is(key)) continue;
+				if (!l.getUncachedNoiseBiome(at.getX() >> 2, 16, at.getZ() >> 2).is(key)) continue;
 				ItemStack map = MapItem.create(l, at.getX(), at.getZ(), (byte) 2, true, true);
 				MapItem.renderBiomePreviewMap(l, map);
 				MapItemSavedData.addTargetDecoration(map, at, "+", MapDecorationTypes.RED_X);

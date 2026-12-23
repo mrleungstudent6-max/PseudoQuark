@@ -106,7 +106,7 @@ public final class SimpleBlocks {
 
 		@Override
 		protected FluidState getFluidState(BlockState s) {
-			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+			return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 		}
 
 		@Override
@@ -317,16 +317,21 @@ public final class SimpleBlocks {
 
 	/** Colours a beacon beam while lit; an unlit lamp lets the beam through unchanged. */
 	public static class CrystalLamp extends RedstoneLampBlock implements BeaconBeamBlock {
-		private final int color;
+		public final int rgb;
 
 		public CrystalLamp(int rgb, BlockBehaviour.Properties p) {
 			super(p);
-			color = 0xFF000000 | rgb;
+			this.rgb = 0xFF000000 | rgb;
 		}
 
+		/** Vanilla only knows dyes here; {@link #beam} has the real colour. */
 		@Override
-		public int getColor() {
-			return color;
+		public DyeColor getColor() {
+			return DyeColor.WHITE;
+		}
+
+		public static int beam(BeaconBeamBlock b) {
+			return b instanceof CrystalLamp c ? c.rgb : b.getColor().getTextureDiffuseColor();
 		}
 	}
 

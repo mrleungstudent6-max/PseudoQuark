@@ -77,7 +77,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	protected FluidState getFluidState(BlockState s) {
-		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(s);
+		return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
 	}
 
 	@Override

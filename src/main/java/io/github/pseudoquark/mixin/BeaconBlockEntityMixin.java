@@ -38,6 +38,11 @@ abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 	}
 
 
+	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColor()I"))
+	private static int pseudoquark$lampColour(net.minecraft.world.item.DyeColor c, Operation<Integer> op, @Local net.minecraft.world.level.block.BeaconBeamBlock b) {
+		return b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp ? io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b) : op.call(c);
+	}
+
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
 	private static BlockState pseudoquark$unlitLamp(BlockState state) {
 		return state.getBlock() instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !state.getValue(RedstoneLampBlock.LIT) ? Blocks.GLASS.defaultBlockState() : state;

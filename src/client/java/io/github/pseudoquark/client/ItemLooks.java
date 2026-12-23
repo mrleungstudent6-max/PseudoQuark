@@ -12,12 +12,10 @@ import net.minecraft.client.color.item.*;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 import net.minecraft.client.renderer.item.properties.conditional.*;
-import net.minecraft.client.renderer.pipeline.*;
-import net.minecraft.client.renderer.pipeline.variant.*;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.*;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.client.resources.model.geometry.*;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -82,8 +80,9 @@ public final class ItemLooks {
 
 	private static RenderType glintType(GlintKey k) {
 		return GLINTS.computeIfAbsent(k, q -> {
-			ItemRenderPipelineVariant v = q.special ? q.translucent ? ItemRenderPipelineVariant.TRANSLUCENT_GLINT_SPECIAL : ItemRenderPipelineVariant.CUTOUT_GLINT_SPECIAL : q.translucent ? ItemRenderPipelineVariant.TRANSLUCENT_GLINT : ItemRenderPipelineVariant.CUTOUT_GLINT;
-			RenderSetup.RenderSetupBuilder b = q.translucent ? RenderSetup.builder(stage -> RenderPipelines.item(new RenderPipelines.ItemParameters(v, stage))).sortOnUpload() : RenderSetup.nonOitBuilder(RenderPipelines.item(new RenderPipelines.ItemParameters(v, null)));
+			RenderSetup.RenderSetupBuilder b = q.translucent
+				? RenderSetup.builder(q.special ? RenderPipelines.ITEM_TRANSLUCENT_GLINT_SPECIAL : RenderPipelines.ITEM_TRANSLUCENT_GLINT).setOitPipelines(q.special ? RenderPipelines.OIT_ITEM_GLINT_SPECIAL : RenderPipelines.OIT_ITEM_GLINT).sortOnUpload()
+				: RenderSetup.builder(q.special ? RenderPipelines.ITEM_CUTOUT_GLINT_SPECIAL : RenderPipelines.ITEM_CUTOUT_GLINT);
 			return RenderType.create("pseudoquark_item_glint", b.withTexture("Sampler0", q.atlas).withTexture("GlintSampler", q.glint).setTextureTransform(TextureTransform.GLINT_TEXTURING).useLightmap().useOverlay().affectsCrumbling().setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup());
 		});
 	}
@@ -103,7 +102,7 @@ public final class ItemLooks {
 
 	public static RenderType armorGlint(Identifier texture, int rune) {
 		Identifier glint = glint("armor_", rune);
-		return ARMOR.computeIfAbsent(texture.withSuffix("/" + rune), t -> RenderType.create("pseudoquark_armor_glint", RenderSetup.nonOitBuilder(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.ARMOR_CUTOUT_NO_CULL_GLINT, null)))
+		return ARMOR.computeIfAbsent(texture.withSuffix("/" + rune), t -> RenderType.create("pseudoquark_armor_glint", RenderSetup.builder(RenderPipelines.ARMOR_CUTOUT_NO_CULL_GLINT)
 			.withTexture("Sampler0", texture).withTexture("GlintSampler", glint).setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING).setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).useLightmap().useOverlay().affectsCrumbling().setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE).createRenderSetup()));
 	}
 
@@ -125,23 +124,24 @@ public final class ItemLooks {
 		if (variant == 0) return base;
 		return ANIMALS.computeIfAbsent(base + "#" + variant, k -> {
 			Identifier id = PseudoQuark.id("dynamic/" + base.getPath().replace(".png", "") + "_" + variant);
-			Minecraft.getInstance().getTextureManager().registerProvider(id, new Recoloured(base, variant));
+			Minecraft.getInstance().getTextureManager().registerAndLoad(id, new Recoloured(base, variant));
 			return id;
 		});
 	}
 
 	/** Loaded again together with the resource packs. */
-	private static class Recoloured extends TextureProvider2d {
+	private static class Recoloured extends ReloadableTexture {
 		private final Identifier base;
 		private final int variant;
 
 		Recoloured(Identifier base, int variant) {
+			super(base);
 			this.base = base;
 			this.variant = variant;
 		}
 
 		@Override
-		public TextureContents prepareState(ResourceManager resources, Identifier id) throws IOException {
+		public TextureContents loadContents(ResourceManager resources) throws IOException {
 			TextureContents t = TextureContents.load(resources, base);
 			NativeImage img = t.image();
 			for (int x = 0; x < img.getWidth(); x++) for (int y = 0; y < img.getHeight(); y++) img.setPixel(x, y, paint(img.getPixel(x, y), variant, x, y));
@@ -167,7 +167,7 @@ public final class ItemLooks {
 	}
 
 	static void init() {
-		Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, PseudoQuark.id("feature"), FeatureProperty.CODEC);
-		Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, PseudoQuark.id("fish"), FishTint.CODEC);
+		net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties.ID_MAPPER.put(PseudoQuark.id("feature"), FeatureProperty.CODEC);
+		net.minecraft.client.color.item.ItemTintSources.ID_MAPPER.put(PseudoQuark.id("fish"), FishTint.CODEC);
 	}
 }
