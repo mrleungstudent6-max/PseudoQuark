@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "midori"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:midori_block"
+ },
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:midori_wall",
+  "count": 6
+ }
+}

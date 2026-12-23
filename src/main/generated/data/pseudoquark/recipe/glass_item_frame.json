@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "glass_item_frames"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "minecraft:glass_pane",
+  "G": "minecraft:glass_pane",
+  "I": "minecraft:item_frame"
+ },
+ "pattern": [
+  "#G#",
+  "GIG",
+  "#G#"
+ ],
+ "result": {
+  "id": "pseudoquark:glass_item_frame"
+ }
+}

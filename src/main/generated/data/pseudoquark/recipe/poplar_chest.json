@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_chests"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:poplar_planks"
+ },
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:poplar_chest"
+ }
+}

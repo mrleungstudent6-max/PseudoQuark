@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "midori"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:midori_block",
+ "result": {
+  "id": "pseudoquark:midori_pillar"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "feeding_trough"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "#minecraft:planks",
+  "W": "minecraft:wheat"
+ },
+ "pattern": [
+  "#W#",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:feeding_trough"
+ }
+}

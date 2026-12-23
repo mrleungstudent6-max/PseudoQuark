@@ -1,0 +1,469 @@
+package io.github.pseudoquark.item;
+
+import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.pseudoquark.*;
+import io.github.pseudoquark.entity.*;
+import java.util.*;
+import java.util.function.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.*;
+import net.minecraft.core.component.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.*;
+import net.minecraft.resources.*;
+import net.minecraft.server.level.*;
+import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
+import net.minecraft.util.*;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.context.*;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.saveddata.maps.*;
+import net.minecraft.world.phys.*;
+import org.jspecify.annotations.Nullable;
+
+public final class PqItems {
+	/** Marker: registered, but only obtainable with data (never listed bare in the creative tab). */
+	public interface Hidden {}
+
+	public record Seeds(Holder<Item> item, int count) {
+		public static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("item").forGetter(Seeds::item), ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Seeds::count)).apply(i, Seeds::new));
+		public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Seeds> STREAM = StreamCodec.composite(ByteBufCodecs.holderRegistry(Registries.ITEM), Seeds::item, ByteBufCodecs.VAR_INT, Seeds::count, Seeds::new);
+	}
+
+	/** Search progress of a quill: step -1 = finished without result. */
+	public record Quill(Identifier biome, Optional<BlockPos> origin, int step) {
+		public static final Codec<Quill> CODEC = RecordCodecBuilder.create(i -> i.group(Identifier.CODEC.fieldOf("biome").forGetter(Quill::biome), BlockPos.CODEC.optionalFieldOf("origin").forGetter(Quill::origin), Codec.INT.optionalFieldOf("step", 0).forGetter(Quill::step)).apply(i, Quill::new));
+	}
+
+	public static DataComponentType<GlobalPos> ABACUS;
+	public static DataComponentType<Seeds> SEEDS;
+	public static DataComponentType<Unit> EXCITED;
+	public static DataComponentType<Holder<Enchantment>> TOME;
+	public static DataComponentType<Quill> QUILL;
+	/** Glint colour: RGB, or NO_GLINT / RAINBOW. */
+	public static DataComponentType<Integer> RUNE;
+	public static final int NO_GLINT = -1, RAINBOW = -2;
+
+	private PqItems() {}
+
+	private static <T> DataComponentType<T> comp(String id, UnaryOperator<DataComponentType.Builder<T>> b) {
+		return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, PseudoQuark.id(id), b.apply(DataComponentType.builder()).build());
+	}
+
+	public static void registerComponents() {
+		ABACUS = comp("abacus", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+		SEEDS = comp("seeds", b -> b.persistent(Seeds.CODEC).networkSynchronized(Seeds.STREAM));
+		EXCITED = comp("excited", b -> b.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
+		TOME = comp("tome", b -> b.persistent(Enchantment.CODEC).networkSynchronized(Enchantment.STREAM_CODEC));
+		QUILL = comp("quill", b -> b.persistent(Quill.CODEC));
+		RUNE = comp("rune", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
+	}
+
+	public static Item create(String type, JsonObject j, Item.Properties p) {
+		return switch (type) {
+			case "item" -> j.has("name") ? new Item(p) {
+				@Override
+				public Component getName(ItemStack stack) {
+					return Content.derivedName(j);
+				}
+			} : new Item(p);
+			case "fruit" -> new Fruit(p.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build()));
+			case "abacus" -> new Abacus(p.stacksTo(1));
+			case "trowel" -> new Trowel(p.stacksTo(1));
+			case "seed_pouch" -> new SeedPouch(p.stacksTo(1));
+			case "bottled_cloud" -> new BottledCloud(p.stacksTo(16));
+			case "slime_bucket" -> new SlimeBucket(p.stacksTo(1).craftRemainder(Items.BUCKET));
+			case "torch_arrow" -> new TorchArrowItem(p);
+			case "tome" -> new Tome(p.stacksTo(1).rarity(Rarity.UNCOMMON));
+			case "quill" -> new QuillItem(p.stacksTo(1));
+			case "disc" -> new Item(p.stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, PseudoQuark.id(j.get("song").getAsString()))));
+			case "pickarang" -> new PickarangItem(p.durability(800).enchantable(10).repairable(Items.DIAMOND).rarity(Rarity.RARE));
+			case "glass_item_frame" -> new FrameItem(p, false);
+			case "glowing_glass_item_frame" -> new FrameItem(p, true);
+			default -> throw new IllegalStateException("Unknown item type " + type);
+		};
+	}
+
+	public static void addToTab(Item item, CreativeModeTab.Output out) {
+		out.accept(new ItemStack(item));
+	}
+
+	static class Fruit extends Item {
+		Fruit(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity e) {
+			if (level instanceof ServerLevel s) ExperienceOrb.award(s, e.position(), 2 + s.getRandom().nextInt(4));
+			return super.finishUsingItem(stack, level, e);
+		}
+	}
+
+	public static class Abacus extends Item {
+		Abacus(Properties p) {
+			super(p);
+		}
+
+		/** Length of the axis-aligned path between two blocks, or -1 when out of range. */
+		public static int count(ItemStack stack, Level level, BlockPos to) {
+			GlobalPos from = stack.get(ABACUS);
+			if (from == null || from.dimension() != level.dimension()) return -1;
+			int n = from.pos().distManhattan(to);
+			return n > Features.opt("abacus", "range") ? -1 : n;
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			if (!Features.on("abacus")) return InteractionResult.PASS;
+			ItemStack s = c.getItemInHand();
+			if (s.has(ABACUS)) s.remove(ABACUS);
+			else s.set(ABACUS, GlobalPos.of(c.getLevel().dimension(), c.getClickedPos().immutable()));
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		public InteractionResult use(Level level, Player player, InteractionHand hand) {
+			return player.getItemInHand(hand).remove(ABACUS) != null ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		}
+	}
+
+	static class Trowel extends Item {
+		Trowel(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			Player player = c.getPlayer();
+			if (player == null || !Features.on("trowel")) return InteractionResult.PASS;
+			List<Integer> slots = new ArrayList<>();
+			for (int i = 0; i < 9; i++) if (player.getInventory().getItem(i).getItem() instanceof BlockItem) slots.add(i);
+			if (slots.isEmpty()) return InteractionResult.PASS;
+			if (c.getLevel().isClientSide()) return InteractionResult.SUCCESS;
+			ItemStack stack = player.getInventory().getItem(slots.get(c.getLevel().getRandom().nextInt(slots.size())));
+			// goes through Item.useOn so that other mods' placement rules, orientation and consumption stay in charge
+			return stack.useOn(new UseOnContext(c.getLevel(), player, c.getHand(), stack, new BlockHitResult(c.getClickLocation(), c.getClickedFace(), c.getClickedPos(), c.isInside())));
+		}
+	}
+
+	public static class SeedPouch extends Item {
+		SeedPouch(Properties p) {
+			super(p);
+		}
+
+		public static boolean isSeed(ItemStack s) {
+			return s.getItem() instanceof BlockItem b && s.getComponentsPatch().isEmpty() && (b.getBlock() instanceof CropBlock || b.getBlock() instanceof StemBlock || b.getBlock() instanceof NetherWartBlock || b.getBlock() instanceof PitcherCropBlock);
+		}
+
+		/** Moves as much of `seeds` as fits into the pouch. */
+		public static boolean insert(ItemStack pouch, ItemStack seeds) {
+			if (!isSeed(seeds)) return false;
+			Seeds in = pouch.get(SEEDS);
+			if (in != null && !seeds.is(in.item())) return false;
+			int have = in == null ? 0 : in.count(), n = Math.min(seeds.getCount(), Features.opt("seed_pouch", "max_items") - have);
+			if (n <= 0) return false;
+			pouch.set(SEEDS, new Seeds(seeds.typeHolder(), have + n));
+			seeds.shrink(n);
+			return true;
+		}
+
+		public static ItemStack extract(ItemStack pouch, int max) {
+			Seeds in = pouch.get(SEEDS);
+			if (in == null) return ItemStack.EMPTY;
+			int n = Math.min(max, Math.min(in.count(), in.item().value().getDefaultMaxStackSize()));
+			if (n == in.count()) pouch.remove(SEEDS);
+			else pouch.set(SEEDS, new Seeds(in.item(), in.count() - n));
+			return new ItemStack(in.item(), n);
+		}
+
+		@Override
+		public boolean overrideStackedOnOther(ItemStack self, Slot slot, ClickAction action, Player player) {
+			if (action != ClickAction.SECONDARY || !Features.on("seed_pouch") || !slot.allowModification(player)) return false;
+			if (slot.getItem().isEmpty()) {
+				ItemStack out = extract(self, 64);
+				if (out.isEmpty()) return false;
+				ItemStack rest = slot.safeInsert(out);
+				if (!rest.isEmpty()) insert(self, rest);
+				return true;
+			}
+			return insert(self, slot.getItem());
+		}
+
+		@Override
+		public boolean overrideOtherStackedOnMe(ItemStack self, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess carried) {
+			if (action != ClickAction.SECONDARY || !Features.on("seed_pouch") || !slot.allowModification(player)) return false;
+			if (!other.isEmpty()) return insert(self, other);
+			ItemStack out = extract(self, 64);
+			return !out.isEmpty() && carried.set(out);
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			Player player = c.getPlayer();
+			ItemStack pouch = c.getItemInHand();
+			Seeds in = pouch.get(SEEDS);
+			if (player == null || in == null || !Features.on("seed_pouch")) return InteractionResult.PASS;
+			if (c.getLevel().isClientSide()) return InteractionResult.SUCCESS;
+			int r = player.isSecondaryUseActive() ? 1 : 0;
+			boolean any = false;
+			for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++) {
+				if (!pouch.has(SEEDS)) break;
+				BlockPos pos = c.getClickedPos().offset(x, 0, z);
+				ItemStack one = extract(pouch, 1);
+				if (one.useOn(new UseOnContext(c.getLevel(), player, c.getHand(), one, new BlockHitResult(Vec3.atBottomCenterOf(pos.above()), Direction.UP, pos, false))).consumesAction()) any = true;
+				if (!one.isEmpty()) insert(pouch, one);
+			}
+			return any ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		}
+
+		@Override
+		public boolean isBarVisible(ItemStack s) {
+			return s.has(SEEDS);
+		}
+
+		@Override
+		public int getBarWidth(ItemStack s) {
+			Seeds in = s.get(SEEDS);
+			return in == null ? 0 : Math.clamp(Math.round(13F * in.count() / Features.opt("seed_pouch", "max_items")), 1, 13);
+		}
+
+		@Override
+		public int getBarColor(ItemStack s) {
+			return 0x7FCF3F;
+		}
+
+		@Override
+		public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
+			Seeds in = s.get(SEEDS);
+			if (in != null) out.accept(Component.translatable("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
+		}
+
+		@Override
+		public boolean canFitInsideContainerItems() {
+			return true;
+		}
+	}
+
+	static class BottledCloud extends Item {
+		BottledCloud(Properties p) {
+			super(p);
+		}
+
+		private InteractionResult place(Level l, Player p, InteractionHand hand, BlockPos pos) {
+			if (!Features.on("bottled_cloud") || !l.getBlockState(pos).canBeReplaced() || !l.getFluidState(pos).isEmpty() || !l.mayInteract(p, pos) || !p.mayBuild()) return InteractionResult.PASS;
+			if (!l.isClientSide()) {
+				l.setBlockAndUpdate(pos, Content.block("cloud").defaultBlockState());
+				l.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1, 1);
+				ItemStack s = p.getItemInHand(hand);
+				p.setItemInHand(hand, ItemUtils.createFilledResult(s, p, new ItemStack(Items.GLASS_BOTTLE)));
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			return c.getPlayer() == null ? InteractionResult.PASS : place(c.getLevel(), c.getPlayer(), c.getHand(), c.getClickedPos().relative(c.getClickedFace()));
+		}
+
+		@Override
+		public InteractionResult use(Level l, Player p, InteractionHand hand) {
+			return place(l, p, hand, BlockPos.containing(p.getEyePosition().add(p.getViewVector(1).scale(3))));
+		}
+	}
+
+	static class SlimeBucket extends Item {
+		SlimeBucket(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public void inventoryTick(ItemStack s, ServerLevel l, Entity owner, @Nullable EquipmentSlot slot) {
+			if (owner.tickCount % 20 != 0) return;
+			ChunkPos c = owner.chunkPosition();
+			boolean slime = l.dimension() == Level.OVERWORLD && WorldgenRandom.seedSlimeChunk(c.x(), c.z(), l.getSeed(), 987234911L).nextInt(10) == 0;
+			if (slime && !s.has(EXCITED)) s.set(EXCITED, Unit.INSTANCE);
+			else if (!slime) s.remove(EXCITED);
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			Player p = c.getPlayer();
+			if (p == null || !Features.on("slime_bucket")) return InteractionResult.PASS;
+			if (c.getLevel() instanceof ServerLevel l) {
+				var slime = EntityTypes.SLIME.create(l, EntitySpawnReason.BUCKET);
+				if (slime == null) return InteractionResult.FAIL;
+				slime.setSize(1, true);
+				slime.setPersistenceRequired();
+				BlockPos pos = c.getClickedPos().relative(c.getClickedFace());
+				slime.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, p.getYRot(), 0);
+				Component name = c.getItemInHand().get(DataComponents.CUSTOM_NAME);
+				if (name != null) slime.setCustomName(name);
+				l.addFreshEntity(slime);
+				l.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
+				if (!p.hasInfiniteMaterials()) p.setItemInHand(c.getHand(), new ItemStack(Items.BUCKET));
+			}
+			return InteractionResult.SUCCESS;
+		}
+	}
+
+	static class TorchArrowItem extends ArrowItem {
+		TorchArrowItem(Properties p) {
+			super(p.dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE));
+		}
+
+		@Override
+		public AbstractArrow createArrow(Level l, ItemStack s, LivingEntity owner, @Nullable ItemStack weapon) {
+			return new TorchArrow(l, owner, s.copyWithCount(1), weapon);
+		}
+
+		@Override
+		public Projectile asProjectile(Level l, Position pos, ItemStack s, Direction d) {
+			TorchArrow a = new TorchArrow(l, pos.x(), pos.y(), pos.z(), s.copyWithCount(1));
+			a.pickup = AbstractArrow.Pickup.ALLOWED;
+			return a;
+		}
+	}
+
+	static class Tome extends Item implements Hidden {
+		Tome(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public boolean isFoil(ItemStack s) {
+			return true;
+		}
+
+		@Override
+		public void appendHoverText(ItemStack s, TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
+			Holder<Enchantment> e = s.get(TOME);
+			if (e != null) out.accept(Component.translatable("pseudoquark.tome.of", e.value().description()).withStyle(ChatFormatting.GRAY));
+		}
+	}
+
+	static class PickarangItem extends Item {
+		PickarangItem(Properties p) {
+			super(p);
+		}
+
+		@Override
+		public InteractionResult use(Level l, Player p, InteractionHand hand) {
+			if (!Features.on("pickarang")) return InteractionResult.PASS;
+			ItemStack s = p.getItemInHand(hand);
+			if (l instanceof ServerLevel server) {
+				Pickarang e = new Pickarang(l, p, s.copyWithCount(1));
+				e.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.1F, 0);
+				server.addFreshEntity(e);
+				if (!p.hasInfiniteMaterials()) p.setItemInHand(hand, ItemStack.EMPTY);
+				else p.getCooldowns().addCooldown(s, 10);
+			}
+			p.playSound(SoundEvents.SNOWBALL_THROW, 0.5F, 0.6F);
+			return InteractionResult.SUCCESS;
+		}
+	}
+
+	static class FrameItem extends ItemFrameItem {
+		private final boolean glowing;
+
+		FrameItem(Properties p, boolean glowing) {
+			super(EntityTypes.ITEM_FRAME, p);
+			this.glowing = glowing;
+		}
+
+		@Override
+		public InteractionResult useOn(UseOnContext c) {
+			BlockPos pos = c.getClickedPos().relative(c.getClickedFace());
+			Player player = c.getPlayer();
+			Level l = c.getLevel();
+			if (player == null || !player.mayUseItemAt(pos, c.getClickedFace(), c.getItemInHand()) || l.isOutsideBuildHeight(pos)) return InteractionResult.FAIL;
+			GlassItemFrame f = new GlassItemFrame(l, pos, c.getClickedFace(), glowing);
+			if (!f.survives()) return InteractionResult.CONSUME;
+			if (!l.isClientSide()) {
+				f.playPlacementSound();
+				l.addFreshEntity(f);
+			}
+			c.getItemInHand().consume(1, player);
+			return InteractionResult.SUCCESS;
+		}
+	}
+
+	/** Samples biomes along an outward square spiral, a few per tick, and turns into a map on success. */
+	public static class QuillItem extends Item implements Hidden {
+		private static final int SPACING = 64;
+
+		QuillItem(Properties p) {
+			super(p);
+		}
+
+		static BlockPos spiral(BlockPos o, int n) {
+			if (n == 0) return o;
+			int ring = (int) Math.ceil((Math.sqrt(n + 1) - 1) / 2), side = ring * 2, k = n - (side - 1) * (side - 1), leg = k / side, i = k % side;
+			int x = 0, z = 0;
+			switch (leg) {
+				case 0 -> { x = ring; z = -ring + 1 + i; }
+				case 1 -> { x = ring - 1 - i; z = ring; }
+				case 2 -> { x = -ring; z = ring - 1 - i; }
+				default -> { x = -ring + 1 + i; z = -ring; }
+			}
+			return o.offset(x * SPACING, 0, z * SPACING);
+		}
+
+		public static Component biomeName(Identifier biome) {
+			return Component.translatable(net.minecraft.util.Util.makeDescriptionId("biome", biome));
+		}
+
+		@Override
+		public void inventoryTick(ItemStack s, ServerLevel l, Entity owner, @Nullable EquipmentSlot slot) {
+			Quill q = s.get(QUILL);
+			if (q == null || q.step() < 0 || !(owner instanceof ServerPlayer p) || l.dimension() != Level.OVERWORLD || !Features.on("pathfinder_maps")) return;
+			BlockPos o = q.origin().orElse(p.blockPosition());
+			int radius = Features.opt("pathfinder_maps", "radius") / SPACING, total = (2 * radius + 1) * (2 * radius + 1), step = q.step();
+			int perTick = Math.max(1, total / Math.max(1, Features.opt("pathfinder_maps", "search_ticks")));
+			ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, q.biome());
+			for (int i = 0; i < perTick && step < total; i++, step++) {
+				BlockPos at = spiral(o, step);
+				if (!l.getUncachedBiome(at.getX(), 64, at.getZ()).is(key)) continue;
+				ItemStack map = MapItem.create(l, at.getX(), at.getZ(), (byte) 2, true, true);
+				MapItem.renderBiomePreviewMap(l, map);
+				MapItemSavedData.addTargetDecoration(map, at, "+", MapDecorationTypes.RED_X);
+				map.set(DataComponents.ITEM_NAME, Component.translatable("pseudoquark.quill.map", biomeName(q.biome())));
+				Inventory inv = p.getInventory();
+				for (int j = 0; j < inv.getContainerSize(); j++) if (inv.getItem(j) == s) {
+					inv.setItem(j, map);
+					p.playSound(SoundEvents.PLAYER_LEVELUP, 0.5F, 1.4F);
+					return;
+				}
+				return;
+			}
+			if (step >= total) {
+				p.sendOverlayMessage(Component.translatable("pseudoquark.quill.failed", biomeName(q.biome())));
+				step = Features.opt("pathfinder_maps", "retry") != 0 ? 0 : -1;
+				s.set(QUILL, new Quill(q.biome(), step == 0 ? Optional.empty() : Optional.of(o), step));
+				return;
+			}
+			s.set(QUILL, new Quill(q.biome(), Optional.of(o), step));
+		}
+
+		@Override
+		public Component getName(ItemStack s) {
+			return super.getName(s);
+		}
+	}
+}

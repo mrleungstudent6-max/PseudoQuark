@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:cobbled_deepslate_slab",
+  "minecraft:cobbled_deepslate_slab"
+ ],
+ "result": {
+  "id": "minecraft:cobbled_deepslate"
+ }
+}

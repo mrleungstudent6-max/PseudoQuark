@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "top": "pseudoquark:block/shale",
+  "side": "pseudoquark:block/shale",
+  "bottom": "pseudoquark:block/shale"
+ }
+}

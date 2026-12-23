@@ -1,0 +1,15 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_chests"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "#pseudoquark:reverts_to_chest"
+ ],
+ "result": {
+  "id": "minecraft:chest"
+ }
+}

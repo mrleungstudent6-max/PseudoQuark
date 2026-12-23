@@ -1,0 +1,15 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "soul_sandstone"
+  }
+ ],
+ "type": "minecraft:smelting",
+ "cookingtime": 200,
+ "experience": 0.1,
+ "ingredient": "pseudoquark:soul_sandstone",
+ "result": {
+  "id": "pseudoquark:smooth_soul_sandstone"
+ }
+}

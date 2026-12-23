@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side_alt",
+ "textures": {
+  "pane": "pseudoquark:block/blue_corundum",
+  "edge": "pseudoquark:block/blue_corundum"
+ }
+}

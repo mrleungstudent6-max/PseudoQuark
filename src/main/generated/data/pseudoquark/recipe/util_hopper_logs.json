@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "L": "#minecraft:logs"
+ },
+ "pattern": [
+  "ILI",
+  "ILI",
+  " I "
+ ],
+ "result": {
+  "id": "minecraft:hopper"
+ }
+}

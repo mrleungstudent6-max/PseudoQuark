@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "pseudoquark:block/rusty_iron_plate",
+  "side": "pseudoquark:block/rusty_iron_plate_pillar"
+ }
+}

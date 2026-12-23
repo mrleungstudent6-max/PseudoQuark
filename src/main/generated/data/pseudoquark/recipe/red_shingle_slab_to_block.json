@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:red_shingle_slab",
+  "pseudoquark:red_shingle_slab"
+ ],
+ "result": {
+  "id": "pseudoquark:red_shingles"
+ }
+}

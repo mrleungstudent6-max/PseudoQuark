@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "pseudoquark:block/ashen_log_top",
+  "side": "pseudoquark:block/ashen_log"
+ }
+}

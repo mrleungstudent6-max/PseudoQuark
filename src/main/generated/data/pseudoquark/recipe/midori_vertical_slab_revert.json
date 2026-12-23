@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "midori"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:midori_vertical_slab"
+ ],
+ "result": {
+  "id": "pseudoquark:midori_slab"
+ }
+}

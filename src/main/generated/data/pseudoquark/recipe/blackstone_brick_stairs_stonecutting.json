@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:blackstone_bricks",
+ "result": {
+  "id": "pseudoquark:blackstone_brick_stairs"
+ }
+}

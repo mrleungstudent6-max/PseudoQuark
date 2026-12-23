@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:red_wool_slab"
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "pseudoquark:red_wool_vertical_slab",
+  "count": 3
+ }
+}

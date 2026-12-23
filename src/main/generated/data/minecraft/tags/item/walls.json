@@ -1,0 +1,33 @@
+{
+ "values": [
+  "pseudoquark:andesite_brick_wall",
+  "pseudoquark:blackstone_brick_wall",
+  "pseudoquark:blue_nether_brick_wall",
+  "pseudoquark:calcite_brick_wall",
+  "pseudoquark:cobblestone_brick_wall",
+  "pseudoquark:diorite_brick_wall",
+  "pseudoquark:dirt_brick_wall",
+  "pseudoquark:dripstone_brick_wall",
+  "pseudoquark:duskbound_wall",
+  "pseudoquark:granite_brick_wall",
+  "pseudoquark:jasper_brick_wall",
+  "pseudoquark:jasper_wall",
+  "pseudoquark:limestone_brick_wall",
+  "pseudoquark:limestone_wall",
+  "pseudoquark:midori_wall",
+  "pseudoquark:mossy_cobblestone_brick_wall",
+  "pseudoquark:myalite_brick_wall",
+  "pseudoquark:myalite_wall",
+  "pseudoquark:netherrack_brick_wall",
+  "pseudoquark:permafrost_brick_wall",
+  "pseudoquark:raw_copper_brick_wall",
+  "pseudoquark:raw_gold_brick_wall",
+  "pseudoquark:raw_iron_brick_wall",
+  "pseudoquark:red_sandstone_brick_wall",
+  "pseudoquark:sandstone_brick_wall",
+  "pseudoquark:shale_brick_wall",
+  "pseudoquark:shale_wall",
+  "pseudoquark:soul_sandstone_brick_wall",
+  "pseudoquark:soul_sandstone_wall"
+ ]
+}

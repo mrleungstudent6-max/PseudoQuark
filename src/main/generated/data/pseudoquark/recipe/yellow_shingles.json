@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:yellow_terracotta"
+ },
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "result": {
+  "id": "pseudoquark:yellow_shingles",
+  "count": 4
+ }
+}

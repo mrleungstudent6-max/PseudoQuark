@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/leaves",
+ "textures": {
+  "all": "pseudoquark:block/frost_trumpet_leaves"
+ }
+}

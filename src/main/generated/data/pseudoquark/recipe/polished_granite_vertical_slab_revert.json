@@ -1,0 +1,16 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:polished_granite_vertical_slab"
+ ],
+ "result": {
+  "id": "minecraft:polished_granite_slab"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "japanese_palette"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:tall_paper_wall",
+  "pseudoquark:tall_paper_wall",
+  "pseudoquark:tall_paper_wall",
+  "pseudoquark:tall_paper_wall",
+  "#minecraft:saplings"
+ ],
+ "result": {
+  "id": "pseudoquark:blossom_paper_wall",
+  "count": 4
+ }
+}

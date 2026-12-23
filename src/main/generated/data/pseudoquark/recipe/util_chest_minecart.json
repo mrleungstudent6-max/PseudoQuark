@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": "minecraft:iron_ingot",
+  "C": "#c:chests/wooden"
+ },
+ "pattern": [
+  "ICI",
+  "III"
+ ],
+ "result": {
+  "id": "minecraft:chest_minecart"
+ }
+}

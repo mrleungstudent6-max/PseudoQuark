@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hedges"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "L": "minecraft:jungle_leaves",
+  "W": "minecraft:jungle_log"
+ },
+ "pattern": [
+  "L",
+  "W"
+ ],
+ "result": {
+  "id": "pseudoquark:jungle_hedge",
+  "count": 2
+ }
+}

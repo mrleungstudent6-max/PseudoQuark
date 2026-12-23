@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "top": "pseudoquark:block/soul_sandstone_bricks",
+  "side": "pseudoquark:block/soul_sandstone_bricks",
+  "bottom": "pseudoquark:block/soul_sandstone_bricks"
+ }
+}

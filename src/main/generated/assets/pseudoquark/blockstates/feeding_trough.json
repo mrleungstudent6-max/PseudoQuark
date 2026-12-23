@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "full=false": {
+   "model": "pseudoquark:block/feeding_trough"
+  },
+  "full=true": {
+   "model": "pseudoquark:block/feeding_trough_full"
+  }
+ }
+}

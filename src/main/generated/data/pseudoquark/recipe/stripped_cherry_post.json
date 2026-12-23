@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "wooden_posts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:stripped_cherry_log"
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "pseudoquark:stripped_cherry_post",
+  "count": 8
+ }
+}

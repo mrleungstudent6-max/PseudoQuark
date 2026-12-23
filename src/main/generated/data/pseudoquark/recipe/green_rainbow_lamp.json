@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "corundum"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "rainbow_lamps"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "G": "minecraft:glowstone_dust",
+  "C": "pseudoquark:green_corundum"
+ },
+ "pattern": [
+  " G ",
+  "GCG",
+  " G "
+ ],
+ "result": {
+  "id": "pseudoquark:green_rainbow_lamp"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "runic_etching"
+  }
+ ],
+ "type": "pseudoquark:runic_etching"
+}

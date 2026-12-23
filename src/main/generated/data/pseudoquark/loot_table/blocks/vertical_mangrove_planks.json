@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:vertical_mangrove_planks"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "thatch"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:thatch_slab"
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "pseudoquark:thatch_vertical_slab",
+  "count": 3
+ }
+}

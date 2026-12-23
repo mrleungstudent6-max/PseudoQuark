@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "stools"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:yellow_wool",
+  "S": "#minecraft:wooden_slabs"
+ },
+ "pattern": [
+  "#",
+  "S"
+ ],
+ "result": {
+  "id": "pseudoquark:yellow_stool"
+ }
+}

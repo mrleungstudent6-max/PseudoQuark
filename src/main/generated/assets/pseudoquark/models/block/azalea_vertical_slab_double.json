@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "pseudoquark:block/azalea_planks",
+  "side": "pseudoquark:block/azalea_planks",
+  "bottom": "pseudoquark:block/azalea_planks"
+ }
+}

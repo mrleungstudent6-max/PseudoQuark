@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "pseudoquark:block/orange_corundum_cluster"
+ }
+}

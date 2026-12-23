@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hedges"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "L": "pseudoquark:frost_trumpet_leaves",
+  "W": "pseudoquark:trumpet_log"
+ },
+ "pattern": [
+  "L",
+  "W"
+ ],
+ "result": {
+  "id": "pseudoquark:frost_trumpet_hedge",
+  "count": 2
+ }
+}

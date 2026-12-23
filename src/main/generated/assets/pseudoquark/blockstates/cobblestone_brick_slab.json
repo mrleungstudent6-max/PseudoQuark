@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/cobblestone_brick_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/cobblestone_brick_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/cobblestone_bricks"
+  }
+ }
+}

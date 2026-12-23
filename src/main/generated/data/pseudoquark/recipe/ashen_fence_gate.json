@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": "pseudoquark:ashen_planks",
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  "S#S",
+  "S#S"
+ ],
+ "result": {
+  "id": "pseudoquark:ashen_fence_gate"
+ }
+}

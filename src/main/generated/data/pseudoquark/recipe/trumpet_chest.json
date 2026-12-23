@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_chests"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:trumpet_planks"
+ },
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:trumpet_chest"
+ }
+}

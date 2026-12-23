@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hedges"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "L": "minecraft:azalea_leaves",
+  "W": "pseudoquark:azalea_log"
+ },
+ "pattern": [
+  "L",
+  "W"
+ ],
+ "result": {
+  "id": "pseudoquark:azalea_hedge",
+  "count": 2
+ }
+}

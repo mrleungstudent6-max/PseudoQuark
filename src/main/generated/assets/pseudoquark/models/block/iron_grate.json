@@ -1,0 +1,70 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "pseudoquark:block/iron_grate",
+  "a": "pseudoquark:block/iron_grate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    15,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#a",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#a"
+    },
+    "north": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "cullface": "south"
+    },
+    "east": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "cullface": "east"
+    },
+    "west": {
+     "texture": "#a",
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "cullface": "west"
+    }
+   }
+  }
+ ]
+}

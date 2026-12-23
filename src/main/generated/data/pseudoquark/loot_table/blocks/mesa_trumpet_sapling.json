@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:mesa_trumpet_sapling"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

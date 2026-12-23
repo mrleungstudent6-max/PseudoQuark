@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/granite_brick_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/granite_brick_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/granite_bricks"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "top": "pseudoquark:block/polished_myalite",
+  "side": "pseudoquark:block/polished_myalite",
+  "bottom": "pseudoquark:block/polished_myalite"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "pseudoquark:block/yellow_rainbow_lamp_on"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "pseudoquark:block/deepslate_furnace_front",
+  "side": "pseudoquark:block/deepslate_furnace_side",
+  "top": "pseudoquark:block/deepslate_furnace_top"
+ }
+}

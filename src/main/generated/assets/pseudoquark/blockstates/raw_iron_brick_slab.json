@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/raw_iron_brick_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/raw_iron_brick_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/raw_iron_bricks"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/flower_pot_cross",
+ "textures": {
+  "plant": "minecraft:block/pitcher_crop_top_stage_4"
+ }
+}

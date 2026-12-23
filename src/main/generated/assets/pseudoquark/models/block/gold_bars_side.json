@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_bars_side",
+ "textures": {
+  "bars": "pseudoquark:block/gold_bars",
+  "edge": "pseudoquark:block/gold_bars"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:smelting",
+ "cookingtime": 1800,
+ "experience": 6,
+ "ingredient": "minecraft:raw_copper_block",
+ "result": {
+  "id": "minecraft:copper_block"
+ }
+}

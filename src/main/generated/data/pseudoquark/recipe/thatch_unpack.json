@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "thatch"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "pseudoquark:thatch"
+ ],
+ "result": {
+  "id": "minecraft:wheat",
+  "count": 4
+ }
+}

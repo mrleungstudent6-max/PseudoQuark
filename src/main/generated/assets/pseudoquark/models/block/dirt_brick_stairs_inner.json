@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "top": "pseudoquark:block/dirt_bricks",
+  "side": "pseudoquark:block/dirt_bricks",
+  "bottom": "pseudoquark:block/dirt_bricks"
+ }
+}

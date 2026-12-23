@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "pseudoquark:block/mesa_trumpet_sapling"
+ }
+}

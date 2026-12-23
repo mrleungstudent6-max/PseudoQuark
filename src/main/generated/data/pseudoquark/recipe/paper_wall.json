@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "japanese_palette"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "S": "minecraft:bamboo",
+  "P": "minecraft:paper"
+ },
+ "pattern": [
+  "SPS",
+  "PPP",
+  "SPS"
+ ],
+ "result": {
+  "id": "pseudoquark:paper_wall",
+  "count": 6
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "top": "pseudoquark:block/iron_plate",
+  "side": "pseudoquark:block/iron_plate",
+  "bottom": "pseudoquark:block/iron_plate"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_noside",
+ "textures": {
+  "pane": "pseudoquark:block/orange_corundum",
+  "edge": "pseudoquark:block/orange_corundum"
+ }
+}

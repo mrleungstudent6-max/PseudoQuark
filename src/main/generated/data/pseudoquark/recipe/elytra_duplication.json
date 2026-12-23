@@ -1,0 +1,9 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "dragon_scales"
+  }
+ ],
+ "type": "pseudoquark:elytra_duplication"
+}

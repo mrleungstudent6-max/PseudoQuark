@@ -1,0 +1,10 @@
+{
+ "comparator_output": 7,
+ "description": {
+  "translate": "item.pseudoquark.music_disc_crickets"
+ },
+ "length_in_seconds": 86400.0,
+ "sound_event": {
+  "sound_id": "pseudoquark:ambience.crickets"
+ }
+}

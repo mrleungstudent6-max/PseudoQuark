@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_planks"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:vertical_azalea_planks"
+ ],
+ "result": {
+  "id": "pseudoquark:azalea_planks"
+ }
+}

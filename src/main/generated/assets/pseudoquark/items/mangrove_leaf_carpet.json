@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "pseudoquark:block/mangrove_leaf_carpet",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": -7158200
+   }
+  ]
+ }
+}

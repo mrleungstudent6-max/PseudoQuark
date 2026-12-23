@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side_alt",
+ "textures": {
+  "pane": "pseudoquark:block/yellow_framed_glass",
+  "edge": "pseudoquark:block/yellow_framed_glass"
+ }
+}

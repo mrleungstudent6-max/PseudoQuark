@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trowel"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "S": "minecraft:stick",
+  "I": "minecraft:iron_ingot"
+ },
+ "pattern": [
+  "S  ",
+  " II"
+ ],
+ "result": {
+  "id": "pseudoquark:trowel"
+ }
+}

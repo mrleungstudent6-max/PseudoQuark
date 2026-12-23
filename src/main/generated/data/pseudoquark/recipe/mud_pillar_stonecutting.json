@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_mud_blocks"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:mud_bricks",
+ "result": {
+  "id": "pseudoquark:mud_pillar"
+ }
+}

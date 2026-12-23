@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "industrial_palette"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:rusty_iron_plate"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:rusty_iron_plate_slab",
+  "count": 6
+ }
+}

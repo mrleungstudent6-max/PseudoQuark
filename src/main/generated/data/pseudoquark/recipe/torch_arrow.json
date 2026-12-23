@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "torch_arrows"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  "minecraft:arrow",
+  "minecraft:torch"
+ ],
+ "result": {
+  "id": "pseudoquark:torch_arrow"
+ }
+}

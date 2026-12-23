@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "top": "pseudoquark:block/polished_jasper",
+  "side": "pseudoquark:block/polished_jasper",
+  "bottom": "pseudoquark:block/polished_jasper"
+ }
+}

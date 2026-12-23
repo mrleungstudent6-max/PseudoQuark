@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_chests"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:ashen_planks"
+ },
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:ashen_chest"
+ }
+}

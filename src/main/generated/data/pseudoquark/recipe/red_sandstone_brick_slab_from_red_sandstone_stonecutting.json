@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:red_sandstone",
+ "result": {
+  "id": "pseudoquark:red_sandstone_brick_slab",
+  "count": 2
+ }
+}

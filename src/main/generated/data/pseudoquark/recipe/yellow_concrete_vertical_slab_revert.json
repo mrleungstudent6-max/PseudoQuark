@@ -1,0 +1,16 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:yellow_concrete_vertical_slab"
+ ],
+ "result": {
+  "id": "minecraft:yellow_concrete_slab"
+ }
+}

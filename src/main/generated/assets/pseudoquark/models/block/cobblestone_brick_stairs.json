@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "top": "pseudoquark:block/cobblestone_bricks",
+  "side": "pseudoquark:block/cobblestone_bricks",
+  "bottom": "pseudoquark:block/cobblestone_bricks"
+ }
+}

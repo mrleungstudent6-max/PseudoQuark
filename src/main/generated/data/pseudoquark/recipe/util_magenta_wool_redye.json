@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#minecraft:wool",
+  "minecraft:magenta_dye"
+ ],
+ "result": {
+  "id": "minecraft:magenta_wool"
+ }
+}

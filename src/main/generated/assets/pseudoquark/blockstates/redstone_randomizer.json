@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "facing=south,output=none": {
+   "model": "pseudoquark:block/redstone_randomizer",
+   "y": 0
+  },
+  "facing=south,output=left": {
+   "model": "pseudoquark:block/redstone_randomizer_left",
+   "y": 0
+  },
+  "facing=south,output=right": {
+   "model": "pseudoquark:block/redstone_randomizer_right",
+   "y": 0
+  },
+  "facing=west,output=none": {
+   "model": "pseudoquark:block/redstone_randomizer",
+   "y": 90
+  },
+  "facing=west,output=left": {
+   "model": "pseudoquark:block/redstone_randomizer_left",
+   "y": 90
+  },
+  "facing=west,output=right": {
+   "model": "pseudoquark:block/redstone_randomizer_right",
+   "y": 90
+  },
+  "facing=north,output=none": {
+   "model": "pseudoquark:block/redstone_randomizer",
+   "y": 180
+  },
+  "facing=north,output=left": {
+   "model": "pseudoquark:block/redstone_randomizer_left",
+   "y": 180
+  },
+  "facing=north,output=right": {
+   "model": "pseudoquark:block/redstone_randomizer_right",
+   "y": 180
+  },
+  "facing=east,output=none": {
+   "model": "pseudoquark:block/redstone_randomizer",
+   "y": 270
+  },
+  "facing=east,output=left": {
+   "model": "pseudoquark:block/redstone_randomizer_left",
+   "y": 270
+  },
+  "facing=east,output=right": {
+   "model": "pseudoquark:block/redstone_randomizer_right",
+   "y": 270
+  }
+ }
+}

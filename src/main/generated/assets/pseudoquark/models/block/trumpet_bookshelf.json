@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "pseudoquark:block/trumpet_planks",
+  "side": "pseudoquark:block/trumpet_bookshelf"
+ }
+}

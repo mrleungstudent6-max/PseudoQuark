@@ -1,0 +1,16 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_planks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:vertical_crimson_planks"
+ ],
+ "result": {
+  "id": "minecraft:crimson_planks"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:netherrack",
+ "result": {
+  "id": "pseudoquark:netherrack_bricks"
+ }
+}

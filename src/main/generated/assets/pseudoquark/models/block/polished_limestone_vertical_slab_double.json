@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "pseudoquark:block/polished_limestone",
+  "side": "pseudoquark:block/polished_limestone",
+  "bottom": "pseudoquark:block/polished_limestone"
+ }
+}

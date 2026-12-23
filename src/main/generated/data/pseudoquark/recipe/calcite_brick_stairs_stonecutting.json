@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_stone_variants"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:calcite_bricks",
+ "result": {
+  "id": "pseudoquark:calcite_brick_stairs"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "pseudoquark:block/hollow_trumpet_log"
+  },
+  "axis=z": {
+   "model": "pseudoquark:block/hollow_trumpet_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "pseudoquark:block/hollow_trumpet_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

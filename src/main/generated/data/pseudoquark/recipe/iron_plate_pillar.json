@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "industrial_palette"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:iron_plate"
+ },
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "pseudoquark:iron_plate_pillar",
+  "count": 2
+ }
+}

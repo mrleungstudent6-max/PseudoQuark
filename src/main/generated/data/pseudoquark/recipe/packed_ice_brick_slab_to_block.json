@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:packed_ice_brick_slab",
+  "minecraft:packed_ice_brick_slab"
+ ],
+ "result": {
+  "id": "minecraft:packed_ice_bricks"
+ }
+}

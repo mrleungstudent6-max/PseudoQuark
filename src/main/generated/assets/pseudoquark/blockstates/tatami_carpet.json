@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "pseudoquark:block/tatami_carpet",
+   "y": 90
+  },
+  "axis=z": {
+   "model": "pseudoquark:block/tatami_carpet"
+  }
+ }
+}

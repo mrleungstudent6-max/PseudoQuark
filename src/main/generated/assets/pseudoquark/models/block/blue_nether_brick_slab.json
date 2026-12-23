@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "top": "pseudoquark:block/blue_nether_bricks",
+  "side": "pseudoquark:block/blue_nether_bricks",
+  "bottom": "pseudoquark:block/blue_nether_bricks"
+ }
+}

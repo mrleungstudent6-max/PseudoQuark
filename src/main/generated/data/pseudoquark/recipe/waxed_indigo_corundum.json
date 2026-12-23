@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "corundum"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:indigo_corundum",
+  "minecraft:honeycomb"
+ ],
+ "result": {
+  "id": "pseudoquark:waxed_indigo_corundum"
+ }
+}

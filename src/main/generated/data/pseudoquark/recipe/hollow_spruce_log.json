@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hollow_logs"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:spruce_log"
+ },
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "pseudoquark:hollow_spruce_log",
+  "count": 2
+ }
+}

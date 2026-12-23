@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "pseudoquark:block/sugar_cane_block_top",
+  "side": "pseudoquark:block/sugar_cane_block_side"
+ }
+}

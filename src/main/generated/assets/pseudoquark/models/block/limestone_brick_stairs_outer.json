@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "top": "pseudoquark:block/limestone_bricks",
+  "side": "pseudoquark:block/limestone_bricks",
+  "bottom": "pseudoquark:block/limestone_bricks"
+ }
+}

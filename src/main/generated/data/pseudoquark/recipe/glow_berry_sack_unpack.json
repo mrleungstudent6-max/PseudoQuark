@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "compressed_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "pseudoquark:glow_berry_sack"
+ ],
+ "result": {
+  "id": "minecraft:glow_berries",
+  "count": 9
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:green_shingles"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:green_shingle_slab",
+  "count": 6
+ }
+}

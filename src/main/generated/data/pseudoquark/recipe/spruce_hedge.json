@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hedges"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "L": "minecraft:spruce_leaves",
+  "W": "minecraft:spruce_log"
+ },
+ "pattern": [
+  "L",
+  "W"
+ ],
+ "result": {
+  "id": "pseudoquark:spruce_hedge",
+  "count": 2
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "pseudoquark:block/blue_rainbow_lamp"
+  },
+  "lit=true": {
+   "model": "pseudoquark:block/blue_rainbow_lamp_on"
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "pseudoquark:block/poplar_post"
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "pseudoquark:block/poplar_post",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "pseudoquark:block/poplar_post",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "pseudoquark:block/post_link",
+    "x": 90
+   }
+  }
+ ]
+}

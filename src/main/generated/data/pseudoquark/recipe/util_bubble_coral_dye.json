@@ -1,0 +1,19 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   "minecraft:bubble_coral",
+   "minecraft:bubble_coral_fan"
+  ]
+ ],
+ "result": {
+  "id": "minecraft:purple_dye"
+ }
+}

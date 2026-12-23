@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "pseudoquark:azalea_door",
+    "state": {
+     "half": "lower"
+    }
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:azalea_door"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

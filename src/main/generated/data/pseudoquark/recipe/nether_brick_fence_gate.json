@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "nether_brick_fence_gate"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": "minecraft:nether_bricks",
+  "S": "minecraft:nether_brick"
+ },
+ "pattern": [
+  "S#S",
+  "S#S"
+ ],
+ "result": {
+  "id": "pseudoquark:nether_brick_fence_gate"
+ }
+}

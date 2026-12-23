@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ender_watcher"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "B": "minecraft:obsidian",
+  "R": "minecraft:redstone",
+  "E": "minecraft:ender_eye"
+ },
+ "pattern": [
+  "BRB",
+  "RER",
+  "BRB"
+ ],
+ "result": {
+  "id": "pseudoquark:ender_watcher"
+ }
+}

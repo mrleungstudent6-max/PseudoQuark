@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "particle": "pseudoquark:block/glowing_glass_item_frame",
+  "a": "pseudoquark:block/glowing_glass_item_frame"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    2,
+    15.5
+   ],
+   "to": [
+    14,
+    14,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#a",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    }
+   }
+  }
+ ]
+}

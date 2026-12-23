@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/trumpet_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/trumpet_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/trumpet_planks"
+  }
+ }
+}

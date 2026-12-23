@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs",
+ "textures": {
+  "top": "pseudoquark:block/purple_shingles",
+  "side": "pseudoquark:block/purple_shingles",
+  "bottom": "pseudoquark:block/purple_shingles"
+ }
+}

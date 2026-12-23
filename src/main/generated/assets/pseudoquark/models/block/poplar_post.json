@@ -1,0 +1,44 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "minecraft:block/poplar_log",
+  "a": "minecraft:block/poplar_log",
+  "e": "minecraft:block/poplar_log_top"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a"
+    },
+    "south": {
+     "texture": "#a"
+    },
+    "east": {
+     "texture": "#a"
+    },
+    "west": {
+     "texture": "#a"
+    },
+    "up": {
+     "texture": "#e",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#e",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

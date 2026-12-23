@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "pseudoquark:block/blaze_lantern_top",
+  "side": "pseudoquark:block/blaze_lantern_side"
+ }
+}

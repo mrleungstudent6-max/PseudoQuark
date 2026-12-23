@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "top": "pseudoquark:block/raw_copper_bricks",
+  "side": "pseudoquark:block/raw_copper_bricks",
+  "bottom": "pseudoquark:block/raw_copper_bricks"
+ }
+}

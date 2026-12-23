@@ -1,0 +1,7747 @@
+[
+ {
+  "id": "stone_lamp",
+  "type": "cube",
+  "copy": "minecraft:stone",
+  "feature": "celebratory_lamps",
+  "light": 15
+ },
+ {
+  "id": "stone_brick_lamp",
+  "type": "cube",
+  "copy": "minecraft:stone_bricks",
+  "feature": "celebratory_lamps",
+  "light": 15
+ },
+ {
+  "id": "charcoal_block",
+  "type": "cube",
+  "copy": "minecraft:coal_block",
+  "feature": "compressed_blocks",
+  "fuel": 16000
+ },
+ {
+  "id": "blaze_powder_block",
+  "type": "cube",
+  "copy": "minecraft:glowstone",
+  "feature": "compressed_blocks",
+  "light": 15
+ },
+ {
+  "id": "leather_block",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "blaze_lantern",
+  "type": "pillar",
+  "copy": "minecraft:glowstone",
+  "feature": "compressed_blocks",
+  "light": 15
+ },
+ {
+  "id": "sugar_cane_block",
+  "type": "pillar",
+  "copy": "minecraft:hay_block",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "cactus_block",
+  "type": "pillar",
+  "copy": "minecraft:hay_block",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "chorus_fruit_block",
+  "type": "pillar",
+  "copy": "minecraft:purpur_block",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "stick_block",
+  "type": "pillar",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks",
+  "fuel": 900
+ },
+ {
+  "id": "bamboo_bundle",
+  "type": "pillar",
+  "copy": "minecraft:bamboo_block",
+  "feature": "compressed_blocks",
+  "fuel": 450
+ },
+ {
+  "id": "apple_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "golden_apple_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "potato_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "carrot_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "golden_carrot_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "beetroot_crate",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "cocoa_bean_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "nether_wart_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "gunpowder_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "glow_berry_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks",
+  "light": 14
+ },
+ {
+  "id": "sweet_berry_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "duskbound_block",
+  "type": "cube",
+  "copy": "minecraft:obsidian",
+  "feature": "duskbound_blocks",
+  "hard": [
+   10,
+   600
+  ],
+  "dragonproof": true
+ },
+ {
+  "id": "duskbound_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:duskbound_block",
+  "feature": "duskbound_blocks",
+  "base": "pseudoquark:duskbound_block"
+ },
+ {
+  "id": "duskbound_slab",
+  "type": "slab",
+  "copy": "pseudoquark:duskbound_block",
+  "feature": "duskbound_blocks"
+ },
+ {
+  "id": "duskbound_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:duskbound_slab",
+  "feature": "duskbound_blocks",
+  "base": "pseudoquark:duskbound_block",
+  "name": [
+   "vertical",
+   "pseudoquark:duskbound_slab"
+  ]
+ },
+ {
+  "id": "duskbound_wall",
+  "type": "wall",
+  "copy": "pseudoquark:duskbound_block",
+  "feature": "duskbound_blocks"
+ },
+ {
+  "id": "duskbound_lantern",
+  "type": "cube",
+  "copy": "minecraft:obsidian",
+  "feature": "duskbound_blocks",
+  "light": 15,
+  "hard": [
+   10,
+   600
+  ]
+ },
+ {
+  "id": "framed_glass",
+  "type": "glass",
+  "copy": "minecraft:glass",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "type_": "glass"
+ },
+ {
+  "id": "framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ]
+ },
+ {
+  "id": "white_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:white_stained_glass",
+  "feature": "framed_glass",
+  "color": "white",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.white"
+  ]
+ },
+ {
+  "id": "white_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:white_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.white"
+  ]
+ },
+ {
+  "id": "orange_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:orange_stained_glass",
+  "feature": "framed_glass",
+  "color": "orange",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.orange"
+  ]
+ },
+ {
+  "id": "orange_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:orange_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.orange"
+  ]
+ },
+ {
+  "id": "magenta_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:magenta_stained_glass",
+  "feature": "framed_glass",
+  "color": "magenta",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.magenta"
+  ]
+ },
+ {
+  "id": "magenta_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:magenta_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.magenta"
+  ]
+ },
+ {
+  "id": "light_blue_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:light_blue_stained_glass",
+  "feature": "framed_glass",
+  "color": "light_blue",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.light_blue"
+  ]
+ },
+ {
+  "id": "light_blue_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:light_blue_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.light_blue"
+  ]
+ },
+ {
+  "id": "yellow_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:yellow_stained_glass",
+  "feature": "framed_glass",
+  "color": "yellow",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.yellow"
+  ]
+ },
+ {
+  "id": "yellow_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:yellow_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.yellow"
+  ]
+ },
+ {
+  "id": "lime_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:lime_stained_glass",
+  "feature": "framed_glass",
+  "color": "lime",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.lime"
+  ]
+ },
+ {
+  "id": "lime_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:lime_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.lime"
+  ]
+ },
+ {
+  "id": "pink_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:pink_stained_glass",
+  "feature": "framed_glass",
+  "color": "pink",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.pink"
+  ]
+ },
+ {
+  "id": "pink_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:pink_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.pink"
+  ]
+ },
+ {
+  "id": "gray_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:gray_stained_glass",
+  "feature": "framed_glass",
+  "color": "gray",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.gray"
+  ]
+ },
+ {
+  "id": "gray_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:gray_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.gray"
+  ]
+ },
+ {
+  "id": "light_gray_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:light_gray_stained_glass",
+  "feature": "framed_glass",
+  "color": "light_gray",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.light_gray"
+  ]
+ },
+ {
+  "id": "light_gray_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:light_gray_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.light_gray"
+  ]
+ },
+ {
+  "id": "cyan_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:cyan_stained_glass",
+  "feature": "framed_glass",
+  "color": "cyan",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.cyan"
+  ]
+ },
+ {
+  "id": "cyan_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:cyan_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.cyan"
+  ]
+ },
+ {
+  "id": "purple_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:purple_stained_glass",
+  "feature": "framed_glass",
+  "color": "purple",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.purple"
+  ]
+ },
+ {
+  "id": "purple_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:purple_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.purple"
+  ]
+ },
+ {
+  "id": "blue_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:blue_stained_glass",
+  "feature": "framed_glass",
+  "color": "blue",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.blue"
+  ]
+ },
+ {
+  "id": "blue_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:blue_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.blue"
+  ]
+ },
+ {
+  "id": "brown_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:brown_stained_glass",
+  "feature": "framed_glass",
+  "color": "brown",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.brown"
+  ]
+ },
+ {
+  "id": "brown_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:brown_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.brown"
+  ]
+ },
+ {
+  "id": "green_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:green_stained_glass",
+  "feature": "framed_glass",
+  "color": "green",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.green"
+  ]
+ },
+ {
+  "id": "green_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:green_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.green"
+  ]
+ },
+ {
+  "id": "red_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:red_stained_glass",
+  "feature": "framed_glass",
+  "color": "red",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.red"
+  ]
+ },
+ {
+  "id": "red_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:red_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.red"
+  ]
+ },
+ {
+  "id": "black_framed_glass",
+  "type": "stained_glass",
+  "copy": "minecraft:black_stained_glass",
+  "feature": "framed_glass",
+  "color": "black",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass",
+   "color.minecraft.black"
+  ]
+ },
+ {
+  "id": "black_framed_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:black_stained_glass_pane",
+  "feature": "framed_glass",
+  "hard": [
+   3,
+   10
+  ],
+  "name": [
+   "framed_glass_pane",
+   "color.minecraft.black"
+  ]
+ },
+ {
+  "id": "gold_bars",
+  "type": "pane",
+  "copy": "minecraft:iron_bars",
+  "feature": "gold_bars"
+ },
+ {
+  "id": "ashen_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_ashen_log"
+ },
+ {
+  "id": "ashen_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_ashen_wood"
+ },
+ {
+  "id": "stripped_ashen_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "stripped_ashen_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "ashen_planks",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "ashen_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:ashen_planks",
+  "feature": "ashen_wood",
+  "base": "pseudoquark:ashen_planks"
+ },
+ {
+  "id": "ashen_slab",
+  "type": "slab",
+  "copy": "pseudoquark:ashen_planks",
+  "feature": "ashen_wood"
+ },
+ {
+  "id": "ashen_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:ashen_slab",
+  "feature": "ashen_wood",
+  "base": "pseudoquark:ashen_planks",
+  "name": [
+   "vertical",
+   "pseudoquark:ashen_slab"
+  ]
+ },
+ {
+  "id": "ashen_fence",
+  "type": "fence",
+  "copy": "minecraft:oak_fence",
+  "feature": "ashen_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "ashen_fence_gate",
+  "type": "fence_gate",
+  "copy": "minecraft:oak_fence_gate",
+  "feature": "ashen_wood",
+  "wood": "ashen",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "ashen_button",
+  "type": "button",
+  "copy": "minecraft:oak_button",
+  "feature": "ashen_wood",
+  "wood": "ashen",
+  "ticks": 30
+ },
+ {
+  "id": "ashen_pressure_plate",
+  "type": "plate",
+  "copy": "minecraft:oak_pressure_plate",
+  "feature": "ashen_wood",
+  "wood": "ashen"
+ },
+ {
+  "id": "ashen_door",
+  "type": "door",
+  "copy": "minecraft:oak_door",
+  "feature": "ashen_wood",
+  "wood": "ashen"
+ },
+ {
+  "id": "ashen_trapdoor",
+  "type": "trapdoor",
+  "copy": "minecraft:oak_trapdoor",
+  "feature": "ashen_wood",
+  "wood": "ashen"
+ },
+ {
+  "id": "ashen_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "ashen_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "b7a9b8"
+ },
+ {
+  "id": "ashen_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "ashen_wood",
+  "tree": "ashen"
+ },
+ {
+  "id": "enchanted_fruit",
+  "type": "fruit",
+  "feature": "ashen_wood",
+  "item": true
+ },
+ {
+  "id": "azalea_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_azalea_log"
+ },
+ {
+  "id": "azalea_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_azalea_wood"
+ },
+ {
+  "id": "stripped_azalea_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "stripped_azalea_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "azalea_planks",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "azalea_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:azalea_planks",
+  "feature": "azalea_wood",
+  "base": "pseudoquark:azalea_planks"
+ },
+ {
+  "id": "azalea_slab",
+  "type": "slab",
+  "copy": "pseudoquark:azalea_planks",
+  "feature": "azalea_wood"
+ },
+ {
+  "id": "azalea_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:azalea_slab",
+  "feature": "azalea_wood",
+  "base": "pseudoquark:azalea_planks",
+  "name": [
+   "vertical",
+   "pseudoquark:azalea_slab"
+  ]
+ },
+ {
+  "id": "azalea_fence",
+  "type": "fence",
+  "copy": "minecraft:oak_fence",
+  "feature": "azalea_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "azalea_fence_gate",
+  "type": "fence_gate",
+  "copy": "minecraft:oak_fence_gate",
+  "feature": "azalea_wood",
+  "wood": "azalea",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "azalea_button",
+  "type": "button",
+  "copy": "minecraft:oak_button",
+  "feature": "azalea_wood",
+  "wood": "azalea",
+  "ticks": 30
+ },
+ {
+  "id": "azalea_pressure_plate",
+  "type": "plate",
+  "copy": "minecraft:oak_pressure_plate",
+  "feature": "azalea_wood",
+  "wood": "azalea"
+ },
+ {
+  "id": "azalea_door",
+  "type": "door",
+  "copy": "minecraft:oak_door",
+  "feature": "azalea_wood",
+  "wood": "azalea"
+ },
+ {
+  "id": "azalea_trapdoor",
+  "type": "trapdoor",
+  "copy": "minecraft:oak_trapdoor",
+  "feature": "azalea_wood",
+  "wood": "azalea"
+ },
+ {
+  "id": "trumpet_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_trumpet_log"
+ },
+ {
+  "id": "trumpet_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   5
+  ],
+  "strip": "stripped_trumpet_wood"
+ },
+ {
+  "id": "stripped_trumpet_log",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "stripped_trumpet_wood",
+  "type": "pillar",
+  "copy": "minecraft:oak_log",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   5
+  ]
+ },
+ {
+  "id": "trumpet_planks",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "trumpet_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:trumpet_planks",
+  "feature": "trumpet_wood",
+  "base": "pseudoquark:trumpet_planks"
+ },
+ {
+  "id": "trumpet_slab",
+  "type": "slab",
+  "copy": "pseudoquark:trumpet_planks",
+  "feature": "trumpet_wood"
+ },
+ {
+  "id": "trumpet_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:trumpet_slab",
+  "feature": "trumpet_wood",
+  "base": "pseudoquark:trumpet_planks",
+  "name": [
+   "vertical",
+   "pseudoquark:trumpet_slab"
+  ]
+ },
+ {
+  "id": "trumpet_fence",
+  "type": "fence",
+  "copy": "minecraft:oak_fence",
+  "feature": "trumpet_wood",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "trumpet_fence_gate",
+  "type": "fence_gate",
+  "copy": "minecraft:oak_fence_gate",
+  "feature": "trumpet_wood",
+  "wood": "trumpet",
+  "flammable": [
+   5,
+   20
+  ]
+ },
+ {
+  "id": "trumpet_button",
+  "type": "button",
+  "copy": "minecraft:oak_button",
+  "feature": "trumpet_wood",
+  "wood": "trumpet",
+  "ticks": 30
+ },
+ {
+  "id": "trumpet_pressure_plate",
+  "type": "plate",
+  "copy": "minecraft:oak_pressure_plate",
+  "feature": "trumpet_wood",
+  "wood": "trumpet"
+ },
+ {
+  "id": "trumpet_door",
+  "type": "door",
+  "copy": "minecraft:oak_door",
+  "feature": "trumpet_wood",
+  "wood": "trumpet"
+ },
+ {
+  "id": "trumpet_trapdoor",
+  "type": "trapdoor",
+  "copy": "minecraft:oak_trapdoor",
+  "feature": "trumpet_wood",
+  "wood": "trumpet"
+ },
+ {
+  "id": "frost_trumpet_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "trumpet_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "6fb9e8"
+ },
+ {
+  "id": "frost_trumpet_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "trumpet_wood",
+  "tree": "frost_trumpet"
+ },
+ {
+  "id": "marsh_trumpet_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "trumpet_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "a585e0"
+ },
+ {
+  "id": "marsh_trumpet_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "trumpet_wood",
+  "tree": "marsh_trumpet"
+ },
+ {
+  "id": "ember_trumpet_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "trumpet_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "ef8a3a"
+ },
+ {
+  "id": "ember_trumpet_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "trumpet_wood",
+  "tree": "ember_trumpet"
+ },
+ {
+  "id": "sun_trumpet_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "trumpet_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "f1d04a"
+ },
+ {
+  "id": "sun_trumpet_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "trumpet_wood",
+  "tree": "sun_trumpet"
+ },
+ {
+  "id": "mesa_trumpet_leaves",
+  "type": "leaves",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "trumpet_wood",
+  "flammable": [
+   30,
+   60
+  ],
+  "leafcolor": "d8433c"
+ },
+ {
+  "id": "mesa_trumpet_sapling",
+  "type": "sapling",
+  "copy": "minecraft:oak_sapling",
+  "feature": "trumpet_wood",
+  "tree": "mesa_trumpet"
+ },
+ {
+  "id": "vertical_oak_planks",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:oak_planks"
+  ]
+ },
+ {
+  "id": "oak_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:oak_planks"
+  ]
+ },
+ {
+  "id": "oak_post",
+  "type": "post",
+  "copy": "minecraft:oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:oak_log"
+  ]
+ },
+ {
+  "id": "stripped_oak_post",
+  "type": "post",
+  "copy": "minecraft:stripped_oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_oak_log"
+  ]
+ },
+ {
+  "id": "hollow_oak_log",
+  "type": "hollow",
+  "copy": "minecraft:oak_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:oak_log"
+  ]
+ },
+ {
+  "id": "vertical_spruce_planks",
+  "type": "cube",
+  "copy": "minecraft:spruce_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:spruce_planks"
+  ]
+ },
+ {
+  "id": "spruce_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:spruce_planks"
+  ]
+ },
+ {
+  "id": "spruce_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:spruce_planks"
+  ]
+ },
+ {
+  "id": "spruce_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:spruce_planks"
+  ]
+ },
+ {
+  "id": "spruce_post",
+  "type": "post",
+  "copy": "minecraft:spruce_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:spruce_log"
+  ]
+ },
+ {
+  "id": "stripped_spruce_post",
+  "type": "post",
+  "copy": "minecraft:stripped_spruce_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_spruce_log"
+  ]
+ },
+ {
+  "id": "hollow_spruce_log",
+  "type": "hollow",
+  "copy": "minecraft:spruce_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:spruce_log"
+  ]
+ },
+ {
+  "id": "vertical_birch_planks",
+  "type": "cube",
+  "copy": "minecraft:birch_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:birch_planks"
+  ]
+ },
+ {
+  "id": "birch_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:birch_planks"
+  ]
+ },
+ {
+  "id": "birch_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:birch_planks"
+  ]
+ },
+ {
+  "id": "birch_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:birch_planks"
+  ]
+ },
+ {
+  "id": "birch_post",
+  "type": "post",
+  "copy": "minecraft:birch_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:birch_log"
+  ]
+ },
+ {
+  "id": "stripped_birch_post",
+  "type": "post",
+  "copy": "minecraft:stripped_birch_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_birch_log"
+  ]
+ },
+ {
+  "id": "hollow_birch_log",
+  "type": "hollow",
+  "copy": "minecraft:birch_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:birch_log"
+  ]
+ },
+ {
+  "id": "vertical_jungle_planks",
+  "type": "cube",
+  "copy": "minecraft:jungle_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:jungle_planks"
+  ]
+ },
+ {
+  "id": "jungle_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:jungle_planks"
+  ]
+ },
+ {
+  "id": "jungle_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:jungle_planks"
+  ]
+ },
+ {
+  "id": "jungle_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:jungle_planks"
+  ]
+ },
+ {
+  "id": "jungle_post",
+  "type": "post",
+  "copy": "minecraft:jungle_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:jungle_log"
+  ]
+ },
+ {
+  "id": "stripped_jungle_post",
+  "type": "post",
+  "copy": "minecraft:stripped_jungle_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_jungle_log"
+  ]
+ },
+ {
+  "id": "hollow_jungle_log",
+  "type": "hollow",
+  "copy": "minecraft:jungle_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:jungle_log"
+  ]
+ },
+ {
+  "id": "vertical_acacia_planks",
+  "type": "cube",
+  "copy": "minecraft:acacia_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:acacia_planks"
+  ]
+ },
+ {
+  "id": "acacia_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:acacia_planks"
+  ]
+ },
+ {
+  "id": "acacia_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:acacia_planks"
+  ]
+ },
+ {
+  "id": "acacia_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:acacia_planks"
+  ]
+ },
+ {
+  "id": "acacia_post",
+  "type": "post",
+  "copy": "minecraft:acacia_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:acacia_log"
+  ]
+ },
+ {
+  "id": "stripped_acacia_post",
+  "type": "post",
+  "copy": "minecraft:stripped_acacia_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_acacia_log"
+  ]
+ },
+ {
+  "id": "hollow_acacia_log",
+  "type": "hollow",
+  "copy": "minecraft:acacia_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:acacia_log"
+  ]
+ },
+ {
+  "id": "vertical_dark_oak_planks",
+  "type": "cube",
+  "copy": "minecraft:dark_oak_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:dark_oak_planks"
+  ]
+ },
+ {
+  "id": "dark_oak_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:dark_oak_planks"
+  ]
+ },
+ {
+  "id": "dark_oak_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:dark_oak_planks"
+  ]
+ },
+ {
+  "id": "dark_oak_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:dark_oak_planks"
+  ]
+ },
+ {
+  "id": "dark_oak_post",
+  "type": "post",
+  "copy": "minecraft:dark_oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:dark_oak_log"
+  ]
+ },
+ {
+  "id": "stripped_dark_oak_post",
+  "type": "post",
+  "copy": "minecraft:stripped_dark_oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_dark_oak_log"
+  ]
+ },
+ {
+  "id": "hollow_dark_oak_log",
+  "type": "hollow",
+  "copy": "minecraft:dark_oak_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:dark_oak_log"
+  ]
+ },
+ {
+  "id": "vertical_mangrove_planks",
+  "type": "cube",
+  "copy": "minecraft:mangrove_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:mangrove_planks"
+  ]
+ },
+ {
+  "id": "mangrove_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:mangrove_planks"
+  ]
+ },
+ {
+  "id": "mangrove_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:mangrove_planks"
+  ]
+ },
+ {
+  "id": "mangrove_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:mangrove_planks"
+  ]
+ },
+ {
+  "id": "mangrove_post",
+  "type": "post",
+  "copy": "minecraft:mangrove_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:mangrove_log"
+  ]
+ },
+ {
+  "id": "stripped_mangrove_post",
+  "type": "post",
+  "copy": "minecraft:stripped_mangrove_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_mangrove_log"
+  ]
+ },
+ {
+  "id": "hollow_mangrove_log",
+  "type": "hollow",
+  "copy": "minecraft:mangrove_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:mangrove_log"
+  ]
+ },
+ {
+  "id": "vertical_cherry_planks",
+  "type": "cube",
+  "copy": "minecraft:cherry_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:cherry_planks"
+  ]
+ },
+ {
+  "id": "cherry_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:cherry_planks"
+  ]
+ },
+ {
+  "id": "cherry_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:cherry_planks"
+  ]
+ },
+ {
+  "id": "cherry_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:cherry_planks"
+  ]
+ },
+ {
+  "id": "cherry_post",
+  "type": "post",
+  "copy": "minecraft:cherry_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:cherry_log"
+  ]
+ },
+ {
+  "id": "stripped_cherry_post",
+  "type": "post",
+  "copy": "minecraft:stripped_cherry_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_cherry_log"
+  ]
+ },
+ {
+  "id": "hollow_cherry_log",
+  "type": "hollow",
+  "copy": "minecraft:cherry_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:cherry_log"
+  ]
+ },
+ {
+  "id": "vertical_pale_oak_planks",
+  "type": "cube",
+  "copy": "minecraft:pale_oak_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:pale_oak_planks"
+  ]
+ },
+ {
+  "id": "pale_oak_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:pale_oak_planks"
+  ]
+ },
+ {
+  "id": "pale_oak_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:pale_oak_planks"
+  ]
+ },
+ {
+  "id": "pale_oak_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:pale_oak_planks"
+  ]
+ },
+ {
+  "id": "pale_oak_post",
+  "type": "post",
+  "copy": "minecraft:pale_oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:pale_oak_log"
+  ]
+ },
+ {
+  "id": "stripped_pale_oak_post",
+  "type": "post",
+  "copy": "minecraft:stripped_pale_oak_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_pale_oak_log"
+  ]
+ },
+ {
+  "id": "hollow_pale_oak_log",
+  "type": "hollow",
+  "copy": "minecraft:pale_oak_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:pale_oak_log"
+  ]
+ },
+ {
+  "id": "vertical_poplar_planks",
+  "type": "cube",
+  "copy": "minecraft:poplar_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:poplar_planks"
+  ]
+ },
+ {
+  "id": "poplar_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:poplar_planks"
+  ]
+ },
+ {
+  "id": "poplar_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:poplar_planks"
+  ]
+ },
+ {
+  "id": "poplar_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:poplar_planks"
+  ]
+ },
+ {
+  "id": "poplar_post",
+  "type": "post",
+  "copy": "minecraft:poplar_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:poplar_log"
+  ]
+ },
+ {
+  "id": "stripped_poplar_post",
+  "type": "post",
+  "copy": "minecraft:stripped_poplar_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_poplar_log"
+  ]
+ },
+ {
+  "id": "hollow_poplar_log",
+  "type": "hollow",
+  "copy": "minecraft:poplar_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:poplar_log"
+  ]
+ },
+ {
+  "id": "vertical_crimson_planks",
+  "type": "cube",
+  "copy": "minecraft:crimson_planks",
+  "feature": "vertical_planks",
+  "flammable": null,
+  "name": [
+   "vertical",
+   "minecraft:crimson_planks"
+  ]
+ },
+ {
+  "id": "crimson_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:crimson_planks"
+  ]
+ },
+ {
+  "id": "crimson_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:crimson_planks"
+  ]
+ },
+ {
+  "id": "crimson_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:crimson_planks"
+  ]
+ },
+ {
+  "id": "crimson_post",
+  "type": "post",
+  "copy": "minecraft:crimson_stem",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:crimson_stem"
+  ]
+ },
+ {
+  "id": "stripped_crimson_post",
+  "type": "post",
+  "copy": "minecraft:stripped_crimson_stem",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_crimson_stem"
+  ]
+ },
+ {
+  "id": "hollow_crimson_log",
+  "type": "hollow",
+  "copy": "minecraft:crimson_stem",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:crimson_stem"
+  ]
+ },
+ {
+  "id": "vertical_warped_planks",
+  "type": "cube",
+  "copy": "minecraft:warped_planks",
+  "feature": "vertical_planks",
+  "flammable": null,
+  "name": [
+   "vertical",
+   "minecraft:warped_planks"
+  ]
+ },
+ {
+  "id": "warped_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:warped_planks"
+  ]
+ },
+ {
+  "id": "warped_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:warped_planks"
+  ]
+ },
+ {
+  "id": "warped_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:warped_planks"
+  ]
+ },
+ {
+  "id": "warped_post",
+  "type": "post",
+  "copy": "minecraft:warped_stem",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:warped_stem"
+  ]
+ },
+ {
+  "id": "stripped_warped_post",
+  "type": "post",
+  "copy": "minecraft:stripped_warped_stem",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_warped_stem"
+  ]
+ },
+ {
+  "id": "hollow_warped_log",
+  "type": "hollow",
+  "copy": "minecraft:warped_stem",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "minecraft:warped_stem"
+  ]
+ },
+ {
+  "id": "vertical_bamboo_planks",
+  "type": "cube",
+  "copy": "minecraft:bamboo_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "minecraft:bamboo_planks"
+  ]
+ },
+ {
+  "id": "bamboo_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "minecraft:bamboo_planks"
+  ]
+ },
+ {
+  "id": "bamboo_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "minecraft:bamboo_planks"
+  ]
+ },
+ {
+  "id": "bamboo_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "minecraft:bamboo_planks"
+  ]
+ },
+ {
+  "id": "bamboo_post",
+  "type": "post",
+  "copy": "minecraft:bamboo_block",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:bamboo_block"
+  ]
+ },
+ {
+  "id": "stripped_bamboo_post",
+  "type": "post",
+  "copy": "minecraft:stripped_bamboo_block",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "minecraft:stripped_bamboo_block"
+  ]
+ },
+ {
+  "id": "vertical_ashen_planks",
+  "type": "cube",
+  "copy": "pseudoquark:ashen_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "pseudoquark:ashen_planks"
+  ]
+ },
+ {
+  "id": "ashen_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "pseudoquark:ashen_planks"
+  ]
+ },
+ {
+  "id": "ashen_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "pseudoquark:ashen_planks"
+  ]
+ },
+ {
+  "id": "ashen_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "pseudoquark:ashen_planks"
+  ]
+ },
+ {
+  "id": "ashen_post",
+  "type": "post",
+  "copy": "pseudoquark:ashen_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:ashen_log"
+  ]
+ },
+ {
+  "id": "stripped_ashen_post",
+  "type": "post",
+  "copy": "pseudoquark:stripped_ashen_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:stripped_ashen_log"
+  ]
+ },
+ {
+  "id": "hollow_ashen_log",
+  "type": "hollow",
+  "copy": "pseudoquark:ashen_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "pseudoquark:ashen_log"
+  ]
+ },
+ {
+  "id": "vertical_azalea_planks",
+  "type": "cube",
+  "copy": "pseudoquark:azalea_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "pseudoquark:azalea_planks"
+  ]
+ },
+ {
+  "id": "azalea_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "pseudoquark:azalea_planks"
+  ]
+ },
+ {
+  "id": "azalea_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "pseudoquark:azalea_planks"
+  ]
+ },
+ {
+  "id": "azalea_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "pseudoquark:azalea_planks"
+  ]
+ },
+ {
+  "id": "azalea_post",
+  "type": "post",
+  "copy": "pseudoquark:azalea_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:azalea_log"
+  ]
+ },
+ {
+  "id": "stripped_azalea_post",
+  "type": "post",
+  "copy": "pseudoquark:stripped_azalea_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:stripped_azalea_log"
+  ]
+ },
+ {
+  "id": "hollow_azalea_log",
+  "type": "hollow",
+  "copy": "pseudoquark:azalea_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "pseudoquark:azalea_log"
+  ]
+ },
+ {
+  "id": "vertical_trumpet_planks",
+  "type": "cube",
+  "copy": "pseudoquark:trumpet_planks",
+  "feature": "vertical_planks",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "vertical",
+   "pseudoquark:trumpet_planks"
+  ]
+ },
+ {
+  "id": "trumpet_bookshelf",
+  "type": "cube",
+  "copy": "minecraft:bookshelf",
+  "feature": "variant_bookshelves",
+  "name": [
+   "bookshelf",
+   "pseudoquark:trumpet_planks"
+  ]
+ },
+ {
+  "id": "trumpet_ladder",
+  "type": "ladder",
+  "copy": "minecraft:ladder",
+  "feature": "variant_ladders",
+  "name": [
+   "ladder",
+   "pseudoquark:trumpet_planks"
+  ]
+ },
+ {
+  "id": "trumpet_chest",
+  "type": "chest",
+  "copy": "minecraft:chest",
+  "feature": "variant_chests",
+  "name": [
+   "chest",
+   "pseudoquark:trumpet_planks"
+  ]
+ },
+ {
+  "id": "trumpet_post",
+  "type": "post",
+  "copy": "pseudoquark:trumpet_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:trumpet_log"
+  ]
+ },
+ {
+  "id": "stripped_trumpet_post",
+  "type": "post",
+  "copy": "pseudoquark:stripped_trumpet_log",
+  "feature": "wooden_posts",
+  "name": [
+   "post",
+   "pseudoquark:stripped_trumpet_log"
+  ]
+ },
+ {
+  "id": "hollow_trumpet_log",
+  "type": "hollow",
+  "copy": "pseudoquark:trumpet_log",
+  "feature": "hollow_logs",
+  "name": [
+   "hollow",
+   "pseudoquark:trumpet_log"
+  ]
+ },
+ {
+  "id": "oak_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:oak_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:oak_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:oak_leaves"
+  ]
+ },
+ {
+  "id": "oak_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:oak_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:oak_leaves"
+  ]
+ },
+ {
+  "id": "spruce_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:spruce_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:spruce_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:spruce_leaves"
+  ]
+ },
+ {
+  "id": "spruce_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:spruce_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:spruce_leaves"
+  ]
+ },
+ {
+  "id": "birch_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:birch_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:birch_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:birch_leaves"
+  ]
+ },
+ {
+  "id": "birch_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:birch_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:birch_leaves"
+  ]
+ },
+ {
+  "id": "jungle_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:jungle_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:jungle_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:jungle_leaves"
+  ]
+ },
+ {
+  "id": "jungle_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:jungle_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:jungle_leaves"
+  ]
+ },
+ {
+  "id": "acacia_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:acacia_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:acacia_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:acacia_leaves"
+  ]
+ },
+ {
+  "id": "acacia_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:acacia_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:acacia_leaves"
+  ]
+ },
+ {
+  "id": "dark_oak_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:dark_oak_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:dark_oak_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:dark_oak_leaves"
+  ]
+ },
+ {
+  "id": "dark_oak_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:dark_oak_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:dark_oak_leaves"
+  ]
+ },
+ {
+  "id": "mangrove_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:mangrove_leaves",
+  "feature": "leaf_carpet",
+  "tintof": "minecraft:mangrove_leaves",
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:mangrove_leaves"
+  ]
+ },
+ {
+  "id": "mangrove_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": "minecraft:mangrove_leaves",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:mangrove_leaves"
+  ]
+ },
+ {
+  "id": "cherry_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:cherry_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:cherry_leaves"
+  ]
+ },
+ {
+  "id": "cherry_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:cherry_leaves"
+  ]
+ },
+ {
+  "id": "pale_oak_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:pale_oak_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:pale_oak_leaves"
+  ]
+ },
+ {
+  "id": "pale_oak_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:pale_oak_leaves"
+  ]
+ },
+ {
+  "id": "azalea_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:azalea_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:azalea_leaves"
+  ]
+ },
+ {
+  "id": "azalea_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:azalea_leaves"
+  ]
+ },
+ {
+  "id": "flowering_azalea_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:flowering_azalea_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:flowering_azalea_leaves"
+  ]
+ },
+ {
+  "id": "flowering_azalea_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:flowering_azalea_leaves"
+  ]
+ },
+ {
+  "id": "orange_poplar_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:orange_poplar_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:orange_poplar_leaves"
+  ]
+ },
+ {
+  "id": "orange_poplar_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:orange_poplar_leaves"
+  ]
+ },
+ {
+  "id": "red_poplar_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:red_poplar_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:red_poplar_leaves"
+  ]
+ },
+ {
+  "id": "red_poplar_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:red_poplar_leaves"
+  ]
+ },
+ {
+  "id": "yellow_poplar_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "minecraft:yellow_poplar_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "minecraft:yellow_poplar_leaves"
+  ]
+ },
+ {
+  "id": "yellow_poplar_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "minecraft:yellow_poplar_leaves"
+  ]
+ },
+ {
+  "id": "ashen_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:ashen_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:ashen_leaves"
+  ]
+ },
+ {
+  "id": "ashen_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:ashen_leaves"
+  ]
+ },
+ {
+  "id": "frost_trumpet_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:frost_trumpet_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:frost_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "frost_trumpet_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:frost_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "marsh_trumpet_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:marsh_trumpet_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:marsh_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "marsh_trumpet_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:marsh_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "ember_trumpet_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:ember_trumpet_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:ember_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "ember_trumpet_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:ember_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "sun_trumpet_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:sun_trumpet_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:sun_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "sun_trumpet_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:sun_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "mesa_trumpet_leaf_carpet",
+  "type": "leaf_carpet",
+  "copy": "pseudoquark:mesa_trumpet_leaves",
+  "feature": "leaf_carpet",
+  "tintof": null,
+  "flammable": [
+   30,
+   60
+  ],
+  "name": [
+   "carpet",
+   "pseudoquark:mesa_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "mesa_trumpet_hedge",
+  "type": "hedge",
+  "copy": "minecraft:oak_fence",
+  "feature": "hedges",
+  "tintof": null,
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "hedge",
+   "pseudoquark:mesa_trumpet_leaves"
+  ]
+ },
+ {
+  "id": "iron_plate",
+  "type": "cube",
+  "copy": "minecraft:iron_block",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "iron_plate_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:iron_plate",
+  "feature": "industrial_palette",
+  "base": "pseudoquark:iron_plate"
+ },
+ {
+  "id": "iron_plate_slab",
+  "type": "slab",
+  "copy": "pseudoquark:iron_plate",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "iron_plate_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:iron_plate_slab",
+  "feature": "industrial_palette",
+  "base": "pseudoquark:iron_plate",
+  "name": [
+   "vertical",
+   "pseudoquark:iron_plate_slab"
+  ]
+ },
+ {
+  "id": "iron_plate_pillar",
+  "type": "pillar",
+  "copy": "minecraft:iron_block",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "rusty_iron_plate",
+  "type": "cube",
+  "copy": "minecraft:iron_block",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "rusty_iron_plate_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:rusty_iron_plate",
+  "feature": "industrial_palette",
+  "base": "pseudoquark:rusty_iron_plate"
+ },
+ {
+  "id": "rusty_iron_plate_slab",
+  "type": "slab",
+  "copy": "pseudoquark:rusty_iron_plate",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "rusty_iron_plate_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:rusty_iron_plate_slab",
+  "feature": "industrial_palette",
+  "base": "pseudoquark:rusty_iron_plate",
+  "name": [
+   "vertical",
+   "pseudoquark:rusty_iron_plate_slab"
+  ]
+ },
+ {
+  "id": "rusty_iron_plate_pillar",
+  "type": "pillar",
+  "copy": "minecraft:iron_block",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "iron_ladder",
+  "type": "iron_ladder",
+  "copy": "minecraft:iron_bars",
+  "feature": "industrial_palette"
+ },
+ {
+  "id": "iron_grate",
+  "type": "grate",
+  "copy": "minecraft:iron_bars",
+  "feature": "iron_grate"
+ },
+ {
+  "id": "paper_wall",
+  "type": "pane",
+  "copy": "minecraft:oak_planks",
+  "feature": "japanese_palette",
+  "flammable": [
+   30,
+   60
+  ]
+ },
+ {
+  "id": "tall_paper_wall",
+  "type": "pane",
+  "copy": "minecraft:oak_planks",
+  "feature": "japanese_palette",
+  "flammable": [
+   30,
+   60
+  ]
+ },
+ {
+  "id": "blossom_paper_wall",
+  "type": "pane",
+  "copy": "minecraft:oak_planks",
+  "feature": "japanese_palette",
+  "flammable": [
+   30,
+   60
+  ]
+ },
+ {
+  "id": "paper_lantern",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "japanese_palette",
+  "light": 15,
+  "flammable": [
+   30,
+   60
+  ]
+ },
+ {
+  "id": "blossom_paper_lantern",
+  "type": "cube",
+  "copy": "minecraft:oak_planks",
+  "feature": "japanese_palette",
+  "light": 15,
+  "flammable": [
+   30,
+   60
+  ]
+ },
+ {
+  "id": "tatami_block",
+  "type": "hpillar",
+  "copy": "minecraft:hay_block",
+  "feature": "japanese_palette"
+ },
+ {
+  "id": "tatami_carpet",
+  "type": "hcarpet",
+  "copy": "minecraft:white_carpet",
+  "feature": "japanese_palette"
+ },
+ {
+  "id": "moss_paste",
+  "type": "item",
+  "feature": "midori",
+  "item": true
+ },
+ {
+  "id": "midori_block",
+  "type": "cube",
+  "copy": "minecraft:purpur_block",
+  "feature": "midori"
+ },
+ {
+  "id": "midori_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:midori_block",
+  "feature": "midori",
+  "base": "pseudoquark:midori_block"
+ },
+ {
+  "id": "midori_slab",
+  "type": "slab",
+  "copy": "pseudoquark:midori_block",
+  "feature": "midori"
+ },
+ {
+  "id": "midori_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:midori_slab",
+  "feature": "midori",
+  "base": "pseudoquark:midori_block",
+  "name": [
+   "vertical",
+   "pseudoquark:midori_slab"
+  ]
+ },
+ {
+  "id": "midori_wall",
+  "type": "wall",
+  "copy": "pseudoquark:midori_block",
+  "feature": "midori"
+ },
+ {
+  "id": "midori_pillar",
+  "type": "pillar",
+  "copy": "minecraft:purpur_block",
+  "feature": "midori"
+ },
+ {
+  "id": "sandstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:sandstone",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "sandstone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:sandstone_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:sandstone_bricks"
+ },
+ {
+  "id": "sandstone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:sandstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "sandstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:sandstone_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:sandstone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:sandstone_brick_slab"
+  ]
+ },
+ {
+  "id": "sandstone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:sandstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "red_sandstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:red_sandstone",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "red_sandstone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:red_sandstone_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:red_sandstone_bricks"
+ },
+ {
+  "id": "red_sandstone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:red_sandstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "red_sandstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:red_sandstone_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:red_sandstone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:red_sandstone_brick_slab"
+  ]
+ },
+ {
+  "id": "red_sandstone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:red_sandstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "cobblestone_bricks",
+  "type": "cube",
+  "copy": "minecraft:cobblestone",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "cobblestone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:cobblestone_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:cobblestone_bricks"
+ },
+ {
+  "id": "cobblestone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:cobblestone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "cobblestone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:cobblestone_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:cobblestone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:cobblestone_brick_slab"
+  ]
+ },
+ {
+  "id": "cobblestone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:cobblestone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "mossy_cobblestone_bricks",
+  "type": "cube",
+  "copy": "minecraft:mossy_cobblestone",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "mossy_cobblestone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:mossy_cobblestone_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:mossy_cobblestone_bricks"
+ },
+ {
+  "id": "mossy_cobblestone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:mossy_cobblestone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "mossy_cobblestone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:mossy_cobblestone_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:mossy_cobblestone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:mossy_cobblestone_brick_slab"
+  ]
+ },
+ {
+  "id": "mossy_cobblestone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:mossy_cobblestone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blackstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:blackstone",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blackstone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:blackstone_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:blackstone_bricks"
+ },
+ {
+  "id": "blackstone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:blackstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blackstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:blackstone_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:blackstone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:blackstone_brick_slab"
+  ]
+ },
+ {
+  "id": "blackstone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:blackstone_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "dirt_bricks",
+  "type": "cube",
+  "copy": "minecraft:bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "dirt_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:dirt_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:dirt_bricks"
+ },
+ {
+  "id": "dirt_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:dirt_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "dirt_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:dirt_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:dirt_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:dirt_brick_slab"
+  ]
+ },
+ {
+  "id": "dirt_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:dirt_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "netherrack_bricks",
+  "type": "cube",
+  "copy": "minecraft:netherrack",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "netherrack_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:netherrack_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:netherrack_bricks"
+ },
+ {
+  "id": "netherrack_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:netherrack_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "netherrack_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:netherrack_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:netherrack_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:netherrack_brick_slab"
+  ]
+ },
+ {
+  "id": "netherrack_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:netherrack_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blue_nether_bricks",
+  "type": "cube",
+  "copy": "minecraft:nether_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blue_nether_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:blue_nether_bricks",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:blue_nether_bricks"
+ },
+ {
+  "id": "blue_nether_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:blue_nether_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "blue_nether_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:blue_nether_brick_slab",
+  "feature": "more_brick_types",
+  "base": "pseudoquark:blue_nether_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:blue_nether_brick_slab"
+  ]
+ },
+ {
+  "id": "blue_nether_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:blue_nether_bricks",
+  "feature": "more_brick_types"
+ },
+ {
+  "id": "carved_mud_bricks",
+  "type": "cube",
+  "copy": "minecraft:mud_bricks",
+  "feature": "more_mud_blocks"
+ },
+ {
+  "id": "mud_pillar",
+  "type": "pillar",
+  "copy": "minecraft:mud_bricks",
+  "feature": "more_mud_blocks"
+ },
+ {
+  "id": "mud_brick_lattice",
+  "type": "pane",
+  "copy": "minecraft:mud_bricks",
+  "feature": "more_mud_blocks"
+ },
+ {
+  "id": "potted_short_grass",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:short_grass",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:short_grass"
+  ]
+ },
+ {
+  "id": "potted_beetroots",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:beetroots",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:beetroots"
+  ]
+ },
+ {
+  "id": "potted_sweet_berry_bush",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:sweet_berry_bush",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:sweet_berry_bush"
+  ]
+ },
+ {
+  "id": "potted_carrots",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:carrots",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:carrots"
+  ]
+ },
+ {
+  "id": "potted_potatoes",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:potatoes",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:potatoes"
+  ]
+ },
+ {
+  "id": "potted_wheat",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:wheat",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:wheat"
+  ]
+ },
+ {
+  "id": "potted_nether_wart",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:nether_wart",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:nether_wart"
+  ]
+ },
+ {
+  "id": "potted_sugar_cane",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:sugar_cane",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:sugar_cane"
+  ]
+ },
+ {
+  "id": "potted_vine",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:vine",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:vine"
+  ]
+ },
+ {
+  "id": "potted_cave_vines",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:cave_vines",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:cave_vines"
+  ]
+ },
+ {
+  "id": "potted_weeping_vines",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:weeping_vines",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:weeping_vines"
+  ]
+ },
+ {
+  "id": "potted_twisting_vines",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:twisting_vines",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:twisting_vines"
+  ]
+ },
+ {
+  "id": "potted_nether_sprouts",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:nether_sprouts",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:nether_sprouts"
+  ]
+ },
+ {
+  "id": "potted_large_fern",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:large_fern",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:large_fern"
+  ]
+ },
+ {
+  "id": "potted_tall_grass",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:tall_grass",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:tall_grass"
+  ]
+ },
+ {
+  "id": "potted_lilac",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:lilac",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:lilac"
+  ]
+ },
+ {
+  "id": "potted_rose_bush",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:rose_bush",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:rose_bush"
+  ]
+ },
+ {
+  "id": "potted_peony",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:peony",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:peony"
+  ]
+ },
+ {
+  "id": "potted_sunflower",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:sunflower",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:sunflower"
+  ]
+ },
+ {
+  "id": "potted_pitcher_plant",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:pitcher_plant",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:pitcher_plant"
+  ]
+ },
+ {
+  "id": "potted_hanging_roots",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:hanging_roots",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:hanging_roots"
+  ]
+ },
+ {
+  "id": "potted_short_dry_grass",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:short_dry_grass",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:short_dry_grass"
+  ]
+ },
+ {
+  "id": "potted_tall_dry_grass",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:tall_dry_grass",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:tall_dry_grass"
+  ]
+ },
+ {
+  "id": "potted_bush",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:bush",
+  "noitem": true,
+  "tintof": "minecraft:short_grass",
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:bush"
+  ]
+ },
+ {
+  "id": "potted_firefly_bush",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:firefly_bush",
+  "noitem": true,
+  "tintof": null,
+  "light": 2,
+  "name": [
+   "potted",
+   "minecraft:firefly_bush"
+  ]
+ },
+ {
+  "id": "potted_cactus_flower",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:cactus_flower",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:cactus_flower"
+  ]
+ },
+ {
+  "id": "potted_glow_lichen",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:glow_lichen",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:glow_lichen"
+  ]
+ },
+ {
+  "id": "potted_pink_petals",
+  "type": "potted",
+  "copy": "minecraft:flower_pot",
+  "feature": "more_potted_plants",
+  "plant": "minecraft:pink_petals",
+  "noitem": true,
+  "tintof": null,
+  "light": 0,
+  "name": [
+   "potted",
+   "minecraft:pink_petals"
+  ]
+ },
+ {
+  "id": "granite_bricks",
+  "type": "cube",
+  "copy": "minecraft:granite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "granite_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:granite_bricks",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:granite_bricks"
+ },
+ {
+  "id": "granite_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:granite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "granite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:granite_brick_slab",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:granite_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:granite_brick_slab"
+  ]
+ },
+ {
+  "id": "granite_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:granite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "chiseled_granite_bricks",
+  "type": "cube",
+  "copy": "minecraft:granite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "granite_pillar",
+  "type": "pillar",
+  "copy": "minecraft:granite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "diorite_bricks",
+  "type": "cube",
+  "copy": "minecraft:diorite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "diorite_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:diorite_bricks",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:diorite_bricks"
+ },
+ {
+  "id": "diorite_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:diorite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "diorite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:diorite_brick_slab",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:diorite_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:diorite_brick_slab"
+  ]
+ },
+ {
+  "id": "diorite_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:diorite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "chiseled_diorite_bricks",
+  "type": "cube",
+  "copy": "minecraft:diorite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "diorite_pillar",
+  "type": "pillar",
+  "copy": "minecraft:diorite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "andesite_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "andesite_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:andesite_bricks",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:andesite_bricks"
+ },
+ {
+  "id": "andesite_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:andesite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "andesite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:andesite_brick_slab",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:andesite_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:andesite_brick_slab"
+  ]
+ },
+ {
+  "id": "andesite_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:andesite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "chiseled_andesite_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "andesite_pillar",
+  "type": "pillar",
+  "copy": "minecraft:andesite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "dripstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:dripstone_block",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "dripstone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:dripstone_bricks",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:dripstone_bricks"
+ },
+ {
+  "id": "dripstone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:dripstone_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "dripstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:dripstone_brick_slab",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:dripstone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:dripstone_brick_slab"
+  ]
+ },
+ {
+  "id": "dripstone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:dripstone_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "chiseled_dripstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:dripstone_block",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "dripstone_pillar",
+  "type": "pillar",
+  "copy": "minecraft:dripstone_block",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "calcite_bricks",
+  "type": "cube",
+  "copy": "minecraft:calcite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "calcite_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:calcite_bricks",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:calcite_bricks"
+ },
+ {
+  "id": "calcite_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:calcite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "calcite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:calcite_brick_slab",
+  "feature": "more_stone_variants",
+  "base": "pseudoquark:calcite_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:calcite_brick_slab"
+  ]
+ },
+ {
+  "id": "calcite_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:calcite_bricks",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "chiseled_calcite_bricks",
+  "type": "cube",
+  "copy": "minecraft:calcite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "calcite_pillar",
+  "type": "pillar",
+  "copy": "minecraft:calcite",
+  "feature": "more_stone_variants"
+ },
+ {
+  "id": "limestone",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "limestone_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:limestone",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:limestone"
+ },
+ {
+  "id": "limestone_slab",
+  "type": "slab",
+  "copy": "pseudoquark:limestone",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "limestone_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:limestone_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:limestone",
+  "name": [
+   "vertical",
+   "pseudoquark:limestone_slab"
+  ]
+ },
+ {
+  "id": "limestone_wall",
+  "type": "wall",
+  "copy": "pseudoquark:limestone",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_limestone",
+  "type": "cube",
+  "copy": "minecraft:polished_andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_limestone_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:polished_limestone",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_limestone"
+ },
+ {
+  "id": "polished_limestone_slab",
+  "type": "slab",
+  "copy": "pseudoquark:polished_limestone",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_limestone_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:polished_limestone_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_limestone",
+  "name": [
+   "vertical",
+   "pseudoquark:polished_limestone_slab"
+  ]
+ },
+ {
+  "id": "limestone_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "limestone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:limestone_bricks",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:limestone_bricks"
+ },
+ {
+  "id": "limestone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:limestone_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "limestone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:limestone_brick_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:limestone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:limestone_brick_slab"
+  ]
+ },
+ {
+  "id": "limestone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:limestone_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "chiseled_limestone_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "limestone_pillar",
+  "type": "pillar",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:jasper",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:jasper"
+ },
+ {
+  "id": "jasper_slab",
+  "type": "slab",
+  "copy": "pseudoquark:jasper",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:jasper_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:jasper",
+  "name": [
+   "vertical",
+   "pseudoquark:jasper_slab"
+  ]
+ },
+ {
+  "id": "jasper_wall",
+  "type": "wall",
+  "copy": "pseudoquark:jasper",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_jasper",
+  "type": "cube",
+  "copy": "minecraft:polished_andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_jasper_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:polished_jasper",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_jasper"
+ },
+ {
+  "id": "polished_jasper_slab",
+  "type": "slab",
+  "copy": "pseudoquark:polished_jasper",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_jasper_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:polished_jasper_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_jasper",
+  "name": [
+   "vertical",
+   "pseudoquark:polished_jasper_slab"
+  ]
+ },
+ {
+  "id": "jasper_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:jasper_bricks",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:jasper_bricks"
+ },
+ {
+  "id": "jasper_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:jasper_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:jasper_brick_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:jasper_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:jasper_brick_slab"
+  ]
+ },
+ {
+  "id": "jasper_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:jasper_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "chiseled_jasper_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "jasper_pillar",
+  "type": "pillar",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:shale",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:shale"
+ },
+ {
+  "id": "shale_slab",
+  "type": "slab",
+  "copy": "pseudoquark:shale",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:shale_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:shale",
+  "name": [
+   "vertical",
+   "pseudoquark:shale_slab"
+  ]
+ },
+ {
+  "id": "shale_wall",
+  "type": "wall",
+  "copy": "pseudoquark:shale",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_shale",
+  "type": "cube",
+  "copy": "minecraft:polished_andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_shale_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:polished_shale",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_shale"
+ },
+ {
+  "id": "polished_shale_slab",
+  "type": "slab",
+  "copy": "pseudoquark:polished_shale",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_shale_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:polished_shale_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_shale",
+  "name": [
+   "vertical",
+   "pseudoquark:polished_shale_slab"
+  ]
+ },
+ {
+  "id": "shale_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:shale_bricks",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:shale_bricks"
+ },
+ {
+  "id": "shale_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:shale_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:shale_brick_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:shale_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:shale_brick_slab"
+  ]
+ },
+ {
+  "id": "shale_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:shale_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "chiseled_shale_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "shale_pillar",
+  "type": "pillar",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "myalite",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types",
+  "dragonproof": true
+ },
+ {
+  "id": "myalite_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:myalite",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:myalite"
+ },
+ {
+  "id": "myalite_slab",
+  "type": "slab",
+  "copy": "pseudoquark:myalite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "myalite_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:myalite_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:myalite",
+  "name": [
+   "vertical",
+   "pseudoquark:myalite_slab"
+  ]
+ },
+ {
+  "id": "myalite_wall",
+  "type": "wall",
+  "copy": "pseudoquark:myalite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_myalite",
+  "type": "cube",
+  "copy": "minecraft:polished_andesite",
+  "feature": "new_stone_types",
+  "dragonproof": true
+ },
+ {
+  "id": "polished_myalite_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:polished_myalite",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_myalite"
+ },
+ {
+  "id": "polished_myalite_slab",
+  "type": "slab",
+  "copy": "pseudoquark:polished_myalite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "polished_myalite_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:polished_myalite_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:polished_myalite",
+  "name": [
+   "vertical",
+   "pseudoquark:polished_myalite_slab"
+  ]
+ },
+ {
+  "id": "myalite_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "myalite_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:myalite_bricks",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:myalite_bricks"
+ },
+ {
+  "id": "myalite_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:myalite_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "myalite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:myalite_brick_slab",
+  "feature": "new_stone_types",
+  "base": "pseudoquark:myalite_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:myalite_brick_slab"
+  ]
+ },
+ {
+  "id": "myalite_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:myalite_bricks",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "chiseled_myalite_bricks",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "myalite_pillar",
+  "type": "pillar",
+  "copy": "minecraft:andesite",
+  "feature": "new_stone_types"
+ },
+ {
+  "id": "permafrost",
+  "type": "cube",
+  "copy": "minecraft:stone",
+  "feature": "permafrost"
+ },
+ {
+  "id": "permafrost_bricks",
+  "type": "cube",
+  "copy": "minecraft:stone",
+  "feature": "permafrost"
+ },
+ {
+  "id": "permafrost_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:permafrost_bricks",
+  "feature": "permafrost",
+  "base": "pseudoquark:permafrost_bricks"
+ },
+ {
+  "id": "permafrost_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:permafrost_bricks",
+  "feature": "permafrost"
+ },
+ {
+  "id": "permafrost_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:permafrost_brick_slab",
+  "feature": "permafrost",
+  "base": "pseudoquark:permafrost_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:permafrost_brick_slab"
+  ]
+ },
+ {
+  "id": "permafrost_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:permafrost_bricks",
+  "feature": "permafrost"
+ },
+ {
+  "id": "nether_brick_fence_gate",
+  "type": "fence_gate",
+  "copy": "minecraft:nether_brick_fence",
+  "feature": "nether_brick_fence_gate"
+ },
+ {
+  "id": "red_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ff3b3b"
+ },
+ {
+  "id": "waxed_red_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ff3b3b"
+ },
+ {
+  "id": "red_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "ff3b3b"
+ },
+ {
+  "id": "red_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "red_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "ff3b3b"
+ },
+ {
+  "id": "orange_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ff8a2a"
+ },
+ {
+  "id": "waxed_orange_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ff8a2a"
+ },
+ {
+  "id": "orange_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "ff8a2a"
+ },
+ {
+  "id": "orange_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "orange_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "ff8a2a"
+ },
+ {
+  "id": "yellow_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ffe23a"
+ },
+ {
+  "id": "waxed_yellow_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ffe23a"
+ },
+ {
+  "id": "yellow_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "ffe23a"
+ },
+ {
+  "id": "yellow_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "yellow_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "ffe23a"
+ },
+ {
+  "id": "green_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "46e052"
+ },
+ {
+  "id": "waxed_green_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "46e052"
+ },
+ {
+  "id": "green_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "46e052"
+ },
+ {
+  "id": "green_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "green_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "46e052"
+ },
+ {
+  "id": "blue_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "3a5cff"
+ },
+ {
+  "id": "waxed_blue_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "3a5cff"
+ },
+ {
+  "id": "blue_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "3a5cff"
+ },
+ {
+  "id": "blue_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "blue_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "3a5cff"
+ },
+ {
+  "id": "indigo_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "6a2ae0"
+ },
+ {
+  "id": "waxed_indigo_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "6a2ae0"
+ },
+ {
+  "id": "indigo_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "6a2ae0"
+ },
+ {
+  "id": "indigo_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "indigo_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "6a2ae0"
+ },
+ {
+  "id": "violet_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "d23aff"
+ },
+ {
+  "id": "waxed_violet_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "d23aff"
+ },
+ {
+  "id": "violet_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "d23aff"
+ },
+ {
+  "id": "violet_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "violet_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "d23aff"
+ },
+ {
+  "id": "white_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ffffff"
+ },
+ {
+  "id": "waxed_white_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "ffffff"
+ },
+ {
+  "id": "white_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "ffffff"
+ },
+ {
+  "id": "white_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "white_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "ffffff"
+ },
+ {
+  "id": "black_corundum",
+  "type": "corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "35353f"
+ },
+ {
+  "id": "waxed_black_corundum",
+  "type": "waxed_corundum",
+  "copy": "minecraft:amethyst_block",
+  "feature": "corundum",
+  "light": 11,
+  "rgb": "35353f"
+ },
+ {
+  "id": "black_corundum_cluster",
+  "type": "cluster",
+  "copy": "minecraft:amethyst_cluster",
+  "feature": "corundum",
+  "light": 7,
+  "rgb": "35353f"
+ },
+ {
+  "id": "black_corundum_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "corundum",
+  "light": 11
+ },
+ {
+  "id": "black_rainbow_lamp",
+  "type": "crystal_lamp",
+  "copy": "minecraft:redstone_lamp",
+  "feature": "rainbow_lamps",
+  "rgb": "35353f"
+ },
+ {
+  "id": "raw_iron_bricks",
+  "type": "cube",
+  "copy": "minecraft:raw_iron_block",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_iron_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:raw_iron_bricks",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_iron_bricks"
+ },
+ {
+  "id": "raw_iron_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:raw_iron_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_iron_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:raw_iron_brick_slab",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_iron_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:raw_iron_brick_slab"
+  ]
+ },
+ {
+  "id": "raw_iron_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:raw_iron_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_gold_bricks",
+  "type": "cube",
+  "copy": "minecraft:raw_gold_block",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_gold_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:raw_gold_bricks",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_gold_bricks"
+ },
+ {
+  "id": "raw_gold_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:raw_gold_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_gold_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:raw_gold_brick_slab",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_gold_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:raw_gold_brick_slab"
+  ]
+ },
+ {
+  "id": "raw_gold_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:raw_gold_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_copper_bricks",
+  "type": "cube",
+  "copy": "minecraft:raw_copper_block",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_copper_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:raw_copper_bricks",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_copper_bricks"
+ },
+ {
+  "id": "raw_copper_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:raw_copper_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "raw_copper_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:raw_copper_brick_slab",
+  "feature": "raw_ore_bricks",
+  "base": "pseudoquark:raw_copper_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:raw_copper_brick_slab"
+  ]
+ },
+ {
+  "id": "raw_copper_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:raw_copper_bricks",
+  "feature": "raw_ore_bricks"
+ },
+ {
+  "id": "shingles",
+  "type": "cube",
+  "copy": "minecraft:terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.terracotta"
+  ]
+ },
+ {
+  "id": "shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.terracotta"
+  ]
+ },
+ {
+  "id": "shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.terracotta"
+  ]
+ },
+ {
+  "id": "shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:shingle_slab"
+  ]
+ },
+ {
+  "id": "white_shingles",
+  "type": "cube",
+  "copy": "minecraft:white_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.white_terracotta"
+  ]
+ },
+ {
+  "id": "white_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:white_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:white_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.white_terracotta"
+  ]
+ },
+ {
+  "id": "white_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:white_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.white_terracotta"
+  ]
+ },
+ {
+  "id": "white_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:white_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:white_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:white_shingle_slab"
+  ]
+ },
+ {
+  "id": "orange_shingles",
+  "type": "cube",
+  "copy": "minecraft:orange_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.orange_terracotta"
+  ]
+ },
+ {
+  "id": "orange_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:orange_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:orange_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.orange_terracotta"
+  ]
+ },
+ {
+  "id": "orange_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:orange_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.orange_terracotta"
+  ]
+ },
+ {
+  "id": "orange_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:orange_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:orange_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:orange_shingle_slab"
+  ]
+ },
+ {
+  "id": "magenta_shingles",
+  "type": "cube",
+  "copy": "minecraft:magenta_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.magenta_terracotta"
+  ]
+ },
+ {
+  "id": "magenta_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:magenta_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:magenta_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.magenta_terracotta"
+  ]
+ },
+ {
+  "id": "magenta_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:magenta_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.magenta_terracotta"
+  ]
+ },
+ {
+  "id": "magenta_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:magenta_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:magenta_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:magenta_shingle_slab"
+  ]
+ },
+ {
+  "id": "light_blue_shingles",
+  "type": "cube",
+  "copy": "minecraft:light_blue_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.light_blue_terracotta"
+  ]
+ },
+ {
+  "id": "light_blue_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:light_blue_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:light_blue_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.light_blue_terracotta"
+  ]
+ },
+ {
+  "id": "light_blue_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:light_blue_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.light_blue_terracotta"
+  ]
+ },
+ {
+  "id": "light_blue_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:light_blue_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:light_blue_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:light_blue_shingle_slab"
+  ]
+ },
+ {
+  "id": "yellow_shingles",
+  "type": "cube",
+  "copy": "minecraft:yellow_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.yellow_terracotta"
+  ]
+ },
+ {
+  "id": "yellow_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:yellow_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:yellow_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.yellow_terracotta"
+  ]
+ },
+ {
+  "id": "yellow_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:yellow_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.yellow_terracotta"
+  ]
+ },
+ {
+  "id": "yellow_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:yellow_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:yellow_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:yellow_shingle_slab"
+  ]
+ },
+ {
+  "id": "lime_shingles",
+  "type": "cube",
+  "copy": "minecraft:lime_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.lime_terracotta"
+  ]
+ },
+ {
+  "id": "lime_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:lime_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:lime_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.lime_terracotta"
+  ]
+ },
+ {
+  "id": "lime_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:lime_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.lime_terracotta"
+  ]
+ },
+ {
+  "id": "lime_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:lime_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:lime_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:lime_shingle_slab"
+  ]
+ },
+ {
+  "id": "pink_shingles",
+  "type": "cube",
+  "copy": "minecraft:pink_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.pink_terracotta"
+  ]
+ },
+ {
+  "id": "pink_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:pink_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:pink_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.pink_terracotta"
+  ]
+ },
+ {
+  "id": "pink_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:pink_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.pink_terracotta"
+  ]
+ },
+ {
+  "id": "pink_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:pink_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:pink_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:pink_shingle_slab"
+  ]
+ },
+ {
+  "id": "gray_shingles",
+  "type": "cube",
+  "copy": "minecraft:gray_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.gray_terracotta"
+  ]
+ },
+ {
+  "id": "gray_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:gray_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:gray_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.gray_terracotta"
+  ]
+ },
+ {
+  "id": "gray_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:gray_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.gray_terracotta"
+  ]
+ },
+ {
+  "id": "gray_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:gray_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:gray_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:gray_shingle_slab"
+  ]
+ },
+ {
+  "id": "light_gray_shingles",
+  "type": "cube",
+  "copy": "minecraft:light_gray_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.light_gray_terracotta"
+  ]
+ },
+ {
+  "id": "light_gray_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:light_gray_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:light_gray_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.light_gray_terracotta"
+  ]
+ },
+ {
+  "id": "light_gray_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:light_gray_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.light_gray_terracotta"
+  ]
+ },
+ {
+  "id": "light_gray_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:light_gray_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:light_gray_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:light_gray_shingle_slab"
+  ]
+ },
+ {
+  "id": "cyan_shingles",
+  "type": "cube",
+  "copy": "minecraft:cyan_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.cyan_terracotta"
+  ]
+ },
+ {
+  "id": "cyan_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:cyan_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:cyan_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.cyan_terracotta"
+  ]
+ },
+ {
+  "id": "cyan_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:cyan_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.cyan_terracotta"
+  ]
+ },
+ {
+  "id": "cyan_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:cyan_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:cyan_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:cyan_shingle_slab"
+  ]
+ },
+ {
+  "id": "purple_shingles",
+  "type": "cube",
+  "copy": "minecraft:purple_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.purple_terracotta"
+  ]
+ },
+ {
+  "id": "purple_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:purple_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:purple_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.purple_terracotta"
+  ]
+ },
+ {
+  "id": "purple_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:purple_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.purple_terracotta"
+  ]
+ },
+ {
+  "id": "purple_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:purple_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:purple_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:purple_shingle_slab"
+  ]
+ },
+ {
+  "id": "blue_shingles",
+  "type": "cube",
+  "copy": "minecraft:blue_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.blue_terracotta"
+  ]
+ },
+ {
+  "id": "blue_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:blue_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:blue_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.blue_terracotta"
+  ]
+ },
+ {
+  "id": "blue_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:blue_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.blue_terracotta"
+  ]
+ },
+ {
+  "id": "blue_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:blue_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:blue_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:blue_shingle_slab"
+  ]
+ },
+ {
+  "id": "brown_shingles",
+  "type": "cube",
+  "copy": "minecraft:brown_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.brown_terracotta"
+  ]
+ },
+ {
+  "id": "brown_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:brown_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:brown_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.brown_terracotta"
+  ]
+ },
+ {
+  "id": "brown_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:brown_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.brown_terracotta"
+  ]
+ },
+ {
+  "id": "brown_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:brown_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:brown_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:brown_shingle_slab"
+  ]
+ },
+ {
+  "id": "green_shingles",
+  "type": "cube",
+  "copy": "minecraft:green_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.green_terracotta"
+  ]
+ },
+ {
+  "id": "green_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:green_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:green_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.green_terracotta"
+  ]
+ },
+ {
+  "id": "green_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:green_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.green_terracotta"
+  ]
+ },
+ {
+  "id": "green_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:green_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:green_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:green_shingle_slab"
+  ]
+ },
+ {
+  "id": "red_shingles",
+  "type": "cube",
+  "copy": "minecraft:red_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.red_terracotta"
+  ]
+ },
+ {
+  "id": "red_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:red_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:red_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.red_terracotta"
+  ]
+ },
+ {
+  "id": "red_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:red_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.red_terracotta"
+  ]
+ },
+ {
+  "id": "red_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:red_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:red_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:red_shingle_slab"
+  ]
+ },
+ {
+  "id": "black_shingles",
+  "type": "cube",
+  "copy": "minecraft:black_terracotta",
+  "feature": "shingles",
+  "name": [
+   "shingles",
+   "block.minecraft.black_terracotta"
+  ]
+ },
+ {
+  "id": "black_shingle_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:black_shingles",
+  "feature": "shingles",
+  "base": "pseudoquark:black_shingles",
+  "name": [
+   "shingle_stairs",
+   "block.minecraft.black_terracotta"
+  ]
+ },
+ {
+  "id": "black_shingle_slab",
+  "type": "slab",
+  "copy": "pseudoquark:black_shingles",
+  "feature": "shingles",
+  "name": [
+   "shingle_slab",
+   "block.minecraft.black_terracotta"
+  ]
+ },
+ {
+  "id": "black_shingle_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:black_shingle_slab",
+  "feature": "shingles",
+  "base": "pseudoquark:black_shingles",
+  "name": [
+   "vertical",
+   "pseudoquark:black_shingle_slab"
+  ]
+ },
+ {
+  "id": "soul_sandstone",
+  "type": "cube",
+  "copy": "minecraft:sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "soul_sandstone_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:soul_sandstone",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:soul_sandstone"
+ },
+ {
+  "id": "soul_sandstone_slab",
+  "type": "slab",
+  "copy": "pseudoquark:soul_sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "soul_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:soul_sandstone_slab",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:soul_sandstone",
+  "name": [
+   "vertical",
+   "pseudoquark:soul_sandstone_slab"
+  ]
+ },
+ {
+  "id": "soul_sandstone_wall",
+  "type": "wall",
+  "copy": "pseudoquark:soul_sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "chiseled_soul_sandstone",
+  "type": "cube",
+  "copy": "minecraft:sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "cut_soul_sandstone",
+  "type": "cube",
+  "copy": "minecraft:sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "cut_soul_sandstone_slab",
+  "type": "slab",
+  "copy": "pseudoquark:cut_soul_sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "cut_soul_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:cut_soul_sandstone_slab",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:cut_soul_sandstone",
+  "name": [
+   "vertical",
+   "pseudoquark:cut_soul_sandstone_slab"
+  ]
+ },
+ {
+  "id": "smooth_soul_sandstone",
+  "type": "cube",
+  "copy": "minecraft:smooth_sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "smooth_soul_sandstone_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:smooth_soul_sandstone",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:smooth_soul_sandstone"
+ },
+ {
+  "id": "smooth_soul_sandstone_slab",
+  "type": "slab",
+  "copy": "pseudoquark:smooth_soul_sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "smooth_soul_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:smooth_soul_sandstone_slab",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:smooth_soul_sandstone",
+  "name": [
+   "vertical",
+   "pseudoquark:smooth_soul_sandstone_slab"
+  ]
+ },
+ {
+  "id": "soul_sandstone_bricks",
+  "type": "cube",
+  "copy": "minecraft:sandstone",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "soul_sandstone_brick_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:soul_sandstone_bricks",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:soul_sandstone_bricks"
+ },
+ {
+  "id": "soul_sandstone_brick_slab",
+  "type": "slab",
+  "copy": "pseudoquark:soul_sandstone_bricks",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "soul_sandstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:soul_sandstone_brick_slab",
+  "feature": "soul_sandstone",
+  "base": "pseudoquark:soul_sandstone_bricks",
+  "name": [
+   "vertical",
+   "pseudoquark:soul_sandstone_brick_slab"
+  ]
+ },
+ {
+  "id": "soul_sandstone_brick_wall",
+  "type": "wall",
+  "copy": "pseudoquark:soul_sandstone_bricks",
+  "feature": "soul_sandstone"
+ },
+ {
+  "id": "white_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.white"
+  ]
+ },
+ {
+  "id": "orange_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.orange"
+  ]
+ },
+ {
+  "id": "magenta_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.magenta"
+  ]
+ },
+ {
+  "id": "light_blue_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.light_blue"
+  ]
+ },
+ {
+  "id": "yellow_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.yellow"
+  ]
+ },
+ {
+  "id": "lime_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.lime"
+  ]
+ },
+ {
+  "id": "pink_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.pink"
+  ]
+ },
+ {
+  "id": "gray_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.gray"
+  ]
+ },
+ {
+  "id": "light_gray_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.light_gray"
+  ]
+ },
+ {
+  "id": "cyan_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.cyan"
+  ]
+ },
+ {
+  "id": "purple_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.purple"
+  ]
+ },
+ {
+  "id": "blue_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.blue"
+  ]
+ },
+ {
+  "id": "brown_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.brown"
+  ]
+ },
+ {
+  "id": "green_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.green"
+  ]
+ },
+ {
+  "id": "red_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.red"
+  ]
+ },
+ {
+  "id": "black_stool",
+  "type": "stool",
+  "copy": "minecraft:oak_planks",
+  "feature": "stools",
+  "flammable": [
+   5,
+   20
+  ],
+  "name": [
+   "stool",
+   "color.minecraft.black"
+  ]
+ },
+ {
+  "id": "sturdy_stone",
+  "type": "cube",
+  "copy": "minecraft:stone",
+  "feature": "sturdy_stone",
+  "push": "IMMOVEABLE",
+  "hard": [
+   4,
+   10
+  ]
+ },
+ {
+  "id": "thatch",
+  "type": "cube",
+  "copy": "minecraft:hay_block",
+  "feature": "thatch",
+  "flammable": [
+   60,
+   20
+  ]
+ },
+ {
+  "id": "thatch_stairs",
+  "type": "stairs",
+  "copy": "pseudoquark:thatch",
+  "feature": "thatch",
+  "base": "pseudoquark:thatch"
+ },
+ {
+  "id": "thatch_slab",
+  "type": "slab",
+  "copy": "pseudoquark:thatch",
+  "feature": "thatch"
+ },
+ {
+  "id": "thatch_vertical_slab",
+  "type": "vslab",
+  "copy": "pseudoquark:thatch_slab",
+  "feature": "thatch",
+  "base": "pseudoquark:thatch",
+  "name": [
+   "vertical",
+   "pseudoquark:thatch_slab"
+  ]
+ },
+ {
+  "id": "deepslate_furnace",
+  "type": "furnace",
+  "copy": "minecraft:furnace",
+  "feature": "variant_furnaces"
+ },
+ {
+  "id": "blackstone_furnace",
+  "type": "furnace",
+  "copy": "minecraft:furnace",
+  "feature": "variant_furnaces"
+ },
+ {
+  "id": "acacia_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:acacia_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:acacia_slab",
+  "name": [
+   "vertical",
+   "minecraft:acacia_slab"
+  ]
+ },
+ {
+  "id": "andesite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:andesite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:andesite_slab",
+  "name": [
+   "vertical",
+   "minecraft:andesite_slab"
+  ]
+ },
+ {
+  "id": "bamboo_mosaic_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:bamboo_mosaic_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:bamboo_mosaic_slab",
+  "name": [
+   "vertical",
+   "minecraft:bamboo_mosaic_slab"
+  ]
+ },
+ {
+  "id": "bamboo_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:bamboo_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:bamboo_slab",
+  "name": [
+   "vertical",
+   "minecraft:bamboo_slab"
+  ]
+ },
+ {
+  "id": "birch_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:birch_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:birch_slab",
+  "name": [
+   "vertical",
+   "minecraft:birch_slab"
+  ]
+ },
+ {
+  "id": "black_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:black_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:black_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:black_concrete_slab"
+  ]
+ },
+ {
+  "id": "black_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:black_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:black_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:black_wool_slab"
+  ]
+ },
+ {
+  "id": "blackstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:blackstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:blackstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:blackstone_slab"
+  ]
+ },
+ {
+  "id": "blue_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:blue_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:blue_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:blue_concrete_slab"
+  ]
+ },
+ {
+  "id": "blue_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:blue_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:blue_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:blue_wool_slab"
+  ]
+ },
+ {
+  "id": "brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:brick_slab"
+  ]
+ },
+ {
+  "id": "brown_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:brown_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:brown_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:brown_concrete_slab"
+  ]
+ },
+ {
+  "id": "brown_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:brown_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:brown_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:brown_wool_slab"
+  ]
+ },
+ {
+  "id": "calcite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:calcite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:calcite_slab",
+  "name": [
+   "vertical",
+   "minecraft:calcite_slab"
+  ]
+ },
+ {
+  "id": "cherry_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cherry_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cherry_slab",
+  "name": [
+   "vertical",
+   "minecraft:cherry_slab"
+  ]
+ },
+ {
+  "id": "cinnabar_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cinnabar_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cinnabar_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:cinnabar_brick_slab"
+  ]
+ },
+ {
+  "id": "cinnabar_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cinnabar_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cinnabar_slab",
+  "name": [
+   "vertical",
+   "minecraft:cinnabar_slab"
+  ]
+ },
+ {
+  "id": "cobbled_deepslate_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cobbled_deepslate_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cobbled_deepslate_slab",
+  "name": [
+   "vertical",
+   "minecraft:cobbled_deepslate_slab"
+  ]
+ },
+ {
+  "id": "cobblestone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cobblestone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cobblestone_slab",
+  "name": [
+   "vertical",
+   "minecraft:cobblestone_slab"
+  ]
+ },
+ {
+  "id": "crimson_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:crimson_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:crimson_slab",
+  "name": [
+   "vertical",
+   "minecraft:crimson_slab"
+  ]
+ },
+ {
+  "id": "cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:cut_copper_slab"
+  ]
+ },
+ {
+  "id": "cut_red_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cut_red_sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cut_red_sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:cut_red_sandstone_slab"
+  ]
+ },
+ {
+  "id": "cut_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cut_sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cut_sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:cut_sandstone_slab"
+  ]
+ },
+ {
+  "id": "cyan_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cyan_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cyan_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:cyan_concrete_slab"
+  ]
+ },
+ {
+  "id": "cyan_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:cyan_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:cyan_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:cyan_wool_slab"
+  ]
+ },
+ {
+  "id": "dark_oak_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:dark_oak_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:dark_oak_slab",
+  "name": [
+   "vertical",
+   "minecraft:dark_oak_slab"
+  ]
+ },
+ {
+  "id": "dark_prismarine_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:dark_prismarine_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:dark_prismarine_slab",
+  "name": [
+   "vertical",
+   "minecraft:dark_prismarine_slab"
+  ]
+ },
+ {
+  "id": "deepslate_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:deepslate_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:deepslate_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:deepslate_brick_slab"
+  ]
+ },
+ {
+  "id": "deepslate_tile_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:deepslate_tile_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:deepslate_tile_slab",
+  "name": [
+   "vertical",
+   "minecraft:deepslate_tile_slab"
+  ]
+ },
+ {
+  "id": "diorite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:diorite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:diorite_slab",
+  "name": [
+   "vertical",
+   "minecraft:diorite_slab"
+  ]
+ },
+ {
+  "id": "end_stone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:end_stone_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:end_stone_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:end_stone_brick_slab"
+  ]
+ },
+ {
+  "id": "exposed_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:exposed_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:exposed_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:exposed_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "granite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:granite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:granite_slab",
+  "name": [
+   "vertical",
+   "minecraft:granite_slab"
+  ]
+ },
+ {
+  "id": "gray_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:gray_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:gray_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:gray_concrete_slab"
+  ]
+ },
+ {
+  "id": "gray_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:gray_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:gray_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:gray_wool_slab"
+  ]
+ },
+ {
+  "id": "green_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:green_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:green_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:green_concrete_slab"
+  ]
+ },
+ {
+  "id": "green_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:green_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:green_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:green_wool_slab"
+  ]
+ },
+ {
+  "id": "jungle_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:jungle_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:jungle_slab",
+  "name": [
+   "vertical",
+   "minecraft:jungle_slab"
+  ]
+ },
+ {
+  "id": "light_blue_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:light_blue_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:light_blue_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:light_blue_concrete_slab"
+  ]
+ },
+ {
+  "id": "light_blue_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:light_blue_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:light_blue_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:light_blue_wool_slab"
+  ]
+ },
+ {
+  "id": "light_gray_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:light_gray_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:light_gray_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:light_gray_concrete_slab"
+  ]
+ },
+ {
+  "id": "light_gray_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:light_gray_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:light_gray_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:light_gray_wool_slab"
+  ]
+ },
+ {
+  "id": "lime_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:lime_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:lime_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:lime_concrete_slab"
+  ]
+ },
+ {
+  "id": "lime_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:lime_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:lime_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:lime_wool_slab"
+  ]
+ },
+ {
+  "id": "magenta_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:magenta_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:magenta_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:magenta_concrete_slab"
+  ]
+ },
+ {
+  "id": "magenta_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:magenta_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:magenta_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:magenta_wool_slab"
+  ]
+ },
+ {
+  "id": "mangrove_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:mangrove_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:mangrove_slab",
+  "name": [
+   "vertical",
+   "minecraft:mangrove_slab"
+  ]
+ },
+ {
+  "id": "mossy_cobblestone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:mossy_cobblestone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:mossy_cobblestone_slab",
+  "name": [
+   "vertical",
+   "minecraft:mossy_cobblestone_slab"
+  ]
+ },
+ {
+  "id": "mossy_stone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:mossy_stone_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:mossy_stone_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:mossy_stone_brick_slab"
+  ]
+ },
+ {
+  "id": "mud_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:mud_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:mud_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:mud_brick_slab"
+  ]
+ },
+ {
+  "id": "nether_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:nether_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:nether_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:nether_brick_slab"
+  ]
+ },
+ {
+  "id": "oak_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:oak_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:oak_slab",
+  "name": [
+   "vertical",
+   "minecraft:oak_slab"
+  ]
+ },
+ {
+  "id": "orange_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:orange_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:orange_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:orange_concrete_slab"
+  ]
+ },
+ {
+  "id": "orange_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:orange_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:orange_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:orange_wool_slab"
+  ]
+ },
+ {
+  "id": "oxidized_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:oxidized_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:oxidized_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:oxidized_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "packed_ice_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:packed_ice_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:packed_ice_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:packed_ice_brick_slab"
+  ]
+ },
+ {
+  "id": "pale_oak_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:pale_oak_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:pale_oak_slab",
+  "name": [
+   "vertical",
+   "minecraft:pale_oak_slab"
+  ]
+ },
+ {
+  "id": "pink_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:pink_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:pink_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:pink_concrete_slab"
+  ]
+ },
+ {
+  "id": "pink_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:pink_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:pink_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:pink_wool_slab"
+  ]
+ },
+ {
+  "id": "polished_andesite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_andesite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_andesite_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_andesite_slab"
+  ]
+ },
+ {
+  "id": "polished_blackstone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_blackstone_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_blackstone_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_blackstone_brick_slab"
+  ]
+ },
+ {
+  "id": "polished_blackstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_blackstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_blackstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_blackstone_slab"
+  ]
+ },
+ {
+  "id": "polished_calcite_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_calcite_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_calcite_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_calcite_brick_slab"
+  ]
+ },
+ {
+  "id": "polished_calcite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_calcite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_calcite_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_calcite_slab"
+  ]
+ },
+ {
+  "id": "polished_cinnabar_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_cinnabar_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_cinnabar_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_cinnabar_slab"
+  ]
+ },
+ {
+  "id": "polished_deepslate_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_deepslate_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_deepslate_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_deepslate_slab"
+  ]
+ },
+ {
+  "id": "polished_diorite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_diorite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_diorite_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_diorite_slab"
+  ]
+ },
+ {
+  "id": "polished_granite_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_granite_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_granite_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_granite_slab"
+  ]
+ },
+ {
+  "id": "polished_sulfur_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_sulfur_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_sulfur_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_sulfur_slab"
+  ]
+ },
+ {
+  "id": "polished_tuff_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:polished_tuff_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:polished_tuff_slab",
+  "name": [
+   "vertical",
+   "minecraft:polished_tuff_slab"
+  ]
+ },
+ {
+  "id": "poplar_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:poplar_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:poplar_slab",
+  "name": [
+   "vertical",
+   "minecraft:poplar_slab"
+  ]
+ },
+ {
+  "id": "prismarine_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:prismarine_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:prismarine_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:prismarine_brick_slab"
+  ]
+ },
+ {
+  "id": "prismarine_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:prismarine_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:prismarine_slab",
+  "name": [
+   "vertical",
+   "minecraft:prismarine_slab"
+  ]
+ },
+ {
+  "id": "purple_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:purple_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:purple_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:purple_concrete_slab"
+  ]
+ },
+ {
+  "id": "purple_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:purple_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:purple_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:purple_wool_slab"
+  ]
+ },
+ {
+  "id": "purpur_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:purpur_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:purpur_slab",
+  "name": [
+   "vertical",
+   "minecraft:purpur_slab"
+  ]
+ },
+ {
+  "id": "quartz_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:quartz_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:quartz_slab",
+  "name": [
+   "vertical",
+   "minecraft:quartz_slab"
+  ]
+ },
+ {
+  "id": "red_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:red_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:red_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:red_concrete_slab"
+  ]
+ },
+ {
+  "id": "red_nether_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:red_nether_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:red_nether_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:red_nether_brick_slab"
+  ]
+ },
+ {
+  "id": "red_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:red_sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:red_sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:red_sandstone_slab"
+  ]
+ },
+ {
+  "id": "red_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:red_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:red_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:red_wool_slab"
+  ]
+ },
+ {
+  "id": "resin_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:resin_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:resin_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:resin_brick_slab"
+  ]
+ },
+ {
+  "id": "sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:sandstone_slab"
+  ]
+ },
+ {
+  "id": "smooth_quartz_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:smooth_quartz_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:smooth_quartz_slab",
+  "name": [
+   "vertical",
+   "minecraft:smooth_quartz_slab"
+  ]
+ },
+ {
+  "id": "smooth_red_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:smooth_red_sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:smooth_red_sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:smooth_red_sandstone_slab"
+  ]
+ },
+ {
+  "id": "smooth_sandstone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:smooth_sandstone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:smooth_sandstone_slab",
+  "name": [
+   "vertical",
+   "minecraft:smooth_sandstone_slab"
+  ]
+ },
+ {
+  "id": "smooth_stone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:smooth_stone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:smooth_stone_slab",
+  "name": [
+   "vertical",
+   "minecraft:smooth_stone_slab"
+  ]
+ },
+ {
+  "id": "snow_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:snow_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:snow_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:snow_brick_slab"
+  ]
+ },
+ {
+  "id": "spruce_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:spruce_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:spruce_slab",
+  "name": [
+   "vertical",
+   "minecraft:spruce_slab"
+  ]
+ },
+ {
+  "id": "stone_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:stone_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:stone_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:stone_brick_slab"
+  ]
+ },
+ {
+  "id": "stone_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:stone_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:stone_slab",
+  "name": [
+   "vertical",
+   "minecraft:stone_slab"
+  ]
+ },
+ {
+  "id": "sulfur_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:sulfur_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:sulfur_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:sulfur_brick_slab"
+  ]
+ },
+ {
+  "id": "sulfur_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:sulfur_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:sulfur_slab",
+  "name": [
+   "vertical",
+   "minecraft:sulfur_slab"
+  ]
+ },
+ {
+  "id": "tuff_brick_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:tuff_brick_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:tuff_brick_slab",
+  "name": [
+   "vertical",
+   "minecraft:tuff_brick_slab"
+  ]
+ },
+ {
+  "id": "tuff_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:tuff_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:tuff_slab",
+  "name": [
+   "vertical",
+   "minecraft:tuff_slab"
+  ]
+ },
+ {
+  "id": "warped_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:warped_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:warped_slab",
+  "name": [
+   "vertical",
+   "minecraft:warped_slab"
+  ]
+ },
+ {
+  "id": "waxed_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:waxed_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:waxed_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:waxed_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "waxed_exposed_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:waxed_exposed_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:waxed_exposed_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:waxed_exposed_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "waxed_oxidized_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:waxed_oxidized_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:waxed_oxidized_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:waxed_oxidized_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "waxed_weathered_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:waxed_weathered_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:waxed_weathered_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:waxed_weathered_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "weathered_cut_copper_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:weathered_cut_copper_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:weathered_cut_copper_slab",
+  "name": [
+   "vertical",
+   "minecraft:weathered_cut_copper_slab"
+  ]
+ },
+ {
+  "id": "white_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:white_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:white_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:white_concrete_slab"
+  ]
+ },
+ {
+  "id": "white_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:white_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:white_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:white_wool_slab"
+  ]
+ },
+ {
+  "id": "yellow_concrete_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:yellow_concrete_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:yellow_concrete_slab",
+  "name": [
+   "vertical",
+   "minecraft:yellow_concrete_slab"
+  ]
+ },
+ {
+  "id": "yellow_wool_vertical_slab",
+  "type": "vslab",
+  "copy": "minecraft:yellow_wool_slab",
+  "feature": "vertical_slabs",
+  "base": "minecraft:yellow_wool_slab",
+  "name": [
+   "vertical",
+   "minecraft:yellow_wool_slab"
+  ]
+ },
+ {
+  "id": "rope",
+  "type": "rope",
+  "copy": "minecraft:white_wool",
+  "feature": "rope",
+  "hard": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "glass_item_frame",
+  "type": "glass_item_frame",
+  "feature": "glass_item_frames",
+  "item": true
+ },
+ {
+  "id": "glowing_glass_item_frame",
+  "type": "glowing_glass_item_frame",
+  "feature": "glass_item_frames",
+  "item": true
+ },
+ {
+  "id": "chute",
+  "type": "chute",
+  "copy": "minecraft:oak_planks",
+  "feature": "chute"
+ },
+ {
+  "id": "ender_watcher",
+  "type": "ender_watcher",
+  "copy": "minecraft:obsidian",
+  "feature": "ender_watcher",
+  "hard": [
+   3,
+   10
+  ]
+ },
+ {
+  "id": "feeding_trough",
+  "type": "trough",
+  "copy": "minecraft:oak_planks",
+  "feature": "feeding_trough"
+ },
+ {
+  "id": "gravisand",
+  "type": "gravisand",
+  "copy": "minecraft:sand",
+  "feature": "gravisand"
+ },
+ {
+  "id": "iron_rod",
+  "type": "iron_rod",
+  "copy": "minecraft:iron_bars",
+  "feature": "iron_rod"
+ },
+ {
+  "id": "iron_button",
+  "type": "button",
+  "copy": "minecraft:stone_button",
+  "feature": "metal_buttons",
+  "ticks": 100
+ },
+ {
+  "id": "gold_button",
+  "type": "button",
+  "copy": "minecraft:stone_button",
+  "feature": "metal_buttons",
+  "ticks": 4
+ },
+ {
+  "id": "obsidian_pressure_plate",
+  "type": "player_plate",
+  "copy": "minecraft:stone_pressure_plate",
+  "feature": "obsidian_pressure_plate",
+  "hard": [
+   20,
+   1200
+  ]
+ },
+ {
+  "id": "redstone_randomizer",
+  "type": "randomizer",
+  "copy": "minecraft:repeater",
+  "feature": "redstone_randomizer"
+ },
+ {
+  "id": "glow_mushroom",
+  "type": "glow_mushroom",
+  "copy": "minecraft:brown_mushroom",
+  "feature": "glimmering_weald",
+  "light": 10
+ },
+ {
+  "id": "glow_mushroom_block",
+  "type": "cube",
+  "copy": "minecraft:brown_mushroom_block",
+  "feature": "glimmering_weald",
+  "light": 12
+ },
+ {
+  "id": "glow_mushroom_stem",
+  "type": "cube",
+  "copy": "minecraft:brown_mushroom_block",
+  "feature": "glimmering_weald",
+  "light": 6
+ },
+ {
+  "id": "monster_box",
+  "type": "monster_box",
+  "copy": "minecraft:spawner",
+  "feature": "monster_boxes",
+  "hard": [
+   25,
+   1200
+  ],
+  "light": 3
+ },
+ {
+  "id": "chorus_weeds",
+  "type": "chorus_plant",
+  "copy": "minecraft:crimson_roots",
+  "feature": "chorus_vegetation"
+ },
+ {
+  "id": "chorus_twist",
+  "type": "chorus_plant",
+  "copy": "minecraft:crimson_roots",
+  "feature": "chorus_vegetation"
+ },
+ {
+  "id": "myalite_crystal",
+  "type": "glass",
+  "copy": "minecraft:amethyst_block",
+  "feature": "myalite_viaducts",
+  "light": 8,
+  "dragonproof": true
+ },
+ {
+  "id": "abacus",
+  "type": "abacus",
+  "feature": "abacus",
+  "item": true
+ },
+ {
+  "id": "trowel",
+  "type": "trowel",
+  "feature": "trowel",
+  "item": true
+ },
+ {
+  "id": "seed_pouch",
+  "type": "seed_pouch",
+  "feature": "seed_pouch",
+  "item": true
+ },
+ {
+  "id": "bottled_cloud",
+  "type": "bottled_cloud",
+  "feature": "bottled_cloud",
+  "item": true
+ },
+ {
+  "id": "cloud",
+  "type": "cloud",
+  "copy": "minecraft:white_wool",
+  "feature": "bottled_cloud",
+  "noitem": true
+ },
+ {
+  "id": "slime_bucket",
+  "type": "slime_bucket",
+  "feature": "slime_bucket",
+  "item": true
+ },
+ {
+  "id": "torch_arrow",
+  "type": "torch_arrow",
+  "feature": "torch_arrows",
+  "item": true
+ },
+ {
+  "id": "ancient_tome",
+  "type": "tome",
+  "feature": "ancient_tomes",
+  "item": true
+ },
+ {
+  "id": "dragon_scale",
+  "type": "item",
+  "feature": "dragon_scales",
+  "item": true
+ },
+ {
+  "id": "clear_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true
+ },
+ {
+  "id": "dirty_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true
+ },
+ {
+  "id": "white_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.white"
+  ]
+ },
+ {
+  "id": "orange_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.orange"
+  ]
+ },
+ {
+  "id": "magenta_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.magenta"
+  ]
+ },
+ {
+  "id": "light_blue_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.light_blue"
+  ]
+ },
+ {
+  "id": "yellow_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.yellow"
+  ]
+ },
+ {
+  "id": "lime_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.lime"
+  ]
+ },
+ {
+  "id": "pink_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.pink"
+  ]
+ },
+ {
+  "id": "gray_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.gray"
+  ]
+ },
+ {
+  "id": "light_gray_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.light_gray"
+  ]
+ },
+ {
+  "id": "cyan_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.cyan"
+  ]
+ },
+ {
+  "id": "purple_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.purple"
+  ]
+ },
+ {
+  "id": "blue_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.blue"
+  ]
+ },
+ {
+  "id": "brown_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.brown"
+  ]
+ },
+ {
+  "id": "green_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.green"
+  ]
+ },
+ {
+  "id": "red_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.red"
+  ]
+ },
+ {
+  "id": "black_shard",
+  "type": "item",
+  "feature": "glass_shards",
+  "item": true,
+  "name": [
+   "shard",
+   "color.minecraft.black"
+  ]
+ },
+ {
+  "id": "dirty_glass",
+  "type": "glass",
+  "copy": "minecraft:glass",
+  "feature": "glass_shards"
+ },
+ {
+  "id": "dirty_glass_pane",
+  "type": "pane",
+  "copy": "minecraft:glass_pane",
+  "feature": "glass_shards"
+ },
+ {
+  "id": "pickarang",
+  "type": "pickarang",
+  "feature": "pickarang",
+  "item": true
+ },
+ {
+  "id": "runic_template",
+  "type": "item",
+  "feature": "runic_etching",
+  "item": true
+ },
+ {
+  "id": "pathfinder_quill",
+  "type": "quill",
+  "feature": "pathfinder_maps",
+  "item": true
+ },
+ {
+  "id": "music_disc_drips",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "drips"
+ },
+ {
+  "id": "music_disc_ocean",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "ocean"
+ },
+ {
+  "id": "music_disc_rain",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "rain"
+ },
+ {
+  "id": "music_disc_wind",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "wind"
+ },
+ {
+  "id": "music_disc_fire",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "fire"
+ },
+ {
+  "id": "music_disc_clock",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "clock"
+ },
+ {
+  "id": "music_disc_crickets",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "crickets"
+ },
+ {
+  "id": "music_disc_packed_ice",
+  "type": "disc",
+  "feature": "ambience_discs",
+  "item": true,
+  "song": "packed_ice"
+ }
+]

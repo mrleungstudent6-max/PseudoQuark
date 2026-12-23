@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/soul_sandstone_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/soul_sandstone_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/soul_sandstone"
+  }
+ }
+}

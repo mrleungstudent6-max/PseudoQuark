@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": "pseudoquark:azalea_planks",
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  "S#S",
+  "S#S"
+ ],
+ "result": {
+  "id": "pseudoquark:azalea_fence_gate"
+ }
+}

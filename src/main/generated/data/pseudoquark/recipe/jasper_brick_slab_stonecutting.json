@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "new_stone_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:jasper_bricks",
+ "result": {
+  "id": "pseudoquark:jasper_brick_slab",
+  "count": 2
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_ladders"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "minecraft:cherry_planks",
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  "S S",
+  "S#S",
+  "S S"
+ ],
+ "result": {
+  "id": "pseudoquark:cherry_ladder",
+  "count": 4
+ }
+}

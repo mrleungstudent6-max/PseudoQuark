@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/fence_post",
+ "textures": {
+  "texture": "pseudoquark:block/trumpet_planks"
+ }
+}

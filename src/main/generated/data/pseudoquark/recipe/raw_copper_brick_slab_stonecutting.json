@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "raw_ore_bricks"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:raw_copper_bricks",
+ "result": {
+  "id": "pseudoquark:raw_copper_brick_slab",
+  "count": 2
+ }
+}

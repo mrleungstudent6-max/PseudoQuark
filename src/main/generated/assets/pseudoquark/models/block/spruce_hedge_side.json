@@ -1,0 +1,48 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "a": "minecraft:block/spruce_leaves",
+  "l": "minecraft:block/spruce_log",
+  "particle": "minecraft:block/spruce_leaves"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    3,
+    0
+   ],
+   "to": [
+    12,
+    16,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#a",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#a",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#a",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#a",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#a",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

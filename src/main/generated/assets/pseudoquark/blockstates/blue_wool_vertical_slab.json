@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "type=north": {
+   "model": "pseudoquark:block/blue_wool_vertical_slab"
+  },
+  "type=east": {
+   "model": "pseudoquark:block/blue_wool_vertical_slab",
+   "y": 90,
+   "uvlock": true
+  },
+  "type=south": {
+   "model": "pseudoquark:block/blue_wool_vertical_slab",
+   "y": 180,
+   "uvlock": true
+  },
+  "type=west": {
+   "model": "pseudoquark:block/blue_wool_vertical_slab",
+   "y": 270,
+   "uvlock": true
+  },
+  "type=double": {
+   "model": "pseudoquark:block/blue_wool_vertical_slab_double"
+  }
+ }
+}

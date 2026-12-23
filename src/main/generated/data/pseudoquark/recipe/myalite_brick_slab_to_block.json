@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "new_stone_types"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:myalite_brick_slab",
+  "pseudoquark:myalite_brick_slab"
+ ],
+ "result": {
+  "id": "pseudoquark:myalite_bricks"
+ }
+}

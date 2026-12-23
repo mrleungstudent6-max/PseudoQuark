@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/netherrack_brick_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/netherrack_brick_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/netherrack_bricks"
+  }
+ }
+}

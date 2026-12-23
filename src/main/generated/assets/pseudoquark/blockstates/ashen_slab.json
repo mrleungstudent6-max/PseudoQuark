@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/ashen_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/ashen_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/ashen_planks"
+  }
+ }
+}

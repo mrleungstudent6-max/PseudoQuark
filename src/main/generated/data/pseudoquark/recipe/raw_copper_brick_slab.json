@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "raw_ore_bricks"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "pseudoquark:raw_copper_bricks"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:raw_copper_brick_slab",
+  "count": 6
+ }
+}

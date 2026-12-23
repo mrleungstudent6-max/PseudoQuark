@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "pseudoquark:block/tall_paper_wall"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "celebratory_lamps"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "S": "minecraft:stone",
+  "T": "minecraft:torch",
+  "G": "minecraft:glass"
+ },
+ "pattern": [
+  " S ",
+  "STS",
+  " G "
+ ],
+ "result": {
+  "id": "pseudoquark:stone_lamp",
+  "count": 4
+ }
+}

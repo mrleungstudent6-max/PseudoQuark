@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "pseudoquark:block/azalea_planks"
+ }
+}

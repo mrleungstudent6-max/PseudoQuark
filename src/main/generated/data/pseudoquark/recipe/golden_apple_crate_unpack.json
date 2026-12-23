@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "compressed_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "pseudoquark:golden_apple_crate"
+ ],
+ "result": {
+  "id": "minecraft:golden_apple",
+  "count": 9
+ }
+}

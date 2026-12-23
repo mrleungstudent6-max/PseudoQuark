@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "minecraft:sugar_cane"
+ },
+ "pattern": [
+  "##",
+  "# "
+ ],
+ "result": {
+  "id": "minecraft:paper",
+  "count": 3
+ }
+}

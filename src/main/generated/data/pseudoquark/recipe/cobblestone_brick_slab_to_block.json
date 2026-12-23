@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "pseudoquark:cobblestone_brick_slab",
+  "pseudoquark:cobblestone_brick_slab"
+ ],
+ "result": {
+  "id": "pseudoquark:cobblestone_bricks"
+ }
+}

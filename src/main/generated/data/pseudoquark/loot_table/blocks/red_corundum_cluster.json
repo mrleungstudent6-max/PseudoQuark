@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:red_corundum_cluster"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

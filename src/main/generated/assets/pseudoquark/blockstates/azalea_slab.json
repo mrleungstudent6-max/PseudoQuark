@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/azalea_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/azalea_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/azalea_planks"
+  }
+ }
+}

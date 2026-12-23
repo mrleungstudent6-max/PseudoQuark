@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "#pseudoquark:azalea_logs"
+ ],
+ "result": {
+  "id": "pseudoquark:azalea_planks",
+  "count": 4
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "raw_ore_bricks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "pseudoquark:raw_gold_bricks"
+ ],
+ "result": {
+  "id": "minecraft:raw_gold",
+  "count": 9
+ }
+}

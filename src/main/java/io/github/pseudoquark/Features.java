@@ -1,0 +1,131 @@
+package io.github.pseudoquark;
+
+import com.google.gson.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import net.fabricmc.loader.api.FabricLoader;
+
+/** Feature registry + config. Every feature is an independent switch with its own integer options. */
+public final class Features {
+	public static final int CONFIG_VERSION = 1;
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Map<String, Feature> ALL = new LinkedHashMap<>();
+	private static Map<String, Boolean> serverStates = Map.of();
+	private static Map<String, Integer> serverOptions = Map.of();
+
+	public static final class Feature {
+		public final String id, category, side, reload;
+		public final boolean byDefault;
+		public boolean enabled;
+		public final Map<String, Integer> defaults = new LinkedHashMap<>(), options = new LinkedHashMap<>();
+
+		Feature(JsonObject o) {
+			id = o.get("id").getAsString();
+			category = o.get("category").getAsString();
+			side = o.get("side").getAsString();
+			reload = o.get("reload").getAsString();
+			enabled = byDefault = o.get("default").getAsBoolean();
+			o.getAsJsonObject("options").entrySet().forEach(e -> defaults.put(e.getKey(), e.getValue().getAsInt()));
+			options.putAll(defaults);
+		}
+	}
+
+	private Features() {}
+
+	static {
+		for (JsonElement e : readResource("pseudoquark_features.json")) {
+			Feature f = new Feature(e.getAsJsonObject());
+			ALL.put(f.id, f);
+		}
+		load();
+	}
+
+	public static JsonArray readResource(String name) {
+		try (Reader r = new InputStreamReader(Objects.requireNonNull(Features.class.getResourceAsStream("/" + name)), StandardCharsets.UTF_8)) {
+			return JsonParser.parseReader(r).getAsJsonArray();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	public static Collection<Feature> all() {
+		return ALL.values();
+	}
+
+	public static Feature get(String id) {
+		Feature f = ALL.get(id);
+		if (f == null) throw new IllegalArgumentException("Unknown feature " + id);
+		return f;
+	}
+
+	/** Effective state; on a remote server, non-client features follow the server. */
+	public static boolean on(String id) {
+		Feature f = get(id);
+		Boolean remote = f.side.equals("C") ? null : serverStates.get(id);
+		return remote != null ? remote : f.enabled;
+	}
+
+	public static int opt(String id, String key) {
+		Feature f = get(id);
+		Integer remote = f.side.equals("C") ? null : serverOptions.get(id + "." + key);
+		return remote != null ? remote : f.options.get(key);
+	}
+
+	public static void setRemote(Map<String, Boolean> states, Map<String, Integer> options) {
+		serverStates = states;
+		serverOptions = options;
+	}
+
+	private static Path file() {
+		return FabricLoader.getInstance().getConfigDir().resolve("pseudoquark.json");
+	}
+
+	public static void load() {
+		Path p = file();
+		if (Files.exists(p)) {
+			try {
+				JsonObject root = JsonParser.parseString(Files.readString(p)).getAsJsonObject();
+				int version = root.has("version") ? root.get("version").getAsInt() : 0;
+				if (version != CONFIG_VERSION) PseudoQuark.LOG.warn("Config version {} -> {}: known settings are kept, new ones use defaults", version, CONFIG_VERSION);
+				JsonObject fs = root.getAsJsonObject("features");
+				for (String key : fs.keySet()) {
+					Feature f = ALL.get(key);
+					if (f == null) {
+						PseudoQuark.LOG.warn("Ignoring unknown feature '{}' in config", key);
+						continue;
+					}
+					JsonObject o = fs.getAsJsonObject(key);
+					if (o.has("enabled")) f.enabled = o.get("enabled").getAsBoolean();
+					for (String k : f.options.keySet()) if (o.has(k)) f.options.put(k, o.get(k).getAsInt());
+				}
+			} catch (Exception e) {
+				PseudoQuark.LOG.error("Config is unreadable; keeping a copy as pseudoquark.json.broken and using defaults", e);
+				try {
+					Files.copy(p, p.resolveSibling("pseudoquark.json.broken"), StandardCopyOption.REPLACE_EXISTING);
+				} catch (IOException ignored) {
+				}
+			}
+		}
+		save();
+	}
+
+	public static void save() {
+		JsonObject root = new JsonObject(), fs = new JsonObject();
+		root.addProperty("version", CONFIG_VERSION);
+		for (Feature f : ALL.values()) {
+			JsonObject o = new JsonObject();
+			o.addProperty("enabled", f.enabled);
+			f.options.forEach(o::addProperty);
+			fs.add(f.id, o);
+		}
+		root.add("features", fs);
+		try {
+			Files.createDirectories(file().getParent());
+			Files.writeString(file(), GSON.toJson(root));
+		} catch (IOException e) {
+			PseudoQuark.LOG.error("Could not save config", e);
+		}
+	}
+}

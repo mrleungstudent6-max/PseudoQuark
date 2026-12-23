@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "pseudoquark:block/blaze_lantern_horizontal",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "pseudoquark:block/blaze_lantern"
+  },
+  "axis=z": {
+   "model": "pseudoquark:block/blaze_lantern_horizontal",
+   "x": 90
+  }
+ }
+}

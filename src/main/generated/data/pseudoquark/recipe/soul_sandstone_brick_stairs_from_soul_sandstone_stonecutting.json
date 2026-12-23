@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "soul_sandstone"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:soul_sandstone",
+ "result": {
+  "id": "pseudoquark:soul_sandstone_brick_stairs"
+ }
+}

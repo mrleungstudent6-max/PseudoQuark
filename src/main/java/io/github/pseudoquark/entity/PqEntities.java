@@ -1,0 +1,25 @@
+package io.github.pseudoquark.entity;
+
+import io.github.pseudoquark.PseudoQuark;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+
+public final class PqEntities {
+	public static final EntityType<SeatEntity> SEAT = reg("seat", EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.4F, 0.1F).noSummon().noSave().clientTrackingRange(10));
+	public static final EntityType<FallingBlockEntity> GRAVISAND = reg("gravisand", EntityType.Builder.<FallingBlockEntity>of(RisingBlockEntity::new, MobCategory.MISC).sized(0.98F, 0.98F).clientTrackingRange(10).updateInterval(20));
+	public static final EntityType<TorchArrow> TORCH_ARROW = reg("torch_arrow", EntityType.Builder.<TorchArrow>of(TorchArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
+	public static final EntityType<Pickarang> PICKARANG = reg("pickarang", EntityType.Builder.<Pickarang>of(Pickarang::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(5).updateInterval(2));
+	public static final EntityType<GlassItemFrame> GLASS_FRAME = reg("glass_item_frame", EntityType.Builder.<GlassItemFrame>of(GlassItemFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.0F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
+
+	private PqEntities() {}
+
+	private static <T extends Entity> EntityType<T> reg(String id, EntityType.Builder<T> b) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, PseudoQuark.id(id));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, b.noLootTable().build(key));
+	}
+
+	public static void init() {}
+}

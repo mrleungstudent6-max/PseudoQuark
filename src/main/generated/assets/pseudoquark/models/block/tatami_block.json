@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "pseudoquark:block/tatami_block",
+  "bottom": "pseudoquark:block/tatami_block",
+  "side": "pseudoquark:block/tatami_block_side"
+ }
+}

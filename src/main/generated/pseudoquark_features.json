@@ -1,0 +1,1184 @@
+[
+ {
+  "id": "chains_connect_blocks",
+  "category": "automation",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "chute",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "dispensers_place_blocks",
+  "category": "automation",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "ender_watcher",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "range": 64
+  }
+ },
+ {
+  "id": "feeding_trough",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "range": 10,
+   "max_animals": 32,
+   "cooldown": 200
+  }
+ },
+ {
+  "id": "gravisand",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "iron_rod",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "metal_buttons",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "obsidian_pressure_plate",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "pistons_move_tile_entities",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "redstone_randomizer",
+  "category": "automation",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "celebratory_lamps",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "compressed_blocks",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "duskbound_blocks",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "framed_glass",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "glass_item_frames",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "map_update_ticks": 10
+  }
+ },
+ {
+  "id": "gold_bars",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "hedges",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "hollow_logs",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "industrial_palette",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "iron_grate",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "leashed_animals_pass": 1
+  }
+ },
+ {
+  "id": "japanese_palette",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "leaf_carpet",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "midori",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "more_brick_types",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "more_mud_blocks",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "more_potted_plants",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "more_stone_variants",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "nether_brick_fence_gate",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "rainbow_lamps",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "raw_ore_bricks",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "rope",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "max_length": 64
+  }
+ },
+ {
+  "id": "shear_vine_tips",
+  "category": "building",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "shingles",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "soul_sandstone",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "stools",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "sturdy_stone",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "thatch",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "variant_bookshelves",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "variant_chests",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "variant_furnaces",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "variant_ladders",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "vertical_planks",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "vertical_slabs",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "wooden_posts",
+  "category": "building",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "auto_walk",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "buckets_show_inhabitants",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "camera_mode",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "day_first": 0
+  }
+ },
+ {
+  "id": "chest_searching",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "elytra_indicator",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "greener_grass",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "alpha_style": 0,
+   "red": -20,
+   "green": 15,
+   "blue": -15
+  }
+ },
+ {
+  "id": "improved_tooltips",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "food": 1,
+   "shulker": 1,
+   "map": 1,
+   "enchanted_book": 1,
+   "fuel": 1
+  }
+ },
+ {
+  "id": "long_range_pick_block",
+  "category": "client",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "range": 200
+  }
+ },
+ {
+  "id": "microcrafting_helper",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "back_button",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "soul_candles",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "usage_ticker",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "duration": 60
+  }
+ },
+ {
+  "id": "uses_for_curses",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "variant_animal_textures",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "rare_chance": 64
+  }
+ },
+ {
+  "id": "wool_shuts_up_minecarts",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "automatic_tool_restock",
+  "category": "management",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "easy_transferring",
+  "category": "management",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "expanded_item_interactions",
+  "category": "management",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "invert_button": 0
+  }
+ },
+ {
+  "id": "hotbar_changer",
+  "category": "management",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "inventory_sorting",
+  "category": "management",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "sort_hotbar": 0
+  }
+ },
+ {
+  "id": "item_sharing",
+  "category": "management",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "cooldown": 20
+  }
+ },
+ {
+  "id": "quick_armor_swapping",
+  "category": "management",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "abacus",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "range": 48
+  }
+ },
+ {
+  "id": "ambience_discs",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "ancient_tomes",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "xp_cost": 35
+  }
+ },
+ {
+  "id": "beacon_redirection",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "max_segments": 64
+  }
+ },
+ {
+  "id": "bottled_cloud",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "min_y": 191,
+   "max_y": 196
+  }
+ },
+ {
+  "id": "pathfinder_maps",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "radius": 6400,
+   "search_ticks": 200,
+   "retry": 1
+  }
+ },
+ {
+  "id": "pickarang",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "range": 20
+  }
+ },
+ {
+  "id": "runic_etching",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "seed_pouch",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {
+   "max_items": 640
+  }
+ },
+ {
+  "id": "skull_pikes",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "range": 5
+  }
+ },
+ {
+  "id": "slime_bucket",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "torch_arrows",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "trowel",
+  "category": "tools",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "armed_armor_stands",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "automatic_recipe_unlock",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "better_elytra_rockets",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "campfires_boost_elytra",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "strength": 40,
+   "range": 25
+  }
+ },
+ {
+  "id": "compasses_work_everywhere",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "coral_on_cactus",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "double_door_opening",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "dragon_scales",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "dyeable_item_frames",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "emotes",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "enhanced_ladders",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "slide_speed": 30
+  }
+ },
+ {
+  "id": "fortunate_gold",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "fortune": 2,
+   "looting": 2
+  }
+ },
+ {
+  "id": "glass_shards",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "grab_chickens",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "hoe_harvesting",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "lock_rotation",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "magma_keeps_concrete_powder",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "map_washing",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "more_banner_layers",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "layers": 16
+  }
+ },
+ {
+  "id": "cosmetic_anvil",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "pat_the_dogs",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "cats": 1
+  }
+ },
+ {
+  "id": "petals_on_water",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "pig_litters",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "min": 2,
+   "max": 3,
+   "golden_max": 5
+  }
+ },
+ {
+  "id": "poison_potato_usage",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "chance": 50
+  }
+ },
+ {
+  "id": "reacharound_placing",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "renewable_spores",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "chance": 20
+  }
+ },
+ {
+  "id": "safer_creatures",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "height_reduction": 5
+  }
+ },
+ {
+  "id": "scaffolding_substitution",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "max_bounces": 1
+  }
+ },
+ {
+  "id": "shulker_packing",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "simple_harvest",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "hoe_area": 0,
+   "hoe_radius": 1
+  }
+ },
+ {
+  "id": "slabs_to_blocks",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "slimes_to_magma_cubes",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "snow_golem_player_heads",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "sponges_on_water",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "swimming_horses",
+  "category": "tweaks",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "utility_recipes",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "vexes_die_with_masters",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "villagers_follow_emeralds",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "zombie_villagers_on_normal",
+  "category": "tweaks",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
+  "id": "ashen_wood",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "azalea_wood",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "cherry_grove_water_petals",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "chorus_vegetation",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {
+   "teleport_range": 8,
+   "endermite_chance": 5
+  }
+ },
+ {
+  "id": "corundum",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {
+   "max_height": 4
+  }
+ },
+ {
+  "id": "fairy_rings",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "fallen_logs",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "glimmering_weald",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "monster_boxes",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {
+   "activation_range": 3
+  }
+ },
+ {
+  "id": "nether_obsidian_spikes",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {
+   "crying_percent": 5
+  }
+ },
+ {
+  "id": "new_stone_types",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "data",
+  "options": {}
+ },
+ {
+  "id": "no_more_lava_pockets",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "permafrost",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "stone_clusters",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "spiral_spires",
+  "category": "world",
+  "side": "S",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "trumpet_wood",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "restart",
+  "options": {}
+ },
+ {
+  "id": "myalite_viaducts",
+  "category": "world",
+  "side": "B",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "max_length": 24
+  }
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "soul_sandstone"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "pseudoquark:smooth_soul_sandstone",
+ "result": {
+  "id": "pseudoquark:smooth_soul_sandstone_slab",
+  "count": 2
+ }
+}

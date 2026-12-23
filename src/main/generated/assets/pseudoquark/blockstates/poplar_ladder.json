@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "pseudoquark:block/poplar_ladder",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "pseudoquark:block/poplar_ladder"
+  },
+  "facing=south": {
+   "model": "pseudoquark:block/poplar_ladder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "pseudoquark:block/poplar_ladder",
+   "y": 270
+  }
+ }
+}

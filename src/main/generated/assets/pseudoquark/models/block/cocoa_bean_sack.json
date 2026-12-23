@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "pseudoquark:block/cocoa_bean_sack_top",
+  "side": "pseudoquark:block/cocoa_bean_sack_side",
+  "bottom": "pseudoquark:block/cocoa_bean_sack_side"
+ }
+}

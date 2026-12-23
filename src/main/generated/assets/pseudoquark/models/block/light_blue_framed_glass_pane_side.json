@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_glass_pane_side",
+ "textures": {
+  "pane": "pseudoquark:block/light_blue_framed_glass",
+  "edge": "pseudoquark:block/light_blue_framed_glass"
+ }
+}

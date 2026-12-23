@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "pseudoquark:block/calcite_pillar_top",
+  "side": "pseudoquark:block/calcite_pillar"
+ }
+}

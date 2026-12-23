@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:survives_explosion"
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:sun_trumpet_leaf_carpet"
+    }
+   ],
+   "rolls": 1
+  }
+ ]
+}

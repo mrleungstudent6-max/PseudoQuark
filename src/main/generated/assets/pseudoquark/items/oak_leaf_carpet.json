@@ -1,0 +1,12 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "pseudoquark:block/oak_leaf_carpet",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": -12012264
+   }
+  ]
+ }
+}

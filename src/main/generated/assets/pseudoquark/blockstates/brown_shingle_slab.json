@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "pseudoquark:block/brown_shingle_slab"
+  },
+  "type=top": {
+   "model": "pseudoquark:block/brown_shingle_slab_top"
+  },
+  "type=double": {
+   "model": "pseudoquark:block/brown_shingles"
+  }
+ }
+}

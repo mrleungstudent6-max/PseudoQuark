@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "top": "pseudoquark:block/permafrost_bricks",
+  "side": "pseudoquark:block/permafrost_bricks",
+  "bottom": "pseudoquark:block/permafrost_bricks"
+ }
+}

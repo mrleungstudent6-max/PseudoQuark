@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_stone_variants"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:andesite",
+ "result": {
+  "id": "pseudoquark:andesite_brick_slab",
+  "count": 2
+ }
+}

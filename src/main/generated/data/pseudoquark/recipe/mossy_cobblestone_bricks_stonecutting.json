@@ -1,0 +1,13 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": "minecraft:mossy_cobblestone",
+ "result": {
+  "id": "pseudoquark:mossy_cobblestone_bricks"
+ }
+}

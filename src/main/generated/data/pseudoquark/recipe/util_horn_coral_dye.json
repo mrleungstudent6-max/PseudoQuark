@@ -1,0 +1,19 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   "minecraft:horn_coral",
+   "minecraft:horn_coral_fan"
+  ]
+ ],
+ "result": {
+  "id": "minecraft:yellow_dye"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "glass_item_frames"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "pseudoquark:glass_item_frame",
+  "minecraft:glow_ink_sac"
+ ],
+ "result": {
+  "id": "pseudoquark:glowing_glass_item_frame"
+ }
+}

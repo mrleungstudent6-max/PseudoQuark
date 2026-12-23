@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "covered=false": {
+   "model": "pseudoquark:block/orange_stool"
+  },
+  "covered=true": {
+   "model": "pseudoquark:block/orange_stool_flat"
+  }
+ }
+}
