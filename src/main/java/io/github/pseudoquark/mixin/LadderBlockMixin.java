@@ -22,7 +22,7 @@ abstract class LadderBlockMixin {
 	}
 
 	@Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$drop(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource random, CallbackInfoReturnable<BlockState> cir) {
+	private void pseudoquark$drop(BlockState state, Direction d, BlockState ns, LevelAccessor level, BlockPos pos, BlockPos np, CallbackInfoReturnable<BlockState> cir) {
 		if (d == Direction.UP && !state.canSurvive(level, pos)) cir.setReturnValue(Blocks.AIR.defaultBlockState());
 	}
 }

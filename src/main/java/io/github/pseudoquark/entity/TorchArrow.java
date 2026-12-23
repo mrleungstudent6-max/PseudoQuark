@@ -29,7 +29,7 @@ public class TorchArrow extends AbstractArrow {
 	@Override
 	public void tick() {
 		super.tick();
-		if (level().isClientSide() && !isInGround()) level().addParticle(ParticleTypes.FLAME, getX(), getY() + 0.1, getZ(), 0, 0, 0);
+		if (level().isClientSide() && !inGround) level().addParticle(ParticleTypes.FLAME, getX(), getY() + 0.1, getZ(), 0, 0, 0);
 	}
 
 	@Override

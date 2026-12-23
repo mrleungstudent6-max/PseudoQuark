@@ -41,7 +41,7 @@ public final class Content {
 	}
 
 	private static Block ref(String id) {
-		return BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(id));
+		return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
 	}
 
 	private static WoodType wood(JsonObject j) {
@@ -79,7 +79,7 @@ public final class Content {
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
 			case "iron_ladder" -> SimpleBlocks.FreeLadder::new;
-			case "chest" -> p -> new ChestBlock(() -> BlockEntityType.CHEST, p);
+			case "chest" -> p -> new ChestBlock(p, () -> BlockEntityType.CHEST);
 			case "furnace" -> SimpleBlocks.StoneFurnace::new;
 			case "post" -> PostBlock::new;
 			case "hollow" -> SimpleBlocks.HollowLog::new;
@@ -117,8 +117,8 @@ public final class Content {
 
 	private static BlockBehaviour.Properties properties(String type, JsonObject j) {
 		Block copy = ref(j.get("copy").getAsString());
-		BlockBehaviour.Properties p = BlockBehaviour.Properties.ofFullCopy(copy).overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("blocks/" + j.get("id").getAsString()))));
-		p.overrideDescription("block.pseudoquark." + j.get("id").getAsString());
+		BlockBehaviour.Properties p = BlockBehaviour.Properties.ofFullCopy(copy);
+		p.drops = null; // the block's own table, not the one of the copied block
 		if (j.has("light")) {
 			int l = j.get("light").getAsInt();
 			p.lightLevel(s -> l);
@@ -152,15 +152,15 @@ public final class Content {
 		Item item = null;
 		if (!j.has("item")) {
 			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PseudoQuark.id(id));
-			block = Registry.register(BuiltInRegistries.BLOCK, key, factory(type, j).apply(properties(type, j).setId(key)));
+			block = Registry.register(BuiltInRegistries.BLOCK, key, factory(type, j).apply(properties(type, j)));
 			if (j.has("flammable") && j.get("flammable").isJsonArray())
 				Platform.flammable(block, j.getAsJsonArray("flammable").get(0).getAsInt(), j.getAsJsonArray("flammable").get(1).getAsInt());
 		}
 		if (!j.has("noitem")) {
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PseudoQuark.id(id));
-			Item.Properties p = new Item.Properties().setId(key);
+			Item.Properties p = new Item.Properties();
 			if (block != null) {
-				item = new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
+				item = new PqBlockItem(block, p, j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {
 				item = PqItems.create(type, j, p);

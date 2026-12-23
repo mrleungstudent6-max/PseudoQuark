@@ -143,7 +143,7 @@ public final class WorldHooks {
 		LootParams.Builder b = new LootParams.Builder(l).withParameter(LootContextParams.THIS_ENTITY, e).withParameter(LootContextParams.ORIGIN, e.position()).withParameter(LootContextParams.DAMAGE_SOURCE, source)
 			.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity()).withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity());
 		if (source.getEntity() instanceof Player p) b.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, p).withLuck(p.getLuck());
-		l.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box"))).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(l, s));
+		l.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, PseudoQuark.id("gameplay/monster_box"))).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(s));
 	}
 
 	/** One more choice in every pool of a vanilla table, or null. */

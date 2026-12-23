@@ -32,7 +32,7 @@ public final class FabricMain implements ModInitializer {
 		}
 
 		@Override
-		public boolean test(RegistryOps.RegistryInfoLookup registries) {
+		public boolean test(net.minecraft.core.HolderLookup.Provider registries) {
 			return PseudoQuark.enabled(feature, option);
 		}
 	}
@@ -46,13 +46,14 @@ public final class FabricMain implements ModInitializer {
 			BiomeModifications.create(r.placed().location()).add(ModificationPhase.ADDITIONS, c -> r.where().test(c.getBiomeRegistryEntry()), c -> c.getGenerationSettings().addFeature(r.step(), r.placed()));
 		UseBlockCallback.EVENT.register(Hooks::useBlock);
 		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> Hooks.useEntity(p, l, hand, e));
-		UseItemCallback.EVENT.register(Hooks::useItem);
+		UseItemCallback.EVENT.register((p, l, hand) -> new net.minecraft.world.InteractionResultHolder<>(Hooks.useItem(p, l, hand), p.getItemInHand(hand)));
 		PlayerBlockBreakEvents.AFTER.register((l, p, pos, state, be) -> Hooks.afterBreak(l, p, pos, state));
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> Hooks.fire(Hooks.DEATH, e, source));
 		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> Hooks.fire(Hooks.ENTITY_LOAD, e, l));
 		ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((p, from, to) -> Hooks.fire(Hooks.CHANGED_LEVEL, p, to));
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> Hooks.fire(Hooks.SERVER_STARTING, s));
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> Hooks.fire(Hooks.SERVER_STOPPED, s));
+		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((s, resources, ok) -> TweakHooks.refresh());
 		ServerTickEvents.END_SERVER_TICK.register(s -> Hooks.fire(Hooks.SERVER_TICK, s));
 		ServerTickEvents.END_WORLD_TICK.register(l -> Hooks.fire(Hooks.LEVEL_TICK, l));
 		LootTableEvents.MODIFY.register((key, builder, source, registries) -> {

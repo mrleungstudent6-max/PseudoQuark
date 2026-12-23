@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -111,9 +110,9 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
-			if (s.getValue(WATERLOGGED)) t.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
-			return super.updateShape(s, l, t, pos, d, np, ns, r);
+		protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+			if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+			return super.updateShape(s, d, ns, l, pos, np);
 		}
 	}
 
@@ -149,7 +148,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected boolean propagatesSkylightDown(BlockState s) {
+		protected boolean propagatesSkylightDown(BlockState s, BlockGetter l, BlockPos pos) {
 			return true;
 		}
 
@@ -293,11 +292,11 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-			if (!(stack.getItem() instanceof BlockItem item)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+		protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+			if (!(stack.getItem() instanceof BlockItem item)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 			InteractionResult result = item.place(new BlockPlaceContext(l, player, hand, stack, hit));
 			if (result.consumesAction() && !l.isClientSide()) giveBack(player);
-			return result;
+			return result.consumesAction() ? ItemInteractionResult.sidedSuccess(l.isClientSide()) : result == InteractionResult.FAIL ? ItemInteractionResult.FAIL : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		@Override
@@ -306,7 +305,7 @@ public final class SimpleBlocks {
 				l.removeBlock(pos, false);
 				giveBack(player);
 			}
-			return InteractionResult.SUCCESS;
+			return InteractionResult.sidedSuccess(l.isClientSide());
 		}
 
 		/** Refills an empty bottle if the player has one. */
@@ -353,7 +352,7 @@ public final class SimpleBlocks {
 		protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {}
 
 		@Override
-		protected ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s, boolean data) {
+		public ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s) {
 			return new ItemStack(Items.VINE);
 		}
 	}

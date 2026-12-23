@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -68,7 +67,7 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
+	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		return d == Direction.DOWN && !canSurvive(s, l, pos) ? Blocks.AIR.defaultBlockState() : s;
 	}
 
@@ -80,7 +79,7 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, @Nullable Orientation o, boolean moved) {
+	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (!l.isClientSide() && input(l, pos, s) != (s.getValue(OUTPUT) != Output.NONE) && !l.getBlockTicks().willTickThisTick(pos, this)) l.scheduleTick(pos, this, 2);
 	}
 

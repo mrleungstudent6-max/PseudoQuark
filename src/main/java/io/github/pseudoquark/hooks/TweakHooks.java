@@ -132,9 +132,8 @@ public final class TweakHooks {
 	/** Lets a rocket start the glide, from the ground as well. */
 	public static boolean launch(Player p) {
 		if (!Features.on("better_elytra_rockets") || p.isFallFlying() || p.isPassenger() || p.isInLiquid() || p.getAbilities().flying || p.hasEffect(MobEffects.LEVITATION)) return false;
-		boolean glider = false;
-		for (EquipmentSlot slot : EquipmentSlot.VALUES) glider |= LivingEntity.canGlideUsing(p.getItemBySlot(slot), slot);
-		if (!glider) return false;
+		ItemStack wings = p.getItemBySlot(EquipmentSlot.CHEST);
+		if (!wings.is(Items.ELYTRA) || !ElytraItem.isFlyEnabled(wings)) return false;
 		if (p.onGround()) {
 			p.push(0, 0.6, 0);
 			p.setOnGround(false);
@@ -184,7 +183,7 @@ public final class TweakHooks {
 		if (s.is(Items.POISONOUS_POTATO) && e instanceof Animal a && a.isBaby() && !PqAttachments.AGE_LOCKED.get(a, false) && Features.on("poison_potato_usage")) {
 			if (server) {
 				s.consume(1, p);
-				a.playSound(SoundEvents.GENERIC_EAT.value(), 0.6F, 1.2F);
+				a.playSound(SoundEvents.GENERIC_EAT, 0.6F, 1.2F);
 				if (l.getRandom().nextInt(100) < Features.opt("poison_potato_usage", "chance")) {
 					a.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
 					PqAttachments.AGE_LOCKED.set(a, true);
@@ -394,13 +393,13 @@ public final class TweakHooks {
 		if (!(e.level() instanceof ServerLevel l)) return;
 		if (e instanceof Player p) release(p);
 		if (e instanceof Evoker && Features.on("vexes_die_with_masters"))
-			for (Vex v : l.getEntitiesOfClass(Vex.class, e.getBoundingBox().inflate(64), v -> v.isAlive() && v.getOwner() == e)) v.kill(l);
+			for (Vex v : l.getEntitiesOfClass(Vex.class, e.getBoundingBox().inflate(64), v -> v.isAlive() && v.getOwner() == e)) v.kill();
 		if (e instanceof SnowGolem g && g.hasPumpkin() && g.hasCustomName() && source.getEntity() instanceof Witch && Features.on("snow_golem_player_heads")) {
 			String name = g.getCustomName().getString();
 			if (name.matches("[A-Za-z0-9_]{1,16}")) {
 				ItemStack head = new ItemStack(Items.PLAYER_HEAD);
 				head.set(DataComponents.PROFILE, new ResolvableProfile(Optional.of(name), Optional.empty(), new com.mojang.authlib.properties.PropertyMap()));
-				g.spawnAtLocation(l, head);
+				g.spawnAtLocation(head);
 			}
 		}
 		if (e instanceof EnderDragon && Features.on("dragon_scales") && l.getDragonFight() != null && l.getDragonFight().hasPreviouslyKilledDragon()) {
@@ -454,8 +453,8 @@ public final class TweakHooks {
 		if (!Features.on("automatic_recipe_unlock")) return;
 		boolean any = false;
 		for (var r : p.level().getServer().getRecipeManager().getRecipes()) {
-			if (r.value().isSpecial() || p.getRecipeBook().contains(r.id())) continue;
-			p.getRecipeBook().add(r.id());
+			if (r.value().isSpecial() || p.getRecipeBook().contains(r)) continue;
+			p.getRecipeBook().add(r);
 			any = true;
 		}
 		if (any) p.getRecipeBook().sendInitialRecipeBook(p);
@@ -474,6 +473,7 @@ public final class TweakHooks {
 		Hooks.CHANGED_LEVEL.add((p, to) -> {
 			if (to.dimension() == Level.NETHER) PqAttachments.NETHER_PORTAL.set(p, GlobalPos.of(Level.NETHER, p.blockPosition()));
 		});
+		Hooks.SERVER_STARTING.add(s -> refresh());
 		Hooks.SERVER_STARTING.add(s -> enchantments = s.registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
 		Hooks.SERVER_STOPPED.add(s -> enchantments = null);
 		Hooks.LEVEL_TICK.add(l -> {
@@ -487,20 +487,25 @@ public final class TweakHooks {
 			}
 		});
 		CauldronInteraction.WATER.map().put(Items.FILLED_MAP, (state, level, pos, player, hand, stack) -> {
-			if (!Features.on("map_washing")) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			if (!Features.on("map_washing")) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 			if (!level.isClientSide()) {
 				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.MAP), false));
 				LayeredCauldronBlock.lowerFillLevel(state, level, pos);
 				level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4F, 1.4F);
 			}
-			return InteractionResult.SUCCESS;
+			return ItemInteractionResult.sidedSuccess(level.isClientSide());
 		});
 	}
 
-	/** Burn times of our own items and of torches. Runs whenever the fuel table is built, that is when a world loads and on /reload. */
+	/** Burn times of our own items and of torches. Runs whenever the game builds its fuel table anew, see refresh. */
 	public static void fuels(ObjIntConsumer<Item> out) {
 		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) out.accept(e.item(), e.json().get("fuel").getAsInt());
 		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
+	}
+
+	/** The fuel table outlives a world, so it is dropped whenever our settings may have changed: when a world loads and on /reload. */
+	public static void refresh() {
+		AbstractFurnaceBlockEntity.invalidateCache();
 		compost();
 	}
 

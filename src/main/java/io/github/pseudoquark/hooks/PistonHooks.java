@@ -80,7 +80,7 @@ public final class PistonHooks {
 	public static boolean chained(Level level, BlockPos a, BlockPos b) {
 		if (!Features.on("chains_connect_blocks")) return false;
 		BlockState sa = level.getBlockState(a), sb = level.getBlockState(b);
-		Direction d = Direction.getApproximateNearest(b.getX() - a.getX(), b.getY() - a.getY(), b.getZ() - a.getZ());
+		Direction d = Direction.getNearest(b.getX() - a.getX(), b.getY() - a.getY(), b.getZ() - a.getZ());
 		boolean ca = chain(sa, d.getAxis()), cb = chain(sb, d.getAxis());
 		if (ca && cb) return true;
 		return ca && holds(level, b, sb, d.getOpposite()) || cb && holds(level, a, sa, d);

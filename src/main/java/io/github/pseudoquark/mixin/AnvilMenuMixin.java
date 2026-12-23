@@ -26,8 +26,8 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 	@Unique
 	private boolean pseudoquark$cosmetic;
 
-	private AnvilMenuMixin(MenuType<?> type, int id, Inventory inv, ContainerLevelAccess access, ItemCombinerMenuSlotDefinition slots) {
-		super(type, id, inv, access, slots);
+	private AnvilMenuMixin(MenuType<?> type, int id, Inventory inv, ContainerLevelAccess access) {
+		super(type, id, inv, access);
 	}
 
 	/** Emptying the slots clears the flag before the wear step comes. */

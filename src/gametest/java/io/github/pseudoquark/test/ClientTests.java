@@ -66,6 +66,14 @@ public class ClientTests implements FabricClientGameTest {
 			run(w, "tp @a 3.5 -60 -3.5 200 0");
 			c.waitTicks(10);
 			c.takeScreenshot("wall");
+			// blocks with see-through textures must not be drawn solid
+			c.runOnClient(mc -> io.github.pseudoquark.client.Renderers.layers((b, layer) -> check(net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()) == layer, b + " is drawn as " + net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()))));
+			String[] clear = {"blue_corundum_cluster", "red_framed_glass", "red_framed_glass_pane", "ashen_door[half=lower]", "azalea_door[half=lower]", "frost_trumpet_sapling", "potted_vine", "oak_hedge", "red_corundum", "dirty_glass", "bamboo_ladder[facing=south]", "oak_post"};
+			for (int i = 0; i < clear.length; i++) run(w, "setblock " + (i - 6) + " -60 -14 pseudoquark:" + clear[i], "setblock " + (i - 6) + " -60 -15 minecraft:gold_block");
+			run(w, "tp @a 0 -60 -10 180 20");
+			c.waitTicks(20);
+			c.takeScreenshot("layers");
+			run(w, "fill -7 -60 -15 7 -59 -14 minecraft:air");
 			run(w, "tp @a 0.5 -60 0.5 0 12");
 			c.waitTicks(10);
 			c.takeScreenshot("animals");

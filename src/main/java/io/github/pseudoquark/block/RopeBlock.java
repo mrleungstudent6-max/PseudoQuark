@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -64,8 +63,8 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
-		if (s.getValue(WATERLOGGED)) t.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
 		return d == Direction.UP && !canSurvive(s, l, pos) ? Blocks.AIR.defaultBlockState() : s;
 	}
 
@@ -95,9 +94,9 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 
 	public boolean extend(Level l, BlockPos pos) {
 		BlockPos end = end(l, pos), next = end.below();
-		if (next.getY() < l.getMinY() || length(l, end) >= Features.opt("rope", "max_length")) return false;
+		if (next.getY() < l.getMinBuildHeight() || length(l, end) >= Features.opt("rope", "max_length")) return false;
 		if (!l.getBlockState(next).canBeReplaced()) {
-			if (!l.getBlockState(next.below()).canBeReplaced() || next.below().getY() < l.getMinY() || !moveLoad(l, next, next.below())) return false;
+			if (!l.getBlockState(next.below()).canBeReplaced() || next.below().getY() < l.getMinBuildHeight() || !moveLoad(l, next, next.below())) return false;
 		}
 		l.setBlock(next, defaultBlockState().setValue(WATERLOGGED, l.getFluidState(next).isSourceOfType(Fluids.WATER)), 3);
 		l.playSound(null, next, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
@@ -113,18 +112,18 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!stack.is(asItem()) || player.isSecondaryUseActive()) return hand == InteractionHand.MAIN_HAND ? useWithoutItem(s, l, pos, player, hit) : InteractionResult.PASS;
-		if (l.isClientSide()) return InteractionResult.SUCCESS;
-		if (!extend(l, pos)) return InteractionResult.FAIL;
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!stack.is(asItem()) || player.isSecondaryUseActive()) return hand == InteractionHand.MAIN_HAND ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		if (l.isClientSide()) return ItemInteractionResult.SUCCESS;
+		if (!extend(l, pos)) return ItemInteractionResult.FAIL;
 		stack.consume(1, player);
-		return InteractionResult.SUCCESS;
+		return ItemInteractionResult.CONSUME;
 	}
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!player.mayBuild()) return InteractionResult.PASS;
 		if (!l.isClientSide() && retract(l, pos) && !player.hasInfiniteMaterials()) player.getInventory().placeItemBackInInventory(new ItemStack(this));
-		return InteractionResult.SUCCESS;
+		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 }

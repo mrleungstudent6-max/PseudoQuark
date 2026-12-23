@@ -73,7 +73,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		BlockPos.MutableBlockPos p = from.mutable();
 		for (int i = 0; i < depth; i++) {
 			p.move(Direction.DOWN);
-			if (p.getY() <= l.getMinY()) return null;
+			if (p.getY() <= l.getMinBuildHeight()) return null;
 			BlockState s = l.getBlockState(p);
 			if (s.isAir()) continue;
 			return s.isFaceSturdy(l, p, Direction.UP) ? p.above() : null;
@@ -229,7 +229,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	private static boolean spike(WorldGenLevel l, RandomSource r, BlockPos o) {
 		BlockPos.MutableBlockPos p = o.mutable();
 		if (!l.getFluidState(p).is(FluidTags.LAVA)) return false;
-		while (p.getY() > l.getMinY() + 2 && l.getFluidState(p).is(FluidTags.LAVA)) p.move(Direction.DOWN);
+		while (p.getY() > l.getMinBuildHeight() + 2 && l.getFluidState(p).is(FluidTags.LAVA)) p.move(Direction.DOWN);
 		boolean big = r.nextInt(5) == 0;
 		int base = p.getY() - 1, top = o.getY() + (big ? 9 + r.nextInt(6) : 2 + r.nextInt(6)), crying = Features.opt("nether_obsidian_spikes", "crying_percent");
 		double width = big ? 5.5 : 2.5 + r.nextDouble() * 1.5, leanX = (r.nextDouble() - 0.5) * 4, leanZ = (r.nextDouble() - 0.5) * 4;

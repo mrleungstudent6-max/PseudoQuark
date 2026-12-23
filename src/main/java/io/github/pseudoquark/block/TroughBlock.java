@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -68,7 +67,7 @@ public class TroughBlock extends Block implements EntityBlock {
 	@Override
 	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!l.isClientSide() && l.getBlockEntity(pos) instanceof Entity be) player.openMenu(be);
-		return InteractionResult.SUCCESS;
+		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 
 	@Override
@@ -123,7 +122,7 @@ public class TroughBlock extends Block implements EntityBlock {
 					continue;
 				}
 				a.getLookControl().setLookAt(c);
-				l.playSound(null, worldPosition, SoundEvents.GENERIC_EAT.value(), SoundSource.NEUTRAL, 0.6F, 1.0F);
+				l.playSound(null, worldPosition, SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 0.6F, 1.0F);
 				removeItem(slot, 1);
 				PqAttachments.TROUGH_COOLDOWN.set(a, l.getGameTime() + Features.opt("feeding_trough", "cooldown"));
 				if (!crowded) {

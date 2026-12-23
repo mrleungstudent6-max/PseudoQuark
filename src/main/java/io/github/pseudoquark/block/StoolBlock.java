@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -58,7 +57,7 @@ public class StoolBlock extends Block {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
+	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
 		return d == Direction.UP ? s.setValue(COVERED, covers(l, np, ns)) : s;
 	}
 
@@ -75,7 +74,7 @@ public class StoolBlock extends Block {
 				return InteractionResult.FAIL;
 			}
 		}
-		return InteractionResult.SUCCESS;
+		return InteractionResult.sidedSuccess(l.isClientSide());
 	}
 
 	@Override

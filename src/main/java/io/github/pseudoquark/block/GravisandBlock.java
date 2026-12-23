@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -42,7 +41,7 @@ public class GravisandBlock extends Block implements Fallable {
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, @Nullable Orientation o, boolean moved) {
+	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (l.hasNeighborSignal(pos)) l.scheduleTick(pos, this, 2);
 	}
 
@@ -65,10 +64,10 @@ public class GravisandBlock extends Block implements Fallable {
 		order.sort(Comparator.comparingInt(BlockPos::getY));
 		List<BlockPos> stuck = new ArrayList<>();
 		for (BlockPos p : order) {
-			if (p.getY() > l.getMinY() && FallingBlock.isFree(l.getBlockState(p.below()))) FallingBlockEntity.fall(l, p, l.getBlockState(p));
+			if (p.getY() > l.getMinBuildHeight() && FallingBlock.isFree(l.getBlockState(p.below()))) FallingBlockEntity.fall(l, p, l.getBlockState(p));
 			else stuck.add(p);
 		}
-		for (BlockPos p : stuck.reversed()) if (p.getY() < l.getMaxY() && FallingBlock.isFree(l.getBlockState(p.above()))) RisingBlockEntity.rise(l, p, l.getBlockState(p));
+		for (BlockPos p : stuck.reversed()) if (p.getY() < l.getMaxBuildHeight() - 1 && FallingBlock.isFree(l.getBlockState(p.above()))) RisingBlockEntity.rise(l, p, l.getBlockState(p));
 	}
 
 	@Override

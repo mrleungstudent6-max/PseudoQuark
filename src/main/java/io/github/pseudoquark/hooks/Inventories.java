@@ -19,7 +19,6 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 /** Sorting, transferring, restocking and the other inventory helpers. All item movement happens on the server. */
@@ -88,9 +87,9 @@ public final class Inventories {
 		if (s.has(DataComponents.FOOD)) return 0;
 		if (s.is(Items.TORCH)) return 1;
 		if (toolKind(s) >= 0) return 2;
-		if (s.has(DataComponents.TOOL) || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && !s.has(DataComponents.EQUIPPABLE)) return 3;
+		if (s.has(DataComponents.TOOL) || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && Equipable.get(s) == null) return 3;
 		if (s.is(ItemTags.ARROWS)) return 4;
-		if (s.has(DataComponents.EQUIPPABLE) && s.isDamageableItem()) return 5;
+		if (Equipable.get(s) != null && s.isDamageableItem()) return 5;
 		if (s.has(DataComponents.POTION_CONTENTS)) return 6;
 		if (s.getItem() instanceof BlockItem) return 8;
 		return 7;
@@ -103,7 +102,7 @@ public final class Inventories {
 
 	/** Within a category: better food, sturdier and more enchanted gear, then registry order so equal items stay together. */
 	private static final Comparator<ItemStack> ORDER = Comparator.<ItemStack>comparingInt(Inventories::category)
-		.thenComparingInt(s -> category(s) == 2 ? toolKind(s) : category(s) == 5 ? -s.get(DataComponents.EQUIPPABLE).slot().ordinal() : 0)
+		.thenComparingInt(s -> category(s) == 2 ? toolKind(s) : category(s) == 5 ? -Equipable.get(s).getEquipmentSlot().ordinal() : 0)
 		.thenComparingDouble(s -> {
 			FoodProperties f = s.get(DataComponents.FOOD);
 			return f == null ? 0 : -f.nutrition() - f.saturation() / 100.0;
@@ -240,7 +239,7 @@ public final class Inventories {
 				p.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 1);
 				return true;
 			}
-			if (inSlot.is(Items.LAVA_BUCKET) && !inSlot.is(carried.getItem()) && !carried.has(DataComponents.DAMAGE_RESISTANT) && !isBox(carried) && !(carried.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock)) {
+			if (inSlot.is(Items.LAVA_BUCKET) && !inSlot.is(carried.getItem()) && !carried.has(DataComponents.FIRE_RESISTANT) && !isBox(carried) && !(carried.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock)) {
 				cursor.set(ItemStack.EMPTY);
 				p.playSound(SoundEvents.LAVA_EXTINGUISH, 0.3F, 2);
 				return true;
@@ -252,11 +251,12 @@ public final class Inventories {
 			if (p instanceof ServerPlayer sp) LATER.add(() -> openBox(sp, slot.getContainerSlot(), inSlot));
 			return true;
 		}
-		Equippable e = inSlot.get(DataComponents.EQUIPPABLE);
-		if (e != null && e.swappable() && e.slot().isArmor() && inSlot.getCount() == 1 && slot.getContainerSlot() < 36 && e.canBeEquippedBy(p.getType())) {
-			ItemStack worn = p.getItemBySlot(e.slot());
+		// armour and elytra; what is merely worn as a hat (pumpkins, heads) stays put, and so does horse armour
+		if ((inSlot.getItem() instanceof ArmorItem || inSlot.getItem() instanceof ElytraItem) && Equipable.get(inSlot).getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR && inSlot.getCount() == 1 && slot.getContainerSlot() < 36) {
+			EquipmentSlot to = Equipable.get(inSlot).getEquipmentSlot();
+			ItemStack worn = p.getItemBySlot(to);
 			if (EnchantmentHelper.has(worn, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) return false;
-			p.setItemSlot(e.slot(), inSlot.copy());
+			p.setItemSlot(to, inSlot.copy());
 			slot.set(worn.copy());
 			return true;
 		}

@@ -2,7 +2,6 @@ package io.github.pseudoquark.entity;
 
 import io.github.pseudoquark.block.StoolBlock;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
@@ -29,7 +28,7 @@ public class SeatEntity extends Entity {
 	protected void defineSynchedData(SynchedEntityData.Builder b) {}
 
 	@Override
-	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+	public boolean hurt(DamageSource source, float damage) {
 		return false;
 	}
 

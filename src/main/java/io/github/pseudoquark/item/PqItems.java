@@ -118,11 +118,16 @@ public final class PqItems {
 			case "tome" -> new Tome(p.stacksTo(1).rarity(Rarity.UNCOMMON));
 			case "quill" -> new QuillItem(p.stacksTo(1));
 			case "disc" -> new Item(p.stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, PseudoQuark.id(j.get("song").getAsString()))));
-			case "pickarang" -> new PickarangItem(p.durability(800).enchantable(10).repairable(Items.DIAMOND).rarity(Rarity.RARE));
+			case "pickarang" -> new PickarangItem(p.durability(800).rarity(Rarity.RARE));
 			case "glass_item_frame" -> new FrameItem(p, false);
 			case "glowing_glass_item_frame" -> new FrameItem(p, true);
 			default -> throw new IllegalStateException("Unknown item type " + type);
 		};
+	}
+
+	/** What `use` has to answer in this version: the outcome and whatever the hand holds now. */
+	static InteractionResultHolder<ItemStack> result(Level l, Player p, InteractionHand hand, InteractionResult r) {
+		return new InteractionResultHolder<>(r == InteractionResult.SUCCESS ? InteractionResult.sidedSuccess(l.isClientSide()) : r, p.getItemInHand(hand));
 	}
 
 	public static void addToTab(Item item, CreativeModeTab.Output out) {
@@ -160,12 +165,12 @@ public final class PqItems {
 			ItemStack s = c.getItemInHand();
 			if (s.has(ABACUS)) s.remove(ABACUS);
 			else s.set(ABACUS, GlobalPos.of(c.getLevel().dimension(), c.getClickedPos().immutable()));
-			return InteractionResult.SUCCESS;
+			return InteractionResult.sidedSuccess(c.getLevel().isClientSide());
 		}
 
 		@Override
-		public InteractionResult use(Level level, Player player, InteractionHand hand) {
-			return player.getItemInHand(hand).remove(ABACUS) != null ? InteractionResult.SUCCESS : InteractionResult.PASS;
+		public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+			return result(level, player, hand, player.getItemInHand(hand).remove(ABACUS) != null ? InteractionResult.SUCCESS : InteractionResult.PASS);
 		}
 	}
 
@@ -255,7 +260,7 @@ public final class PqItems {
 				if (one.useOn(new UseOnContext(c.getLevel(), player, c.getHand(), one, new BlockHitResult(Vec3.atBottomCenterOf(pos.above()), Direction.UP, pos, false))).consumesAction()) any = true;
 				if (!one.isEmpty()) insert(pouch, one);
 			}
-			return any ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			return any ? InteractionResult.CONSUME : InteractionResult.PASS;
 		}
 
 		@Override
@@ -299,7 +304,7 @@ public final class PqItems {
 				ItemStack s = p.getItemInHand(hand);
 				p.setItemInHand(hand, ItemUtils.createFilledResult(s, p, new ItemStack(Items.GLASS_BOTTLE)));
 			}
-			return InteractionResult.SUCCESS;
+			return InteractionResult.sidedSuccess(l.isClientSide());
 		}
 
 		@Override
@@ -308,8 +313,8 @@ public final class PqItems {
 		}
 
 		@Override
-		public InteractionResult use(Level l, Player p, InteractionHand hand) {
-			return place(l, p, hand, BlockPos.containing(p.getEyePosition().add(p.getViewVector(1).scale(3))));
+		public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
+			return result(l, p, hand, place(l, p, hand, BlockPos.containing(p.getEyePosition().add(p.getViewVector(1).scale(3)))));
 		}
 	}
 
@@ -333,7 +338,7 @@ public final class PqItems {
 			Player p = c.getPlayer();
 			if (p == null || !Features.on("slime_bucket")) return InteractionResult.PASS;
 			if (c.getLevel() instanceof ServerLevel l) {
-				var slime = EntityType.SLIME.create(l, EntitySpawnReason.BUCKET);
+				var slime = EntityType.SLIME.create(l);
 				if (slime == null) return InteractionResult.FAIL;
 				slime.setSize(1, true);
 				slime.setPersistenceRequired();
@@ -345,7 +350,7 @@ public final class PqItems {
 				l.playSound(null, pos, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1, 1);
 				if (!p.hasInfiniteMaterials()) p.setItemInHand(c.getHand(), new ItemStack(Items.BUCKET));
 			}
-			return InteractionResult.SUCCESS;
+			return InteractionResult.sidedSuccess(c.getLevel().isClientSide());
 		}
 	}
 
@@ -391,7 +396,21 @@ public final class PqItems {
 		}
 
 		@Override
-		public InteractionResult use(Level l, Player p, InteractionHand hand) {
+		public int getEnchantmentValue() {
+			return 10;
+		}
+
+		@Override
+		public boolean isValidRepairItem(ItemStack s, ItemStack with) {
+			return with.is(Items.DIAMOND);
+		}
+
+		@Override
+		public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
+			return result(l, p, hand, fling(l, p, hand));
+		}
+
+		private InteractionResult fling(Level l, Player p, InteractionHand hand) {
 			if (!Features.on("pickarang")) return InteractionResult.PASS;
 			ItemStack s = p.getItemInHand(hand);
 			if (l instanceof ServerLevel server) {
@@ -399,7 +418,7 @@ public final class PqItems {
 				e.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.1F, 0);
 				if (!server.addFreshEntity(e)) return InteractionResult.FAIL;
 				if (!p.hasInfiniteMaterials()) p.setItemInHand(hand, ItemStack.EMPTY);
-				else p.getCooldowns().addCooldown(s, 10);
+				else p.getCooldowns().addCooldown(this, 10);
 			}
 			p.playSound(SoundEvents.SNOWBALL_THROW, 0.5F, 0.6F);
 			return InteractionResult.SUCCESS;
@@ -427,7 +446,7 @@ public final class PqItems {
 				f.playPlacementSound();
 			}
 			c.getItemInHand().consume(1, player);
-			return InteractionResult.SUCCESS;
+			return InteractionResult.sidedSuccess(l.isClientSide());
 		}
 	}
 

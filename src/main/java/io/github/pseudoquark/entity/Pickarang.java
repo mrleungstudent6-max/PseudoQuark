@@ -30,7 +30,8 @@ public class Pickarang extends ThrowableItemProjectile {
 	}
 
 	public Pickarang(Level level, LivingEntity owner, ItemStack stack) {
-		super(PqEntities.PICKARANG, owner, level, stack);
+		super(PqEntities.PICKARANG, owner, level);
+		setItem(stack);
 	}
 
 	private int ench(ResourceKey<Enchantment> key) {
@@ -85,7 +86,7 @@ public class Pickarang extends ThrowableItemProjectile {
 
 	private void give(ServerLevel l, Player p, ItemStack s) {
 		if (s.isEmpty()) return;
-		if (p == null) spawnAtLocation(l, s);
+		if (p == null) spawnAtLocation(s);
 		else if (!p.getInventory().add(s)) p.drop(s, false);
 	}
 
@@ -103,14 +104,15 @@ public class Pickarang extends ThrowableItemProjectile {
 
 	/** Nothing is lost if the entity is killed or unloaded for good. */
 	@Override
-	public void kill(ServerLevel l) {
-		dropAll(l, null);
+	public void kill() {
+		if (level() instanceof ServerLevel l) dropAll(l, null);
+		else super.kill();
 	}
 
 	@Override
 	protected void onHitEntity(EntityHitResult hit) {
 		if (!(level() instanceof ServerLevel l) || hit.getEntity() == getOwner()) return;
-		hit.getEntity().hurtServer(l, damageSources().thrown(this, getOwner()), 5);
+		hit.getEntity().hurt(damageSources().thrown(this, getOwner()), 5);
 		wear(l);
 		returning = true;
 	}
@@ -118,7 +120,7 @@ public class Pickarang extends ThrowableItemProjectile {
 	private void wear(ServerLevel l) {
 		ItemStack s = getItem().copy();
 		s.hurtAndBreak(1, l, getOwner() instanceof ServerPlayer sp ? sp : null, i -> {
-			for (ItemStack c : cargo) spawnAtLocation(l, c);
+			for (ItemStack c : cargo) spawnAtLocation(c);
 			cargo.clear();
 			playSound(SoundEvents.ITEM_BREAK, 1, 1);
 			discard();

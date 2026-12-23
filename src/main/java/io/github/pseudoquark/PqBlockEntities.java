@@ -16,7 +16,7 @@ public final class PqBlockEntities {
 	private PqBlockEntities() {}
 
 	private static <T extends BlockEntity> BlockEntityType<T> reg(String id, BlockEntityType.BlockEntitySupplier<T> f) {
-		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PseudoQuark.id(id), new BlockEntityType<T>(f, Set.of(Content.block(id))));
+		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PseudoQuark.id(id), new BlockEntityType<T>(f, Set.of(Content.block(id)), null));
 	}
 
 	public static void init() {

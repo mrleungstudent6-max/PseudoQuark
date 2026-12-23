@@ -61,10 +61,15 @@ public final class Hooks {
 
 	private Hooks() {}
 
+	/** Success is announced by the client alone, or everybody would see the arm swing twice. */
+	private static InteractionResult sided(InteractionResult r, Level l) {
+		return r == InteractionResult.SUCCESS ? InteractionResult.sidedSuccess(l.isClientSide()) : r;
+	}
+
 	public static InteractionResult useBlock(Player p, Level l, InteractionHand hand, BlockHitResult hit) {
 		for (UseBlock h : USE_BLOCK) {
 			InteractionResult r = h.use(p, l, hand, hit);
-			if (r != InteractionResult.PASS) return r;
+			if (r != InteractionResult.PASS) return sided(r, l);
 		}
 		return InteractionResult.PASS;
 	}
@@ -72,7 +77,7 @@ public final class Hooks {
 	public static InteractionResult useEntity(Player p, Level l, InteractionHand hand, Entity e) {
 		for (UseEntity h : USE_ENTITY) {
 			InteractionResult r = h.use(p, l, hand, e);
-			if (r != InteractionResult.PASS) return r;
+			if (r != InteractionResult.PASS) return sided(r, l);
 		}
 		return InteractionResult.PASS;
 	}
@@ -80,7 +85,7 @@ public final class Hooks {
 	public static InteractionResult useItem(Player p, Level l, InteractionHand hand) {
 		for (UseItem h : USE_ITEM) {
 			InteractionResult r = h.use(p, l, hand);
-			if (r != InteractionResult.PASS) return r;
+			if (r != InteractionResult.PASS) return sided(r, l);
 		}
 		return InteractionResult.PASS;
 	}

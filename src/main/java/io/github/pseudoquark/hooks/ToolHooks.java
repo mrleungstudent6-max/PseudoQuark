@@ -96,7 +96,7 @@ public final class ToolHooks {
 			} else if (s.getBlock() instanceof BeaconBeamBlock b && !(b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !s.getValue(RedstoneLampBlock.LIT))) {
 				next = mix(color, io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b));
 				if (s.getBlock() instanceof StainedGlassBlock || s.getBlock() instanceof StainedGlassPaneBlock) strength = Math.max(0.25F, strength * 0.75F);
-			} else if (s.getLightBlock() >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
+			} else if (s.getLightBlock(level, at) >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
 			if (next != color) {
 				if (length > 0) out.add(new Beam(start, dir, length, color, strength));
 				if (length > 0) start = at.immutable();
@@ -109,7 +109,7 @@ public final class ToolHooks {
 	}
 
 	private static int mix(int a, int b) {
-		return a == -1 ? 0xFF000000 | b : ARGB.average(a, 0xFF000000 | b);
+		return a == -1 ? 0xFF000000 | b : FastColor.ARGB32.average(a, 0xFF000000 | b);
 	}
 
 	private static int crystalColor(BlockState s) {
@@ -244,7 +244,7 @@ public final class ToolHooks {
 		});
 		Hooks.DEATH.add((e, source) -> {
 			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level() instanceof ServerLevel l && Features.on("ambience_discs"))
-				e.spawnAtLocation(l, new ItemStack(Content.item("music_disc_" + DISCS.get(l.getRandom().nextInt(DISCS.size())))));
+				e.spawnAtLocation(new ItemStack(Content.item("music_disc_" + DISCS.get(l.getRandom().nextInt(DISCS.size())))));
 		});
 		Hooks.EXTRA_LOOT.add((table, registries, out) -> {
 			for (String name : extra(table.getPath())) read(name, registries).pools.forEach(out);

@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -100,7 +99,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 		if (side == null || !c.getItemInHand().is(asItem())) return false;
 		if (c.replacingClickedOnBlock()) return c.getClickedFace() == side.getOpposite();
 		Vec3 v = c.getClickLocation().subtract(Vec3.atCenterOf(c.getClickedPos()));
-		return v.dot(side.getUnitVec3()) < 0;
+		return v.dot(Vec3.atLowerCornerOf(side.getNormal())) < 0;
 	}
 
 	@Override
@@ -114,9 +113,9 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState s, LevelReader l, ScheduledTickAccess t, BlockPos pos, Direction d, BlockPos np, BlockState ns, RandomSource r) {
-		if (s.getValue(WATERLOGGED)) t.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
-		return super.updateShape(s, l, t, pos, d, np, ns, r);
+	protected BlockState updateShape(BlockState s, Direction d, BlockState ns, LevelAccessor l, BlockPos pos, BlockPos np) {
+		if (s.getValue(WATERLOGGED)) l.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+		return super.updateShape(s, d, ns, l, pos, np);
 	}
 
 	@Override

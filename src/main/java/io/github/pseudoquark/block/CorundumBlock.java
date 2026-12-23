@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -53,7 +52,7 @@ public class CorundumBlock extends HalfTransparentBlock {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath();
 		boolean wax = grows && stack.is(Items.HONEYCOMB), strip = !grows && stack.is(ItemTags.AXES);
 		if (!wax && !strip) return super.useItemOn(stack, s, l, pos, player, hand, hit);
@@ -63,6 +62,6 @@ public class CorundumBlock extends HalfTransparentBlock {
 			else stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
 			l.levelEvent(wax ? 3003 : 3004, pos, 0);
 		}
-		return InteractionResult.SUCCESS;
+		return ItemInteractionResult.sidedSuccess(l.isClientSide());
 	}
 }

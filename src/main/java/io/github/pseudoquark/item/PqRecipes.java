@@ -75,6 +75,11 @@ public final class PqRecipes {
 		}
 
 		@Override
+		public boolean canCraftInDimensions(int w, int h) {
+			return w * h >= 2;
+		}
+
+		@Override
 		public RecipeSerializer<ElytraDuplication> getSerializer() {
 			return ELYTRA;
 		}
@@ -113,6 +118,11 @@ public final class PqRecipes {
 		}
 
 		@Override
+		public boolean canCraftInDimensions(int w, int h) {
+			return w * h >= 2;
+		}
+
+		@Override
 		public RecipeSerializer<DyeFrame> getSerializer() {
 			return DYE_FRAME;
 		}
@@ -120,7 +130,6 @@ public final class PqRecipes {
 
 	static class RunicEtching implements SmithingRecipe {
 		static final RunicEtching INSTANCE = new RunicEtching();
-		private Ingredient bases;
 
 		/** Rune value for an addition, or null when it is not usable. */
 		static Integer rune(ItemStack add) {
@@ -147,20 +156,24 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public Optional<Ingredient> templateIngredient() {
-			return Optional.of(Ingredient.of(Content.item("runic_template")));
+		public boolean isTemplateIngredient(ItemStack s) {
+			return s.is(Content.item("runic_template"));
 		}
 
 		/** Only used for slot filtering; the enchantment check happens in matches. */
 		@Override
-		public Optional<Ingredient> baseIngredient() {
-			if (bases == null) bases = Ingredient.of(BuiltInRegistries.ITEM.stream().filter(i -> i.getDefaultMaxStackSize() == 1 || i == Items.ENCHANTED_BOOK));
-			return Optional.of(bases);
+		public boolean isBaseIngredient(ItemStack s) {
+			return s.getItem().getDefaultMaxStackSize() == 1 || s.is(Items.ENCHANTED_BOOK);
 		}
 
 		@Override
-		public Optional<Ingredient> additionIngredient() {
-			return Optional.of(Ingredient.of(BuiltInRegistries.ITEM.stream().filter(i -> i != Items.AIR && rune(new ItemStack(i)) != null)));
+		public boolean isAdditionIngredient(ItemStack s) {
+			return !s.isEmpty() && rune(s) != null;
+		}
+
+		@Override
+		public ItemStack getResultItem(HolderLookup.Provider registries) {
+			return ItemStack.EMPTY;
 		}
 
 		@Override
@@ -171,11 +184,6 @@ public final class PqRecipes {
 		@Override
 		public boolean showNotification() {
 			return false;
-		}
-
-		@Override
-		public PlacementInfo placementInfo() {
-			return PlacementInfo.NOT_PLACEABLE;
 		}
 
 		@Override

@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jetbrains.annotations.Nullable;
@@ -68,7 +67,7 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 			l.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 16, 0.2, 0.2, 0.2, 0.4);
 			l.sendParticles(ParticleTypes.REVERSE_PORTAL, to.getX() + 0.5, to.getY() + 0.3, to.getZ() + 0.5, 16, 0.2, 0.2, 0.2, 0.05);
 			l.playSound(null, to, SoundEvents.CHORUS_FLOWER_GROW, SoundSource.BLOCKS, 0.4F, 1.4F);
-			if (!copy && r.nextInt(100) < Features.opt("chorus_vegetation", "endermite_chance")) EntityType.ENDERMITE.spawn(l, pos, EntitySpawnReason.TRIGGERED);
+			if (!copy && r.nextInt(100) < Features.opt("chorus_vegetation", "endermite_chance")) EntityType.ENDERMITE.spawn(l, pos, MobSpawnType.TRIGGERED);
 			return true;
 		}
 		return false;
@@ -85,7 +84,7 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	@Override
-	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, @Nullable Orientation o, boolean moved) {
+	protected void neighborChanged(BlockState s, Level l, BlockPos pos, Block b, BlockPos from, boolean moved) {
 		if (l instanceof ServerLevel server && nearWater(l, pos)) teleport(server, pos, s, false);
 	}
 
