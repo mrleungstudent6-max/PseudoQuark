@@ -21,7 +21,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /**
- * The hand-written generators. Every random choice comes from the feature's own RandomSource (same seed, same world) and nothing is
+ * The hand-written generators. Every random choice comes from the feature's own Random (same seed, same world) and nothing is
  * written further than 15 blocks from the origin, so chunk order matters no more than it does for vanilla decorations.
  */
 public final class SpecialFeature extends Feature<SpecialFeature.Config> {
@@ -41,7 +41,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	@Override
 	public boolean place(FeaturePlaceContext<Config> context) {
 		WorldGenLevel l = context.level();
-		RandomSource r = context.random();
+		Random r = context.random();
 		BlockPos o = context.origin();
 		return switch (context.config().kind) {
 			case "cluster" -> cluster(l, r, o, context.config().block.orElseThrow());
@@ -80,7 +80,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	}
 
 	/** Lumpy ellipsoid that replaces natural stone only, so ores and vanilla stone veins stay. */
-	private boolean cluster(WorldGenLevel l, RandomSource r, BlockPos o, Block b) {
+	private boolean cluster(WorldGenLevel l, Random r, BlockPos o, Block b) {
 		String id = Registry.BLOCK.getKey(b).getPath();
 		if (Features.opt("stone_clusters", id) == 0 || r.nextInt(Math.max(1, Features.opt("stone_clusters", "rarity"))) != 0) return false;
 		int max = Mth.clamp(Features.opt("stone_clusters", "size"), 3, 14);
@@ -98,7 +98,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return any;
 	}
 
-	private static boolean corundum(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean corundum(WorldGenLevel l, Random r, BlockPos o) {
 		BlockPos center = floor(l, o, 16);
 		if (center == null || !deep(l.getBlockState(center.below()))) return false;
 		Block crystal = Content.block(CORUNDUM.get(r.nextInt(CORUNDUM.size())) + "_corundum"), cluster = io.github.pseudoquark.block.CorundumBlock.cluster(crystal);
@@ -118,14 +118,14 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return true;
 	}
 
-	private static boolean monsterBox(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean monsterBox(WorldGenLevel l, Random r, BlockPos o) {
 		BlockPos p = floor(l, o, 10);
 		if (p == null || r.nextInt(3) != 0) return false;
 		l.setBlock(p, Content.block("monster_box").defaultBlockState(), 2);
 		return true;
 	}
 
-	private static boolean fairyRing(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean fairyRing(WorldGenLevel l, Random r, BlockPos o) {
 		Block[] flowers = {Blocks.POPPY, Blocks.DANDELION, Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.LILY_OF_THE_VALLEY, Blocks.ALLIUM};
 		Block flower = flowers[r.nextInt(flowers.length)];
 		List<BlockPos> ring = new ArrayList<>();
@@ -148,7 +148,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return true;
 	}
 
-	private boolean fallenLog(WorldGenLevel l, RandomSource r, BlockPos o, Block log) {
+	private boolean fallenLog(WorldGenLevel l, Random r, BlockPos o, Block log) {
 		if (Features.on("hollow_logs")) log = Content.block("hollow_" + Registry.BLOCK.getKey(log).getPath());
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 		int n = 4 + r.nextInt(3);
@@ -169,7 +169,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return true;
 	}
 
-	private static boolean chorus(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean chorus(WorldGenLevel l, Random r, BlockPos o) {
 		boolean any = false;
 		for (int i = 0; i < 40; i++) {
 			BlockPos p = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, o.offset(r.nextInt(15) - 7, 0, r.nextInt(15) - 7));
@@ -181,7 +181,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return any;
 	}
 
-	private static boolean spire(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean spire(WorldGenLevel l, Random r, BlockPos o) {
 		if (!l.getBlockState(o.below()).is(Blocks.END_STONE)) return false;
 		int h = 28 + r.nextInt(16);
 		double turn = r.nextDouble() * 6.28;
@@ -202,7 +202,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return true;
 	}
 
-	private static boolean spike(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean spike(WorldGenLevel l, Random r, BlockPos o) {
 		BlockPos.MutableBlockPos p = o.mutable();
 		if (!l.getFluidState(p).is(FluidTags.LAVA)) return false;
 		while (p.getY() > l.getMinBuildHeight() + 2 && l.getFluidState(p).is(FluidTags.LAVA)) p.move(Direction.DOWN);
@@ -234,7 +234,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		return true;
 	}
 
-	private static boolean wealdFloor(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private static boolean wealdFloor(WorldGenLevel l, Random r, BlockPos o) {
 		boolean any = false;
 		BlockState s = Content.block("glow_mushroom").defaultBlockState();
 		for (int i = 0; i < 10; i++) {

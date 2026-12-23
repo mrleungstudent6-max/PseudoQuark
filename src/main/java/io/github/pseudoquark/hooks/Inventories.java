@@ -1,5 +1,6 @@
 package io.github.pseudoquark.hooks;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.platform.Hooks;
 import io.github.pseudoquark.*;
@@ -331,7 +332,7 @@ public final class Inventories {
 		List<Slot> slots = container ? storage(p.containerMenu, p) : backpack(p.containerMenu, p, Features.opt("inventory_sorting", "sort_hotbar") != 0);
 		// the open box would lose track of its item if that moved
 		if (!container) slots.removeIf(s -> p.containerMenu.slots.stream().anyMatch(o -> o.container instanceof HeldBox h && s.getItem() == h.box));
-		if (!sort(slots, p)) p.displayClientMessage(Component.translatable("pseudoquark.sort.unsafe"), true);
+		if (!sort(slots, p)) p.displayClientMessage(new TranslatableComponent("pseudoquark.sort.unsafe"), true);
 		p.containerMenu.broadcastChanges();
 	}
 

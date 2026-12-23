@@ -280,16 +280,6 @@
      "functions": [
       {
        "function": "minecraft:set_nbt",
-       "tag": "{pseudoquark:{tome:\"minecraft:swift_sneak\"}}"
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "pseudoquark:ancient_tome",
-     "functions": [
-      {
-       "function": "minecraft:set_nbt",
        "tag": "{pseudoquark:{tome:\"minecraft:thorns\"}}"
       }
      ]

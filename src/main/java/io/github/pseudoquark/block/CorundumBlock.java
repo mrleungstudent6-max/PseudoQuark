@@ -38,7 +38,7 @@ public class CorundumBlock extends HalfTransparentBlock {
 	}
 
 	@Override
-	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 		if (!grows || pos.getY() > 24 || !Features.on("corundum") || r.nextInt(5) != 0) return;
 		int max = Features.opt("corundum", "max_height"), height = 1;
 		if (!l.isEmptyBlock(pos.above())) return;

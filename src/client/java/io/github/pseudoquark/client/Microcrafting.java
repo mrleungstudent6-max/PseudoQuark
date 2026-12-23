@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.Features;
 import java.util.*;
 import net.minecraft.client.Minecraft;
@@ -65,7 +66,7 @@ public final class Microcrafting {
 	static void draw(Draw g, int x, int y) {
 		if (QUEUE.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
-		g.drawString(mc.font, Component.translatable("pseudoquark.crafting.next", QUEUE.peek().name.getHoverName()), x + 18, y - 11, -1);
+		g.drawString(mc.font, new TranslatableComponent("pseudoquark.crafting.next", QUEUE.peek().name.getHoverName()), x + 18, y - 11, -1);
 		g.renderFakeItem(QUEUE.peek().name, x, y - 16);
 	}
 }

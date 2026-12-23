@@ -19,7 +19,7 @@ abstract class ItemMixin {
 		if (stack.is(Items.CLOCK) && level instanceof ServerLevel server) TweakHooks.compassTick(stack, server, owner);
 	}
 
-	@ModifyReturnValue(method = "allowedIn", at = @At("RETURN"))
+	@ModifyReturnValue(method = "allowdedIn", at = @At("RETURN"))
 	private boolean pseudoquark$listed(boolean allowed) {
 		return allowed && Content.listed((Item) (Object) this);
 	}

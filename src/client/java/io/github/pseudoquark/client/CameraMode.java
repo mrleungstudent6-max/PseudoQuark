@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.pseudoquark.*;
 import java.time.LocalDate;
@@ -82,7 +83,7 @@ public final class CameraMode {
 		if (grid == 1) for (int i = 1; i < 3; i++) lines(g, w * i / 3, h * i / 3, w, h);
 		if (grid == 2) lines(g, w / 2, h / 2, w, h);
 		if (grid == 3) for (double d : new double[]{0.382, 0.618}) lines(g, (int) (w * d), (int) (h * d), w, h);
-		g.drawCenteredString(mc.font, Component.translatable("pseudoquark.camera.hint"), w / 2, h - 14, 0xFFFFFFFF);
+		g.drawCenteredString(mc.font, new TranslatableComponent("pseudoquark.camera.hint"), w / 2, h - 14, 0xFFFFFFFF);
 	}
 
 	private static void lines(Draw g, int x, int y, int w, int h) {

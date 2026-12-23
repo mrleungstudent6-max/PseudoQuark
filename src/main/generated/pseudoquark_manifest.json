@@ -1599,80 +1599,6 @@
   ]
  },
  {
-  "id": "vertical_mangrove_planks",
-  "type": "cube",
-  "copy": "minecraft:mangrove_planks",
-  "feature": "vertical_planks",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "vertical",
-   "minecraft:mangrove_planks"
-  ]
- },
- {
-  "id": "mangrove_bookshelf",
-  "type": "cube",
-  "copy": "minecraft:bookshelf",
-  "feature": "variant_bookshelves",
-  "name": [
-   "bookshelf",
-   "minecraft:mangrove_planks"
-  ]
- },
- {
-  "id": "mangrove_ladder",
-  "type": "ladder",
-  "copy": "minecraft:ladder",
-  "feature": "variant_ladders",
-  "name": [
-   "ladder",
-   "minecraft:mangrove_planks"
-  ]
- },
- {
-  "id": "mangrove_chest",
-  "type": "chest",
-  "copy": "minecraft:chest",
-  "feature": "variant_chests",
-  "name": [
-   "chest",
-   "minecraft:mangrove_planks"
-  ]
- },
- {
-  "id": "mangrove_post",
-  "type": "post",
-  "copy": "minecraft:mangrove_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:mangrove_log"
-  ]
- },
- {
-  "id": "stripped_mangrove_post",
-  "type": "post",
-  "copy": "minecraft:stripped_mangrove_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:stripped_mangrove_log"
-  ]
- },
- {
-  "id": "hollow_mangrove_log",
-  "type": "hollow",
-  "copy": "minecraft:mangrove_log",
-  "feature": "hollow_logs",
-  "name": [
-   "hollow",
-   "minecraft:mangrove_log"
-  ]
- },
- {
   "id": "vertical_crimson_planks",
   "type": "cube",
   "copy": "minecraft:crimson_planks",
@@ -2214,36 +2140,6 @@
   "name": [
    "hedge",
    "minecraft:dark_oak_leaves"
-  ]
- },
- {
-  "id": "mangrove_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:mangrove_leaves",
-  "feature": "leaf_carpet",
-  "tintof": "minecraft:mangrove_leaves",
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:mangrove_leaves"
-  ]
- },
- {
-  "id": "mangrove_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": "minecraft:mangrove_leaves",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:mangrove_leaves"
   ]
  },
  {
@@ -2969,24 +2865,6 @@
   "type": "wall",
   "copy": "pseudoquark:blue_nether_bricks",
   "feature": "more_brick_types"
- },
- {
-  "id": "carved_mud_bricks",
-  "type": "cube",
-  "copy": "minecraft:mud_bricks",
-  "feature": "more_mud_blocks"
- },
- {
-  "id": "mud_pillar",
-  "type": "pillar",
-  "copy": "minecraft:mud_bricks",
-  "feature": "more_mud_blocks"
- },
- {
-  "id": "mud_brick_lattice",
-  "type": "pane",
-  "copy": "minecraft:mud_bricks",
-  "feature": "more_mud_blocks"
  },
  {
   "id": "potted_short_grass",
@@ -5825,17 +5703,6 @@
   ]
  },
  {
-  "id": "mangrove_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:mangrove_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:mangrove_slab",
-  "name": [
-   "vertical",
-   "minecraft:mangrove_slab"
-  ]
- },
- {
   "id": "mossy_cobblestone_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:mossy_cobblestone_slab",
@@ -5855,17 +5722,6 @@
   "name": [
    "vertical",
    "minecraft:mossy_stone_brick_slab"
-  ]
- },
- {
-  "id": "mud_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:mud_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:mud_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:mud_brick_slab"
   ]
  },
  {

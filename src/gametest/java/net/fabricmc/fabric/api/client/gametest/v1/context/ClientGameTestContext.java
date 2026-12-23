@@ -1,5 +1,6 @@
 package net.fabricmc.fabric.api.client.gametest.v1.context;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import java.nio.file.*;
 import java.util.concurrent.TimeUnit;
 import java.util.function.*;
@@ -8,7 +9,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.world.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.contents.TranslatableContents;
 
 /** Used from the test thread; everything that touches the game is handed to the render thread. */
 public final class ClientGameTestContext {
@@ -70,7 +70,7 @@ public final class ClientGameTestContext {
 
 	public void clickScreenButton(String key) {
 		runOnClient(mc -> {
-			for (var w : mc.screen.children()) if (w instanceof AbstractButton b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
+			for (var w : mc.screen.children()) if (w instanceof AbstractButton b && b.getMessage() instanceof TranslatableComponent t && t.getKey().equals(key)) {
 				b.onPress();
 				return;
 			}

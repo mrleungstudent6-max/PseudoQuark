@@ -90,7 +90,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public void animateTick(BlockState s, Level level, BlockPos pos, RandomSource r) {
+		public void animateTick(BlockState s, Level level, BlockPos pos, Random r) {
 			super.animateTick(s, level, pos, r);
 			if (s.getValue(LIT) && this == Content.block("blackstone_furnace") && level.getBlockState(pos.below()).is(BlockTags.SOUL_FIRE_BASE_BLOCKS)) {
 				Direction d = s.getValue(FACING);
@@ -259,14 +259,14 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 			if (r.nextInt(25) != 0) return;
 			int near = 0;
 			for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 1, 4))) if (l.getBlockState(p).is(this) && ++near >= 5) return;
 			spread(s, l, pos, r);
 		}
 
-		private void spread(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+		private void spread(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 			BlockPos p = pos.offset(r.nextInt(5) - 2, r.nextInt(3) - 1, r.nextInt(5) - 2);
 			if (l.isEmptyBlock(p) && s.canSurvive(l, p)) l.setBlock(p, s, 2);
 		}
@@ -277,17 +277,17 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
+		public boolean isBonemealSuccess(Level l, Random r, BlockPos pos, BlockState s) {
 			return true;
 		}
 
 		@Override
-		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
+		public void performBonemeal(ServerLevel l, Random r, BlockPos pos, BlockState s) {
 			if (r.nextInt(4) == 0) growGiant(l, pos, r);
 			else for (int i = 0; i < 4; i++) spread(s, l, pos, r);
 		}
 
-		public static boolean growGiant(LevelAccessor l, BlockPos pos, RandomSource r) {
+		public static boolean growGiant(LevelAccessor l, BlockPos pos, Random r) {
 			int h = 4 + r.nextInt(3);
 			for (int y = 1; y <= h; y++) if (!l.getBlockState(pos.above(y)).getMaterial().isReplaceable()) return false;
 			BlockState stem = Content.block("glow_mushroom_stem").defaultBlockState(), cap = Content.block("glow_mushroom_block").defaultBlockState();
@@ -314,7 +314,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+		public void tick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 			l.removeBlock(pos, false);
 		}
 
@@ -375,7 +375,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {}
+		public void randomTick(BlockState s, ServerLevel l, BlockPos pos, Random r) {}
 
 		@Override
 		public ItemStack getCloneItemStack(BlockGetter l, BlockPos pos, BlockState s) {

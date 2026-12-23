@@ -5,7 +5,9 @@
   "mixins": [
     "AbstractContainerMenuMixin",
     "BeaconColourMixin",
+    "DeathMixin",
     "EntityDataMixin",
+    "PlayerDeathMixin",
     "PlayerListMixin"
   ],
   "injectors": {

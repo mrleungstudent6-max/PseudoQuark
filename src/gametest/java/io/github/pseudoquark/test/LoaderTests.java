@@ -86,16 +86,15 @@ public class LoaderTests {
 		var pig = h.spawnWithNoFreeWill(EntityType.PIG, 2, 2, 2);
 		LootContext.Builder context = new LootContext.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, pig.position()).withParameter(LootContextParams.THIS_ENTITY, pig);
 		Set<Item> out = new HashSet<>();
-		for (int i = 0; i < times; i++) t.getRandomItems(context.withRandom(net.minecraft.util.RandomSource.create(i + 1)).create(LootContextParamSets.GIFT)).forEach(s -> out.add(s.getItem()));
+		for (int i = 0; i < times; i++) t.getRandomItems(context.withRandom(new Random(i + 1)).create(LootContextParamSets.GIFT)).forEach(s -> out.add(s.getItem()));
 		pig.discard();
 		return out;
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lootIsExtended(GameTestHelper h) {
-		Set<Item> dug = roll(h, "chests/ancient_city", 400);
-		Kit.assertTrue(h, dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.ECHO_SHARD), "ancient cities hold " + dug);
 		Set<Item> chest = roll(h, "chests/stronghold_library", 400);
+		Kit.assertTrue(h, chest.contains(Content.item("ashen_sapling")) && chest.contains(Items.ENCHANTED_BOOK), "libraries hold " + chest);
 		Kit.assertTrue(h, chest.stream().anyMatch(i -> net.minecraft.core.Registry.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
 		h.succeed();
 	}
@@ -146,6 +145,11 @@ public class LoaderTests {
 		}
 		// every dye leads to the glint picture of its own colour
 		for (DyeColor d : DyeColor.values()) Kit.assertTrue(h, PqItems.glint(PqItems.dye(null, List.of(d))) == d, d + " keeps its colour");
+		Map<String, DyeColor> crystals = Map.of("red", DyeColor.RED, "orange", DyeColor.ORANGE, "yellow", DyeColor.YELLOW, "green", DyeColor.LIME, "blue", DyeColor.BLUE, "indigo", DyeColor.PURPLE, "violet", DyeColor.PURPLE, "white", DyeColor.WHITE);
+		crystals.forEach((k, want) -> {
+			DyeColor got = PqItems.glint(Integer.parseInt(Content.ENTRIES.get(k + "_corundum_cluster").json().get("rgb").getAsString(), 16));
+			Kit.assertTrue(h, got == want, k + " corundum glints " + got);
+		});
 		h.getLevel().getServer().getPlayerList().remove(p);
 		h.succeed();
 	}

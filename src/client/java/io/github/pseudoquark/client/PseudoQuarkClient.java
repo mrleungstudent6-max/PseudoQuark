@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -36,14 +37,14 @@ public final class PseudoQuarkClient {
 		if (Placement.get(mc.player) != null) {
 			Placement.clear(mc.player);
 			send(Net.LOCK_ROTATION, 0, 0);
-			mc.player.displayClientMessage(Component.translatable("pseudoquark.rotation_unlocked"), true);
+			mc.player.displayClientMessage(new TranslatableComponent("pseudoquark.rotation_unlocked"), true);
 			return;
 		}
 		if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() == HitResult.Type.MISS) return;
 		Placement.Lock lock = Placement.of(mc.level.getBlockState(hit.getBlockPos()), hit.getDirection(), hit.getLocation().y - Math.floor(hit.getLocation().y));
 		Placement.set(mc.player, lock.dir().get3DDataValue() + 1, lock.half());
 		send(Net.LOCK_ROTATION, lock.dir().get3DDataValue() + 1, lock.half());
-		mc.player.displayClientMessage(Component.translatable("pseudoquark.rotation_locked", lock.dir().getName()), true);
+		mc.player.displayClientMessage(new TranslatableComponent("pseudoquark.rotation_locked", lock.dir().getName()), true);
 	}
 
 	/** Client only, so it also works on servers without the mod. The screen opens on the next tick, once the chat has closed. */

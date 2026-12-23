@@ -49,7 +49,7 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	private boolean teleport(ServerLevel l, BlockPos pos, BlockState s, boolean copy) {
-		RandomSource r = l.getRandom();
+		Random r = l.getRandom();
 		int range = Features.opt("chorus_vegetation", "teleport_range");
 		for (int i = 0; i < 32; i++) {
 			BlockPos to = pos.offset(r.nextInt(range * 2 + 1) - range, r.nextInt(5) - 2, r.nextInt(range * 2 + 1) - range);
@@ -66,7 +66,7 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	@Override
-	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void randomTick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 		if (Features.on("chorus_vegetation") && r.nextInt(20) == 0) teleport(l, pos, s, false);
 	}
 
@@ -86,12 +86,12 @@ public class ChorusVegetationBlock extends BushBlock implements BonemealableBloc
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
+	public boolean isBonemealSuccess(Level l, Random r, BlockPos pos, BlockState s) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
+	public void performBonemeal(ServerLevel l, Random r, BlockPos pos, BlockState s) {
 		for (int i = 0, n = 2 + r.nextInt(3); i < n; i++) teleport(l, pos, s, true);
 		teleport(l, pos, s, false);
 	}

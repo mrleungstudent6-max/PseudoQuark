@@ -44,10 +44,10 @@ public final class ScreenHooks {
 		if (s.isEmpty()) return false;
 		List<String> names = new ArrayList<>(List.of(s.getHoverName().getString()));
 		ItemData.enchantments(s).forEach((e, level) -> {
-			names.add(Component.translatable(e.getDescriptionId()).getString());
+			names.add(new TranslatableComponent(e.getDescriptionId()).getString());
 			names.add(e.getFullname(level).getString());
 		});
-		PotionUtils.getMobEffects(s).forEach(e -> names.add(Component.translatable(e.getDescriptionId()).getString()));
+		PotionUtils.getMobEffects(s).forEach(e -> names.add(new TranslatableComponent(e.getDescriptionId()).getString()));
 		boolean exact = q.length() > 1 && q.startsWith("\"") && q.endsWith("\"");
 		String needle = exact ? q.substring(1, q.length() - 1) : q.replace("\"", "");
 		return names.stream().map(n -> n.toLowerCase(Locale.ROOT)).anyMatch(n -> exact ? n.equals(needle) : n.contains(needle));
@@ -64,7 +64,7 @@ public final class ScreenHooks {
 	// ------------------------------------------------------------ containers
 
 	private static Button button(String symbol, String tip, Button.OnPress press) {
-		return Widgets.button(0, 0, 14, 14, Component.literal(symbol), Component.translatable(tip), press);
+		return Widgets.button(0, 0, 14, 14, new TextComponent(symbol), new TranslatableComponent(tip), press);
 	}
 
 	private static void container(Minecraft mc, AbstractContainerScreen<?> screen, Consumer<AbstractWidget> add) {
@@ -83,11 +83,11 @@ public final class ScreenHooks {
 			own.add(new Placed(button("▼", "pseudoquark.extract", b -> PseudoQuarkClient.send(Net.EXTRACT, Screen.hasShiftDown() ^ shiftLocked ? 1 : 0, 0)), 2, -51, true));
 			own.add(new Placed(button(shiftLocked ? "●" : "○", "pseudoquark.lockshift", b -> {
 				shiftLocked = !shiftLocked;
-				b.setMessage(Component.literal(shiftLocked ? "●" : "○"));
+				b.setMessage(new TextComponent(shiftLocked ? "●" : "○"));
 			}), 2, -35, true));
 		}
 		if (box && Features.on("chest_searching")) {
-			EditBox e = new Widgets.HintBox(mc.font, 0, 0, 78, 12, Component.translatable("pseudoquark.search"));
+			EditBox e = new Widgets.HintBox(mc.font, 0, 0, 78, 12, new TranslatableComponent("pseudoquark.search"));
 			e.setResponder(ScreenHooks::setSearch);
 			own.add(new Placed(e, -84, 3, false));
 		}
@@ -123,7 +123,7 @@ public final class ScreenHooks {
 		if (recipes != null && recipes.canConsumeInput()) return true;
 		var at = screen.getFocused();
 		while (at instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && c.getFocused() != null) at = c.getFocused();
-		return at instanceof EditBox b && b.canConsumeInput() || at instanceof MultiLineEditBox m && m.visible && m.isFocused();
+		return at instanceof EditBox b && b.canConsumeInput();
 	}
 
 	private static boolean pressed(KeyMapping k, int key, int scan) {
@@ -156,7 +156,7 @@ public final class ScreenHooks {
 
 	/** Presses the first Back / Done / Cancel style button; false when the screen has none. */
 	public static boolean back(Screen screen) {
-		for (Component text : List.of(CommonComponents.GUI_BACK, CommonComponents.GUI_DONE, CommonComponents.GUI_CANCEL, CommonComponents.GUI_NO, Component.translatable("menu.returnToGame"))) {
+		for (Component text : List.of(CommonComponents.GUI_BACK, CommonComponents.GUI_DONE, CommonComponents.GUI_CANCEL, CommonComponents.GUI_NO, new TranslatableComponent("menu.returnToGame"))) {
 			AbstractButton b = find(screen.children(), text.getString());
 			if (b == null) continue;
 			b.playDownSound(Minecraft.getInstance().getSoundManager());
@@ -180,12 +180,12 @@ public final class ScreenHooks {
 		int x = screen.width - 160, y = screen.height - 40;
 		for (int i = 0; i < Net.EMOTES.size(); i++) {
 			int n = i;
-			Button b = Widgets.button(x + i % 3 * 52, y - 68 + i / 3 * 17, 50, 15, Component.translatable("emote.pseudoquark." + Net.EMOTES.get(i)), null, q -> PseudoQuarkClient.send(Net.EMOTE, n, 0));
+			Button b = Widgets.button(x + i % 3 * 52, y - 68 + i / 3 * 17, 50, 15, new TranslatableComponent("emote.pseudoquark." + Net.EMOTES.get(i)), null, q -> PseudoQuarkClient.send(Net.EMOTE, n, 0));
 			b.visible = emotePanel;
 			panel.add(b);
 		}
 		panel.forEach(add);
-		add.accept(Widgets.button(x + 104, y + 2, 50, 15, Component.translatable("pseudoquark.emotes"), null, q -> {
+		add.accept(Widgets.button(x + 104, y + 2, 50, 15, new TranslatableComponent("pseudoquark.emotes"), null, q -> {
 			emotePanel = !emotePanel;
 			panel.forEach(b -> b.visible = emotePanel);
 		}));
@@ -196,6 +196,6 @@ public final class ScreenHooks {
 		Minecraft mc = Minecraft.getInstance();
 		if (screen instanceof AbstractContainerScreen<?> c) container(mc, c, add);
 		if (screen instanceof ChatScreen c && Features.on("emotes")) chat(c, add);
-		if (screen instanceof OptionsScreen) add.accept(Widgets.button(screen.width - 26, 6, 20, 20, Component.literal("PQ"), Component.translatable("pseudoquark.config.title"), b -> mc.setScreen(new ConfigScreen(screen))));
+		if (screen instanceof OptionsScreen) add.accept(Widgets.button(screen.width - 26, 6, 20, 20, new TextComponent("PQ"), new TranslatableComponent("pseudoquark.config.title"), b -> mc.setScreen(new ConfigScreen(screen))));
 	}
 }

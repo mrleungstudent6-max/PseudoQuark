@@ -19,7 +19,7 @@ public class ServerClientTests implements FabricClientGameTest {
 		var entries = net.fabricmc.loader.api.FabricLoader.getInstance().getEntrypointContainers("modmenu", com.terraformersmc.modmenu.api.ModMenuApi.class);
 		check(entries.stream().anyMatch(e -> e.getProvider().getMetadata().getId().equals(PseudoQuark.ID) && c.computeOnClient(mc -> e.getEntrypoint().getModConfigScreenFactory().create(null) instanceof ConfigScreen)), "no Mod Menu entry");
 		Properties p = new Properties();
-		p.setProperty("level-type", "minecraft:flat");
+		p.setProperty("level-type", "flat");
 		p.setProperty("spawn-protection", "0");
 		try (TestDedicatedServerContext s = c.worldBuilder().createServer(p)) {
 			try (TestServerConnection con = s.connect()) {

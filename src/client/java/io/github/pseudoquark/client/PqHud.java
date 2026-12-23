@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
@@ -113,7 +114,7 @@ public final class PqHud {
 			if (!PqItems.ABACUS.on(s)) continue;
 			if (mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
 				int n = PqItems.Abacus.count(s, mc.level, hit.getBlockPos());
-				if (n >= 0) g.drawString(mc.font, Component.translatable("pseudoquark.abacus", n), x + 10, y + 4, -1);
+				if (n >= 0) g.drawString(mc.font, new TranslatableComponent("pseudoquark.abacus", n), x + 10, y + 4, -1);
 			}
 			break;
 		}
@@ -131,6 +132,6 @@ public final class PqHud {
 			};
 			g.drawString(mc.font, arrow + (lock.half() == 2 ? "▀" : lock.half() == 1 ? "▄" : ""), x + 10, y - 12, 0xFF80D0FF);
 		}
-		if (PseudoQuarkClient.autoWalk) g.drawCenteredString(mc.font, Component.translatable("pseudoquark.autowalk"), x, g.guiHeight() - 72, 0xFFFFFFFF);
+		if (PseudoQuarkClient.autoWalk) g.drawCenteredString(mc.font, new TranslatableComponent("pseudoquark.autowalk"), x, g.guiHeight() - 72, 0xFFFFFFFF);
 	}
 }

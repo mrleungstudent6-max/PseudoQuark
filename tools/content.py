@@ -122,7 +122,7 @@ f = 'gold_bars'; save('gold_bars', grid_alpha('gold_bars', hexc('f0c93a'))); pan
 shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars', 16)
 
 # ---- wood types (own sets first so every derived family can use them)
-VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'crimson', 'warped']
+VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'crimson', 'warped']
 def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
@@ -131,7 +131,6 @@ def woodset(k, f, n, z, c, barkc):
         column(i, 'oak_log', f, nn, zz, B(side), B(end), flammable=[5, 5], **({} if i.startswith('strip') else {'strip': 'stripped_'+i}))
         for kd in ('block', 'item'): tag(kd, f'{NS}:{k}_logs', P(i))
     for kd in ('block', 'item'): tag(kd, 'logs_that_burn', f'#{NS}:{k}_logs')
-    tag('block', 'overworld_natural_logs', P(k+'_log'))
     for a in ('', 'stripped_'): shaped(a+k+'_wood', f, ['##', '##'], {'#': P(a+k+'_log')}, a+k+'_wood', 3)
     p = k+'_planks'; cube(p, 'oak_planks', f, n+' Planks', z+'木材', flammable=[5, 20]); shapeless(p, f, [f'#{NS}:{k}_logs'], p, 4)
     for kd in ('block', 'item'): tag(kd, 'planks', P(p))
@@ -152,7 +151,7 @@ def woodset(k, f, n, z, c, barkc):
     model(i, 'pressure_plate_up', t); model(i+'_down', 'pressure_plate_down', t); clone('blockstates', 'oak_pressure_plate', i, [('minecraft:block/oak_pressure_plate', mid(i))]); itemdef(i, mid(i)); drop(i); shaped(i, f, ['##'], {'#': P(p)}, i, 1, 'redstone')
     i = k+'_door'; block(i, 'door', 'oak_door', f, n+' Door', z+'門', wood=k)
     for h in ('top', 'bottom'): save(f'{i}_{h}', door_tex(i, c, h))
-    for v in ('bottom_left', 'bottom_left_open', 'bottom_right', 'bottom_right_open', 'top_left', 'top_left_open', 'top_right', 'top_right_open'): model(f'{i}_{v}', 'door_'+v, {'top': B(i+'_top'), 'bottom': B(i+'_bottom')})
+    for v in ('bottom', 'bottom_hinge', 'top', 'top_hinge'): model(f'{i}_{v}', 'door_'+v.replace('hinge', 'rh'), {'top': B(i+'_top'), 'bottom': B(i+'_bottom')})
     clone('blockstates', 'oak_door', i, [('minecraft:block/oak_door', mid(i))]); drop(i, cond={'type': 'minecraft:match_block', 'blocks': P(i), 'state': {'half': 'lower'}}); shaped(i, f, ['##']*3, {'#': P(p)}, i, 3, 'redstone')
     dt = np.zeros((16, 16, 4)); dt[1:15, 4:12] = alpha(planks(i, c), np.ones((16, 16), bool))[1:15, 4:12]; dt[1:15, [4, 11], :3] *= .6; dt[3:6, 6:10] = 0; save(i, dt, 'item'); flat(i)
     i = k+'_trapdoor'; block(i, 'trapdoor', 'oak_trapdoor', f, n+' Trapdoor', z+'地板門', wood=k); a = planks(i, c); m = np.ones((16, 16), bool); m[3:6, 3:7] = m[3:6, 9:13] = m[10:13, 3:7] = m[10:13, 9:13] = 0; a[[0, 15]] *= .7; a[:, [0, 15]] *= .7; save(i, alpha(a, m))
@@ -163,8 +162,8 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'azalea', 'flowering_azalea']:
-    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755, 'mangrove': 0x92C648}.get(k, 0x48B518) - (1 << 24), f=None,
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'azalea', 'flowering_azalea']:
+    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755}.get(k, 0x48B518) - (1 << 24), f=None,
         log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'oak_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
@@ -288,11 +287,6 @@ for i, n, z, src, t in (('sandstone', 'Sandstone', '砂岩', 'sandstone', 'sands
     ('blackstone', 'Blackstone', '黑石', 'blackstone', 'blackstone'), ('dirt', 'Dirt', '泥土', 'dirt', 'dirt'), ('netherrack', 'Netherrack', '地獄石', 'netherrack', 'netherrack')):
     stoneset(i, f, 'bricks' if i == 'dirt' else src, n, z, avg(t), 'minecraft:'+src, extra=False)
 i = 'blue_nether_bricks'; save(i, bricks(i, hexc('1f4a55'))); cube(i, 'nether_bricks', f, 'Blue Nether Bricks', '藍地獄磚'); shaped(i, f, ['NW', 'WN'], {'N': 'minecraft:nether_brick', 'W': 'minecraft:warped_fungus'}, i); family(i, f, 'stw', names=('Blue Nether Brick', '藍地獄磚'))
-
-f = 'more_mud_blocks'; c = avg('mud_bricks')
-save('carved_mud_bricks', chiseled('carved_mud_bricks', c)); cube('carved_mud_bricks', 'mud_bricks', f, 'Carved Mud Bricks', '雕刻泥磚'); shaped('carved_mud_bricks', f, ['#', '#'], {'#': 'minecraft:mud_brick_slab'}, 'carved_mud_bricks'); cut('carved_mud_bricks', f, 'minecraft:mud_bricks', 'carved_mud_bricks')
-save('mud_pillar', pillar('mud_pillar', c)); save('mud_pillar_top', polished('mud_pillar_top', c)); column('mud_pillar', 'mud_bricks', f, 'Mud Pillar', '泥磚柱', B('mud_pillar'), B('mud_pillar_top')); shaped('mud_pillar', f, ['#', '#'], {'#': 'minecraft:mud_bricks'}, 'mud_pillar', 2); cut('mud_pillar', f, 'minecraft:mud_bricks', 'mud_pillar')
-save('mud_brick_lattice', grid_alpha('mud_brick_lattice', c, 5, 2)); pane('mud_brick_lattice', 'mud_bricks', f, B('mud_brick_lattice'), None, 'Mud Brick Lattice', '泥磚格柵', bars=True); drop('mud_brick_lattice'); shaped('mud_brick_lattice', f, ['###', '###'], {'#': 'minecraft:mud_bricks'}, 'mud_brick_lattice', 16)
 
 f = 'more_potted_plants'
 def exists(t): return os.path.exists(os.path.join(V, f'assets/minecraft/textures/block/{t}.png'))
@@ -494,7 +488,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-w(D+'tags/blocks/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
+w(D+'tags/blocks/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'structure_block', 'jigsaw')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks
 tag('item', f'{NS}:wide_hoes', 'minecraft:diamond_hoe'); tag('item', f'{NS}:wide_hoes', 'minecraft:netherite_hoe')
@@ -502,7 +496,7 @@ for t_ in ('pickaxe', 'axe', 'shovel', 'hoe'): tag('item', f'{NS}:fortunate_gold
 for t_ in ('sword',): tag('item', f'{NS}:fortunate_gold_weapons', f'minecraft:golden_{t_}')
 for t_ in ('minecraft:small_flowers',): pass
 tag('entity_type', f'{NS}:pettable', 'minecraft:wolf')
-for t_ in ('minecraft:warden', 'minecraft:wither', 'minecraft:ender_dragon', 'minecraft:elder_guardian', '#minecraft:raiders'): tag('entity_type', f'{NS}:ignores_skull_pikes', t_)
+for t_ in ('minecraft:wither', 'minecraft:ender_dragon', 'minecraft:elder_guardian', '#minecraft:raiders'): tag('entity_type', f'{NS}:ignores_skull_pikes', t_)
 for t_ in ('fence', ): tag('block', f'{NS}:skull_pike_posts', '#minecraft:fences')
 for t_ in ('skeleton_skull', 'wither_skeleton_skull', 'zombie_head', 'creeper_head', 'piglin_head'): tag('block', f'{NS}:skull_pikes', f'minecraft:{t_}')
 for t_ in ('grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'bush', 'short_dry_grass', 'tall_dry_grass', 'nether_sprouts', 'crimson_roots', 'warped_roots', 'sugar_cane'): tag('block', f'{NS}:hoe_harvestable', f'minecraft:{t_}')
@@ -514,7 +508,7 @@ recipe('dye_item_frame', 'dyeable_item_frames', {'type': f'{NS}:dye_item_frame'}
 # ---- data used by the tool hooks
 def inject(name, chance, entries): w(f'pseudoquark_inject/{name}.json', {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': chance}, 'entries': entries}]})
 # enchantments are code in this version; these have more than one level
-ench = sorted('protection fire_protection feather_falling blast_protection projectile_protection respiration thorns depth_strider frost_walker soul_speed swift_sneak sharpness smite bane_of_arthropods knockback fire_aspect looting sweeping efficiency unbreaking fortune power punch luck_of_the_sea lure loyalty impaling riptide quick_charge piercing'.split())
+ench = sorted('protection fire_protection feather_falling blast_protection projectile_protection respiration thorns depth_strider frost_walker soul_speed sharpness smite bane_of_arthropods knockback fire_aspect looting sweeping efficiency unbreaking fortune power punch luck_of_the_sea lure loyalty impaling riptide quick_charge piercing'.split())
 tomes = [{'type': 'minecraft:item', 'name': P('ancient_tome'), 'modifier': [{'type': 'minecraft:set_nbt', 'tag': '{pseudoquark:{tome:"minecraft:%s"}}' % e}]} for e in ench]
 inject('tome_dungeon', .2, tomes); inject('tome_library', .4, tomes)
 for n_, c_ in (('dungeon', .3), ('temple', .3), ('fortress', .25)): inject('rune_'+n_, c_, [{'type': 'minecraft:item', 'name': P('runic_template')}])

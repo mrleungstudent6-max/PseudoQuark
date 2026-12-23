@@ -89,7 +89,7 @@ public class RandomizerBlock extends Block {
 	}
 
 	@Override
-	public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void tick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 		boolean in = input(l, pos, s);
 		if (in == (s.getValue(OUTPUT) != Output.NONE)) return;
 		l.setBlock(pos, s.setValue(OUTPUT, !in ? Output.NONE : r.nextBoolean() ? Output.LEFT : Output.RIGHT), 3);

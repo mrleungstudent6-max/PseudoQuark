@@ -1,5 +1,6 @@
 package io.github.pseudoquark;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.platform.Platform;
 import com.google.gson.*;
 import io.github.pseudoquark.block.*;
@@ -54,8 +55,8 @@ public final class Content {
 	public static Component derivedName(JsonObject j) {
 		JsonArray n = j.getAsJsonArray("name");
 		String src = n.get(1).getAsString();
-		Component inner = src.contains(":") ? ref(src).getName() : Component.translatable(src);
-		return Component.translatable("pseudoquark.derived." + n.get(0).getAsString(), inner);
+		Component inner = src.contains(":") ? ref(src).getName() : new TranslatableComponent(src);
+		return new TranslatableComponent("pseudoquark.derived." + n.get(0).getAsString(), inner);
 	}
 
 	private static Function<BlockBehaviour.Properties, Block> factory(String type, JsonObject j) {
@@ -115,13 +116,13 @@ public final class Content {
 		ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> key = ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(tree + "_tree"));
 		return new AbstractTreeGrower() {
 			@Override
-			protected Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(net.minecraft.util.RandomSource random, boolean bees) {
+			protected Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(java.util.Random random, boolean bees) {
 				return null;
 			}
 
 			/** Vanilla only grows what is registered in code; ours are data files. */
 			@Override
-			public boolean growTree(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.ChunkGenerator generator, BlockPos pos, BlockState sapling, net.minecraft.util.RandomSource random) {
+			public boolean growTree(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.ChunkGenerator generator, BlockPos pos, BlockState sapling, java.util.Random random) {
 				l.setBlock(pos, l.getFluidState(pos).createLegacyBlock(), 4);
 				if (l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).place(l, generator, random, pos)) return true;
 				l.setBlock(pos, sapling, 4);
@@ -152,7 +153,7 @@ public final class Content {
 			}
 			case "chorus_plant" -> p.randomTicks().noCollission();
 			case "cloud" -> {
-				p.noOcclusion().noCollission().instabreak().noLootTable();
+				p.noOcclusion().noCollission().instabreak().noDrops();
 				p.material = SimpleBlocks.CLOUD;
 			}
 			case "glow_mushroom" -> p.randomTicks();

@@ -46,7 +46,7 @@ public class GravisandBlock extends Block implements Fallable {
 	}
 
 	@Override
-	public void tick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {
+	public void tick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
 		Set<BlockPos> group = new LinkedHashSet<>(List.of(pos));
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>(group);
 		boolean powered = false;

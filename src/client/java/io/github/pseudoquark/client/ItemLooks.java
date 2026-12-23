@@ -1,5 +1,7 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.RenderStateShard;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -181,6 +183,12 @@ public final class ItemLooks {
 		property(item, id, (s, l, e, seed) -> hidden(s) ? 0 : shown.call(s, l, e, seed));
 	}
 
+	/** Where the compass has to point instead: null when it is to spin, because its target is in another dimension. */
+	public static BlockPos compassTarget(ItemStack s, Level l, BlockPos vanilla) {
+		GlobalPos own = Features.on("compasses_work_everywhere") ? PqItems.COMPASS_TARGET.get(s) : null;
+		return own == null ? vanilla : own.dimension() == l.dimension() ? own.pos() : null;
+	}
+
 	/** Item model predicates and item colours. */
 	static void init(BiConsumer<ItemColor, Item> colours) {
 		property(Items.TROPICAL_FISH_BUCKET, "pseudoquark:inhabitant", (s, l, e, seed) -> Features.on("buckets_show_inhabitants") ? 1 : 0);
@@ -190,11 +198,8 @@ public final class ItemLooks {
 			var data = s.getTag();
 			return data == null || !Features.on("buckets_show_inhabitants") ? 0 : 1 + Math.floorMod(data.getInt("Variant"), 5);
 		});
-		CompassItemPropertyFunction compass = (CompassItemPropertyFunction) ItemProperties.getProperty(Items.COMPASS, new ResourceLocation("angle"));
-		hide(Items.COMPASS, "angle", new CompassItemPropertyFunction((l, s, e) -> {
-			GlobalPos own = Features.on("compasses_work_everywhere") ? PqItems.COMPASS_TARGET.get(s) : null;
-			return own != null ? own : compass.compassTarget.getPos(l, s, e);
-		}));
+		// CompassAngleMixin points it at a target of our own
+		hide(Items.COMPASS, "angle", ItemProperties.getProperty(Items.COMPASS, new ResourceLocation("angle")));
 		hide(Items.CLOCK, "time", ItemProperties.getProperty(Items.CLOCK, new ResourceLocation("time")));
 		for (var e : Features.readResource("pseudoquark_tints.json").get(0).getAsJsonObject().entrySet()) {
 			int argb = e.getValue().getAsInt();

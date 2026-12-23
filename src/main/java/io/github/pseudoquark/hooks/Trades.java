@@ -19,7 +19,7 @@ public final class Trades {
 	private static final List<Tier> TIERS = List.of(
 		new Tier(2, 8, List.of("snowy_plains", "windswept_hills", "dark_forest", "desert", "savanna")),
 		new Tier(3, 12, List.of("swamp", "old_growth_pine_taiga", "flower_forest", "jungle", "bamboo_jungle")),
-		new Tier(4, 18, List.of("badlands", "mushroom_fields", "ice_spikes", "mangrove_swamp", "eroded_badlands")));
+		new Tier(4, 18, List.of("badlands", "mushroom_fields", "ice_spikes", "eroded_badlands")));
 
 	private Trades() {}
 

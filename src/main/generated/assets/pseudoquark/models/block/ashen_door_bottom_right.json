@@ -1,7 +1,0 @@
-{
- "parent": "minecraft:block/door_bottom_right",
- "textures": {
-  "top": "pseudoquark:block/ashen_door_top",
-  "bottom": "pseudoquark:block/ashen_door_bottom"
- }
-}

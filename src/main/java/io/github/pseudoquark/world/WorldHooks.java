@@ -16,7 +16,6 @@ import net.minecraft.core.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.*;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.biome.*;
@@ -44,7 +43,7 @@ public final class WorldHooks {
 		}
 
 		@Override
-		public BlockState getState(RandomSource random, BlockPos pos) {
+		public BlockState getState(Random random, BlockPos pos) {
 			return (Features.on("azalea_wood") ? Content.block("azalea_log") : Blocks.OAK_LOG).defaultBlockState();
 		}
 	}
@@ -60,14 +59,19 @@ public final class WorldHooks {
 		return b -> b.is(t);
 	}
 
+	/** Tells apart what this version has no tags for. */
+	private static boolean category(Holder<Biome> b, Biome.BiomeCategory c) {
+		return Biome.getBiomeCategory(b) == c;
+	}
+
 	private static void add(String feature, String placed, Decoration step, Predicate<Holder<Biome>> where) {
 		RULES.add(new BiomeRule(ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
 	}
 
 	private static void biomes() {
-		Predicate<Holder<Biome>> overworld = tag(BiomeTags.IS_OVERWORLD).or(in(WEALD)), ocean = tag(BiomeTags.IS_OCEAN), cold = c -> c.value().getBaseTemperature() < 0.15F;
+		Predicate<Holder<Biome>> overworld = b -> !category(b, Biome.BiomeCategory.NETHER) && !category(b, Biome.BiomeCategory.THEEND) && !category(b, Biome.BiomeCategory.NONE), ocean = tag(BiomeTags.IS_OCEAN), cold = c -> c.value().getBaseTemperature() < 0.15F;
 		Predicate<Holder<Biome>> forest = tag(BiomeTags.IS_FOREST);
-		add("stone_clusters", "cluster_limestone", Decoration.UNDERGROUND_ORES, ocean.or(in(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)));
+		add("stone_clusters", "cluster_limestone", Decoration.UNDERGROUND_ORES, ocean.or(in(Biomes.SWAMP)));
 		add("stone_clusters", "cluster_jasper", Decoration.UNDERGROUND_ORES, tag(BiomeTags.IS_BADLANDS).or(in(Biomes.DESERT)));
 		add("stone_clusters", "cluster_shale", Decoration.UNDERGROUND_ORES, overworld.and(cold).and(ocean.negate()));
 		add("stone_clusters", "cluster_calcite", Decoration.UNDERGROUND_ORES, tag(BiomeTags.IS_MOUNTAIN));
@@ -75,7 +79,7 @@ public final class WorldHooks {
 		add("permafrost", "permafrost_peaks", Decoration.UNDERGROUND_ORES, in(Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS));
 		add("permafrost", "permafrost_sea", Decoration.UNDERGROUND_ORES, in(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN));
 		add("corundum", "corundum_growth", Decoration.UNDERGROUND_DECORATION, overworld.and(ocean.negate()));
-		add("monster_boxes", "monster_box", Decoration.UNDERGROUND_DECORATION, overworld.and(in(Biomes.DEEP_DARK).negate()));
+		add("monster_boxes", "monster_box", Decoration.UNDERGROUND_DECORATION, overworld);
 		add("nether_obsidian_spikes", "obsidian_spike", Decoration.SURFACE_STRUCTURES, tag(BiomeTags.IS_NETHER));
 		add("spiral_spires", "spiral_spire", Decoration.SURFACE_STRUCTURES, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
 		add("fairy_rings", "fairy_ring_forest", Decoration.TOP_LAYER_MODIFICATION, forest);
@@ -85,11 +89,11 @@ public final class WorldHooks {
 		add("fallen_logs", "fallen_spruce", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_TAIGA));
 		add("fallen_logs", "fallen_jungle", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_JUNGLE));
 		add("fallen_logs", "fallen_dark_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.DARK_FOREST));
-		add("fallen_logs", "fallen_acacia", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_SAVANNA));
+		add("fallen_logs", "fallen_acacia", Decoration.TOP_LAYER_MODIFICATION, b -> category(b, Biome.BiomeCategory.SAVANNA));
 		add("chorus_vegetation", "chorus_vegetation", Decoration.VEGETAL_DECORATION, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
 		add("trumpet_wood", "frost_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.TAIGA));
-		add("trumpet_wood", "marsh_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SWAMP, Biomes.MANGROVE_SWAMP));
-		add("trumpet_wood", "ember_trumpet_trees", Decoration.VEGETAL_DECORATION, tag(BiomeTags.IS_SAVANNA));
+		add("trumpet_wood", "marsh_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SWAMP));
+		add("trumpet_wood", "ember_trumpet_trees", Decoration.VEGETAL_DECORATION, b -> category(b, Biome.BiomeCategory.SAVANNA));
 		add("trumpet_wood", "sun_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS));
 		add("trumpet_wood", "mesa_trumpet_trees", Decoration.VEGETAL_DECORATION, tag(BiomeTags.IS_BADLANDS));
 	}
@@ -97,7 +101,7 @@ public final class WorldHooks {
 	// ------------------------------------------------------------ viaducts
 
 	/** Follows connected crystals from `start`; null when there is no usable way out. */
-	public static Vec3 follow(Level l, BlockPos start, RandomSource r) {
+	public static Vec3 follow(Level l, BlockPos start, Random r) {
 		if (!Features.on("myalite_viaducts")) return null;
 		Block crystal = Content.block("myalite_crystal");
 		Set<BlockPos> seen = new HashSet<>();
@@ -147,6 +151,6 @@ public final class WorldHooks {
 
 	/** One more choice in every pool of a vanilla table, or null. */
 	public static LootPoolEntryContainer extraChoice(ResourceLocation table) {
-		return table.equals(new ResourceLocation("chests/ancient_city")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
+		return table.equals(new ResourceLocation("chests/stronghold_library")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
 	}
 }

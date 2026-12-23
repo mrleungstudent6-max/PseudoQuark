@@ -1,5 +1,6 @@
 package io.github.pseudoquark.test;
 
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.damagesource.DamageSource;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
@@ -259,7 +260,7 @@ public class TweakTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void snowGolemDropsNamedHead(GameTestHelper h) {
 		var golem = h.spawnWithNoFreeWill(EntityType.SNOW_GOLEM, 1, 2, 1);
-		golem.setCustomName(net.minecraft.network.chat.Component.literal("Tester_1"));
+		golem.setCustomName(new net.minecraft.network.chat.TextComponent("Tester_1"));
 		var witch = h.spawnWithNoFreeWill(EntityType.WITCH, 3, 2, 3);
 		golem.hurt(DamageSource.mobAttack(witch), 1000);
 		Kit.assertItem(h, Items.PLAYER_HEAD);
@@ -337,7 +338,7 @@ public class TweakTests {
 	public void slimeBucketRoundTrip(GameTestHelper h) {
 		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 1, 2, 1);
 		s.setSize(1, true);
-		s.setCustomName(net.minecraft.network.chat.Component.literal("Gel"));
+		s.setCustomName(new net.minecraft.network.chat.TextComponent("Gel"));
 		Player p = player(h, new ItemStack(Items.BUCKET));
 		click(h, p, s);
 		Kit.assertTrue(h, p.getMainHandItem().is(Content.item("slime_bucket")) && s.isRemoved(), "caught");
@@ -364,7 +365,7 @@ public class TweakTests {
 
 	private static void layers(ItemStack banner, int n) {
 		BannerPattern.Builder b = new BannerPattern.Builder();
-		for (int i = 0; i < n; i++) b.addPattern(BannerPatterns.STRIPE_TOP, DyeColor.RED);
+		for (int i = 0; i < n; i++) b.addPattern(BannerPattern.STRIPE_TOP, DyeColor.RED);
 		net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
 		t.put("Patterns", b.toListTag());
 		BlockItem.setBlockEntityData(banner, BlockEntityType.BANNER, t);
@@ -378,7 +379,7 @@ public class TweakTests {
 		LoomMenu m = new LoomMenu(0, p.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(BlockPos.ZERO)));
 		m.getSlot(0).set(banner);
 		m.getSlot(1).set(new ItemStack(Items.RED_DYE));
-		Kit.assertTrue(h, !m.getSelectablePatterns().isEmpty() && m.clickMenuButton(p, 0) && !m.getSlot(3).getItem().isEmpty(), "eleventh layer");
+		Kit.assertTrue(h, m.clickMenuButton(p, 1) && !m.getSlot(3).getItem().isEmpty(), "eleventh layer");
 		layers(banner, 16);
 		m.getSlot(0).set(banner);
 		Kit.assertTrue(h, m.getSlot(3).getItem().isEmpty(), "no seventeenth layer");

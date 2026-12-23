@@ -24,7 +24,6 @@ building|japanese_palette|B|1|data|Japanese Palette|日本風格
 building|leaf_carpet|B|1|data|Leaf Carpet|樹葉地毯
 building|midori|B|1|data|Midori|翠綠方塊
 building|more_brick_types|B|1|data|More Brick Types|更多磚塊
-building|more_mud_blocks|B|1|data|More Mud Blocks|更多泥磚
 building|more_potted_plants|B|1|live|More Potted Plants|更多盆栽
 building|more_stone_variants|B|1|data|More Stone Variants|更多石材變體
 building|nether_brick_fence_gate|B|1|data|Nether Brick Fence Gate|地獄磚柵欄門

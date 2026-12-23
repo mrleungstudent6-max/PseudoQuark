@@ -21,13 +21,13 @@ public class ConfigScreen extends Screen {
 	private List<Component> tip;
 
 	public ConfigScreen(Screen parent) {
-		super(Component.translatable("pseudoquark.config.title"));
+		super(new TranslatableComponent("pseudoquark.config.title"));
 		this.parent = parent;
 	}
 
 	@Override
 	protected void init() {
-		EditBox search = new Widgets.HintBox(font, width / 2 - 100, 20, 200, 16, Component.translatable("pseudoquark.search"));
+		EditBox search = new Widgets.HintBox(font, width / 2 - 100, 20, 200, 16, new TranslatableComponent("pseudoquark.search"));
 		search.setValue(filter);
 		search.setResponder(s -> {
 			filter = s;
@@ -47,7 +47,7 @@ public class ConfigScreen extends Screen {
 		renderBackground(pose);
 		super.render(pose, mouseX, mouseY, partial);
 		g.drawCenteredString(font, title, width / 2, 7, -1);
-		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, Component.translatable("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
+		if (minecraft.level != null && !minecraft.hasSingleplayerServer()) g.drawCenteredString(font, new TranslatableComponent("pseudoquark.config.remote"), width / 2, height - 36, 0xFFFFD040);
 		// last, so nothing covers it
 		if (tip != null && rows.isMouseOver(mouseX, mouseY)) renderComponentTooltip(pose, tip, mouseX, mouseY);
 	}
@@ -61,7 +61,7 @@ public class ConfigScreen extends Screen {
 	}
 
 	private static Component state(boolean on) {
-		return Component.translatable(on ? "pseudoquark.config.on" : "pseudoquark.config.off").withStyle(on ? ChatFormatting.GREEN : ChatFormatting.RED);
+		return new TranslatableComponent(on ? "pseudoquark.config.on" : "pseudoquark.config.off").withStyle(on ? ChatFormatting.GREEN : ChatFormatting.RED);
 	}
 
 	private class Rows extends ContainerObjectSelectionList<Row> {
@@ -83,17 +83,17 @@ public class ConfigScreen extends Screen {
 			List<Row> out = new ArrayList<>();
 			String category = null, needle = filter.toLowerCase(Locale.ROOT);
 			for (Features.Feature f : Features.all()) {
-				Component name = Component.translatable("feature.pseudoquark." + f.id);
+				Component name = new TranslatableComponent("feature.pseudoquark." + f.id);
 				if (!f.id.contains(needle) && !name.getString().toLowerCase(Locale.ROOT).contains(needle)) continue;
-				if (!f.category.equals(category)) out.add(new Row(Component.translatable("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, List.of(), null));
-				List<Component> tip = List.of(name, Component.literal(f.id), Component.translatable("pseudoquark.config.side." + f.side), Component.translatable("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY));
+				if (!f.category.equals(category)) out.add(new Row(new TranslatableComponent("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, List.of(), null));
+				List<Component> tip = List.of(name, new TextComponent(f.id), new TranslatableComponent("pseudoquark.config.side." + f.side), new TranslatableComponent("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY));
 				Button toggle = Widgets.button(0, 0, 44, 18, state(f.enabled), null, b -> {
 					f.enabled = !f.enabled;
 					b.setMessage(state(f.enabled));
 				});
 				out.add(new Row(name, 0, List.of(toggle), tip));
 				f.options.forEach((k, v) -> {
-					EditBox box = new EditBox(font, 0, 0, 60, 16, Component.literal(k));
+					EditBox box = new EditBox(font, 0, 0, 60, 16, new TextComponent(k));
 					box.setMaxLength(9);
 					box.setValue(Integer.toString(v));
 					box.setResponder(s -> {
@@ -104,7 +104,7 @@ public class ConfigScreen extends Screen {
 							box.setTextColor(0xFFFF5555);
 						}
 					});
-					out.add(new Row(Component.literal(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
+					out.add(new Row(new TextComponent(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
 				});
 			}
 			replaceEntries(out);

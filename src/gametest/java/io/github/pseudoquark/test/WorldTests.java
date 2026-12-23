@@ -1,11 +1,11 @@
 package io.github.pseudoquark.test;
 
+import java.util.Random;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.world.WorldHooks;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,7 +20,7 @@ public class WorldTests {
 	public void viaductLeadsToItsEnd(GameTestHelper h) {
 		for (int x = 1; x <= 5; x++) h.setBlock(x, 2, 1, crystal());
 		for (int z = 2; z <= 4; z++) h.setBlock(5, 2, z, crystal());
-		Vec3 out = WorldHooks.follow(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 1)), RandomSource.create(1));
+		Vec3 out = WorldHooks.follow(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 1)), new Random(1));
 		Kit.assertTrue(h, out != null && new BlockPos(out).equals(h.absolutePos(new BlockPos(5, 2, 5))), "came out at " + out);
 		h.succeed();
 	}
@@ -29,9 +29,9 @@ public class WorldTests {
 	public void viaductLoopsAndSingleCrystalsDoNothing(GameTestHelper h) {
 		BlockPos[] ring = {new BlockPos(1, 2, 1), new BlockPos(2, 2, 1), new BlockPos(3, 2, 1), new BlockPos(3, 2, 2), new BlockPos(3, 2, 3), new BlockPos(2, 2, 3), new BlockPos(1, 2, 3), new BlockPos(1, 2, 2)};
 		for (BlockPos p : ring) h.setBlock(p, crystal());
-		Kit.assertTrue(h, WorldHooks.follow(h.getLevel(), h.absolutePos(ring[0]), RandomSource.create(1)) == null, "loop");
+		Kit.assertTrue(h, WorldHooks.follow(h.getLevel(), h.absolutePos(ring[0]), new Random(1)) == null, "loop");
 		h.setBlock(5, 2, 5, crystal());
-		Kit.assertTrue(h, WorldHooks.follow(h.getLevel(), h.absolutePos(new BlockPos(5, 2, 5)), RandomSource.create(1)) == null, "single");
+		Kit.assertTrue(h, WorldHooks.follow(h.getLevel(), h.absolutePos(new BlockPos(5, 2, 5)), new Random(1)) == null, "single");
 		h.succeed();
 	}
 
@@ -43,7 +43,7 @@ public class WorldTests {
 			BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
 			h.setBlock(3, 1, 3, Blocks.DIRT);
 			boolean grown = false;
-			for (int i = 0; i < 10 && !grown; i++) grown = f.place(h.getLevel(), h.getLevel().getChunkSource().getGenerator(), RandomSource.create(i), at);
+			for (int i = 0; i < 10 && !grown; i++) grown = f.place(h.getLevel(), h.getLevel().getChunkSource().getGenerator(), new Random(i), at);
 			Kit.assertTrue(h, grown && h.getLevel().getBlockState(at).is(Content.block(k.equals("ashen") ? "ashen_log" : "trumpet_log")), k);
 			for (BlockPos p : BlockPos.betweenClosed(at.offset(-8, 0, -8), at.offset(8, 16, 8))) if (h.getLevel().getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS) || h.getLevel().getBlockState(p).is(net.minecraft.tags.BlockTags.LEAVES)) h.getLevel().setBlock(p, Blocks.AIR.defaultBlockState(), 2);
 		}

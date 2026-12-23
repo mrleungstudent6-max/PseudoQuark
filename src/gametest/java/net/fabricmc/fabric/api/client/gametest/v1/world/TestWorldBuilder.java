@@ -7,12 +7,12 @@ import java.util.Properties;
 import java.util.concurrent.*;
 import net.fabricmc.fabric.api.client.gametest.v1.context.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
-import net.minecraft.core.Registry;
+import net.minecraft.core.*;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 
 public record TestWorldBuilder(ClientGameTestContext c) {
 	private static volatile CompletableFuture<MinecraftServer> started;
@@ -21,11 +21,11 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 	public TestSingleplayerContext create() {
 		String id = "test" + System.currentTimeMillis();
 		c.runOnClient(mc -> {
-			// this screen loads the registries together with what the mods' data packs put into them
-			CreateWorldScreen.openFresh(mc, new TitleScreen());
-			var registries = ((CreateWorldScreen) mc.screen).worldGenSettingsComponent.settings().registryAccess();
-			mc.createWorldOpenFlows().createFreshLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), registries,
-				registries.registryOrThrow(Registry.WORLD_PRESET_REGISTRY).getHolderOrThrow(WorldPresets.FLAT).value().createWorldGenSettings(1, false, false));
+			var registries = RegistryAccess.BUILTIN.get();
+			var structures = registries.registryOrThrow(Registry.STRUCTURE_SET_REGISTRY);
+			var flat = new FlatLevelSource(structures, FlatLevelGeneratorSettings.getDefault(registries.registryOrThrow(Registry.BIOME_REGISTRY), structures));
+			mc.createLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(), DataPackConfig.DEFAULT), registries,
+				new WorldGenSettings(1, false, false, WorldGenSettings.withOverworld(registries.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY), DimensionType.defaultDimensions(registries, 1), flat)));
 		});
 		TestSingleplayerContext w = new TestWorldSave(c, id).joined();
 		w.getServer().runCommand("gamerule sendCommandFeedback false");

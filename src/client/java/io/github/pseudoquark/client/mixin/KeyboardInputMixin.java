@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(KeyboardInput.class)
 abstract class KeyboardInputMixin {
 	@Inject(method = "tick", at = @At("RETURN"))
-	private void pseudoquark$autoWalk(boolean slow, float factor, CallbackInfo ci) {
+	private void pseudoquark$autoWalk(boolean slow, CallbackInfo ci) {
 		if (!PseudoQuarkClient.autoWalk) return;
 		Input self = (Input) (Object) this;
 		if (self.up || self.down || self.left || self.right) {
@@ -22,7 +22,7 @@ abstract class KeyboardInputMixin {
 			return;
 		}
 		self.up = true;
-		self.forwardImpulse = slow ? factor : 1;
+		self.forwardImpulse = slow ? 0.3F : 1;
 		self.leftImpulse = 0;
 	}
 }

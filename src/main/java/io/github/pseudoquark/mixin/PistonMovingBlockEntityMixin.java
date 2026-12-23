@@ -1,6 +1,5 @@
 package io.github.pseudoquark.mixin;
 
-import net.minecraft.core.HolderLookup;
 import io.github.pseudoquark.hooks.PistonHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

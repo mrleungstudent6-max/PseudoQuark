@@ -174,7 +174,7 @@ public final class TweakHooks {
 			if (server) {
 				((ServerLevel) l).sendParticles(ParticleTypes.HEART, e.getX(), e.getY() + e.getBbHeight() + 0.2, e.getZ(), 1, 0.2, 0.1, 0.2, 0);
 				if (e instanceof Mob m) m.playAmbientSound();
-				pet.gameEvent(GameEvent.ENTITY_INTERACT, p);
+				pet.gameEvent(GameEvent.MOB_INTERACT, p);
 			}
 			return InteractionResult.SUCCESS;
 		}

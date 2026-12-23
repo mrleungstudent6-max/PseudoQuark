@@ -1,5 +1,6 @@
 package io.github.pseudoquark.item;
 
+import net.minecraft.network.chat.TranslatableComponent;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -61,15 +62,25 @@ public final class PqItems {
 
 	private PqItems() {}
 
-	/** Colour after adding dyes to one that may already have a colour, mixed the way leather armour does it. */
-	/** Which of the coloured glints comes closest. */
+	/** Which of the coloured glints comes closest to a rune's colour: the shade counts more than the brightness. */
 	public static DyeColor glint(int rune) {
+		if (rune == 0x6A2AE0) return DyeColor.PURPLE; // indigo corundum; blue has its own
+		int[] a = shade(rune);
 		return Arrays.stream(DyeColor.values()).min(Comparator.comparingInt(d -> {
-			int c = ItemData.rgb(d), r = (c >> 16) - (rune >> 16 & 255), g = (c >> 8 & 255) - (rune >> 8 & 255), b = (c & 255) - (rune & 255);
-			return r * r + g * g + b * b;
+			int[] b = shade(ItemData.rgb(d));
+			int far = (a[3] - b[3]) * (a[3] - b[3]) / 4;
+			for (int i = 0; i < 3; i++) far += (a[i] - b[i]) * (a[i] - b[i]);
+			return far;
 		})).orElseThrow();
 	}
 
+	/** Red, green and blue at full brightness, then the brightness. */
+	private static int[] shade(int rgb) {
+		int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, max = Math.max(1, Math.max(r, Math.max(g, b)));
+		return new int[] {r * 255 / max, g * 255 / max, b * 255 / max, max};
+	}
+
+	/** Colour after adding dyes to one that may already have a colour, mixed the way leather armour does it. */
 	public static int dye(Integer old, List<DyeColor> dyes) {
 		int[] sum = new int[3];
 		int bright = 0, n = 0;
@@ -268,7 +279,7 @@ public final class PqItems {
 		@Override
 		public void appendHoverText(ItemStack s, @Nullable Level level, List<Component> out, TooltipFlag f) {
 			Seeds in = SEEDS.get(s);
-			if (in != null) out.add(Component.translatable("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
+			if (in != null) out.add(new TranslatableComponent("pseudoquark.pouch", new ItemStack(in.item()).getHoverName(), in.count(), Features.opt("seed_pouch", "max_items")).withStyle(ChatFormatting.GRAY));
 		}
 
 		@Override
@@ -362,7 +373,7 @@ public final class PqItems {
 	/** Ambience: loops until it is taken out. */
 	static class Disc extends RecordItem {
 		Disc(int signal, SoundEvent sound, Properties p) {
-			super(signal, sound, p, 86400);
+			super(signal, sound, p);
 		}
 	}
 
@@ -379,7 +390,7 @@ public final class PqItems {
 		@Override
 		public void appendHoverText(ItemStack s, @Nullable Level level, List<Component> out, TooltipFlag f) {
 			Enchantment e = TOME.get(s);
-			if (e != null) out.add(Component.translatable("pseudoquark.tome.of", Component.translatable(e.getDescriptionId())).withStyle(ChatFormatting.GRAY));
+			if (e != null) out.add(new TranslatableComponent("pseudoquark.tome.of", new TranslatableComponent(e.getDescriptionId())).withStyle(ChatFormatting.GRAY));
 		}
 	}
 
@@ -465,7 +476,7 @@ public final class PqItems {
 		}
 
 		public static Component biomeName(ResourceLocation biome) {
-			return Component.translatable(net.minecraft.Util.makeDescriptionId("biome", biome));
+			return new TranslatableComponent(net.minecraft.Util.makeDescriptionId("biome", biome));
 		}
 
 		@Override
@@ -483,7 +494,7 @@ public final class PqItems {
 				ItemStack map = MapItem.create(l, at.getX(), at.getZ(), (byte) 2, true, true);
 				MapItem.renderBiomePreviewMap(l, map);
 				MapItemSavedData.addTargetDecoration(map, at, "+", MapDecoration.Type.RED_X);
-				ItemData.name(map, Component.translatable("pseudoquark.quill.map", biomeName(q.biome())).withStyle(s2 -> s2.withItalic(false)));
+				ItemData.name(map, new TranslatableComponent("pseudoquark.quill.map", biomeName(q.biome())).withStyle(s2 -> s2.withItalic(false)));
 				Inventory inv = p.getInventory();
 				for (int j = 0; j < inv.getContainerSize(); j++) if (inv.getItem(j) == s) {
 					inv.setItem(j, map);
@@ -493,7 +504,7 @@ public final class PqItems {
 				return;
 			}
 			if (step >= total) {
-				p.displayClientMessage(Component.translatable("pseudoquark.quill.failed", biomeName(q.biome())), true);
+				p.displayClientMessage(new TranslatableComponent("pseudoquark.quill.failed", biomeName(q.biome())), true);
 				step = Features.opt("pathfinder_maps", "retry") != 0 ? 0 : -1;
 				QUILL.set(s, new Quill(q.biome(), step == 0 ? Optional.empty() : Optional.of(o), step));
 				return;

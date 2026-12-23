@@ -210,14 +210,6 @@
   "options": {}
  },
  {
-  "id": "more_mud_blocks",
-  "category": "building",
-  "side": "B",
-  "default": true,
-  "reload": "data",
-  "options": {}
- },
- {
   "id": "more_potted_plants",
   "category": "building",
   "side": "B",

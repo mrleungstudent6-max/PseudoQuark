@@ -1,6 +1,6 @@
 package io.github.pseudoquark.block;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.nbt.CompoundTag;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
@@ -153,7 +153,7 @@ public class TroughBlock extends Block implements EntityBlock {
 
 		@Override
 		protected net.minecraft.network.chat.Component getDefaultName() {
-			return net.minecraft.network.chat.Component.translatable("container.pseudoquark.feeding_trough");
+			return new net.minecraft.network.chat.TranslatableComponent("container.pseudoquark.feeding_trough");
 		}
 
 		@Override

@@ -8,6 +8,9 @@ accessible	field	net/minecraft/world/entity/LivingEntity	jumping	Z
 accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$Properties	drops	Lnet/minecraft/resources/ResourceLocation;
 accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$Properties	material	Lnet/minecraft/world/level/material/Material;
 accessible	method	net/minecraft/world/entity/decoration/ArmorStand	setShowArms	(Z)V
+accessible	method	net/minecraft/world/item/context/UseOnContext	<init>	(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V
+accessible	method	net/minecraft/world/item/context/BlockPlaceContext	<init>	(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/BlockHitResult;)V
+accessible	method	net/minecraft/world/entity/monster/Slime	setSize	(IZ)V
 accessible	field	net/minecraft/client/renderer/item/ItemProperties	PROPERTIES	Ljava/util/Map;
 accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
 mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;

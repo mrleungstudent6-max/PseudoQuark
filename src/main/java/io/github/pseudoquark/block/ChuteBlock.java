@@ -1,6 +1,5 @@
 package io.github.pseudoquark.block;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;

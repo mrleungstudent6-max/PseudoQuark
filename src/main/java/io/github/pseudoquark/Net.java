@@ -1,5 +1,9 @@
 package io.github.pseudoquark;
 
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.Util;
+import net.minecraft.network.chat.ChatType;
+import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
 import io.github.pseudoquark.platform.Platform;
@@ -151,8 +155,8 @@ public final class Net {
 		Slot slot = p.containerMenu.slots.get(index);
 		ItemStack s = slot.getItem();
 		if (s.isEmpty() || !p.containerMenu.stillValid(p) || !allowed(p, 0, Features.opt("item_sharing", "cooldown"))) return;
-		Component name = s.getCount() == 1 ? s.getDisplayName() : Component.empty().append(s.getDisplayName()).append(" x" + s.getCount());
-		p.level.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("pseudoquark.shared", p.getDisplayName(), name), false);
+		Component name = s.getCount() == 1 ? s.getDisplayName() : new TextComponent("").append(s.getDisplayName()).append(" x" + s.getCount());
+		p.level.getServer().getPlayerList().broadcastMessage(new TranslatableComponent("pseudoquark.shared", p.getDisplayName(), name), ChatType.SYSTEM, Util.NIL_UUID);
 	}
 
 	/** Tells everybody about changed settings. */

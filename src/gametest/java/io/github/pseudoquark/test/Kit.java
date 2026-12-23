@@ -30,7 +30,7 @@ final class Kit {
 
 	/** The helper's own mock player is in creative mode. */
 	static Player survivor(GameTestHelper h) {
-		return new Player(h.getLevel(), BlockPos.ZERO, 0, new GameProfile(UUID.randomUUID(), "test-mock-player"), null) {
+		return new Player(h.getLevel(), BlockPos.ZERO, 0, new GameProfile(UUID.randomUUID(), "test-mock-player")) {
 			@Override
 			public boolean isSpectator() {
 				return false;
@@ -44,7 +44,7 @@ final class Kit {
 	}
 
 	static ServerPlayer serverPlayer(GameTestHelper h) {
-		ServerPlayer p = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "test-mock-player"), null) {
+		ServerPlayer p = new ServerPlayer(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), "test-mock-player")) {
 			@Override
 			public boolean isSpectator() {
 				return false;

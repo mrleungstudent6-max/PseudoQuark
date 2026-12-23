@@ -61,7 +61,7 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 		if (profile == null) return;
 		SkinManager skins = Minecraft.getInstance().getSkinManager();
 		MinecraftProfileTexture own = skins.getInsecureSkinInformation(profile).get(MinecraftProfileTexture.Type.SKIN);
-		UUID id = net.minecraft.core.UUIDUtil.getOrCreatePlayerUUID(profile);
+		UUID id = Player.createPlayerUUID(profile);
 		ResourceLocation skin = own != null ? skins.registerTexture(own, MinecraftProfileTexture.Type.SKIN) : DefaultPlayerSkin.getDefaultSkin(id);
 		PlayerModel<ArmorStand> m = "slim".equals(own != null ? own.getMetadata("model") : DefaultPlayerSkin.getSkinModelName(id)) ? slim : wide;
 		m.young = stand.isBaby();

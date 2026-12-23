@@ -11,7 +11,7 @@ public class TestServerContext {
 	}
 
 	public void runCommand(String c) {
-		runOnServer(s -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), c));
+		runOnServer(s -> s.getCommands().performCommand(s.createCommandSourceStack(), c));
 	}
 
 	public void runOnServer(Consumer<MinecraftServer> f) {
