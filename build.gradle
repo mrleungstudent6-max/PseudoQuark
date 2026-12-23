@@ -121,5 +121,3 @@ tasks.withType(AbstractArchiveTask).configureEach {
 	def suffix = project.jar_suffix
 	archiveFileName = archiveClassifier.map { c -> "fabric-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
 }
-
-if (project.hasProperty('allErrors')) tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '1000'] }
