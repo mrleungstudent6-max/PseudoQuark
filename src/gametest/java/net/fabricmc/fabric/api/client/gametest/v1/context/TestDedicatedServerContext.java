@@ -5,6 +5,7 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.server.MinecraftServer;
 
+/** Closing it also ends the thread pools it shares with the client, so the test that uses it has to be the last one. */
 public final class TestDedicatedServerContext extends TestServerContext implements AutoCloseable {
 	private final ClientGameTestContext c;
 	private final String address;

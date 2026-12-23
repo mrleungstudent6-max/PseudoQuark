@@ -255,6 +255,7 @@ def models(o): return [o['model']] if isinstance(o, dict) and isinstance(o.get('
 layers = {'cutout': [], 'translucent': []}
 for f in sorted(os.listdir(os.path.join(ROOT, A+'blockstates'))):
     a = {x for m in set(models(json.load(open(os.path.join(ROOT, A+'blockstates', f))))) for t in textures(m) for x in opacity(t)}
+    if f.endswith('_leaves.json'): continue # the game picks their layer by the graphics setting
     if a - {0, 255}: layers['translucent'].append(f[:-5])
     elif 0 in a: layers['cutout'].append(f[:-5])
 w('pseudoquark_layers.json', [layers]); print({k: len(v) for k, v in layers.items()})

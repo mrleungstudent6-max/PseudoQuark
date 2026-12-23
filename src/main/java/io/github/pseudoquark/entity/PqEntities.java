@@ -18,7 +18,7 @@ public final class PqEntities {
 
 	private static <T extends Entity> EntityType<T> reg(String id, EntityType.Builder<T> b) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, PseudoQuark.id(id));
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, b.build(id));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, b.build());
 	}
 
 	public static void init() {}
