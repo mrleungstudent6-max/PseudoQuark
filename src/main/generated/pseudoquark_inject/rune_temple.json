@@ -3,14 +3,16 @@
  "pools": [
   {
    "rolls": 1,
-   "condition": {
-    "type": "minecraft:random_chance",
-    "chance": 0.3
-   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "pseudoquark:runic_template"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.3
     }
    ]
   }

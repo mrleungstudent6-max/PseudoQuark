@@ -70,7 +70,7 @@ repositories {
 }
 
 dependencies {
-	implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.13')
+	implementation minecraft.dependency('net.minecraftforge:forge:26.1.2-64.1.8')
 	gametestImplementation sourceSets.main.output
 }
 configurations.gametestImplementation.extendsFrom configurations.implementation

@@ -2,20 +2,22 @@
  "type": "minecraft:block",
  "pools": [
   {
-   "condition": {
-    "type": "minecraft:match_block",
-    "blocks": "pseudoquark:ashen_door",
-    "state": {
-     "half": "lower"
-    }
-   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "pseudoquark:ashen_door"
     }
    ],
-   "rolls": 1
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "pseudoquark:ashen_door",
+     "properties": {
+      "half": "lower"
+     }
+    }
+   ]
   }
  ]
 }

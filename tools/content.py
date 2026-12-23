@@ -125,6 +125,7 @@ shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars
 
 # ---- wood types (own sets first so every derived family can use them)
 VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'poplar', 'crimson', 'warped', 'bamboo']
+VW = [k for k in VW if os.path.exists(os.path.join(V, f'assets/minecraft/blockstates/{k}_planks.json'))]
 def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem', 'bamboo': 'bamboo_block'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
@@ -166,6 +167,7 @@ def woodset(k, f, n, z, c, barkc):
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
 for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea', 'orange_poplar', 'red_poplar', 'yellow_poplar']:
+    if not os.path.exists(os.path.join(V, f'assets/minecraft/items/{k}_leaves.json')): continue
     t = vj(f'assets/minecraft/items/{k}_leaves.json')['model'].get('tints'); LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=t[0]['value'] if t else None, f=None,
         log='pseudoquark:azalea_log' if 'azalea' in k else 'minecraft:poplar_log' if 'poplar' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
@@ -499,7 +501,7 @@ block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過�
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
 for m in manifest + [{'id': 'torch', 'fuel': 400}]:
-    if 'fuel' in m: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
+    if 'fuel' in m and not OLD: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
 w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks

@@ -9,13 +9,16 @@ V = sys.argv[1]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'generated')
 NS = 'pseudoquark'
 shutil.rmtree(ROOT, ignore_errors=True)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'compat.py'), encoding='utf-8').read())
 def P(i): return i if ':' in i else f'{NS}:{i}'
 def B(i):  # block texture/model id
     n, p = P(i).split(':'); return f'{n}:block/{p}'
 def w(path, obj):
-    f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
+    path, obj = old(path, obj); f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(obj, open(f, 'w'), ensure_ascii=False, indent=1)
-def vj(path): return json.load(open(os.path.join(V, path)))
+def vj(path):
+    if OLD: path = path.replace('/worldgen/feature/', '/worldgen/configured_feature/')
+    return json.load(open(os.path.join(V, path)))
 A = f'assets/{NS}/'; D = f'data/{NS}/'
 manifest, en, zh, tags = [], {}, {}, {}
 def tag(kind, name, val):

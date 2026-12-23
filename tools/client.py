@@ -22,13 +22,15 @@ for k in [*DYES, 'rainbow', *('armor_'+d for d in DYES), 'armor_rainbow']: w(A+f
 # arrow in vanilla's arrow layout: shaft with a glowing head
 a = np.zeros((32, 32, 4)); a[2, 0:12] = [120, 86, 50, 255]; a[2, 11:14] = [255, 214, 90, 255]; a[1:4, 13:16] = [255, 150, 40, 255]; a[0, 0:4] = a[4, 0:4] = [226, 226, 226, 255]; a[1, 0:3] = a[3, 0:3] = [200, 200, 200, 255]
 a[5:10, 0:5] = [226, 226, 226, 255]; a[7, 2] = [120, 86, 50, 255]; raw('entity/torch_arrow.png', a)
+SCREEN = 'minecraft:core/'+next(s for s in ('screentriangle', 'screenquad') if os.path.exists(os.path.join(V, f'assets/minecraft/shaders/core/{s}.vsh')))
+LAYOUT = 'layout(location' in open(os.path.join(V, 'assets/minecraft/shaders/core/screenquad.vsh' if SCREEN.endswith('quad') else 'assets/minecraft/shaders/core/screentriangle.vsh')).read()
 FILTERS = dict(mono=((.30, .59, .11), (.30, .59, .11), (.30, .59, .11)), sepia=((.393, .769, .189), (.349, .686, .168), (.272, .534, .131)), warm=((1.08, .05, 0), (0, 1, 0), (0, 0, .82)), cold=((.85, 0, 0), (0, 1, .02), (0, .08, 1.12)), vivid=((1.35, -.2, -.1), (-.1, 1.3, -.15), (-.1, -.2, 1.35)), faded=((.75, .15, .08), (.1, .75, .1), (.1, .15, .7)))
 for k, m in FILTERS.items():
     w(A+f'post_effect/camera_{k}.json', {'targets': {'swap': {}}, 'passes': [
-        {'vertex_shader': 'minecraft:core/screentriangle', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'minecraft:main'}], 'output': 'swap', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': list(v)} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), m)]}},
-        {'vertex_shader': 'minecraft:core/screentriangle', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'swap'}], 'output': 'minecraft:main', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': v} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]))]}}]})
+        {'vertex_shader': SCREEN, 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'minecraft:main'}], 'output': 'swap', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': list(v)} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), m)]}},
+        {'vertex_shader': SCREEN, 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'swap'}], 'output': 'minecraft:main', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': v} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]))]}}]})
 p = os.path.join(ROOT, A+'shaders/post/camera.fsh'); os.makedirs(os.path.dirname(p), exist_ok=True)
-open(p, 'w').write('''#version 330
+_glsl = '''#version 330
 #extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D InSampler;
@@ -47,7 +49,8 @@ void main() {
     vec3 c = texture(InSampler, texCoord).rgb;
     fragColor = vec4(clamp(vec3(dot(c, RedMatrix), dot(c, GreenMatrix), dot(c, BlueMatrix)), 0.0, 1.0), 1.0);
 }
-''')
+'''
+open(p, 'w').write(_glsl if LAYOUT else _glsl.replace('#extension GL_ARB_separate_shader_objects : require\n', '').replace('layout(location = 0) ', ''))
 # buckets: a small fish or axolotl peeks out of the vanilla bucket, coloured like the one inside
 def cond_item(i, on): w(f'assets/minecraft/items/{i}.json', {'model': {'type': 'minecraft:condition', 'property': f'{NS}:feature', 'feature': 'buckets_show_inhabitants', 'on_true': on, 'on_false': {'type': 'minecraft:model', 'model': f'minecraft:item/{i}'}}})
 sprite(['', '', '   ##   ###', '   ### #####', '    #########', '   ### #####', '   ##   ###'], {'#': 'ffffff'}, 'bucket_fish_body')

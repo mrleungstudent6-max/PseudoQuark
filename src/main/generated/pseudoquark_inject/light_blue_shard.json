@@ -3,17 +3,13 @@
  "pools": [
   {
    "rolls": 1,
-   "condition": {
-    "type": "minecraft:inverted",
-    "term": "minecraft:tool/can_silk_touch"
-   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "pseudoquark:light_blue_shard",
-     "modifier": [
+     "functions": [
       {
-       "type": "minecraft:set_count",
+       "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 2,
@@ -21,7 +17,7 @@
        }
       },
       {
-       "type": "minecraft:apply_bonus",
+       "function": "minecraft:apply_bonus",
        "enchantment": "minecraft:fortune",
        "formula": "minecraft:uniform_bonus_count",
        "parameters": {
@@ -29,15 +25,35 @@
        }
       },
       {
-       "type": "minecraft:limit_count",
+       "function": "minecraft:limit_count",
        "limit": {
         "max": 4
        }
       },
       {
-       "type": "minecraft:explosion_decay"
+       "function": "minecraft:explosion_decay"
       }
      ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+       "predicates": {
+        "minecraft:enchantments": [
+         {
+          "enchantments": "minecraft:silk_touch",
+          "levels": {
+           "min": 1
+          }
+         }
+        ]
+       }
+      }
+     }
     }
    ]
   }
