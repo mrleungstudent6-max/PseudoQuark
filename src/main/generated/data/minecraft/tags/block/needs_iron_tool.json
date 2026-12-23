@@ -1,5 +1,9 @@
 {
  "values": [
+  "pseudoquark:raw_gold_brick_slab",
+  "pseudoquark:raw_gold_brick_stairs",
+  "pseudoquark:raw_gold_brick_vertical_slab",
+  "pseudoquark:raw_gold_brick_wall",
   "pseudoquark:raw_gold_bricks"
  ]
 }
