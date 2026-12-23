@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(BannerDuplicateRecipe.class)
 abstract class BannerDuplicateRecipeMixin {
-	@ModifyConstant(method = {"matches(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;"}, constant = @Constant(intValue = 6))
+	@ModifyConstant(method = {"matches(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;"}, constant = @Constant(intValue = 6))
 	private int pseudoquark$layers(int six) {
 		return TweakHooks.bannerLayers();
 	}

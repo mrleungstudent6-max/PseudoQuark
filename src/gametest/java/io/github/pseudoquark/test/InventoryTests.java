@@ -149,12 +149,12 @@ public class InventoryTests {
 		ServerPlayer p = player(h);
 		p.getInventory().setItem(9, new ItemStack(Items.SHULKER_BOX));
 		p.containerMenu.setCarried(new ItemStack(Items.DIAMOND, 5));
-		p.containerMenu.clicked(find(p, 9), 1, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		NonNullList<ItemStack> in = NonNullList.withSize(27, ItemStack.EMPTY);
 		p.getInventory().getItem(9).getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(in);
 		h.assertTrue(p.containerMenu.getCarried().isEmpty() && in.getFirst().getCount() == 5, "in the box");
 		p.containerMenu.setCarried(new ItemStack(Items.SHULKER_BOX));
-		p.containerMenu.clicked(find(p, 9), 1, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		h.assertTrue(p.containerMenu.getCarried().is(Items.SHULKER_BOX) || p.getInventory().getItem(9).is(Items.SHULKER_BOX), "boxes do not nest");
 		p.containerMenu.setCarried(ItemStack.EMPTY);
 		done(h, p);
@@ -166,15 +166,15 @@ public class InventoryTests {
 		ItemStack box = new ItemStack(Items.SHULKER_BOX);
 		Inventories.insert(box, new ItemStack(Items.DIAMOND, 5));
 		p.getInventory().setItem(9, box);
-		p.containerMenu.clicked(find(p, 9), 1, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		Inventories.flush();
 		h.assertTrue(p.containerMenu instanceof ShulkerBoxMenu, "opened");
-		p.containerMenu.clicked(find(p, 9), 0, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 9), 0, ClickType.PICKUP, p);
 		h.assertTrue(p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9) == box, "the open box is stuck to its slot");
-		p.containerMenu.clicked(0, 0, ContainerInput.QUICK_MOVE, p);
+		p.containerMenu.clicked(0, 0, ClickType.QUICK_MOVE, p);
 		h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 5 && !box.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).toString().contains("diamond"), "moved, not copied");
 		p.getInventory().setItem(9, ItemStack.EMPTY);
-		p.containerMenu.clicked(find(p, 36 - 9), 0, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 36 - 9), 0, ClickType.PICKUP, p);
 		h.assertFalse(p.containerMenu.stillValid(p), "closes when the box is gone");
 		done(h, p);
 	}
@@ -185,13 +185,13 @@ public class InventoryTests {
 		p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
 		for (Item keep : List.of(Items.NETHERITE_INGOT, Items.SHULKER_BOX)) {
 			p.containerMenu.setCarried(new ItemStack(keep));
-			p.containerMenu.clicked(find(p, 9), 1, ContainerInput.PICKUP, p);
+			p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 			h.assertTrue(p.getInventory().getItem(9).is(keep) || p.containerMenu.getCarried().is(keep), keep + " survives");
 			p.containerMenu.setCarried(ItemStack.EMPTY);
 			p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
 		}
 		p.containerMenu.setCarried(new ItemStack(Items.DIRT, 9));
-		p.containerMenu.clicked(find(p, 9), 1, ContainerInput.PICKUP, p);
+		p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 		h.assertTrue(p.containerMenu.getCarried().isEmpty() && p.getInventory().getItem(9).is(Items.LAVA_BUCKET), "dirt burns");
 		done(h, p);
 	}

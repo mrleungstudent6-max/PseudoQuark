@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "io.github.pseudoquark.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ComposterBlockMixin", "DataMapHooksMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

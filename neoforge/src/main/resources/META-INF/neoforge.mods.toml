@@ -16,6 +16,8 @@ config = "pseudoquark.mixins.json"
 config = "pseudoquark.client.mixins.json"
 [[mixins]]
 config = "pseudoquark.forgelike.mixins.json"
+[[mixins]]
+config = "pseudoquark.neoforge.mixins.json"
 
 [[accessTransformers]]
 file = "META-INF/accesstransformer.cfg"

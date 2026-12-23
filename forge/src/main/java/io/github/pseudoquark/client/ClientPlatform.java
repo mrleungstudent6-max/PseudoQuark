@@ -3,7 +3,7 @@ package io.github.pseudoquark.client;
 import io.github.pseudoquark.PseudoQuark;
 import io.github.pseudoquark.platform.ForgeMain;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
@@ -24,6 +24,6 @@ public final class ClientPlatform {
 	}
 
 	public static BlockStateModel model(Identifier id) {
-		return Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(FRAMES.any().setValue(BlockStateProperties.MAP, id.equals(Renderers.FRAME_MAP)));
+		return Minecraft.getInstance().getModelManager().getBlockModelShaper().getBlockModel(FRAMES.any().setValue(BlockStateProperties.MAP, id.equals(Renderers.FRAME_MAP)));
 	}
 }

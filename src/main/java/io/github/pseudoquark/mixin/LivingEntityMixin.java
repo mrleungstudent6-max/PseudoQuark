@@ -27,8 +27,8 @@ abstract class LivingEntityMixin extends Entity {
 		return original || !isSpectator() && BuildingHooks.climbsHollow(getInBlockState());
 	}
 
-	@WrapOperation(method = "trapdoorUsableAsLadder", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"))
-	private boolean pseudoquark$anyLadder(BlockState state, Object block, Operation<Boolean> op) {
+	@WrapOperation(method = "trapdoorUsableAsLadder", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
+	private boolean pseudoquark$anyLadder(BlockState state, Block block, Operation<Boolean> op) {
 		return op.call(state, block) || state.getBlock() instanceof LadderBlock;
 	}
 
@@ -40,7 +40,7 @@ abstract class LivingEntityMixin extends Entity {
 	}
 
 	/** Endermen that land on a myalite crystal are carried along the viaduct. */
-	@ModifyReturnValue(method = "randomTeleport(DDDZLjava/util/function/Predicate;)Z", at = @At("RETURN"))
+	@ModifyReturnValue(method = "randomTeleport(DDDZ)Z", at = @At("RETURN"))
 	private boolean pseudoquark$viaduct(boolean moved) {
 		LivingEntity self = (LivingEntity) (Object) this;
 		if (moved && self.getType() == EntityType.ENDERMAN && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {

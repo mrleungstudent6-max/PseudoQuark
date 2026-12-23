@@ -1,29 +1,22 @@
 package io.github.pseudoquark.platform;
 
 import java.util.*;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.core.component.BlockTransformer;
-import net.minecraft.core.component.BlockTransformer.BlockTransformData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.stateproviders.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
 
-/** Logs that axes strip, on top of the vanilla data. */
+/** Logs that axes strip, on top of what the game and the loader know. */
 public final class Stripping {
-	private static final List<BlockTransformData> ALL = new ArrayList<>();
-	public static final BlockTransformer EXTRA = new BlockTransformer(ALL);
+	private static final Map<Block, Block> ALL = new HashMap<>();
 
 	private Stripping() {}
 
-	/** What an axe does beyond the vanilla data. */
-	public static InteractionResult strip(UseOnContext context) {
-		return Loader.transform(EXTRA, context);
+	/** What an axe turns the block into, or null. */
+	public static BlockState of(BlockState from) {
+		Block to = ALL.get(from.getBlock());
+		return to == null ? null : to.withPropertiesOf(from);
 	}
 
 	static void add(Block from, Block to) {
-		ALL.add(BlockTransformData.builder(RuleBasedStateProvider.builder().ifTrueThenProvide(BlockPredicate.matchesBlocks(from), new CopyPropertiesProvider(BlockStateProvider.holderOf(to))).build())
-			.sound(SoundEvents.AXE_STRIP).build());
+		ALL.put(from, to);
 	}
 }

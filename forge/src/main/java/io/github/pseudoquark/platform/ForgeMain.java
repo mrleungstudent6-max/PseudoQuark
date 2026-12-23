@@ -6,21 +6,21 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.common.world.*;
 import net.minecraftforge.event.*;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.*;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.server.*;
 import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.fml.common.Mod;
@@ -51,7 +51,7 @@ public final class ForgeMain {
 
 		@Override
 		public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder b) {
-			if (phase == Phase.ADD) Common.features(placed, biome, (step, f) -> b.generationSettings().addFeature(step, f));
+			if (phase == Phase.ADD) Common.features(placed, biome, (step, f) -> b.getGenerationSettings().addFeature(step, f));
 		}
 
 		@Override
@@ -61,7 +61,7 @@ public final class ForgeMain {
 	}
 
 	private static final List<ResourceKey<? extends Registry<?>>> USED = List.of(Registries.BLOCK, Registries.ITEM, Registries.ENTITY_TYPE, Registries.BLOCK_ENTITY_TYPE, Registries.CREATIVE_MODE_TAB, Registries.DATA_COMPONENT_TYPE,
-		Registries.RECIPE_SERIALIZER, Registries.FEATURE_TYPE, Registries.BLOCK_STATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
+		Registries.RECIPE_SERIALIZER, Registries.FEATURE, Registries.BLOCK_STATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
 	public static final Channel<CustomPacketPayload> CHANNEL = ChannelBuilder.named(PseudoQuark.id("main")).networkProtocolVersion(1).optional().payloadChannel().play()
 		.serverbound().addMain(Net.Act.TYPE, Net.Act.CODEC, (act, c) -> Net.handle(c.getSender(), act))
 		.clientbound().addMain(Net.State.TYPE, Net.State.CODEC, (s, c) -> PseudoQuarkClient.onState(s))
@@ -69,7 +69,7 @@ public final class ForgeMain {
 		.addMain(EntityData.TYPE, EntityData.CODEC, (d, c) -> ForgeClient.apply(d))
 		.build();
 	/** Set right before the loot tables load. */
-	public static volatile HolderGetter.Provider lootRegistries;
+	public static volatile net.minecraft.resources.RegistryOps<com.google.gson.JsonElement> lootRegistries;
 
 	/** Forge opens its registries one at a time; ours are filled in one go, so all of them are opened for that moment. */
 	private static void registerAll() {
@@ -80,13 +80,6 @@ public final class ForgeMain {
 		}
 		ours.forEach(ForgeRegistry::unfreeze);
 		PseudoQuark.init();
-		// Forge's own event for this does not reach the components of new stacks
-		Common.defaults(new Common.Defaults() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(item.builtInRegistryHolder().key(), (components, context, key) -> components.set(type, value));
-			}
-		});
 		// Forge opens each of them again when its own turn comes
 		ours.forEach(ForgeRegistry::freeze);
 	}
@@ -111,6 +104,9 @@ public final class ForgeMain {
 			InteractionResult r = Hooks.useItem(e.getEntity(), e.getLevel(), e.getHand());
 			e.setCancellationResult(r);
 			return r != InteractionResult.PASS;
+		});
+		BlockEvent.BlockToolModificationEvent.BUS.addListener(e -> {
+			if (e.getToolAction() == ToolActions.AXE_STRIP && Stripping.of(e.getState()) != null) e.setFinalState(Stripping.of(e.getState()));
 		});
 		ItemStackedOnOtherEvent.BUS.addListener(e -> {
 			return Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer());

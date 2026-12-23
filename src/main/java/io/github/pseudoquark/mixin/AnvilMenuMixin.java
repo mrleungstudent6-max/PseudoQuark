@@ -6,6 +6,9 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import net.minecraft.world.entity.player.*;
+import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
@@ -21,20 +24,22 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 	@Final
 	private DataSlot cost;
 	@Unique
-	private static final ThreadLocal<Boolean> pseudoquark$cosmetic = ThreadLocal.withInitial(() -> false);
+	private boolean pseudoquark$cosmetic;
 
 	private AnvilMenuMixin(MenuType<?> type, int id, Inventory inv, ContainerLevelAccess access, ItemCombinerMenuSlotDefinition slots) {
 		super(type, id, inv, access, slots);
 	}
 
+	/** Emptying the slots clears the flag before the wear step comes. */
 	@Inject(method = "onTake", at = @At("HEAD"))
 	private void pseudoquark$remember(Player player, ItemStack carried, CallbackInfo ci) {
-		pseudoquark$cosmetic.set(onlyRenaming && Features.on("cosmetic_anvil"));
+		pseudoquark$cosmetic = onlyRenaming && Features.on("cosmetic_anvil");
 	}
 
-	@ModifyExpressionValue(method = "lambda$onTake$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextFloat()F"))
-	private static float pseudoquark$noWear(float original) {
-		return pseudoquark$cosmetic.get() ? 1 : original;
+	/** Takes the place of the whole wear step, leaving only the sound of its harmless outcome. */
+	@WrapOperation(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ContainerLevelAccess;execute(Ljava/util/function/BiConsumer;)V"))
+	private void pseudoquark$noWear(ContainerLevelAccess where, BiConsumer<Level, BlockPos> wear, Operation<Void> op) {
+		op.call(where, pseudoquark$cosmetic ? (BiConsumer<Level, BlockPos>) (l, pos) -> l.levelEvent(1030, pos, 0) : wear);
 	}
 
 	@Inject(method = "createResult", at = @At("HEAD"), cancellable = true)

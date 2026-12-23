@@ -378,7 +378,7 @@ for col in COLORS:
     for v, h in (('', 9), ('_flat', 8)): rawmodel(i+v, {'parent': 'minecraft:block/block', 'textures': {'particle': wl, 'w': wl, 'p': ok}, 'elements': legs+[{'from': [0, 6, 0], 'to': [16, 7, 16], 'faces': {d: {'texture': '#p'} for d in ('north', 'south', 'east', 'west', 'down', 'up')}}, {'from': [1, 7, 1], 'to': [15, h, 15], 'faces': {d: {'texture': '#w'} for d in ('north', 'south', 'east', 'west', 'up')}}]})
     state(i, {'variants': {'covered=false': {'model': mid(i)}, 'covered=true': {'model': mid(i+'_flat')}}}); itemdef(i, mid(i)); drop(i); shaped(i, f, ['#', 'S'], {'#': f'minecraft:{col}_wool', 'S': '#minecraft:wooden_slabs'}, i, 1)
 
-i = f = 'sturdy_stone'; save(i, polished(i, avg('stone')*.95)); cube(i, 'stone', f, 'Sturdy Stone', '堅固石材', push='IMMOVEABLE', hard=[4, 10]); shaped(i, f, ['###', '#O#', '###'], {'#': 'minecraft:cobblestone', 'O': 'minecraft:obsidian'}, i, 8)
+i = f = 'sturdy_stone'; save(i, polished(i, avg('stone')*.95)); cube(i, 'stone', f, 'Sturdy Stone', '堅固石材', push='BLOCK', hard=[4, 10]); shaped(i, f, ['###', '#O#', '###'], {'#': 'minecraft:cobblestone', 'O': 'minecraft:obsidian'}, i, 8)
 i = f = 'thatch'; save(i, layered(i, hexc('c9a94a'), 9)); cube(i, 'hay_block', f, 'Thatch', '茅草', flammable=[60, 20]); shaped(i, f, ['##', '##'], {'#': 'minecraft:wheat'}, i); shapeless(i+'_unpack', f, [P(i)], 'minecraft:wheat', 4, 'misc'); family(i, f, 'st', names=('Thatch', '茅草'))
 
 f = 'variant_furnaces'
