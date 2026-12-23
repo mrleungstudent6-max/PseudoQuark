@@ -504,10 +504,16 @@ public final class TweakHooks {
 		compost();
 	}
 
+	public static final List<Item> ROTTEN = List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO);
+
+	public static boolean compostRotten() {
+		return Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;
+	}
+
 	/** Rotten food composts like seeds do; set together with the burn times. */
 	private static void compost() {
-		boolean on = Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;
-		for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO)) {
+		boolean on = compostRotten();
+		for (Item i : ROTTEN) {
 			if (on) ComposterBlock.COMPOSTABLES.put(i, 0.3F);
 			else ComposterBlock.COMPOSTABLES.removeFloat(i);
 		}

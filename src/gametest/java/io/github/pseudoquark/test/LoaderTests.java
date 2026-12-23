@@ -75,7 +75,11 @@ public class LoaderTests {
 	@GameTest
 	public void defaultComponentsAreSet(GameTestHelper h) {
 		h.assertTrue(h.getLevel().fuelValues().isFuel(new ItemStack(Items.TORCH)), "torches burn");
-		h.assertTrue(net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.containsKey(Items.ROTTEN_FLESH), "rotten flesh composts");
+		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
+		var composter = net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState();
+		h.getLevel().setBlock(at, composter, 2);
+		net.minecraft.world.level.block.ComposterBlock.insertItem(null, composter, h.getLevel(), new ItemStack(Items.ROTTEN_FLESH), at);
+		h.assertTrue(h.getLevel().getBlockState(at).getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1, "rotten flesh composts");
 		h.succeed();
 	}
 
