@@ -51,6 +51,24 @@ public final class PqItems {
 		public static final Codec<Quill> CODEC = RecordCodecBuilder.create(i -> i.group(Identifier.CODEC.fieldOf("biome").forGetter(Quill::biome), BlockPos.CODEC.optionalFieldOf("origin").forGetter(Quill::origin), Codec.INT.optionalFieldOf("step", 0).forGetter(Quill::step)).apply(i, Quill::new));
 	}
 
+	/** Which of the coloured glints comes closest to a rune's colour: the shade counts more than the brightness. */
+	public static net.minecraft.world.item.DyeColor glint(int rune) {
+		if (rune == 0x6A2AE0) return net.minecraft.world.item.DyeColor.PURPLE; // indigo corundum; blue has its own
+		int[] a = shade(rune);
+		return Arrays.stream(net.minecraft.world.item.DyeColor.values()).min(Comparator.comparingInt(d -> {
+			int[] b = shade(d.getTextureDiffuseColor());
+			int far = (a[3] - b[3]) * (a[3] - b[3]) / 4;
+			for (int i = 0; i < 3; i++) far += (a[i] - b[i]) * (a[i] - b[i]);
+			return far;
+		})).orElseThrow();
+	}
+
+	/** Red, green and blue at full brightness, then the brightness. */
+	private static int[] shade(int rgb) {
+		int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, max = Math.max(1, Math.max(r, Math.max(g, b)));
+		return new int[] {r * 255 / max, g * 255 / max, b * 255 / max, max};
+	}
+
 	public static DataComponentType<GlobalPos> ABACUS;
 	public static DataComponentType<Seeds> SEEDS;
 	public static DataComponentType<Unit> EXCITED;

@@ -77,7 +77,7 @@ public final class ItemLooks {
 	}
 
 	private static Identifier glint(String part, int rune) {
-		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : DyeColor.byId(rune).getSerializedName()) + ".png");
+		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : PqItems.glint(rune).getSerializedName()) + ".png");
 	}
 
 	/** The glint to draw over quads of the given render type, or null for vanilla's. */
