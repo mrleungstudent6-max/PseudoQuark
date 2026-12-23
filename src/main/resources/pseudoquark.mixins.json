@@ -42,6 +42,7 @@
     "SlimeMixin",
     "SpringFeatureMixin",
     "ThrownEnderpearlMixin",
+    "VanillaRegistriesMixin",
     "VegetationBlockMixin",
     "WalkNodeEvaluatorMixin",
     "ZombieMixin"

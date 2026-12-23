@@ -24,6 +24,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Hooks generators into biomes. The selectors run when a world loads, so switches take effect with the next world load. */
 public final class WorldHooks {
+	/** Set while registries without data packs are built. */
+	public static final ThreadLocal<Boolean> VANILLA_ONLY = ThreadLocal.withInitial(() -> false);
 	public static final ResourceKey<Biome> WEALD = ResourceKey.create(Registries.BIOME, PseudoQuark.id("glimmering_weald"));
 
 	public static final List<BiomeRule> RULES = new ArrayList<>();
