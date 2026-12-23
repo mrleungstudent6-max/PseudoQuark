@@ -72,6 +72,14 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(20);
 			c.takeScreenshot("layers");
 			run(w, "fill -7 -60 -15 7 -59 -14 minecraft:air");
+			// whole doors, both hinges, shut and open
+			for (int i = 0; i < 8; i++) {
+				String d = " pseudoquark:" + (i < 4 ? "ashen" : "azalea") + "_door[facing=south,hinge=" + (i % 2 == 0 ? "left" : "right") + ",open=" + (i % 4 > 1) + ",half=";
+				run(w, "setblock " + (i - 4) + " -61 -14 minecraft:stone", "setblock " + (i - 4) + " -60 -14" + d + "lower]", "setblock " + (i - 4) + " -59 -14" + d + "upper]");
+			}
+			c.waitTicks(20);
+			c.takeScreenshot("doors");
+			run(w, "fill -7 -59 -14 7 -59 -14 minecraft:air", "fill -7 -60 -14 7 -60 -14 minecraft:air", "fill -7 -61 -14 7 -61 -14 minecraft:grass_block");
 			run(w, "tp @a 0.5 -60 0.5 0 12");
 			c.waitTicks(10);
 			c.takeScreenshot("animals");
