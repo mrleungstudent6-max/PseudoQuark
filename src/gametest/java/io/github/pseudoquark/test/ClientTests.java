@@ -140,10 +140,12 @@ public class ClientTests implements FabricClientGameTest {
 				double k = mc.getWindow().getGuiScale();
 				return new double[] {(acc.pseudoquark$left() + acc.pseudoquark$width() - 60) * k, (acc.pseudoquark$top() + 9) * k};
 			});
+			c.waitTicks(10); // opening a screen warps the real pointer to the middle; let that arrive first
 			c.getInput().setCursorPos(box[0], box[1]);
 			c.waitTicks(2);
 			c.getInput().pressMouse(0);
 			c.waitTicks(2);
+			check(c.computeOnClient(mc -> mc.gui.screen() != null && mc.gui.screen().getFocused() instanceof net.minecraft.client.gui.components.EditBox), "the click did not reach the search box: " + c.computeOnClient(mc -> mc.gui.screen() + " " + (mc.gui.screen() == null ? "" : mc.gui.screen().getFocused()) + " at " + mc.mouseHandler.getScaledXPos(mc.getWindow())) + " instead of " + box[0] + " " + box[1]);
 			c.runOnClient(mc -> {
 				for (char ch : "apple".toCharArray()) mc.gui.screen().charTyped(new net.minecraft.client.input.CharacterEvent(ch));
 			});

@@ -132,4 +132,25 @@ public class LoaderTests {
 		h.assertTrue(own > 1000, "only " + own + " recipes");
 		h.succeed();
 	}
+
+	/** Blocks that only drop for the right tool must have one; copies of our own blocks once had none. */
+	@GameTest
+	public void everyBlockHasATool(GameTestHelper h) {
+		List<ItemStack> best = List.of(new ItemStack(Items.NETHERITE_PICKAXE), new ItemStack(Items.NETHERITE_AXE), new ItemStack(Items.NETHERITE_SHOVEL), new ItemStack(Items.NETHERITE_HOE), new ItemStack(Items.NETHERITE_SWORD), new ItemStack(Items.SHEARS));
+		String bad = Content.ENTRIES.values().stream().filter(e -> e.block() != null && e.block().defaultBlockState().requiresCorrectToolForDrops() && best.stream().noneMatch(t -> t.isCorrectToolForDrops(e.block().defaultBlockState()))).map(Content.Entry::id).collect(java.util.stream.Collectors.joining(" "));
+		h.assertTrue(bad.isEmpty(), "no tool gets drops from " + bad);
+		ServerPlayer p = h.makeMockServerPlayerInLevel();
+		p.setGameMode(GameType.SURVIVAL);
+		BlockPos at = new BlockPos(2, 1, 2);
+		for (String b : List.of("limestone_slab", "limestone_wall", "limestone_brick_stairs", "limestone_vertical_slab")) {
+			h.setBlock(at, Content.block(b));
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
+			p.gameMode.destroyBlock(h.absolutePos(at));
+			var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(1), i -> i.getItem().getItem() == Content.item(b));
+			h.assertTrue(!drops.isEmpty(), "a wooden pickaxe gets nothing from " + b);
+			drops.forEach(net.minecraft.world.entity.Entity::discard);
+		}
+		h.getLevel().getServer().getPlayerList().remove(p);
+		h.succeed();
+	}
 }
