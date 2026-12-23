@@ -70,6 +70,7 @@ def rtag(p):
         _vt[p] = out
     return _vt[p]
 INHERIT = ['mineable/pickaxe', 'mineable/axe', 'mineable/shovel', 'mineable/hoe', 'needs_stone_tool', 'needs_iron_tool', 'needs_diamond_tool', 'dragon_immune']
+own_tags = {}
 def block(id, type, copy, feature, name=None, zhname=None, derive=None, mine=None, **kw):
     """derive=(key, translation key of the source thing) -> composed runtime name"""
     e = {'id': id, 'type': type, 'copy': copy if ':' in copy else 'minecraft:'+copy, 'feature': feature, **kw}
@@ -77,9 +78,11 @@ def block(id, type, copy, feature, name=None, zhname=None, derive=None, mine=Non
     else: en[f'block.{NS}.{id}'] = name; zh[f'block.{NS}.{id}'] = zhname
     manifest.append(e)
     c = e['copy']
-    for t in INHERIT:
-        if c in rtag(t) and not (mine and t.startswith('mineable')): tag('block', t, P(id))
-    if mine: tag('block', 'mineable/'+mine, P(id))
+    # a copy of an own block takes over what that one got
+    got = [t for t in INHERIT if (t in own_tags[c.split(':')[1]] if c.startswith(NS+':') else c in rtag(t)) and not (mine and t.startswith('mineable'))]
+    if mine: got.append('mineable/'+mine)
+    own_tags[id] = got
+    for t in got: tag('block', t, P(id))
 def item(id, feature, name, zhname, tex=True, type='item', **kw):
     manifest.append({'id': id, 'type': type, 'feature': feature, 'item': True, **kw})
     en[f'item.{NS}.{id}'] = name; zh[f'item.{NS}.{id}'] = zhname
