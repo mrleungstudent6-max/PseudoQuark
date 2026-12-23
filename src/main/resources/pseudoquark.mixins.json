@@ -24,6 +24,7 @@
     "FireworkRocketItemMixin",
     "FlowerPotBlockMixin",
     "ItemEntityMixin",
+    "ItemMixin",
     "ItemStackMixin",
     "LadderBlockMixin",
     "LivingEntityMixin",
