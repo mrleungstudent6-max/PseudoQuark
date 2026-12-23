@@ -210,7 +210,8 @@ public class AutomationTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 200)
 	public void troughBreedsWithoutExperience(GameTestHelper h) {
-		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
+		// the corner holds the structure block, which knows the bounds of the test
+		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) if (x + z > 0) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
 		BlockPos p = new BlockPos(3, 1, 3);
 		h.setBlock(p, Content.block("feeding_trough"));
 		((net.minecraft.world.Container) h.getLevel().getBlockEntity(h.absolutePos(p))).setItem(0, new ItemStack(Items.WHEAT, 64));

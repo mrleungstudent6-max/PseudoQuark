@@ -116,7 +116,8 @@ public final class ScreenHooks {
 	/** Do keys go into a text field? */
 	private static boolean typing(Screen screen) {
 		if (screen instanceof AbstractSignEditScreen) return true;
-		if (screen instanceof RecipeUpdateListener r && ((RecipeSearchAccess) r.getRecipeBookComponent()).pseudoquark$search() instanceof EditBox b && b.canConsumeInput()) return true;
+		EditBox recipes = screen instanceof RecipeUpdateListener r ? ((RecipeSearchAccess) r.getRecipeBookComponent()).pseudoquark$search() : null;
+		if (recipes != null && recipes.canConsumeInput()) return true;
 		var at = screen.getFocused();
 		while (at instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && c.getFocused() != null) at = c.getFocused();
 		return at instanceof EditBox b && b.canConsumeInput() || at instanceof MultiLineEditBox m && m.visible && m.isFocused();
@@ -160,7 +161,8 @@ public final class ScreenHooks {
 	private static AbstractButton find(List<? extends GuiEventListener> in, String text) {
 		for (GuiEventListener e : in) {
 			if (e instanceof AbstractButton b && b.active && b.visible && b.getMessage().getString().equals(text)) return b;
-			if (e instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && find(c.children(), text) instanceof AbstractButton b) return b;
+			AbstractButton inside = e instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c ? find(c.children(), text) : null;
+			if (inside != null) return inside;
 		}
 		return null;
 	}
