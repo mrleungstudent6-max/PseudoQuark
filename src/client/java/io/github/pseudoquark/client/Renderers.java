@@ -110,6 +110,14 @@ public final class Renderers {
 		}
 	}
 
+	/** This version only puts pictures on the sheet that it is told about. */
+	public static void chestSprites(java.util.function.Consumer<ResourceLocation> out) {
+		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) {
+			String id = e.getAsJsonObject().get("id").getAsString();
+			if (Content.block(id) instanceof ChestBlock) for (String part : new String[]{"", "_left", "_right"}) out.accept(PseudoQuark.id("entity/chest/" + id + part));
+		}
+	}
+
 	private static int shade(int rgb, BlockPos pos) {
 		// slight, position based variation keeps large canopies from looking flat
 		float k = 0.94F + 0.06F * ((pos.getX() * 31 + pos.getY() * 17 + pos.getZ() * 13 & 7) / 7F);

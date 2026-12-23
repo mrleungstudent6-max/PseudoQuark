@@ -43,6 +43,7 @@
     "PistonStructureResolverMixin",
     "PlayerMixin",
     "RedStoneWireBlockMixin",
+    "RegistryLoaderMixin",
     "ServerEntityMixin",
     "ServerPlayerGameModeMixin",
     "SlimeMixin",

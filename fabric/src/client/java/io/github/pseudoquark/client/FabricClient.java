@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.model.ModelLoadingRegistry;
+import net.fabricmc.fabric.api.event.client.ClientSpriteRegistryCallback;
 import net.fabricmc.fabric.api.client.networking.v1.*;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.fabricmc.fabric.api.client.screen.v1.*;
@@ -44,6 +45,7 @@ public final class FabricClient implements ClientModInitializer {
 		ItemLooks.init(ColorProviderRegistry.ITEM::register);
 		Renderers.chests((item, be) -> BuiltinItemRendererRegistry.INSTANCE.register(item, (stack, mode, pose, out, light, overlay) ->
 			net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(be.get(), pose, out, light, overlay)));
+		ClientSpriteRegistryCallback.event(net.minecraft.client.renderer.Sheets.CHEST_SHEET).register((sheet, sprites) -> Renderers.chestSprites(sprites::register));
 		ItemTooltipCallback.EVENT.register(Tooltips::lines);
 		TooltipComponentCallback.EVENT.register(d -> d instanceof Tooltips.Picture p ? Tooltips.view(p) : null);
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
