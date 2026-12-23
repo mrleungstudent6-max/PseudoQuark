@@ -25,8 +25,8 @@ a[5:10, 0:5] = [226, 226, 226, 255]; a[7, 2] = [120, 86, 50, 255]; raw('entity/t
 FILTERS = dict(mono=((.30, .59, .11), (.30, .59, .11), (.30, .59, .11)), sepia=((.393, .769, .189), (.349, .686, .168), (.272, .534, .131)), warm=((1.08, .05, 0), (0, 1, 0), (0, 0, .82)), cold=((.85, 0, 0), (0, 1, .02), (0, .08, 1.12)), vivid=((1.35, -.2, -.1), (-.1, 1.3, -.15), (-.1, -.2, 1.35)), faded=((.75, .15, .08), (.1, .75, .1), (.1, .15, .7)))
 for k, m in FILTERS.items():
     w(A+f'post_effect/camera_{k}.json', {'targets': {'swap': {}}, 'passes': [
-        {'vertex_shader': 'minecraft:core/screentriangle', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'minecraft:main'}], 'output': 'swap', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': list(v)} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), m)]}},
-        {'vertex_shader': 'minecraft:core/screentriangle', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'swap'}], 'output': 'minecraft:main', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': v} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]))]}}]})
+        {'vertex_shader': 'minecraft:core/screenquad', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'minecraft:main'}], 'output': 'swap', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': list(v)} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), m)]}},
+        {'vertex_shader': 'minecraft:core/screenquad', 'fragment_shader': f'{NS}:post/camera', 'inputs': [{'sampler_name': 'In', 'target': 'swap'}], 'output': 'minecraft:main', 'uniforms': {'CameraConfig': [{'name': n_, 'type': 'vec3', 'value': v} for n_, v in zip(('RedMatrix', 'GreenMatrix', 'BlueMatrix'), ([1., 0., 0.], [0., 1., 0.], [0., 0., 1.]))]}}]})
 p = os.path.join(ROOT, A+'shaders/post/camera.fsh'); os.makedirs(os.path.dirname(p), exist_ok=True)
 open(p, 'w').write('''#version 330
 #extension GL_ARB_separate_shader_objects : require
