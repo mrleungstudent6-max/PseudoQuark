@@ -46,7 +46,7 @@ public final class NeoForgeMain {
 		static final MapCodec<Features> CODEC = Common.PLACED.xmap(Features::new, Features::placed);
 
 		@Override
-		public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder b) {
+		public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder b) {
 			if (phase == Phase.ADD) Common.features(placed, biome, (step, f) -> b.getGenerationSettings().addFeature(step, f));
 		}
 
@@ -124,12 +124,6 @@ public final class NeoForgeMain {
 		game.addListener(LevelTickEvent.Post.class, e -> {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
-		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
-			@Override
-			@SuppressWarnings("unchecked")
-			public <T> java.util.Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-				return (java.util.Optional<HolderGetter<T>>) e.getRegistries().<T>lookup(key);
-			}
-		}), e.getTable()));
+		game.addListener(LootTableLoadEvent.class, e -> Common.loot(e.getName(), e.getRegistries().createSerializationContext(JsonOps.INSTANCE), e.getTable()));
 	}
 }

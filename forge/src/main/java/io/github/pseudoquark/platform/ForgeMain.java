@@ -51,7 +51,7 @@ public final class ForgeMain {
 
 		@Override
 		public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder b) {
-			if (phase == Phase.ADD) Common.features(placed, biome, (step, f) -> b.generationSettings().addFeature(step, f));
+			if (phase == Phase.ADD) Common.features(placed, biome, (step, f) -> b.getGenerationSettings().addFeature(step, f));
 		}
 
 		@Override

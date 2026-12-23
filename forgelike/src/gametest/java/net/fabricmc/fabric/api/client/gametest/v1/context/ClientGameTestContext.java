@@ -82,7 +82,7 @@ public final class ClientGameTestContext {
 	public void takeScreenshot(String name) {
 		waitTicks(2);
 		var done = new java.util.concurrent.CompletableFuture<Void>();
-		runOnClient(mc -> Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), image -> {
+		runOnClient(mc -> Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
 			try (image) {
 				Path dir = Files.createDirectories(mc.gameDirectory.toPath().resolve("screenshots"));
 				image.writeToFile(dir.resolve(name + ".png"));

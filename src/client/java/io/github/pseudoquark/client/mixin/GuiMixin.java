@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import java.util.Optional;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.EnchantmentTags;
@@ -18,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(Gui.class)
 abstract class GuiMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$camera(GuiGraphicsExtractor g, CallbackInfo ci) {
+	private void pseudoquark$camera(GuiGraphicsExtractor g, DeltaTracker delta, CallbackInfo ci) {
 		if (!CameraMode.active) return;
 		CameraMode.draw(g);
 		ci.cancel();

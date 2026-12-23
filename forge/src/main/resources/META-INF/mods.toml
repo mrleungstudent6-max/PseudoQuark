@@ -13,7 +13,7 @@ description = "Small, vanilla-flavoured building, redstone, inventory, tool and 
 [[dependencies.pseudoquark]]
 modId = "forge"
 mandatory = true
-versionRange = "[66.1.13,)"
+versionRange = "[64.1.8,)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.pseudoquark]]
