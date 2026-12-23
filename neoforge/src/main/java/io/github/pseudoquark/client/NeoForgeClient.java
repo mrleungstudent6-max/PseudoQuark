@@ -52,6 +52,7 @@ public final class NeoForgeClient {
 		game.addListener(ScreenEvent.MouseButtonPressed.Pre.class, e -> {
 			if (ScreenHooks.mouse(e.getScreen(), e.getMouseButtonEvent())) e.setCanceled(true);
 		});
+		game.addListener(RegisterClientCommandsEvent.class, e -> PseudoQuarkClient.commands(e.getDispatcher()));
 		game.addListener(ClientTickEvent.Post.class, e -> PseudoQuarkClient.tick(Minecraft.getInstance()));
 		game.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> Minecraft.getInstance().execute(PseudoQuarkClient::disconnected));
 	}
