@@ -25,6 +25,17 @@ loom {
 
 sourceSets.main.resources.srcDir 'src/main/generated'
 
+// ./gradlew runGameTest (server) and ./gradlew runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'pseudoquark-test'
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

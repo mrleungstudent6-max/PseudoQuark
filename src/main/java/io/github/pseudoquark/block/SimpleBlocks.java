@@ -314,4 +314,34 @@ public final class SimpleBlocks {
 			}
 		}
 	}
+
+	/** Colours a beacon beam while lit; an unlit lamp lets the beam through unchanged. */
+	public static class CrystalLamp extends RedstoneLampBlock implements BeaconBeamBlock {
+		private final int color;
+
+		public CrystalLamp(int rgb, BlockBehaviour.Properties p) {
+			super(p);
+			color = 0xFF000000 | rgb;
+		}
+
+		@Override
+		public int getColor() {
+			return color;
+		}
+	}
+
+	/** Vine that was sheared: keeps its shape but never spreads. */
+	public static class CutVine extends VineBlock {
+		public CutVine(BlockBehaviour.Properties p) {
+			super(p);
+		}
+
+		@Override
+		protected void randomTick(BlockState s, ServerLevel l, BlockPos pos, RandomSource r) {}
+
+		@Override
+		protected ItemStack getCloneItemStack(LevelReader l, BlockPos pos, BlockState s, boolean data) {
+			return new ItemStack(Items.VINE);
+		}
+	}
 }

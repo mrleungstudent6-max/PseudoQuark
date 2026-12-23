@@ -12,6 +12,7 @@ for f_ in glob.glob(os.path.join(ROOT, D, 'recipe', '*.json')):
 for c_, n, z in (('automation', 'Automation', '自動化'), ('building', 'Building', '建築'), ('client', 'Client', '客戶端'), ('management', 'Management', '管理'), ('tools', 'Tools', '工具'), ('tweaks', 'Tweaks', '調整'), ('world', 'World', '世界')): en[f'category.{NS}.{c_}'] = n; zh[f'category.{NS}.{c_}'] = z
 
 f = 'utility_recipes'
+_r0 = set(glob.glob(os.path.join(ROOT, D, 'recipe', '*.json')))
 for k in VW: shaped(f'util_{k}_chest_from_logs', f, ['###', '# #', '###'], {'#': WOODS[k]['log']}, 'minecraft:chest', 4)
 for col in COLORS: shapeless(f'util_{col}_wool_redye', f, ['#minecraft:wool', f'minecraft:{col}_dye'], f'minecraft:{col}_wool')
 shaped('util_bread', f, ['##', '# '], {'#': 'minecraft:wheat'}, 'minecraft:bread', 1, 'misc'); shaped('util_paper', f, ['##', '# '], {'#': 'minecraft:sugar_cane'}, 'minecraft:paper', 3, 'misc'); shaped('util_cookie', f, ['W ', 'CW'], {'W': 'minecraft:wheat', 'C': 'minecraft:cocoa_beans'}, 'minecraft:cookie', 8, 'misc')
@@ -23,6 +24,12 @@ shaped('util_hopper_logs', f, ['ILI', 'ILI', ' I '], {'I': 'minecraft:iron_ingot
 shaped('util_dispenser_from_dropper', f, [' SI', 'SDI', ' SI'], {'S': 'minecraft:stick', 'I': 'minecraft:string', 'D': 'minecraft:dropper'}, 'minecraft:dispenser', 1, 'redstone')
 for k in ('chest', 'hopper', 'furnace', 'tnt'): 
     if k == 'chest': shaped('util_chest_minecart', f, ['ICI', 'III'], {'I': 'minecraft:iron_ingot', 'C': '#c:chests/wooden'}, 'minecraft:chest_minecart', 1, 'equipment')
+# every utility recipe group has its own switch
+GROUPS = [('chest_from_logs', '_chest_from_logs'), ('redye', '_redye'), ('coral_dye', '_coral_dye'), ('raw_blocks', 'util_raw_'), ('compact_food', ('util_bread', 'util_paper', 'util_cookie')), ('charcoal_dye', 'charcoal'), ('shortcuts', '')]
+for f_ in set(glob.glob(os.path.join(ROOT, D, 'recipe', '*.json'))) - _r0:
+    b = os.path.basename(f_)[:-5]; j = json.load(open(f_))
+    g = next(g for g, m in GROUPS if any(x in b for x in ((m,) if isinstance(m, str) else m)))
+    j['fabric:load_conditions'][0]['option'] = g; json.dump(j, open(f_, 'w'), indent=1)
 UI = {'key.pseudoquark.config': ('Open Settings', '開啟設定'), 'key.category.pseudoquark.main': ('PseudoQuark', 'PseudoQuark'), 'key.pseudoquark.auto_walk': ('Auto Walk', '自動前進'), 'key.pseudoquark.camera': ('Camera Mode', '拍照模式'), 'key.pseudoquark.back': ('Back', '返回'), 'key.pseudoquark.hotbar': ('Hotbar Changer', '切換快捷列'), 'key.pseudoquark.lock_rotation': ('Lock Rotation', '鎖定方向'), 'key.pseudoquark.share': ('Share Item', '分享物品'),
  'itemGroup.pseudoquark.building': ('PseudoQuark Building', 'PseudoQuark 建築'), 'itemGroup.pseudoquark.items': ('PseudoQuark Items', 'PseudoQuark 物品'), 'pseudoquark.config.title': ('PseudoQuark Settings', 'PseudoQuark 設定'), 'pseudoquark.config.live': ('Applies immediately', '即時生效'), 'pseudoquark.config.data': ('Requires world reload or /reload', '需重新載入世界或 /reload'), 'pseudoquark.config.world': ('Requires world reload', '需重新載入世界'), 'pseudoquark.config.restart': ('World reload required; affects newly generated chunks only', '需重新載入世界；只影響新生成區塊'),
  'pseudoquark.config.side.C': ('Client', '客戶端'), 'pseudoquark.config.side.S': ('Server', '伺服器'), 'pseudoquark.config.side.B': ('Client & Server', '客戶端與伺服器'), 'pseudoquark.config.remote': ('Gameplay settings follow the server you are connected to', '遊戲性設定以所連線的伺服器為準'), 'pseudoquark.config.on': ('ON', '開'), 'pseudoquark.config.off': ('OFF', '關'), 'pseudoquark.config.options': ('Options', '細項'),

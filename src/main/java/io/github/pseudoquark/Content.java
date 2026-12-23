@@ -95,7 +95,8 @@ public final class Content {
 			case "corundum" -> p -> new CorundumBlock(true, p);
 			case "waxed_corundum" -> p -> new CorundumBlock(false, p);
 			case "cluster" -> p -> new AmethystClusterBlock(7.0F, 10.0F, p);
-			case "crystal_lamp" -> RedstoneLampBlock::new;
+			case "crystal_lamp" -> p -> new SimpleBlocks.CrystalLamp(Integer.parseInt(j.get("rgb").getAsString(), 16), p);
+			case "cut_vine" -> SimpleBlocks.CutVine::new;
 			case "stool" -> StoolBlock::new;
 			case "rope" -> RopeBlock::new;
 			case "chute" -> ChuteBlock::new;
@@ -161,6 +162,7 @@ public final class Content {
 		if (!j.has("noitem")) {
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PseudoQuark.id(id));
 			Item.Properties p = new Item.Properties().setId(key);
+			if (j.has("fuel")) p.cookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_" + id)));
 			if (block != null) {
 				item = new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);

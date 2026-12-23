@@ -7743,5 +7743,13 @@
   "feature": "ambience_discs",
   "item": true,
   "song": "packed_ice"
+ },
+ {
+  "id": "cut_vine",
+  "type": "cut_vine",
+  "copy": "minecraft:vine",
+  "feature": "shear_vine_tips",
+  "noitem": true,
+  "tintof": "minecraft:vine"
  }
 ]

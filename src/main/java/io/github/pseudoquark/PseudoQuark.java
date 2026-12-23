@@ -17,9 +17,10 @@ public class PseudoQuark implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(ID, path);
 	}
 
-	/** Data condition: {"condition": "pseudoquark:feature", "feature": "<id>"}. */
-	public record FeatureCondition(String feature) implements ResourceCondition {
-		public static final MapCodec<FeatureCondition> CODEC = Codec.STRING.fieldOf("feature").xmap(FeatureCondition::new, FeatureCondition::feature);
+	/** Data condition: {"condition": "pseudoquark:feature", "feature": "<id>", "option": "<optional switch>"}. */
+	public record FeatureCondition(String feature, java.util.Optional<String> option) implements ResourceCondition {
+		public static final MapCodec<FeatureCondition> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(i -> i.group(
+			Codec.STRING.fieldOf("feature").forGetter(FeatureCondition::feature), Codec.STRING.optionalFieldOf("option").forGetter(FeatureCondition::option)).apply(i, FeatureCondition::new));
 		public static final ResourceConditionType<FeatureCondition> TYPE = ResourceConditionType.create(id("feature"), CODEC);
 
 		@Override
@@ -29,7 +30,7 @@ public class PseudoQuark implements ModInitializer {
 
 		@Override
 		public boolean test(HolderGetter.Provider registries) {
-			return Features.on(feature);
+			return Features.on(feature) && (option.isEmpty() || Features.opt(feature, option.get()) != 0);
 		}
 	}
 
@@ -40,5 +41,6 @@ public class PseudoQuark implements ModInitializer {
 		io.github.pseudoquark.entity.PqEntities.init();
 		Content.init();
 		io.github.pseudoquark.item.PqRecipes.init();
+		io.github.pseudoquark.hooks.BuildingHooks.init();
 	}
 }

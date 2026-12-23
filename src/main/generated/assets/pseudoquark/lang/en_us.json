@@ -583,5 +583,6 @@
  "emote.pseudoquark.weep": "Weep",
  "key.pseudoquark.emote.weep": "Emote: Weep",
  "emote.pseudoquark.dance": "Dance",
- "key.pseudoquark.emote.dance": "Emote: Dance"
+ "key.pseudoquark.emote.dance": "Emote: Dance",
+ "block.pseudoquark.cut_vine": "Cut Vine"
 }

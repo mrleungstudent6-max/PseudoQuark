@@ -1008,7 +1008,18 @@
   "side": "S",
   "default": true,
   "reload": "data",
-  "options": {}
+  "options": {
+   "chest_from_logs": 1,
+   "redye": 1,
+   "coral_dye": 1,
+   "raw_blocks": 1,
+   "compact_food": 1,
+   "charcoal_dye": 1,
+   "shortcuts": 1,
+   "keep_breath_bottle": 1,
+   "torch_fuel": 1,
+   "compost_rotten": 1
+  }
  },
  {
   "id": "vexes_die_with_masters",

@@ -493,3 +493,11 @@ for k, (i, n, z) in enumerate(AMB):
     sprite(['', '', '', '     kkkkkk', '   kkddddddkk', '  kddddddddddk', '  kdddcccdddlk', ' kdddccwccdddlk', ' kdddccwccddllk', '  kdddcccdddlk', '  kddddddddllk', '   kkddddddkk', '     kkkkkk'], {'k': '14141a', 'd': '2f2f38', 'l': '4a4a56', 'c': c, 'w': 'f0f0f0'}, q)
     w(D+f'jukebox_song/{i}.json', {'comparator_output': k+1, 'description': {'translate': f'item.{NS}.{q}'}, 'length_in_seconds': 86400.0, 'sound_event': {'sound_id': f'{NS}:ambience.{i}'}}); tag('item', f'{NS}:ambience_discs', P(q))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), encoding='utf-8').read())
+
+# sheared vine: a vine that no longer spreads
+block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
+clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
+
+for m in manifest:
+    if 'fuel' in m: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
+w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})

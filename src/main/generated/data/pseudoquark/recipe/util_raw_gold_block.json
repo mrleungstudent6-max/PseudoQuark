@@ -2,7 +2,8 @@
  "fabric:load_conditions": [
   {
    "condition": "pseudoquark:feature",
-   "feature": "utility_recipes"
+   "feature": "utility_recipes",
+   "option": "raw_blocks"
   }
  ],
  "type": "minecraft:smelting",

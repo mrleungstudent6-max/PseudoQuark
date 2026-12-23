@@ -114,7 +114,7 @@ tweaks|slimes_to_magma_cubes|S|1|live|Slimes to Magma Cubes|史萊姆變岩漿�
 tweaks|snow_golem_player_heads|S|1|live|Snow Golem Player Heads|雪人玩家頭顱
 tweaks|sponges_on_water|B|1|live|Sponges on the Water|水面海綿
 tweaks|swimming_horses|B|1|live|Swimming Horses|會游泳的馬
-tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方
+tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;raw_blocks=1;compact_food=1;charcoal_dye=1;shortcuts=1;keep_breath_bottle=1;torch_fuel=1;compost_rotten=1
 tweaks|vexes_die_with_masters|S|1|live|Vexes Die With Their Masters|惱鬼隨主死亡
 tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨綠寶石
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民

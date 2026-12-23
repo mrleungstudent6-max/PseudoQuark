@@ -583,5 +583,6 @@
  "emote.pseudoquark.weep": "哭泣",
  "key.pseudoquark.emote.weep": "表情：哭泣",
  "emote.pseudoquark.dance": "跳舞",
- "key.pseudoquark.emote.dance": "表情：跳舞"
+ "key.pseudoquark.emote.dance": "表情：跳舞",
+ "block.pseudoquark.cut_vine": "修剪過的藤蔓"
 }

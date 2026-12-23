@@ -1,0 +1,32 @@
+package io.github.pseudoquark.mixin;
+
+import com.llamalad7.mixinextras.injector.*;
+import com.llamalad7.mixinextras.injector.wrapoperation.*;
+import com.llamalad7.mixinextras.sugar.Local;
+import io.github.pseudoquark.*;
+import io.github.pseudoquark.hooks.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.*;
+
+@Mixin(LivingEntity.class)
+abstract class LivingEntityMixin extends Entity {
+	LivingEntityMixin(EntityType<?> type, Level level) {
+		super(type, level);
+	}
+
+	@ModifyReturnValue(method = "onClimbable", at = @At("RETURN"))
+	private boolean pseudoquark$hollow(boolean original) {
+		return original || !isSpectator() && BuildingHooks.climbsHollow(getInBlockState());
+	}
+
+	@WrapOperation(method = "trapdoorUsableAsLadder", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"))
+	private boolean pseudoquark$anyLadder(BlockState state, Object block, Operation<Boolean> op) {
+		return op.call(state, block) || state.getBlock() instanceof LadderBlock;
+	}
+}

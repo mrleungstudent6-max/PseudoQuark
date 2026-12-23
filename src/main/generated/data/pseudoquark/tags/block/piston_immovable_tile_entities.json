@@ -1,0 +1,21 @@
+{
+ "values": [
+  "minecraft:spawner",
+  "minecraft:trial_spawner",
+  "minecraft:vault",
+  "minecraft:creaking_heart",
+  "minecraft:conduit",
+  "minecraft:beacon",
+  "minecraft:enchanting_table",
+  "minecraft:end_gateway",
+  "minecraft:end_portal",
+  "minecraft:ender_chest",
+  "minecraft:sculk_catalyst",
+  "minecraft:sculk_shrieker",
+  "minecraft:structure_block",
+  "minecraft:jigsaw",
+  "minecraft:test_block",
+  "minecraft:test_instance_block",
+  "pseudoquark:monster_box"
+ ]
+}
