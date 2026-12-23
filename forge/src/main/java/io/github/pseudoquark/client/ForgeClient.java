@@ -20,6 +20,11 @@ public final class ForgeClient {
 
 	public static void init(BusGroup mod) {
 		EntityRenderersEvent.RegisterRenderers.BUS.addListener(e -> {
+			Renderers.layers((block, layer) -> {
+				net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(block, layer);
+				// Forge keeps a table of its own for chunks; items and moving blocks still read this one
+				io.github.pseudoquark.client.mixin.BlockLayerAccess.pseudoquark$layers().put(block, layer);
+			});
 			Renderers.entities(new Renderers.EntityRegistrar() {
 				@Override
 				public <T extends Entity> void add(EntityType<T> type, EntityRendererProvider<T> renderer) {

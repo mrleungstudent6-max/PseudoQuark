@@ -17,6 +17,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 public final class NeoForgeClient {
 	public NeoForgeClient(IEventBus mod) {
 		mod.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
+			Renderers.layers((block, layer) -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(block, layer));
 			Renderers.entities(new Renderers.EntityRegistrar() {
 				@Override
 				public <T extends Entity> void add(EntityType<T> type, EntityRendererProvider<T> renderer) {

@@ -8,6 +8,7 @@
     "AnimalRendererMixin",
     "ArmorStandRendererMixin",
     "BeaconRendererMixin",
+    "BlockLayerAccess",
     "BlockModelWrapperMixin",
     "BufferSourceMixin",
     "ChestRendererMixin",

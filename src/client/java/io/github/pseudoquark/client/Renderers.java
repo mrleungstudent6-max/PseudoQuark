@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.*;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -145,6 +146,12 @@ public final class Renderers {
 			};
 			out.accept(tint, Content.block(o.get("id").getAsString()));
 		}
+	}
+
+	public static void layers(BiConsumer<Block, ChunkSectionLayer> out) {
+		JsonObject o = Features.readResource("pseudoquark_layers.json").get(0).getAsJsonObject();
+		o.getAsJsonArray("cutout").forEach(e -> out.accept(Content.block(e.getAsString()), ChunkSectionLayer.CUTOUT));
+		o.getAsJsonArray("translucent").forEach(e -> out.accept(Content.block(e.getAsString()), ChunkSectionLayer.TRANSLUCENT));
 	}
 
 	public interface EntityRegistrar {

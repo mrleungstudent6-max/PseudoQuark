@@ -24,6 +24,7 @@ public final class FabricClient implements ClientModInitializer {
 				EntityRenderers.register(type, renderer);
 			}
 		});
+		Renderers.layers(net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap::putBlock);
 		Renderers.colours(ColorProviderRegistry.BLOCK::register);
 		ModelLoadingPlugin.register(c -> ClientPlatform.MODELS.forEach((id, key) -> c.addModel(key, SimpleUnbakedExtraModel.blockStateModel(id))));
 		ItemLooks.init();
