@@ -1,10 +1,10 @@
 package io.github.pseudoquark.entity;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.nbt.*;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.SoundEvents;
@@ -56,7 +56,7 @@ public class Pickarang extends ThrowableItemProjectile {
 			baseTick();
 			noPhysics = true;
 		}
-		if (!(level() instanceof ServerLevel server)) {
+		if (!(level instanceof ServerLevel server)) {
 			if (returning) setPos(position().add(getDeltaMovement()));
 			return;
 		}
@@ -71,7 +71,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		Entity owner = getOwner();
 		if (!returning && (age > 60 || owner == null || distanceToSqr(owner) > Math.pow(Features.opt("pickarang", "range"), 2))) returning = true;
 		if (!returning) return;
-		if (!(owner instanceof Player p) || !p.isAlive() || p.level() != server || age > 1200) {
+		if (!(owner instanceof Player p) || !p.isAlive() || p.level != server || age > 1200) {
 			dropAll(server, null);
 			return;
 		}
@@ -105,14 +105,14 @@ public class Pickarang extends ThrowableItemProjectile {
 	/** Nothing is lost if the entity is killed or unloaded for good. */
 	@Override
 	public void kill() {
-		if (level() instanceof ServerLevel l) dropAll(l, null);
+		if (level instanceof ServerLevel l) dropAll(l, null);
 		else super.kill();
 	}
 
 	@Override
 	protected void onHitEntity(EntityHitResult hit) {
-		if (!(level() instanceof ServerLevel l) || hit.getEntity() == getOwner()) return;
-		hit.getEntity().hurt(damageSources().thrown(this, getOwner()), 5);
+		if (!(level instanceof ServerLevel l) || hit.getEntity() == getOwner()) return;
+		hit.getEntity().hurt(DamageSource.thrown(this, getOwner()), 5);
 		wear(l);
 		returning = true;
 	}
@@ -132,7 +132,7 @@ public class Pickarang extends ThrowableItemProjectile {
 
 	@Override
 	protected void onHitBlock(BlockHitResult hit) {
-		if (!(level() instanceof ServerLevel l)) return;
+		if (!(level instanceof ServerLevel l)) return;
 		BlockPos pos = hit.getBlockPos();
 		BlockState s = l.getBlockState(pos);
 		float hardness = s.getDestroySpeed(l, pos);

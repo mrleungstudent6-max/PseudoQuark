@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
@@ -15,34 +14,23 @@ import net.minecraft.world.level.Level;
 
 /** Recipes that need code: elytra moulding and runic etching. */
 public final class PqRecipes {
-	private static final RecipeSerializer<ElytraDuplication> ELYTRA = new SimpleCraftingRecipeSerializer<>((id, category) -> new ElytraDuplication(id));
-	private static final RecipeSerializer<DyeFrame> DYE_FRAME = new SimpleCraftingRecipeSerializer<>((id, category) -> new DyeFrame(id));
-	private static final RecipeSerializer<RunicEtching> RUNIC = new RecipeSerializer<>() {
-		@Override
-		public RunicEtching fromJson(ResourceLocation id, JsonObject json) {
-			return new RunicEtching(id);
-		}
-
-		@Override
-		public RunicEtching fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-			return new RunicEtching(id);
-		}
-
-		@Override
-		public void toNetwork(FriendlyByteBuf buf, RunicEtching recipe) {}
-	};
+	private static final RecipeSerializer<ElytraDuplication> ELYTRA = new SimpleRecipeSerializer<>(ElytraDuplication::new);
+	private static final RecipeSerializer<DyeFrame> DYE_FRAME = new SimpleRecipeSerializer<>(DyeFrame::new);
+	private static final RecipeSerializer<RunicEtching> RUNIC = new SimpleRecipeSerializer<>(RunicEtching::new);
+	private static final RecipeSerializer<TintTemplate> TINT = new SimpleRecipeSerializer<>(TintTemplate::new);
 
 	private PqRecipes() {}
 
 	public static void init() {
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("elytra_duplication"), ELYTRA);
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("runic_etching"), RUNIC);
-		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("dye_item_frame"), DYE_FRAME);
+		Registry.register(Registry.RECIPE_SERIALIZER, PseudoQuark.id("elytra_duplication"), ELYTRA);
+		Registry.register(Registry.RECIPE_SERIALIZER, PseudoQuark.id("runic_etching"), RUNIC);
+		Registry.register(Registry.RECIPE_SERIALIZER, PseudoQuark.id("tint_runic_template"), TINT);
+		Registry.register(Registry.RECIPE_SERIALIZER, PseudoQuark.id("dye_item_frame"), DYE_FRAME);
 	}
 
 	static class ElytraDuplication extends CustomRecipe {
 		private ElytraDuplication(ResourceLocation id) {
-			super(id, CraftingBookCategory.EQUIPMENT);
+			super(id);
 		}
 
 		@Override
@@ -58,14 +46,14 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(CraftingContainer in, RegistryAccess registries) {
+		public ItemStack assemble(CraftingContainer in) {
 			return new ItemStack(Items.ELYTRA);
 		}
 
 		@Override
 		public NonNullList<ItemStack> getRemainingItems(CraftingContainer in) {
 			NonNullList<ItemStack> out = NonNullList.withSize(in.getContainerSize(), ItemStack.EMPTY);
-			for (int i = 0; i < in.getContainerSize(); i++) if (in.getItem(i).is(Items.ELYTRA)) out.set(i, in.getItem(i).copyWithCount(1));
+			for (int i = 0; i < in.getContainerSize(); i++) if (in.getItem(i).is(Items.ELYTRA)) out.set(i, ItemData.copy(in.getItem(i), 1));
 			return out;
 		}
 
@@ -83,13 +71,14 @@ public final class PqRecipes {
 	/** Item frames take dyes the way leather armour does. */
 	static class DyeFrame extends CustomRecipe {
 		private DyeFrame(ResourceLocation id) {
-			super(id, CraftingBookCategory.MISC);
+			super(id);
 		}
 
 		@Override
 		public boolean matches(CraftingContainer in, Level level) {
 			int frames = 0, dyes = 0;
-			for (ItemStack s : in.getItems()) {
+			for (int i = 0; i < in.getContainerSize(); i++) {
+				ItemStack s = in.getItem(i);
 				if (s.is(Items.ITEM_FRAME)) frames++;
 				else if (s.getItem() instanceof DyeItem) dyes++;
 				else if (!s.isEmpty()) return false;
@@ -98,11 +87,12 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(CraftingContainer in, RegistryAccess registries) {
+		public ItemStack assemble(CraftingContainer in) {
 			ItemStack out = ItemStack.EMPTY;
 			List<DyeColor> dyes = new ArrayList<>();
-			for (ItemStack s : in.getItems()) {
-				if (s.is(Items.ITEM_FRAME)) out = s.copyWithCount(1);
+			for (int i = 0; i < in.getContainerSize(); i++) {
+				ItemStack s = in.getItem(i);
+				if (s.is(Items.ITEM_FRAME)) out = ItemData.copy(s, 1);
 				else if (s.getItem() instanceof DyeItem d) dyes.add(d.getDyeColor());
 			}
 			if (!out.isEmpty()) ItemData.dye(out, PqItems.dye(ItemData.dyed(out), dyes));
@@ -120,71 +110,91 @@ public final class PqRecipes {
 		}
 	}
 
-	static class RunicEtching implements SmithingRecipe {
-		private final ResourceLocation id;
+	/** Rune value for an addition, or null when it is not usable. */
+	static Integer rune(ItemStack add) {
+		if (add.is(Items.BLAZE_POWDER)) return PqItems.RAINBOW;
+		if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, List.of(dye.getDyeColor()));
+		String id = Registry.ITEM.getKey(add.getItem()).getPath();
+		Content.Entry e = Content.ENTRIES.get(id);
+		return e != null && e.item() == add.getItem() && e.json().get("type").getAsString().equals("cluster") && e.json().has("rgb") ? (Integer) Integer.parseInt(e.json().get("rgb").getAsString(), 16) : null;
+	}
 
-		private RunicEtching(ResourceLocation id) {
-			this.id = id;
+	/** A smithing table has two slots in this version, so the template carries the colour. */
+	static class TintTemplate extends CustomRecipe {
+		private TintTemplate(ResourceLocation id) {
+			super(id);
 		}
 
 		@Override
-		public ResourceLocation getId() {
-			return id;
-		}
-
-		/** Rune value for an addition, or null when it is not usable. */
-		static Integer rune(ItemStack add) {
-			if (add.isEmpty()) return PqItems.NO_GLINT;
-			if (add.is(Items.BLAZE_POWDER)) return PqItems.RAINBOW;
-			if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, List.of(dye.getDyeColor()));
-			String id = BuiltInRegistries.ITEM.getKey(add.getItem()).getPath();
-			Content.Entry e = Content.ENTRIES.get(id);
-			return e != null && e.item() == add.getItem() && e.json().get("type").getAsString().equals("cluster") && e.json().has("rgb") ? (Integer) Integer.parseInt(e.json().get("rgb").getAsString(), 16) : null;
+		public boolean matches(CraftingContainer in, Level level) {
+			return !assemble(in).isEmpty();
 		}
 
 		@Override
-		public boolean matches(Container in, Level level) {
-			if (!in.getItem(0).is(Content.item("runic_template")) || ItemData.enchantments(in.getItem(1)).isEmpty()) return false;
-			Integer rune = rune(in.getItem(2));
-			return rune != null && !rune.equals(PqItems.RUNE.get(in.getItem(1)));
-		}
-
-		@Override
-		public ItemStack assemble(Container in, RegistryAccess registries) {
-			ItemStack out = in.getItem(1).copyWithCount(1);
-			PqItems.RUNE.set(out, Objects.requireNonNull(rune(in.getItem(2))));
+		public ItemStack assemble(CraftingContainer in) {
+			ItemStack template = null;
+			Integer rune = null;
+			for (int i = 0; i < in.getContainerSize(); i++) {
+				ItemStack s = in.getItem(i);
+				if (s.isEmpty()) continue;
+				Integer r = rune(s);
+				if (r != null && rune == null) rune = r;
+				else if (r == null && template == null && s.is(Content.item("runic_template"))) template = s;
+				else return ItemStack.EMPTY;
+			}
+			if (template == null || rune == null) return ItemStack.EMPTY;
+			ItemStack out = ItemData.copy(template, 1);
+			PqItems.RUNE.set(out, rune);
 			return out;
 		}
 
 		@Override
-		public boolean isTemplateIngredient(ItemStack s) {
-			return s.is(Content.item("runic_template"));
+		public boolean canCraftInDimensions(int w, int h) {
+			return w * h >= 2;
 		}
 
-		/** Only used for slot filtering; the enchantment check happens in matches. */
 		@Override
-		public boolean isBaseIngredient(ItemStack s) {
-			return s.getItem().getMaxStackSize() == 1 || s.is(Items.ENCHANTED_BOOK);
+		public RecipeSerializer<TintTemplate> getSerializer() {
+			return TINT;
+		}
+	}
+
+	/** An enchanted item and a template; one without a colour hides the glint. */
+	static class RunicEtching extends UpgradeRecipe {
+		private RunicEtching(ResourceLocation id) {
+			super(id, Ingredient.EMPTY, Ingredient.EMPTY, ItemStack.EMPTY);
+		}
+
+		private static Integer target(ItemStack template) {
+			Integer rune = PqItems.RUNE.get(template);
+			return rune == null ? (Integer) PqItems.NO_GLINT : rune;
+		}
+
+		@Override
+		public boolean matches(Container in, Level level) {
+			return isAdditionIngredient(in.getItem(1)) && !ItemData.enchantments(in.getItem(0)).isEmpty() && !target(in.getItem(1)).equals(PqItems.RUNE.get(in.getItem(0)));
+		}
+
+		@Override
+		public ItemStack assemble(Container in) {
+			ItemStack out = ItemData.copy(in.getItem(0), 1);
+			PqItems.RUNE.set(out, target(in.getItem(1)));
+			return out;
 		}
 
 		@Override
 		public boolean isAdditionIngredient(ItemStack s) {
-			return !s.isEmpty() && rune(s) != null;
+			return s.is(Content.item("runic_template"));
 		}
 
 		@Override
-		public ItemStack getResultItem(RegistryAccess registries) {
-			return ItemStack.EMPTY;
+		public boolean isIncomplete() {
+			return false;
 		}
 
 		@Override
 		public boolean isSpecial() {
 			return true;
-		}
-
-		@Override
-		public boolean showNotification() {
-			return false;
 		}
 
 		@Override

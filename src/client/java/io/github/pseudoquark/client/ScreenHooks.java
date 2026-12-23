@@ -8,7 +8,7 @@ import io.github.pseudoquark.hooks.Inventories;
 import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.client.*;
-import net.minecraft.client.gui.GuiGraphics;
+import io.github.pseudoquark.client.Draw;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -102,7 +102,7 @@ public final class ScreenHooks {
 		}
 	}
 
-	public static void afterDraw(Screen screen, GuiGraphics g) {
+	public static void afterDraw(Screen screen, Draw g) {
 		if (screen instanceof RecipeUpdateListener && screen == owner) Microcrafting.draw(g, ((ContainerScreenAccess) screen).pseudoquark$left(), ((ContainerScreenAccess) screen).pseudoquark$top());
 	}
 

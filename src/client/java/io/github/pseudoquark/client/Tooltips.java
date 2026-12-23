@@ -92,7 +92,7 @@ public final class Tooltips {
 		}
 
 		@Override
-		public void renderImage(Font font, int x, int y, GuiGraphics g) {
+		public void renderImage(Font font, int x, int y, Draw g) {
 			int sx = x;
 			for (Stat s : stats) {
 				g.pose().pushPose();

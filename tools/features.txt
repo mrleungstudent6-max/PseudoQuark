@@ -100,7 +100,6 @@ tweaks|map_washing|S|1|live|Map Washing|清洗地圖
 tweaks|more_banner_layers|B|1|live|More Banner Layers|更多旗幟圖層|layers=16
 tweaks|cosmetic_anvil|S|1|live|No Anvil Durability on Cosmetics|裝飾不損鐵砧
 tweaks|pat_the_dogs|S|1|live|Pat the Dogs|撫摸狗狗|cats=1
-tweaks|petals_on_water|B|1|live|Petals on Water|水面花瓣
 tweaks|pig_litters|S|1|live|Pig Litters|豬隻多胎|min=2;max=3;golden_max=5
 tweaks|poison_potato_usage|S|1|live|Poison Potato Usage|毒馬鈴薯用途|chance=50
 tweaks|reacharound_placing|B|1|live|Reacharound Placing|邊緣放置
@@ -120,7 +119,6 @@ tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民
 world|ashen_wood|B|1|data|Ashen Wood|灰燼木
 world|azalea_wood|B|1|data|Azalea Wood|杜鵑木
-world|cherry_grove_water_petals|S|1|restart|Cherry Grove Water Petals|櫻花水面花瓣|clusters=3;size=4;leaf_litter=0
 world|chorus_vegetation|B|1|restart|Chorus Vegetation|歌萊植被|teleport_range=8;endermite_chance=5
 world|corundum|B|1|restart|Corundum|剛玉|max_height=4
 world|fairy_rings|S|1|restart|Fairy Rings|仙女環|diamond_percent=30

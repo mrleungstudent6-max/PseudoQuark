@@ -19,7 +19,6 @@ public final class FabricMain implements ModInitializer {
 	public void onInitialize() {
 		// Data condition: {"condition": "pseudoquark:feature", "feature": "<id>", "option": "<optional switch>"}
 		ResourceConditions.register(PseudoQuark.id("feature"), j -> PseudoQuark.enabled(GsonHelper.getAsString(j, "feature"), Optional.ofNullable(GsonHelper.getAsString(j, "option", null))));
-		Platform.registerData();
 		PseudoQuark.init();
 		for (BiomeRule r : WorldHooks.RULES)
 			BiomeModifications.create(r.placed().location()).add(ModificationPhase.ADDITIONS, c -> r.where().test(c.getBiomeRegistryEntry()), c -> c.getGenerationSettings().addFeature(r.step(), r.placed()));
@@ -28,6 +27,7 @@ public final class FabricMain implements ModInitializer {
 		UseItemCallback.EVENT.register((p, l, hand) -> new net.minecraft.world.InteractionResultHolder<>(Hooks.useItem(p, l, hand), p.getItemInHand(hand)));
 		PlayerBlockBreakEvents.AFTER.register((l, p, pos, state, be) -> Hooks.afterBreak(l, p, pos, state));
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> Hooks.fire(Hooks.DEATH, e, source));
+		ServerPlayerEvents.COPY_FROM.register(Platform::copy);
 		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> Hooks.fire(Hooks.ENTITY_LOAD, e, l));
 		ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((p, from, to) -> Hooks.fire(Hooks.CHANGED_LEVEL, p, to));
 		ServerLifecycleEvents.SERVER_STARTING.register(s -> Hooks.fire(Hooks.SERVER_STARTING, s));

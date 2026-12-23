@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
    "item": "pseudoquark:light_gray_framed_glass"

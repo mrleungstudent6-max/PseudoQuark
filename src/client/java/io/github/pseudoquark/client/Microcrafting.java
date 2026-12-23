@@ -3,7 +3,7 @@ package io.github.pseudoquark.client;
 import io.github.pseudoquark.Features;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import io.github.pseudoquark.client.Draw;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
@@ -24,11 +24,11 @@ public final class Microcrafting {
 		Player p = Minecraft.getInstance().player;
 		int n = 0;
 		Inventory inv = p.getInventory();
-		for (int i = 0; i < inv.getContainerSize(); i++) for (ItemStack s : any) if (ItemStack.isSameItem(inv.getItem(i), s)) {
+		for (int i = 0; i < inv.getContainerSize(); i++) for (ItemStack s : any) if (ItemStack.isSame(inv.getItem(i), s)) {
 			n += inv.getItem(i).getCount();
 			break;
 		}
-		for (ItemStack s : any) if (ItemStack.isSameItem(p.containerMenu.getCarried(), s)) return n + p.containerMenu.getCarried().getCount();
+		for (ItemStack s : any) if (ItemStack.isSame(p.containerMenu.getCarried(), s)) return n + p.containerMenu.getCarried().getCount();
 		return n;
 	}
 
@@ -36,7 +36,7 @@ public final class Microcrafting {
 	public static Recipe<?> find(List<RecipeCollection> book, List<ItemStack> wanted, Recipe<?> not) {
 		Recipe<?> any = null;
 		for (RecipeCollection c : book) for (Recipe<?> e : c.getRecipes(false)) {
-			if (e.equals(not) || e.getType() != not.getType() || wanted.stream().noneMatch(w -> ItemStack.isSameItem(e.getResultItem(c.registryAccess()), w))) continue;
+			if (e.equals(not) || e.getType() != not.getType() || wanted.stream().noneMatch(w -> ItemStack.isSame(e.getResultItem(c.registryAccess()), w))) continue;
 			if (c.isCraftable(e)) return e;
 			if (any == null) any = e;
 		}
@@ -62,7 +62,7 @@ public final class Microcrafting {
 		return count(QUEUE.peek().need) > QUEUE.peek().before && p.containerMenu.getCarried().isEmpty() ? QUEUE.pop() : null;
 	}
 
-	static void draw(GuiGraphics g, int x, int y) {
+	static void draw(Draw g, int x, int y) {
 		if (QUEUE.isEmpty()) return;
 		Minecraft mc = Minecraft.getInstance();
 		g.drawString(mc.font, Component.translatable("pseudoquark.crafting.next", QUEUE.peek().name.getHoverName()), x + 18, y - 11, -1);

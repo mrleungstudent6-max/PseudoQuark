@@ -119,7 +119,7 @@ public final class Net {
 
 	/** At most one use every `ticks` per player and kind of request. */
 	private static boolean allowed(ServerPlayer p, int kind, int ticks) {
-		long now = p.level().getServer().getTickCount();
+		long now = p.level.getServer().getTickCount();
 		long[] last = LAST.computeIfAbsent(p.getUUID(), u -> new long[]{-10000, -10000});
 		if (now - last[kind] < ticks) return false;
 		last[kind] = now;
@@ -152,7 +152,7 @@ public final class Net {
 		ItemStack s = slot.getItem();
 		if (s.isEmpty() || !p.containerMenu.stillValid(p) || !allowed(p, 0, Features.opt("item_sharing", "cooldown"))) return;
 		Component name = s.getCount() == 1 ? s.getDisplayName() : Component.empty().append(s.getDisplayName()).append(" x" + s.getCount());
-		p.level().getServer().getPlayerList().broadcastSystemMessage(Component.translatable("pseudoquark.shared", p.getDisplayName(), name), false);
+		p.level.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("pseudoquark.shared", p.getDisplayName(), name), false);
 	}
 
 	/** Tells everybody about changed settings. */

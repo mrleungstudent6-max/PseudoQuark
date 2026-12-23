@@ -36,17 +36,17 @@ public final class PqHud {
 			ItemStack now = mc.player.getItemBySlot(SLOTS[i]), old = SEEN[i];
 			if (LEFT[i] > 0) LEFT[i]--;
 			if (old != null && !old.isEmpty() && Features.on("usage_ticker")) {
-				boolean used = now.isEmpty() ? old.getCount() == 1 : ItemStack.isSameItem(now, old) && (now.getCount() < old.getCount() || now.getDamageValue() > old.getDamageValue());
+				boolean used = now.isEmpty() ? old.getCount() == 1 : ItemStack.isSame(now, old) && (now.getCount() < old.getCount() || now.getDamageValue() > old.getDamageValue());
 				if (used && !mc.player.getAbilities().instabuild) {
 					SHOWN[i] = now.isEmpty() ? old : now.copy();
 					LEFT[i] = Math.max(1, Features.opt("usage_ticker", "duration"));
-				} else if (!now.isEmpty() && !ItemStack.isSameItem(now, old)) LEFT[i] = 0;
+				} else if (!now.isEmpty() && !ItemStack.isSame(now, old)) LEFT[i] = 0;
 			}
 			SEEN[i] = now.copy();
 		}
 	}
 
-	public static void ticker(GuiGraphics g) {
+	public static void ticker(Draw g) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!Features.on("usage_ticker") || mc.player == null) return;
 		int w = g.guiWidth() / 2, y = g.guiHeight() - 19, left = w - 91 - 29 - 20;
@@ -60,7 +60,7 @@ public final class PqHud {
 		}
 	}
 
-	public static void hotbarRows(GuiGraphics g) {
+	public static void hotbarRows(Draw g) {
 		if (!rows) return;
 		Minecraft mc = Minecraft.getInstance();
 		int x = g.guiWidth() / 2 - 91, bottom = g.guiHeight() - 22 - 34;
@@ -87,7 +87,7 @@ public final class PqHud {
 		}
 	}
 
-	public static void elytra(GuiGraphics g) {
+	public static void elytra(Draw g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || !Features.on("elytra_indicator") || !mc.gameMode.canHurtPlayer()) return;
@@ -102,7 +102,7 @@ public final class PqHud {
 		g.pose().popPose();
 	}
 
-	public static void aroundCrosshair(GuiGraphics g) {
+	public static void aroundCrosshair(Draw g) {
 		Minecraft mc = Minecraft.getInstance();
 		Player p = mc.player;
 		if (p == null || mc.level == null) return;

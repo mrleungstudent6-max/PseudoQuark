@@ -4,7 +4,7 @@ import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import io.github.pseudoquark.client.Draw;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -39,7 +39,7 @@ public class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+	public void render(Draw g, int mouseX, int mouseY, float partial) {
 		renderBackground(g);
 		super.render(g, mouseX, mouseY, partial);
 		g.drawCenteredString(font, title, width / 2, 7, -1);
@@ -119,7 +119,7 @@ public class ConfigScreen extends Screen {
 		}
 
 		@Override
-		public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partial) {
+		public void render(Draw g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partial) {
 			g.drawString(font, label, left + indent, top + height / 2 - 4, -1);
 			for (AbstractWidget w : widgets) {
 				w.setPosition(left + width - w.getWidth(), top + (height - w.getHeight()) / 2);

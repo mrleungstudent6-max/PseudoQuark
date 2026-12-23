@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
    "item": "pseudoquark:green_shingle_slab"

@@ -78,11 +78,9 @@ for i, n, z, src, copy, tx, kw in [
 for i, n, z, src, copy, c, kw in [
     ('blaze_lantern', 'Blaze Rod Bundle', '烈焰棒束', 'blaze_rod', 'glowstone', 'f2b22a', {'light': 15}), ('sugar_cane_block', 'Sugar Cane Bundle', '甘蔗捆', 'sugar_cane', 'hay_block', '8fbf62', {}),
     ('cactus_block', 'Cactus Bundle', '仙人掌捆', 'cactus', 'hay_block', '4f7d33', {}), ('chorus_fruit_block', 'Block of Chorus Fruit', '歌萊果方塊', 'chorus_fruit', 'purpur_block', '8f6a8f', {}),
-    ('stick_block', 'Stick Bundle', '木棍捆', 'stick', 'oak_planks', '896727', {'fuel': 900}), ('bamboo_bundle', 'Bamboo Bundle', '竹子捆', 'bamboo', 'bamboo_block', '7f9a3a', {'fuel': 450})]:
+    ('stick_block', 'Stick Bundle', '木棍捆', 'stick', 'oak_planks', '896727', {'fuel': 900}), ('bamboo_bundle', 'Bamboo Bundle', '竹子捆', 'bamboo', 'oak_planks', '7f9a3a', {'fuel': 450})]:
     save(i+'_side', bundle(i, hexc(c))); save(i+'_top', dots(i+'t', hexc(c))); column(i, copy, f, n, z, B(i+'_side'), B(i+'_top'), **kw)
-    if src == 'bamboo':  # 3x3 bamboo is already vanilla's bamboo block -> four blocks of it
-        shaped(i, f, ['##', '##'], {'#': 'minecraft:bamboo_block'}, i); shapeless(i+'_unpack', f, [P(i)], 'minecraft:bamboo_block', 4)
-    else: nine(i, 'minecraft:'+src)
+    nine(i, 'minecraft:'+src)
 woodc = hexc('8a6a3f')
 for i, n, z, src, c in [('apple_crate', 'Apple Crate', '蘋果箱', 'apple', 'd42a2a'), ('golden_apple_crate', 'Golden Apple Crate', '金蘋果箱', 'golden_apple', 'f3cf3c'), ('potato_crate', 'Potato Crate', '馬鈴薯箱', 'potato', 'c8a24b'),
     ('carrot_crate', 'Carrot Crate', '胡蘿蔔箱', 'carrot', 'f08a1d'), ('golden_carrot_crate', 'Golden Carrot Crate', '金胡蘿蔔箱', 'golden_carrot', 'f0b83c'), ('beetroot_crate', 'Beetroot Crate', '甜菜根箱', 'beetroot', '8f2430'),
@@ -124,8 +122,8 @@ f = 'gold_bars'; save('gold_bars', grid_alpha('gold_bars', hexc('f0c93a'))); pan
 shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars', 16)
 
 # ---- wood types (own sets first so every derived family can use them)
-VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'crimson', 'warped', 'bamboo']
-def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem', 'bamboo': 'bamboo_block'}.get(k, k+'_log')
+VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'crimson', 'warped']
+def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
     save(k+'_planks', planks(k+'_planks', c)); save(k+'_log', bark(k+'_log', barkc)); save(k+'_log_top', rings(k+'r', barkc, c)); save('stripped_'+k+'_log', layered('stripped_'+k, c, 3)); save('stripped_'+k+'_log_top', rings(k+'s', c*.85, c))
@@ -165,11 +163,11 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'azalea', 'flowering_azalea']:
-    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('cherry', 'azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755, 'mangrove': 0x92C648}.get(k, 0x48B518) - (1 << 24), f=None,
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'azalea', 'flowering_azalea']:
+    LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=None if k in ('azalea', 'flowering_azalea') else {'spruce': 0x619961, 'birch': 0x80A755, 'mangrove': 0x92C648}.get(k, 0x48B518) - (1 << 24), f=None,
         log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
-    i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'cherry_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
+    i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'oak_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
     s = k+'_sapling'; lt = vj('data/minecraft/loot_tables/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
     js.pop('random_sequence', None); js['pools'] = js['pools'][:2]
     if extra: js['pools'].append(extra)
@@ -201,7 +199,7 @@ for k, W in WOODS.items():
                 wd = int(r.integers(1, 3)); h = int(r.integers(4, 7)); cc = hexc(['8a2f2f', '2f5a8a', '3f7a3f', 'b08a3a', '6a3f7a', 'c9c0a8'][r.integers(0, 6)]); a[y0+6-h:y0+6, x:min(15, x+wd)] = cc; a[y0+6-h, x:min(15, x+wd)] = cc*1.25; x += wd
         save(i, a); block(i, 'cube', 'bookshelf', 'variant_bookshelves', derive=('bookshelf', pl)); model(i, 'cube_column', {'end': W['ptex'], 'side': B(i)}); one(i); itemdef(i, mid(i))
         w(D+f'loot_tables/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'entries': [{'type': 'minecraft:alternatives', 'children': [{'type': 'minecraft:item', 'condition': 'minecraft:tool/can_silk_touch', 'name': P(i)}, {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_count', 'count': 3}, {'type': 'minecraft:explosion_decay'}]}]}], 'rolls': 1}]})
-        tag('block', 'enchantment_power_provider', P(i)); shaped(i, wf(k, 'variant_bookshelves'), ['###', 'XXX', '###'], {'#': pl, 'X': 'minecraft:book'}, i)
+        tag('block', f'{NS}:bookshelves', P(i)); shaped(i, wf(k, 'variant_bookshelves'), ['###', 'XXX', '###'], {'#': pl, 'X': 'minecraft:book'}, i)
         i = f'{k}_ladder'; save(i, ladder_tex(i, c)); block(i, 'ladder', 'ladder', 'variant_ladders', derive=('ladder', pl)); clone('models/block', 'ladder', i, [('block/ladder', B(i))]); clone('blockstates', 'ladder', i, [('minecraft:block/ladder', mid(i))]); flat(i, B(i)); drop(i); tag('block', 'climbable', P(i))
         shaped(i, wf(k, 'variant_ladders'), ['S S', 'S#S', 'S S'], {'#': pl, 'S': 'minecraft:stick'}, i, 4)
     # chests
@@ -217,7 +215,7 @@ for k, W in WOODS.items():
     # posts
     for st in ('', 'stripped_'):
         l = W['strip'] if st else W['log']; i = f'{st}{k}_post'; tx = W['ltex'] if not st else (W['ltex'].replace('block/', 'block/stripped_'))
-        block(i, 'post', l, 'wooden_posts', derive=('post', l)); rawmodel(i, {'parent': 'minecraft:block/block', 'textures': {'particle': tx, 'a': tx, 'e': tx if k == 'bamboo' else tx+'_top'}, 'elements': [{'from': [6, 0, 6], 'to': [10, 16, 10], 'faces': {**{d: {'texture': '#a'} for d in ('north', 'south', 'east', 'west')}, 'up': {'texture': '#e', 'cullface': 'up'}, 'down': {'texture': '#e', 'cullface': 'down'}}}]})
+        block(i, 'post', l, 'wooden_posts', derive=('post', l)); rawmodel(i, {'parent': 'minecraft:block/block', 'textures': {'particle': tx, 'a': tx, 'e': tx+'_top'}, 'elements': [{'from': [6, 0, 6], 'to': [10, 16, 10], 'faces': {**{d: {'texture': '#a'} for d in ('north', 'south', 'east', 'west')}, 'up': {'texture': '#e', 'cullface': 'up'}, 'down': {'texture': '#e', 'cullface': 'down'}}}]})
         m = mid(i); mp = [{'when': {'axis': 'y'}, 'apply': {'model': m}}, {'when': {'axis': 'z'}, 'apply': {'model': m, 'x': 90}}, {'when': {'axis': 'x'}, 'apply': {'model': m, 'x': 90, 'y': 90}}]
         for d, r_ in (('north', {}), ('east', {'y': 90}), ('south', {'y': 180}), ('west', {'y': 270}), ('up', {'x': 270}), ('down', {'x': 90})): mp.append({'when': {d: 'true'}, 'apply': {'model': mid('post_link'), **r_}})
         state(i, {'multipart': mp}); itemdef(i, m); drop(i); shaped(i, wf(k, 'wooden_posts'), ['#', '#', '#'], {'#': l}, i, 8)
@@ -278,7 +276,7 @@ for i, n, z, kw in (('paper_lantern', 'Paper Lantern', '紙燈籠', {}), ('bloss
     save(i, paper(i, glow=True, **kw)); cube(i, 'oak_planks', f, n, z, light=15, flammable=[30, 60])
 shaped('paper_lantern', f, ['PBP', 'BTB', 'PBP'], {'P': 'minecraft:paper', 'B': 'minecraft:bamboo', 'T': 'minecraft:torch'}, 'paper_lantern', 4); shapeless('blossom_paper_lantern', f, [P('paper_lantern')]*4+['#minecraft:saplings'], 'blossom_paper_lantern', 4)
 i = 'tatami_block'; save(i, layered(i, hexc('b7b56a'), 4)); save(i+'_side', layered(i+'s', hexc('8f8a4a'), 8)); block(i, 'hpillar', 'hay_block', f, 'Woven Bamboo Block', '竹蓆塊'); model(i, 'cube_bottom_top', {'top': B(i), 'bottom': B(i), 'side': B(i+'_side')}); state(i, {'variants': {'axis=x': {'model': mid(i), 'y': 90}, 'axis=z': {'model': mid(i)}}}); itemdef(i, mid(i)); drop(i)
-shaped(i, f, ['BB', 'BB'], {'B': 'minecraft:bamboo_block'}, i, 2)
+shaped(i, f, ['BB', 'BB'], {'B': P('bamboo_bundle')}, i, 2)
 i = 'tatami_carpet'; block(i, 'hcarpet', 'white_carpet', f, 'Woven Bamboo Mat', '竹蓆'); model(i, 'carpet', {'wool': B('tatami_block')}); state(i, {'variants': {'axis=x': {'model': mid(i), 'y': 90}, 'axis=z': {'model': mid(i)}}}); itemdef(i, mid(i)); drop(i); shaped(i, f, ['##'], {'#': P('tatami_block')}, i, 3)
 
 f = 'midori'; c = hexc('4f7a35'); item('moss_paste', f, 'Moss Paste', '苔蘚糊'); smelt('moss_paste', f, 'minecraft:moss_block', 'moss_paste')
@@ -430,7 +428,7 @@ f = 'metal_buttons'
 for k, n, z, t_ in (('iron', 'Iron', '鐵製', 100), ('gold', 'Golden', '金製', 4)):
     i = k+'_button'; block(i, 'button', 'stone_button', f, n+' Button', z+'按鈕', ticks=t_, mine='pickaxe')
     for v, q in (('', 'button'), ('_pressed', 'button_pressed'), ('_inventory', 'button_inventory')): model(i+v, q, {'texture': f'minecraft:block/{k}_block'})
-    clone('blockstates', 'oak_button', i, [('minecraft:block/oak_button', mid(i))]); itemdef(i, mid(i+'_inventory')); drop(i); shapeless(i, f, ['#minecraft:stone_buttons', f'minecraft:{k}_ingot'], i, 1, 'redstone')
+    clone('blockstates', 'oak_button', i, [('minecraft:block/oak_button', mid(i))]); itemdef(i, mid(i+'_inventory')); drop(i); shapeless(i, f, [['minecraft:stone_button', 'minecraft:polished_blackstone_button'], f'minecraft:{k}_ingot'], i, 1, 'redstone')
     for kd in ('block', 'item'): tag(kd, 'buttons', P(i))
 f = 'obsidian_pressure_plate'; i = f; block(i, 'player_plate', 'stone_pressure_plate', f, 'Obsidian Pressure Plate', '黑曜石壓力板', hard=[20, 1200]); t = {'texture': 'minecraft:block/obsidian'}; model(i, 'pressure_plate_up', t); model(i+'_down', 'pressure_plate_down', t); clone('blockstates', 'oak_pressure_plate', i, [('minecraft:block/oak_pressure_plate', mid(i))]); itemdef(i, mid(i)); drop(i); shaped(i, f, ['##'], {'#': 'minecraft:obsidian'}, i, 1, 'redstone'); tag('block', 'pressure_plates', P(i))
 f = 'redstone_randomizer'; i = f; block(i, 'randomizer', 'repeater', f, 'Redstone Randomizer', '紅石隨機器')
@@ -482,7 +480,7 @@ w(D+f'loot_tables/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'roll
 pane(i+'_pane', 'glass_pane', f, B(i), B(i), 'Dirty Glass Pane', '骯髒玻璃片'); drop(i+'_pane', cond='minecraft:tool/can_silk_touch'); shaped(i+'_pane', f, ['###', '###'], {'#': P(i)}, i+'_pane', 16)
 f = 'pickarang'; item(f, f, 'Pickarang', '迴旋鎬', type='pickarang'); sprite(['', '    dddddd', '   dcccccckd', '  dccddddddk', '  dcd     dkd', '  dcd      dd', '  dcd', '  dcd', '  dccd', '   dkd', '   dkkd', '    dkd', '     dd'], {'d': '2a7a78', 'c': '6af0e0', 'k': '6b4a2b'}, f); shaped(f, f, ['DWH', '  W', '  D'], {'D': 'minecraft:diamond', 'W': '#minecraft:planks', 'H': 'minecraft:diamond_pickaxe'}, f, 1, 'equipment')
 f = 'runic_etching'; item('runic_template', f, 'Runic Etching Template', '符文蝕刻模板'); sprite(['', '    kkkkkkkk', '   kbbbbbbbbk', '   kbbgbbgbbk', '   kbbbggbbbk', '   kbgbggbgbk', '   kbbgbbgbbk', '   kbbgbbgbbk', '   kbgbggbgbk', '   kbbbggbbbk', '   kbbgbbgbbk', '   kbbbbbbbbk', '    kkkkkkkk'], {'k': '2a2a30', 'b': '5a5a66', 'g': 'b04af0'}, 'runic_template'); shaped('runic_template_copy', [f, 'corundum'], ['CTC', 'CSC', 'CCC'], {'C': f'#{NS}:corundum', 'T': P('runic_template'), 'S': 'minecraft:cobblestone'}, 'runic_template', 2, 'misc')
-recipe('runic_etching', f, {'type': f'{NS}:runic_etching'})
+recipe('runic_etching', f, {'type': f'{NS}:runic_etching'}); recipe('tint_runic_template', f, {'type': f'{NS}:tint_runic_template'})
 f = 'pathfinder_maps'; item('pathfinder_quill', f, "Pathfinder's Quill", '尋路者羽毛筆', type='quill'); sprite(['', '           ww', '          wwg', '         wwwg', '        wwwg', '       wwwgg', '      wwwgg', '      wwgg', '     wggg', '     kg', '    k', '   k', '  kbbb', '   bbb'], {'w': 'f4f0e4', 'g': 'c8c0a8', 'k': '3a3a3a', 'b': '2a4a8a'}, 'pathfinder_quill')
 f = 'ambience_discs'
 AMB = [('drips', 'Drips', '滴水'), ('ocean', 'Ocean', '海洋'), ('rain', 'Rain', '雨聲'), ('wind', 'Wind', '風聲'), ('fire', 'Fire', '篝火'), ('clock', 'Clock', '時鐘'), ('crickets', 'Crickets', '蟲鳴'), ('packed_ice', 'Hum', '低鳴')]

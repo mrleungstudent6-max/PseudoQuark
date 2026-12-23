@@ -30,11 +30,45 @@ import org.jetbrains.annotations.Nullable;
 
 /** Small blocks that need only a few lines of behaviour each. */
 public final class SimpleBlocks {
+	public static final Material CLOUD = new Material.Builder(MaterialColor.NONE).noCollider().nonSolid().replaceable().build();
+
 	private SimpleBlocks() {}
+
+	/** Pistons treat it in their own way. */
+	public static class Pushed extends Block {
+		private final PushReaction reaction;
+
+		public Pushed(PushReaction reaction, BlockBehaviour.Properties p) {
+			super(p);
+			this.reaction = reaction;
+		}
+
+		@Override
+		public PushReaction getPistonPushReaction(BlockState s) {
+			return reaction;
+		}
+	}
+
+	/** Stays pressed for a time of its own; ButtonBlockMixin asks for it. */
+	public static class TimedButton extends ButtonBlock {
+		public final int ticks;
+		private final boolean wooden;
+
+		public TimedButton(boolean wooden, int ticks, BlockBehaviour.Properties p) {
+			super(wooden, p);
+			this.wooden = wooden;
+			this.ticks = ticks;
+		}
+
+		@Override
+		protected SoundEvent getSound(boolean on) {
+			return wooden ? on ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.WOODEN_BUTTON_CLICK_OFF : on ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF;
+		}
+	}
 
 	public static class PlayerPlate extends PressurePlateBlock {
 		public PlayerPlate(BlockBehaviour.Properties p) {
-			super(Sensitivity.EVERYTHING, p, BlockSetType.STONE);
+			super(Sensitivity.EVERYTHING, p);
 		}
 
 		@Override
@@ -117,7 +151,7 @@ public final class SimpleBlocks {
 	}
 
 	public static class Hedge extends FenceBlock {
-		public static final TagKey<Block> HEDGES = TagKey.create(net.minecraft.core.registries.Registries.BLOCK, PseudoQuark.id("hedges"));
+		public static final TagKey<Block> HEDGES = TagKey.create(net.minecraft.core.Registry.BLOCK_REGISTRY, PseudoQuark.id("hedges"));
 
 		public Hedge(BlockBehaviour.Properties p) {
 			super(p);
@@ -238,7 +272,7 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, boolean client) {
+		public boolean isValidBonemealTarget(BlockGetter l, BlockPos pos, BlockState s, boolean client) {
 			return true;
 		}
 
@@ -255,14 +289,14 @@ public final class SimpleBlocks {
 
 		public static boolean growGiant(LevelAccessor l, BlockPos pos, RandomSource r) {
 			int h = 4 + r.nextInt(3);
-			for (int y = 1; y <= h; y++) if (!l.getBlockState(pos.above(y)).canBeReplaced()) return false;
+			for (int y = 1; y <= h; y++) if (!l.getBlockState(pos.above(y)).getMaterial().isReplaceable()) return false;
 			BlockState stem = Content.block("glow_mushroom_stem").defaultBlockState(), cap = Content.block("glow_mushroom_block").defaultBlockState();
 			for (int y = 0; y < h; y++) l.setBlock(pos.above(y), stem, 3);
 			for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) for (int y = -1; y <= 0; y++) {
 				boolean rim = Math.max(Math.abs(x), Math.abs(z)) == 2, corner = Math.abs(x) == 2 && Math.abs(z) == 2;
 				if (corner || (y == 0) == rim) continue;
 				BlockPos p = pos.offset(x, h + y, z);
-				if (l.getBlockState(p).canBeReplaced()) l.setBlock(p, cap, 3);
+				if (l.getBlockState(p).getMaterial().isReplaceable()) l.setBlock(p, cap, 3);
 			}
 			return true;
 		}

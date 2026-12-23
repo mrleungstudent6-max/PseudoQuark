@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "L": {
    "item": "minecraft:dark_oak_leaves"

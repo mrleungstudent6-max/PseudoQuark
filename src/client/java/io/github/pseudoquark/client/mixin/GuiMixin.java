@@ -17,21 +17,21 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(Gui.class)
 abstract class GuiMixin {
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$camera(GuiGraphics g, float t, CallbackInfo ci) {
+	private void pseudoquark$camera(Draw g, float t, CallbackInfo ci) {
 		if (!CameraMode.active) return;
 		CameraMode.draw(g);
 		ci.cancel();
 	}
 
 	@Inject(method = "renderHotbar", at = @At("RETURN"))
-	private void pseudoquark$aroundHotbar(float t, GuiGraphics g, CallbackInfo ci) {
+	private void pseudoquark$aroundHotbar(float t, Draw g, CallbackInfo ci) {
 		PqHud.ticker(g);
 		PqHud.hotbarRows(g);
 		PqHud.elytra(g);
 	}
 
 	@Inject(method = "renderCrosshair", at = @At("RETURN"))
-	private void pseudoquark$aroundCrosshair(GuiGraphics g, CallbackInfo ci) {
+	private void pseudoquark$aroundCrosshair(Draw g, CallbackInfo ci) {
 		PqHud.aroundCrosshair(g);
 	}
 

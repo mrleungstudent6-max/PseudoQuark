@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "redstone",
  "key": {
   "T": {
    "item": "minecraft:redstone_torch"

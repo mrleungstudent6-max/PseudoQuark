@@ -14,14 +14,14 @@ public final class Reach {
 
 	public static BlockHitResult find(Minecraft mc) {
 		LocalPlayer p = mc.player;
-		if (p == null || mc.level == null || p.isSpectator() || !p.onGround() || !Features.on("reacharound_placing") || mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS) return null;
+		if (p == null || mc.level == null || p.isSpectator() || !p.isOnGround() || !Features.on("reacharound_placing") || mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS) return null;
 		if (!(p.getMainHandItem().getItem() instanceof BlockItem) && !(p.getOffhandItem().getItem() instanceof BlockItem)) return null;
 		BlockPos on = p.getOnPos();
-		if (mc.level.getBlockState(on).canBeReplaced()) return null;
+		if (mc.level.getBlockState(on).getMaterial().isReplaceable()) return null;
 		Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(ItemData.reach(p)));
 		for (Direction d : new Direction[]{p.getDirection(), Direction.DOWN}) {
 			BlockPos at = on.relative(d);
-			if (!mc.level.getBlockState(at).canBeReplaced() || new AABB(at).clip(eye, to).isEmpty()) continue;
+			if (!mc.level.getBlockState(at).getMaterial().isReplaceable() || new AABB(at).clip(eye, to).isEmpty()) continue;
 			return new BlockHitResult(Vec3.atCenterOf(on).add(d.getStepX() * 0.5, d.getStepY() * 0.5, d.getStepZ() * 0.5), d, on, false);
 		}
 		return null;

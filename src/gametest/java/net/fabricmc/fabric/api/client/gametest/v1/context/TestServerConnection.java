@@ -5,7 +5,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 public record TestServerConnection(ClientGameTestContext c) implements AutoCloseable {
 	public record World(ClientGameTestContext c) {
 		public void waitForChunksDownload() {
-			c.waitFor(mc -> mc.level.hasChunk(mc.player.chunkPosition().x, mc.player.chunkPosition().z) && mc.player.onGround(), "the chunks");
+			c.waitFor(mc -> mc.level.hasChunk(mc.player.chunkPosition().x, mc.player.chunkPosition().z) && mc.player.isOnGround(), "the chunks");
 			c.waitTicks(40);
 		}
 	}

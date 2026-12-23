@@ -14,7 +14,6 @@ import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
@@ -69,7 +68,7 @@ public final class Renderers {
 			pose.translate(0, 0.2, 0);
 			pose.mulPose(Axis.YP.rotationDegrees((e.tickCount + partial) * 40 % 360));
 			pose.mulPose(Axis.XP.rotationDegrees(90));
-			items.renderStatic(e.getItem(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level(), e.getId());
+			items.renderStatic(e.getItem(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level, e.getId());
 			pose.popPose();
 			super.render(e, yaw, partial, pose, out, light);
 		}
@@ -97,7 +96,7 @@ public final class Renderers {
 			pose.mulPose(Axis.YP.rotationDegrees(180 - e.getYRot()));
 			pose.translate(0, 0, 0.5);
 			pose.scale(0.5F, 0.5F, 0.5F);
-			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level(), e.getId());
+			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level, e.getId());
 			pose.popPose();
 		}
 	}

@@ -13,6 +13,6 @@ public final class PqSounds {
 	public static boolean onWool(Entity e) {
 		if (!(e instanceof AbstractMinecart) || !Features.on("wool_shuts_up_minecarts")) return false;
 		BlockPos p = e.blockPosition();
-		return e.level().getBlockState(p.below()).is(BlockTags.WOOL) || e.level().getBlockState(p.below()).is(BlockTags.RAILS) && e.level().getBlockState(p.below(2)).is(BlockTags.WOOL);
+		return e.level.getBlockState(p.below()).is(BlockTags.WOOL) || e.level.getBlockState(p.below()).is(BlockTags.RAILS) && e.level.getBlockState(p.below(2)).is(BlockTags.WOOL);
 	}
 }

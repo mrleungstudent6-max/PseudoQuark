@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "L": {
    "item": "minecraft:flowering_azalea_leaves"

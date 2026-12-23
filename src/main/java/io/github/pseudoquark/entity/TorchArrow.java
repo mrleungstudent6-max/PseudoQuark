@@ -29,7 +29,7 @@ public class TorchArrow extends AbstractArrow {
 	@Override
 	public void tick() {
 		super.tick();
-		if (level().isClientSide() && !inGround) level().addParticle(ParticleTypes.FLAME, getX(), getY() + 0.1, getZ(), 0, 0, 0);
+		if (level.isClientSide() && !inGround) level.addParticle(ParticleTypes.FLAME, getX(), getY() + 0.1, getZ(), 0, 0, 0);
 	}
 
 	@Override
@@ -39,11 +39,11 @@ public class TorchArrow extends AbstractArrow {
 
 	@Override
 	protected void onHitBlock(BlockHitResult hit) {
-		if (level() instanceof ServerLevel server) {
+		if (level instanceof ServerLevel server) {
 			BlockPos pos = hit.getBlockPos().relative(hit.getDirection());
 			Direction d = hit.getDirection();
 			BlockState torch = d.getAxis().isHorizontal() ? Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, d) : Blocks.TORCH.defaultBlockState();
-			if (d != Direction.DOWN && server.getBlockState(pos).canBeReplaced() && server.getFluidState(pos).isEmpty() && torch.canSurvive(server, pos) && mayInteract(server, pos)) {
+			if (d != Direction.DOWN && server.getBlockState(pos).getMaterial().isReplaceable() && server.getFluidState(pos).isEmpty() && torch.canSurvive(server, pos) && mayInteract(server, pos)) {
 				server.setBlockAndUpdate(pos, torch);
 				playSound(net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE, 0.6F, 1);
 				discard();

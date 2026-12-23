@@ -7,7 +7,6 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
@@ -19,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class PistonHooks {
-	public static final TagKey<Block> IMMOVABLE = TagKey.create(Registries.BLOCK, PseudoQuark.id("piston_immovable_tile_entities"));
+	public static final TagKey<Block> IMMOVABLE = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("piston_immovable_tile_entities"));
 
 	/** Implemented by the moving piston block entity: block entity data riding along with the moved state. */
 	public interface Cargo {

@@ -20,7 +20,7 @@ abstract class BushBlockMixin {
 
 	@ModifyReturnValue(method = "canSurvive", at = @At("RETURN"))
 	private boolean pseudoquark$float(boolean original, BlockState state, LevelReader level, BlockPos pos) {
-		return original || TweakHooks.floats((Block) (Object) this, level, pos.below())
+		return original
 			// what grows on dirt grows on hedges as well
 			|| level.getBlockState(pos.below()).is(io.github.pseudoquark.block.SimpleBlocks.Hedge.HEDGES) && mayPlaceOn(Blocks.DIRT.defaultBlockState(), level, pos.below());
 	}

@@ -6,8 +6,7 @@ import io.github.pseudoquark.block.*;
 import io.github.pseudoquark.item.*;
 import java.util.*;
 import java.util.function.Function;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.*;
+import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.sounds.SoundEvents;
@@ -15,7 +14,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -24,7 +23,9 @@ public final class Content {
 	public record Entry(String id, String feature, JsonObject json, Block block, Item item) {}
 
 	public static final Map<String, Entry> ENTRIES = new LinkedHashMap<>();
-	private static final Map<String, WoodType> WOOD = new HashMap<>();
+
+	/** What is in them is decided in {@link #listed}. */
+	public static final CreativeModeTab BUILDING = Platform.tab(PseudoQuark.id("building"), () -> new ItemStack(item("limestone_bricks"))), ITEMS = Platform.tab(PseudoQuark.id("items"), () -> new ItemStack(item("trowel")));
 
 	private Content() {}
 
@@ -42,16 +43,11 @@ public final class Content {
 
 	/** Registers a sound of our own. */
 	public static net.minecraft.sounds.SoundEvent sound(String id) {
-		return Registry.register(BuiltInRegistries.SOUND_EVENT, PseudoQuark.id(id), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(PseudoQuark.id(id)));
+		return Registry.register(Registry.SOUND_EVENT, PseudoQuark.id(id), new net.minecraft.sounds.SoundEvent(PseudoQuark.id(id)));
 	}
 
 	private static Block ref(String id) {
-		return BuiltInRegistries.BLOCK.get(new ResourceLocation(id));
-	}
-
-	private static WoodType wood(JsonObject j) {
-		if (!j.has("wood")) return WoodType.OAK;
-		return WOOD.computeIfAbsent(j.get("wood").getAsString(), k -> Platform.wood(PseudoQuark.id(k)));
+		return Registry.BLOCK.get(new ResourceLocation(id));
 	}
 
 	/** Name of derived content, e.g. "Vertical %s" applied to the name of the source block. */
@@ -64,7 +60,7 @@ public final class Content {
 
 	private static Function<BlockBehaviour.Properties, Block> factory(String type, JsonObject j) {
 		return switch (type) {
-			case "cube" -> Block::new;
+			case "cube" -> j.has("push") ? p -> new SimpleBlocks.Pushed(PushReaction.valueOf(j.get("push").getAsString()), p) : Block::new;
 			case "pillar" -> RotatedPillarBlock::new;
 			case "slab" -> SlabBlock::new;
 			case "stairs" -> p -> new StairBlock(ref(j.get("base").getAsString()).defaultBlockState(), p);
@@ -74,12 +70,12 @@ public final class Content {
 			case "stained_glass" -> p -> new StainedGlassBlock(DyeColor.valueOf(j.get("color").getAsString().toUpperCase(Locale.ROOT)), p);
 			case "pane" -> IronBarsBlock::new;
 			case "fence" -> FenceBlock::new;
-			case "fence_gate" -> p -> new FenceGateBlock(p, wood(j));
-			case "button" -> p -> new ButtonBlock(p, j.has("wood") ? wood(j).setType() : BlockSetType.STONE, j.get("ticks").getAsInt(), j.has("wood"));
-			case "plate" -> p -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, p, wood(j).setType());
+			case "fence_gate" -> FenceGateBlock::new;
+			case "button" -> p -> new SimpleBlocks.TimedButton(j.has("wood"), j.get("ticks").getAsInt(), p);
+			case "plate" -> p -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, p);
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
-			case "door" -> p -> new DoorBlock(p, wood(j).setType());
-			case "trapdoor" -> p -> new TrapDoorBlock(p, wood(j).setType());
+			case "door" -> DoorBlock::new;
+			case "trapdoor" -> TrapDoorBlock::new;
 			case "leaves" -> p -> new LeavesBlock(p);
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
@@ -116,11 +112,20 @@ public final class Content {
 	}
 
 	private static AbstractTreeGrower grower(String tree) {
-		ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, PseudoQuark.id(tree + "_tree"));
+		ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> key = ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(tree + "_tree"));
 		return new AbstractTreeGrower() {
 			@Override
-			protected ResourceKey<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(net.minecraft.util.RandomSource random, boolean bees) {
-				return key;
+			protected Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> getConfiguredFeature(net.minecraft.util.RandomSource random, boolean bees) {
+				return null;
+			}
+
+			/** Vanilla only grows what is registered in code; ours are data files. */
+			@Override
+			public boolean growTree(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.ChunkGenerator generator, BlockPos pos, BlockState sapling, net.minecraft.util.RandomSource random) {
+				l.setBlock(pos, l.getFluidState(pos).createLegacyBlock(), 4);
+				if (l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).place(l, generator, random, pos)) return true;
+				l.setBlock(pos, sapling, 4);
+				return false;
 			}
 		};
 	}
@@ -134,12 +139,11 @@ public final class Content {
 			p.lightLevel(s -> l);
 		}
 		if (j.has("hard")) p.strength(j.getAsJsonArray("hard").get(0).getAsFloat(), j.getAsJsonArray("hard").get(1).getAsFloat());
-		if (j.has("push")) p.pushReaction(PushReaction.valueOf(j.get("push").getAsString()));
 		switch (type) {
 			case "post", "hollow", "hedge", "chute", "trough", "iron_rod", "grate", "iron_ladder", "pane", "cluster", "chest", "stool", "randomizer", "monster_box" -> p.noOcclusion();
-			case "leaf_carpet" -> p.noOcclusion().noCollission().instabreak().pushReaction(PushReaction.DESTROY);
+			case "leaf_carpet" -> p.noOcclusion().noCollission().instabreak();
 			case "hcarpet" -> p.noOcclusion();
-			case "rope" -> p.noOcclusion().noCollission().pushReaction(PushReaction.DESTROY);
+			case "rope" -> p.noOcclusion().noCollission();
 			case "corundum" -> p.noOcclusion().randomTicks().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "waxed_corundum" -> p.noOcclusion().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "ender_watcher" -> p.lightLevel(s -> s.getValue(BlockStateProperties.POWER) > 0 ? 3 : 0);
@@ -147,7 +151,10 @@ public final class Content {
 				if (j.get("copy").getAsString().contains("lamp")) p.lightLevel(s -> 0);
 			}
 			case "chorus_plant" -> p.randomTicks().noCollission();
-			case "cloud" -> p.noOcclusion().noCollission().instabreak().noLootTable().replaceable();
+			case "cloud" -> {
+				p.noOcclusion().noCollission().instabreak().noLootTable();
+				p.material = SimpleBlocks.CLOUD;
+			}
 			case "glow_mushroom" -> p.randomTicks();
 			default -> {
 			}
@@ -161,21 +168,21 @@ public final class Content {
 		Block block = null;
 		Item item = null;
 		if (!j.has("item")) {
-			ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, PseudoQuark.id(id));
-			block = Registry.register(BuiltInRegistries.BLOCK, key, factory(type, j).apply(properties(type, j)));
+			ResourceKey<Block> key = ResourceKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id(id));
+			block = Registry.register(Registry.BLOCK, key, factory(type, j).apply(properties(type, j)));
 			if (j.has("flammable") && j.get("flammable").isJsonArray())
 				Platform.flammable(block, j.getAsJsonArray("flammable").get(0).getAsInt(), j.getAsJsonArray("flammable").get(1).getAsInt());
 		}
 		if (!j.has("noitem")) {
-			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PseudoQuark.id(id));
-			Item.Properties p = new Item.Properties();
+			ResourceKey<Item> key = ResourceKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id(id));
+			Item.Properties p = new Item.Properties().tab(building(feature, block != null) ? BUILDING : ITEMS);
 			if (block != null) {
 				item = new PqBlockItem(block, p, j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {
 				item = PqItems.create(type, j, p);
 			}
-			Registry.register(BuiltInRegistries.ITEM, key, item);
+			Registry.register(Registry.ITEM, key, item);
 		}
 		ENTRIES.put(id, new Entry(id, feature, j, block, item));
 	}
@@ -183,17 +190,18 @@ public final class Content {
 	public static void init() {
 		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) register(e.getAsJsonObject());
 		PqBlockEntities.init();
-		tab("building", "limestone_bricks", true);
-		tab("items", "trowel", false);
 	}
 
-	private static void tab(String name, String icon, boolean building) {
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PseudoQuark.id(name), Platform.tab().title(Component.translatable("itemGroup.pseudoquark." + name))
-			.icon(() -> new ItemStack(item(icon))).displayItems((params, out) -> {
-				for (Entry e : ENTRIES.values()) {
-					boolean isBuilding = Features.get(e.feature()).category.equals("building") || e.block() != null && Features.get(e.feature()).category.equals("world");
-					if (e.item() != null && isBuilding == building && Features.on(e.feature()) && !(e.item() instanceof PqItems.Hidden)) PqItems.addToTab(e.item(), out);
-				}
-			}).build());
+	private static boolean building(String feature, boolean block) {
+		String c = Features.get(feature).category;
+		return c.equals("building") || block && c.equals("world");
+	}
+
+	/** Items of a feature that is switched off, or that mean nothing without data, stay out of the creative tabs and the search. */
+	public static boolean listed(Item item) {
+		ResourceLocation id = Registry.ITEM.getKey(item);
+		if (!id.getNamespace().equals(PseudoQuark.ID)) return true;
+		Entry e = ENTRIES.get(id.getPath());
+		return e != null && Features.on(e.feature()) && !(item instanceof PqItems.Hidden);
 	}
 }

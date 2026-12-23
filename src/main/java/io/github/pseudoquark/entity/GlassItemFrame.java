@@ -46,17 +46,17 @@ public class GlassItemFrame extends ItemFrame {
 	/** A standing or wall sign is a valid backing even though it has no sturdy face. */
 	@Override
 	public boolean survives() {
-		return super.survives() || level().getBlockState(getPos().relative(getDirection().getOpposite())).getBlock() instanceof SignBlock;
+		return super.survives() || level.getBlockState(getPos().relative(getDirection().getOpposite())).getBlock() instanceof SignBlock;
 	}
 
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand) {
 		if (!player.isSecondaryUseActive() && !getItem().isEmpty() && Features.on("glass_item_frames")) {
 			BlockPos behind = getPos().relative(getDirection().getOpposite());
-			MenuProvider menu = level().getBlockState(behind).getMenuProvider(level(), behind);
+			MenuProvider menu = level.getBlockState(behind).getMenuProvider(level, behind);
 			if (menu != null) {
-				if (level().isClientSide()) return InteractionResult.SUCCESS;
-				return level().getBlockState(behind).use(level(), player, hand, new BlockHitResult(Vec3.atCenterOf(behind), getDirection(), behind, false));
+				if (level.isClientSide()) return InteractionResult.SUCCESS;
+				return level.getBlockState(behind).use(level, player, hand, new BlockHitResult(Vec3.atCenterOf(behind), getDirection(), behind, false));
 			}
 		}
 		return super.interact(player, hand);
@@ -65,7 +65,7 @@ public class GlassItemFrame extends ItemFrame {
 	@Override
 	public void tick() {
 		super.tick();
-		if (!(level() instanceof ServerLevel l) || tickCount % Math.max(1, Features.opt("glass_item_frames", "map_update_ticks")) != 0) return;
+		if (!(level instanceof ServerLevel l) || tickCount % Math.max(1, Features.opt("glass_item_frames", "map_update_ticks")) != 0) return;
 		ItemStack stack = getItem();
 		if (!(stack.getItem() instanceof MapItem map) || MapItem.getMapId(stack) == null) return;
 		var data = MapItem.getSavedData(stack, l);

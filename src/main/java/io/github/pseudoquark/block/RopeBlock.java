@@ -38,6 +38,11 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
+	public PushReaction getPistonPushReaction(BlockState s) {
+		return PushReaction.DESTROY;
+	}
+
+	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
 		b.add(WATERLOGGED);
 	}
@@ -96,8 +101,8 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	public boolean extend(Level l, BlockPos pos) {
 		BlockPos end = end(l, pos), next = end.below();
 		if (next.getY() < l.getMinBuildHeight() || length(l, end) >= Features.opt("rope", "max_length")) return false;
-		if (!l.getBlockState(next).canBeReplaced()) {
-			if (!l.getBlockState(next.below()).canBeReplaced() || next.below().getY() < l.getMinBuildHeight() || !moveLoad(l, next, next.below())) return false;
+		if (!l.getBlockState(next).getMaterial().isReplaceable()) {
+			if (!l.getBlockState(next.below()).getMaterial().isReplaceable() || next.below().getY() < l.getMinBuildHeight() || !moveLoad(l, next, next.below())) return false;
 		}
 		l.setBlock(next, defaultBlockState().setValue(WATERLOGGED, l.getFluidState(next).isSourceOfType(Fluids.WATER)), 3);
 		l.playSound(null, next, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);

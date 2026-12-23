@@ -5,7 +5,6 @@ import io.github.pseudoquark.platform.BiomeRule;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -95,18 +94,18 @@ public class LoaderTests {
 		Set<Item> dug = roll(h, "gameplay/sniffer_digging", 200);
 		h.assertTrue(dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.TORCHFLOWER_SEEDS), "sniffers find " + dug);
 		Set<Item> chest = roll(h, "chests/stronghold_library", 400);
-		h.assertTrue(chest.stream().anyMatch(i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
+		h.assertTrue(chest.stream().anyMatch(i -> net.minecraft.core.Registry.ITEM.getKey(i).getNamespace().equals(PseudoQuark.ID)), "library holds " + chest);
 		h.succeed();
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void generatorsReachTheirBiomes(GameTestHelper h) {
 		var access = h.getLevel().registryAccess();
-		var placed = access.lookupOrThrow(Registries.PLACED_FEATURE);
+		var placed = access.lookupOrThrow(Registry.PLACED_FEATURE_REGISTRY);
 		int found = 0;
 		for (BiomeRule r : WorldHooks.RULES) {
 			boolean any = false;
-			for (Holder<Biome> b : access.lookupOrThrow(Registries.BIOME).listElements().toList()) {
+			for (Holder<Biome> b : access.lookupOrThrow(Registry.BIOME_REGISTRY).listElements().toList()) {
 				if (!r.where().test(b)) continue;
 				any = true;
 				var steps = b.value().getGenerationSettings().features();

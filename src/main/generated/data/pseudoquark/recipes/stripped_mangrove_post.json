@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
    "item": "minecraft:stripped_mangrove_log"

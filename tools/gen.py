@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generates every data-driven asset (block manifest, models, loot, recipes, tags, textures).
 usage: gen.py <dir holding extracted vanilla assets/ and data/>
+The jar of this version holds no worldgen files: data/minecraft/worldgen comes from the server's data generator (net.minecraft.data.Main --reports)
 Vanilla JSON is only used as a template; vanilla textures are referenced by id, never copied."""
 import json, os, sys, shutil, glob, re, zlib
 import numpy as np
@@ -18,6 +19,7 @@ def predicate(c):
     if isinstance(c, str): return {'condition': 'minecraft:match_tool', 'predicate': PREDICATES[c.split('/')[1]]}
     if 'type' not in c: return c
     c = dict(c); t = c.pop('type')
+    if t == 'minecraft:any_of': t = 'minecraft:alternative'
     if t == 'minecraft:match_block': return {'condition': 'minecraft:block_state_property', 'block': c['blocks'], 'properties': c['state']}
     if 'term' in c: c['term'] = predicate(c['term'])
     if 'terms' in c: c['terms'] = [predicate(x) for x in c['terms']]
@@ -86,9 +88,9 @@ def recipe(name, feature, body):
     w(D+f'recipes/{name}.json', {'fabric:load_conditions': cond(*fs), **body})
 def res(i, n): return {'id': P(i), **({'count': n} if n > 1 else {})}
 def shaped(name, f, pat, key, out, n=1, cat='building'):
-    recipe(name, f, {'type': 'minecraft:crafting_shaped', 'category': cat, 'key': key, 'pattern': pat, 'result': res(out, n)})
+    recipe(name, f, {'type': 'minecraft:crafting_shaped', 'key': key, 'pattern': pat, 'result': res(out, n)})
 def shapeless(name, f, ing, out, n=1, cat='building'):
-    recipe(name, f, {'type': 'minecraft:crafting_shapeless', 'category': cat, 'ingredients': ing, 'result': res(out, n)})
+    recipe(name, f, {'type': 'minecraft:crafting_shapeless', 'ingredients': ing, 'result': res(out, n)})
 def cut(name, f, i, out, n=1): recipe(name+'_stonecutting', f, {'type': 'minecraft:stonecutting', 'ingredient': i, 'result': res(out, n)})
 def smelt(name, f, i, out, xp=0.1, t=200, ty='smelting'): recipe(name, f, {'type': 'minecraft:'+ty, 'cookingtime': t, 'experience': xp, 'ingredient': i, 'result': res(out, 1)})
 

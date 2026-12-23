@@ -5,7 +5,6 @@ import io.github.pseudoquark.platform.Hooks;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
@@ -80,34 +79,38 @@ public final class Inventories {
 		return true;
 	}
 
-	private static final List<TagKey<Item>> TOOLS = List.of(ItemTags.PICKAXES, ItemTags.AXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SWORDS);
+	private static final List<Class<? extends Item>> TOOLS = List.of(PickaxeItem.class, AxeItem.class, ShovelItem.class, HoeItem.class, SwordItem.class);
 
 	private static int category(ItemStack s) {
 		if (s.isEdible()) return 0;
 		if (s.is(Items.TORCH)) return 1;
 		if (toolKind(s) >= 0) return 2;
-		if (s.getItem() instanceof TieredItem || s.getItem() instanceof ShearsItem || s.getItem() instanceof TridentItem || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && Equipable.get(s) == null) return 3;
+		if (s.getItem() instanceof TieredItem || s.getItem() instanceof ShearsItem || s.getItem() instanceof TridentItem || s.getItem() instanceof ProjectileWeaponItem || s.isDamageableItem() && !worn(s)) return 3;
 		if (s.is(ItemTags.ARROWS)) return 4;
-		if (Equipable.get(s) != null && s.isDamageableItem()) return 5;
+		if (worn(s) && s.isDamageableItem()) return 5;
 		if (s.getItem() instanceof PotionItem) return 6;
 		if (s.getItem() instanceof BlockItem) return 8;
 		return 7;
 	}
 
+	private static boolean worn(ItemStack s) {
+		return s.is(Items.SHIELD) || LivingEntity.getEquipmentSlotForItem(s).getType() == EquipmentSlot.Type.ARMOR;
+	}
+
 	private static int toolKind(ItemStack s) {
-		for (int i = 0; i < TOOLS.size(); i++) if (s.is(TOOLS.get(i))) return i;
+		for (int i = 0; i < TOOLS.size(); i++) if (TOOLS.get(i).isInstance(s.getItem())) return i;
 		return -1;
 	}
 
 	/** Within a category: better food, sturdier and more enchanted gear, then registry order so equal items stay together. */
 	private static final Comparator<ItemStack> ORDER = Comparator.<ItemStack>comparingInt(Inventories::category)
-		.thenComparingInt(s -> category(s) == 2 ? toolKind(s) : category(s) == 5 ? -Equipable.get(s).getEquipmentSlot().ordinal() : 0)
+		.thenComparingInt(s -> category(s) == 2 ? toolKind(s) : category(s) == 5 ? -LivingEntity.getEquipmentSlotForItem(s).ordinal() : 0)
 		.thenComparingDouble(s -> {
 			FoodProperties f = s.getItem().getFoodProperties();
 			return f == null ? 0 : -f.getNutrition() - f.getNutrition() * f.getSaturationModifier() * 2 / 100.0;
 		})
 		.thenComparingInt(s -> s.isDamageableItem() ? -s.getMaxDamage() : 0)
-		.thenComparingInt(s -> BuiltInRegistries.ITEM.getId(s.getItem()))
+		.thenComparingInt(s -> Registry.ITEM.getId(s.getItem()))
 		.thenComparingInt(s -> -ItemData.enchantments(s).values().stream().mapToInt(e -> e).sum())
 		.thenComparing(s -> s.getItem() instanceof PotionItem ? s.getHoverName().getString() : "")
 		.thenComparingInt(ItemStack::getDamageValue)
@@ -246,8 +249,8 @@ public final class Inventories {
 			return true;
 		}
 		// armour and elytra; what is merely worn as a hat (pumpkins, heads) stays put, and so does horse armour
-		if ((inSlot.getItem() instanceof ArmorItem || inSlot.getItem() instanceof ElytraItem) && Equipable.get(inSlot).getEquipmentSlot().getType() == EquipmentSlot.Type.ARMOR && inSlot.getCount() == 1 && slot.getContainerSlot() < 36) {
-			EquipmentSlot to = Equipable.get(inSlot).getEquipmentSlot();
+		if ((inSlot.getItem() instanceof ArmorItem || inSlot.getItem() instanceof ElytraItem) && LivingEntity.getEquipmentSlotForItem(inSlot).getType() == EquipmentSlot.Type.ARMOR && inSlot.getCount() == 1 && slot.getContainerSlot() < 36) {
+			EquipmentSlot to = LivingEntity.getEquipmentSlotForItem(inSlot);
 			ItemStack worn = p.getItemBySlot(to);
 			if (EnchantmentHelper.hasBindingCurse(worn) && !p.getAbilities().instabuild) return false;
 			p.setItemSlot(to, inSlot.copy());
@@ -309,7 +312,7 @@ public final class Inventories {
 	// ------------------------------------------------------------ armour stands
 
 	private static InteractionResult swapArmor(Player p, ArmorStand stand) {
-		if (p.level().isClientSide()) return InteractionResult.SUCCESS;
+		if (p.level.isClientSide()) return InteractionResult.SUCCESS;
 		boolean any = false;
 		for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
 			ItemStack mine = p.getItemBySlot(slot), theirs = stand.getItemBySlot(slot);

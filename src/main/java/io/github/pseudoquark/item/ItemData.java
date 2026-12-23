@@ -60,6 +60,12 @@ public final class ItemData {
 		return ItemStack.isSameItemSameTags(a, b);
 	}
 
+	public static ItemStack copy(ItemStack s, int n) {
+		ItemStack c = s.copy();
+		c.setCount(n);
+		return c;
+	}
+
 	/** Null when the stack was never named. */
 	public static Component customName(ItemStack s) {
 		return s.hasCustomHoverName() ? s.getHoverName() : null;

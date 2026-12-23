@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
    "item": "pseudoquark:dirt_brick_slab"

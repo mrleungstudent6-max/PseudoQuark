@@ -6,7 +6,6 @@ import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;

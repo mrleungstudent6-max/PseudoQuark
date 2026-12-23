@@ -42,21 +42,21 @@ public class CorundumBlock extends HalfTransparentBlock {
 		if (!grows || pos.getY() > 24 || !Features.on("corundum") || r.nextInt(5) != 0) return;
 		int max = Features.opt("corundum", "max_height"), height = 1;
 		if (!l.isEmptyBlock(pos.above())) return;
-		while (height < max && l.getBlockState(pos.below(height)).is(TagKey.create(net.minecraft.core.registries.Registries.BLOCK, PseudoQuark.id("corundum")))) height++;
+		while (height < max && l.getBlockState(pos.below(height)).is(TagKey.create(net.minecraft.core.Registry.BLOCK_REGISTRY, PseudoQuark.id("corundum")))) height++;
 		if (height < max) l.setBlockAndUpdate(pos.above(), defaultBlockState());
 		else l.setBlockAndUpdate(pos.above(), cluster(this).defaultBlockState());
 	}
 
 	public static Block cluster(Block corundum) {
-		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(corundum).getPath().replace("waxed_", "");
+		String id = net.minecraft.core.Registry.BLOCK.getKey(corundum).getPath().replace("waxed_", "");
 		return Content.block(id + "_cluster");
 	}
 
 	@Override
 	public InteractionResult use(BlockState s, Level l, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath();
+		String id = net.minecraft.core.Registry.BLOCK.getKey(this).getPath();
 		ItemStack stack = player.getItemInHand(hand);
-		boolean wax = grows && stack.is(Items.HONEYCOMB), strip = !grows && stack.is(ItemTags.AXES);
+		boolean wax = grows && stack.is(Items.HONEYCOMB), strip = !grows && stack.getItem() instanceof AxeItem;
 		if (!wax && !strip) return super.use(s, l, pos, player, hand, hit);
 		if (!l.isClientSide()) {
 			l.setBlockAndUpdate(pos, Content.block(wax ? "waxed_" + id : id.substring(6)).defaultBlockState());

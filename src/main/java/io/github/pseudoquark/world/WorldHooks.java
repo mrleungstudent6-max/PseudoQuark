@@ -1,7 +1,9 @@
 package io.github.pseudoquark.world;
 
 import net.minecraft.world.level.storage.loot.parameters.*;
-import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.data.BuiltinRegistries;
+import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import io.github.pseudoquark.platform.*;
@@ -11,7 +13,6 @@ import io.github.pseudoquark.*;
 import java.util.*;
 import java.util.function.Predicate;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.*;
@@ -28,9 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Hooks generators into biomes. The selectors run when a world loads, so switches take effect with the next world load. */
 public final class WorldHooks {
-	/** Set while registries without data packs are built. */
-	public static final ThreadLocal<Boolean> VANILLA_ONLY = ThreadLocal.withInitial(() -> false);
-	public static final ResourceKey<Biome> WEALD = ResourceKey.create(Registries.BIOME, PseudoQuark.id("glimmering_weald"));
+	public static final ResourceKey<Biome> WEALD = ResourceKey.create(Registry.BIOME_REGISTRY, PseudoQuark.id("glimmering_weald"));
 
 	public static final List<BiomeRule> RULES = new ArrayList<>();
 
@@ -62,7 +61,7 @@ public final class WorldHooks {
 	}
 
 	private static void add(String feature, String placed, Decoration step, Predicate<Holder<Biome>> where) {
-		RULES.add(new BiomeRule(ResourceKey.create(Registries.PLACED_FEATURE, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
+		RULES.add(new BiomeRule(ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, PseudoQuark.id(placed)), step, where.and(b -> Features.on(feature))));
 	}
 
 	private static void biomes() {
@@ -87,8 +86,6 @@ public final class WorldHooks {
 		add("fallen_logs", "fallen_jungle", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_JUNGLE));
 		add("fallen_logs", "fallen_dark_oak", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.DARK_FOREST));
 		add("fallen_logs", "fallen_acacia", Decoration.TOP_LAYER_MODIFICATION, tag(BiomeTags.IS_SAVANNA));
-		add("fallen_logs", "fallen_cherry", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.CHERRY_GROVE));
-		add("cherry_grove_water_petals", "water_petals", Decoration.TOP_LAYER_MODIFICATION, in(Biomes.CHERRY_GROVE, Biomes.RIVER));
 		add("chorus_vegetation", "chorus_vegetation", Decoration.VEGETAL_DECORATION, in(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS));
 		add("trumpet_wood", "frost_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.GROVE, Biomes.TAIGA));
 		add("trumpet_wood", "marsh_trumpet_trees", Decoration.VEGETAL_DECORATION, in(Biomes.SWAMP, Biomes.MANGROVE_SWAMP));
@@ -129,25 +126,27 @@ public final class WorldHooks {
 	}
 
 	public static void init() {
-		Registry.register(BuiltInRegistries.FEATURE, PseudoQuark.id("special"), new SpecialFeature());
-		Registry.register(BuiltInRegistries.BLOCKSTATE_PROVIDER_TYPE, PseudoQuark.id("azalea_log"), AzaleaLog.TYPE);
+		Registry.register(Registry.FEATURE, PseudoQuark.id("special"), new SpecialFeature());
+		Registry.register(Registry.BLOCKSTATE_PROVIDER_TYPES, PseudoQuark.id("azalea_log"), AzaleaLog.TYPE);
+		// the game builds its worlds from what is registered in code; the data file with the same name then takes the place of this copy
+		BuiltinRegistries.register(BuiltinRegistries.BIOME, WEALD, OverworldBiomes.lushCaves());
 		biomes();
 		Hooks.DEATH.add((e, source) -> {
-			if (e.level() instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))
+			if (e.level instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))
 				boxLoot(e, l, source);
 		});
 	}
 
 	/** The extra drops, rolled the way the mob's own table is. */
 	private static void boxLoot(LivingEntity e, ServerLevel l, DamageSource source) {
-		LootParams.Builder b = new LootParams.Builder(l).withParameter(LootContextParams.THIS_ENTITY, e).withParameter(LootContextParams.ORIGIN, e.position()).withParameter(LootContextParams.DAMAGE_SOURCE, source)
+		LootContext.Builder b = new LootContext.Builder(l).withRandom(l.getRandom()).withParameter(LootContextParams.THIS_ENTITY, e).withParameter(LootContextParams.ORIGIN, e.position()).withParameter(LootContextParams.DAMAGE_SOURCE, source)
 			.withOptionalParameter(LootContextParams.KILLER_ENTITY, source.getEntity()).withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, source.getDirectEntity());
 		if (source.getEntity() instanceof Player p) b.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, p).withLuck(p.getLuck());
-		l.getServer().getLootData().getLootTable(PseudoQuark.id("gameplay/monster_box")).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(s));
+		l.getServer().getLootTables().get(PseudoQuark.id("gameplay/monster_box")).getRandomItems(b.create(LootContextParamSets.ENTITY), s -> e.spawnAtLocation(s));
 	}
 
 	/** One more choice in every pool of a vanilla table, or null. */
 	public static LootPoolEntryContainer extraChoice(ResourceLocation table) {
-		return table.equals(new ResourceLocation("gameplay/sniffer_digging")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
+		return table.equals(new ResourceLocation("chests/ancient_city")) && Features.on("ashen_wood") ? LootItem.lootTableItem(Content.item("ashen_sapling")).build() : null;
 	}
 }

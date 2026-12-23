@@ -9,7 +9,6 @@ import java.util.*;
 import java.util.function.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
@@ -40,7 +39,7 @@ public final class PqItems {
 	public interface Hidden {}
 
 	public record Seeds(Item item, int count) {
-		public static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(Seeds::item), ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Seeds::count)).apply(i, Seeds::new));
+		public static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(Registry.ITEM.byNameCodec().fieldOf("item").forGetter(Seeds::item), ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Seeds::count)).apply(i, Seeds::new));
 	}
 
 	/** Search progress of a quill: step -1 = finished without result. */
@@ -51,7 +50,7 @@ public final class PqItems {
 	public static final ItemData.Key<GlobalPos> ABACUS = new ItemData.Key<>("abacus", GlobalPos.CODEC);
 	public static final ItemData.Key<Seeds> SEEDS = new ItemData.Key<>("seeds", Seeds.CODEC);
 	public static final ItemData.Key<ItemData.Unit> EXCITED = new ItemData.Key<>("excited", ItemData.UNIT);
-	public static final ItemData.Key<Enchantment> TOME = new ItemData.Key<>("tome", BuiltInRegistries.ENCHANTMENT.byNameCodec());
+	public static final ItemData.Key<Enchantment> TOME = new ItemData.Key<>("tome", Registry.ENCHANTMENT.byNameCodec());
 	public static final ItemData.Key<Quill> QUILL = new ItemData.Key<>("quill", Quill.CODEC);
 	/** Portal a compass points to outside the Overworld. */
 	public static final ItemData.Key<GlobalPos> COMPASS_TARGET = new ItemData.Key<>("compass_target", GlobalPos.CODEC);
@@ -63,6 +62,14 @@ public final class PqItems {
 	private PqItems() {}
 
 	/** Colour after adding dyes to one that may already have a colour, mixed the way leather armour does it. */
+	/** Which of the coloured glints comes closest. */
+	public static DyeColor glint(int rune) {
+		return Arrays.stream(DyeColor.values()).min(Comparator.comparingInt(d -> {
+			int c = ItemData.rgb(d), r = (c >> 16) - (rune >> 16 & 255), g = (c >> 8 & 255) - (rune >> 8 & 255), b = (c & 255) - (rune & 255);
+			return r * r + g * g + b * b;
+		})).orElseThrow();
+	}
+
 	public static int dye(Integer old, List<DyeColor> dyes) {
 		int[] sum = new int[3];
 		int bright = 0, n = 0;
@@ -111,10 +118,6 @@ public final class PqItems {
 	/** What `use` has to answer in this version: the outcome and whatever the hand holds now. */
 	static InteractionResultHolder<ItemStack> result(Level l, Player p, InteractionHand hand, InteractionResult r) {
 		return new InteractionResultHolder<>(r == InteractionResult.SUCCESS ? InteractionResult.sidedSuccess(l.isClientSide()) : r, p.getItemInHand(hand));
-	}
-
-	public static void addToTab(Item item, CreativeModeTab.Output out) {
-		out.accept(new ItemStack(item));
 	}
 
 	static class Fruit extends Item {
@@ -182,7 +185,7 @@ public final class PqItems {
 		}
 
 		public static boolean isSeed(ItemStack s) {
-			return s.getItem() instanceof BlockItem b && ItemData.plain(s) && (b.getBlock() instanceof CropBlock || b.getBlock() instanceof StemBlock || b.getBlock() instanceof NetherWartBlock || b.getBlock() instanceof PitcherCropBlock);
+			return s.getItem() instanceof BlockItem b && ItemData.plain(s) && (b.getBlock() instanceof CropBlock || b.getBlock() instanceof StemBlock || b.getBlock() instanceof NetherWartBlock);
 		}
 
 		/** Moves as much of `seeds` as fits into the pouch. */
@@ -280,7 +283,7 @@ public final class PqItems {
 		}
 
 		private InteractionResult place(Level l, Player p, InteractionHand hand, BlockPos pos) {
-			if (!Features.on("bottled_cloud") || !l.getBlockState(pos).canBeReplaced() || !l.getFluidState(pos).isEmpty() || !l.mayInteract(p, pos) || !p.mayBuild()) return InteractionResult.PASS;
+			if (!Features.on("bottled_cloud") || !l.getBlockState(pos).getMaterial().isReplaceable() || !l.getFluidState(pos).isEmpty() || !l.mayInteract(p, pos) || !p.mayBuild()) return InteractionResult.PASS;
 			if (!l.isClientSide()) {
 				l.setBlockAndUpdate(pos, Content.block("cloud").defaultBlockState());
 				l.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1, 1);
@@ -297,7 +300,7 @@ public final class PqItems {
 
 		@Override
 		public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand hand) {
-			return result(l, p, hand, place(l, p, hand, BlockPos.containing(p.getEyePosition().add(p.getViewVector(1).scale(3)))));
+			return result(l, p, hand, place(l, p, hand, new BlockPos(p.getEyePosition().add(p.getViewVector(1).scale(3)))));
 		}
 	}
 
@@ -343,7 +346,7 @@ public final class PqItems {
 			DispenserBlock.registerBehavior(this, new AbstractProjectileDispenseBehavior() {
 				@Override
 				protected Projectile getProjectile(Level l, Position pos, ItemStack s) {
-					TorchArrow a = new TorchArrow(l, pos.x(), pos.y(), pos.z(), s.copyWithCount(1));
+					TorchArrow a = new TorchArrow(l, pos.x(), pos.y(), pos.z(), ItemData.copy(s, 1));
 					a.pickup = AbstractArrow.Pickup.ALLOWED;
 					return a;
 				}
@@ -352,7 +355,7 @@ public final class PqItems {
 
 		@Override
 		public AbstractArrow createArrow(Level l, ItemStack s, LivingEntity owner) {
-			return new TorchArrow(l, owner, s.copyWithCount(1));
+			return new TorchArrow(l, owner, ItemData.copy(s, 1));
 		}
 	}
 
@@ -404,7 +407,7 @@ public final class PqItems {
 			if (!Features.on("pickarang")) return InteractionResult.PASS;
 			ItemStack s = p.getItemInHand(hand);
 			if (l instanceof ServerLevel server) {
-				Pickarang e = new Pickarang(l, p, s.copyWithCount(1));
+				Pickarang e = new Pickarang(l, p, ItemData.copy(s, 1));
 				e.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, 1.1F, 0);
 				if (!server.addFreshEntity(e)) return InteractionResult.FAIL;
 				if (!p.getAbilities().instabuild) p.setItemInHand(hand, ItemStack.EMPTY);
@@ -473,7 +476,7 @@ public final class PqItems {
 			BlockPos o = q.origin().orElse(p.blockPosition());
 			int radius = Features.opt("pathfinder_maps", "radius") / SPACING, total = (2 * radius + 1) * (2 * radius + 1), step = q.step();
 			int perTick = Math.max(1, total / Math.max(1, Features.opt("pathfinder_maps", "search_ticks")));
-			ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, q.biome());
+			ResourceKey<Biome> key = ResourceKey.create(Registry.BIOME_REGISTRY, q.biome());
 			for (int i = 0; i < perTick && step < total; i++, step++) {
 				BlockPos at = spiral(o, step);
 				if (!l.getUncachedNoiseBiome(at.getX() >> 2, 16, at.getZ() >> 2).is(key)) continue;

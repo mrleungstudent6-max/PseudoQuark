@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
    "item": "pseudoquark:blue_nether_brick_slab"

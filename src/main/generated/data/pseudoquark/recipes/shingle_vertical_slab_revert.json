@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shapeless",
- "category": "building",
  "ingredients": [
   {
    "item": "pseudoquark:shingle_vertical_slab"

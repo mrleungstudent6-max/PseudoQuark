@@ -33,10 +33,10 @@ public class RisingBlockEntity extends FallingBlockEntity {
 		time++;
 		setDeltaMovement(0, Math.min(0.9, getDeltaMovement().y + 0.04), 0);
 		move(MoverType.SELF, getDeltaMovement());
-		if (!(level() instanceof ServerLevel server)) return;
+		if (!(level instanceof ServerLevel server)) return;
 		if (verticalCollision || getY() >= server.getMaxBuildHeight() - 1) {
-			BlockPos pos = BlockPos.containing(getX(), getY() + 0.1, getZ());
-			if (getY() < server.getMaxBuildHeight() && server.getBlockState(pos).canBeReplaced()) server.setBlockAndUpdate(pos, getBlockState());
+			BlockPos pos = new BlockPos(getX(), getY() + 0.1, getZ());
+			if (getY() < server.getMaxBuildHeight() && server.getBlockState(pos).getMaterial().isReplaceable()) server.setBlockAndUpdate(pos, getBlockState());
 			else spawnAtLocation(getBlockState().getBlock());
 			discard();
 		} else if (time > 600) {

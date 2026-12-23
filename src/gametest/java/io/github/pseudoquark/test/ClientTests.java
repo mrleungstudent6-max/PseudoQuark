@@ -99,7 +99,7 @@ public class ClientTests implements FabricClientGameTest {
 			ItemStack before = c.computeOnClient(mc -> mc.player.getInventory().getItem(0).copy());
 			c.getInput().pressKey(InputConstants.KEY_1);
 			c.waitTicks(5);
-			check(c.computeOnClient(mc -> ItemStack.isSameItem(mc.player.getInventory().getItem(9), before)), "hotbar was not swapped");
+			check(c.computeOnClient(mc -> ItemStack.isSame(mc.player.getInventory().getItem(9), before)), "hotbar was not swapped");
 			c.runOnClient(mc -> PseudoQuarkClient.send(Net.HOTBAR, 1, 0));
 			// rotation lock
 			c.getInput().pressKey(PseudoQuarkClient.LOCK_ROTATION);

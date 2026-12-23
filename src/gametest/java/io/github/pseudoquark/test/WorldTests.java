@@ -3,7 +3,6 @@ package io.github.pseudoquark.test;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.world.WorldHooks;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -22,7 +21,7 @@ public class WorldTests {
 		for (int x = 1; x <= 5; x++) h.setBlock(x, 2, 1, crystal());
 		for (int z = 2; z <= 4; z++) h.setBlock(5, 2, z, crystal());
 		Vec3 out = WorldHooks.follow(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 1)), RandomSource.create(1));
-		h.assertTrue(out != null && BlockPos.containing(out).equals(h.absolutePos(new BlockPos(5, 2, 5))), "came out at " + out);
+		h.assertTrue(out != null && new BlockPos(out).equals(h.absolutePos(new BlockPos(5, 2, 5))), "came out at " + out);
 		h.succeed();
 	}
 
@@ -38,9 +37,9 @@ public class WorldTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void saplingsGrowTheirOwnTree(GameTestHelper h) {
-		var features = h.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
+		var features = h.getLevel().registryAccess().lookupOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY);
 		for (String k : new String[]{"ashen", "frost_trumpet", "marsh_trumpet", "ember_trumpet", "sun_trumpet", "mesa_trumpet"}) {
-			var f = features.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, PseudoQuark.id(k + "_tree"))).value();
+			var f = features.getOrThrow(ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, PseudoQuark.id(k + "_tree"))).value();
 			BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
 			h.setBlock(3, 1, 3, Blocks.DIRT);
 			boolean grown = false;

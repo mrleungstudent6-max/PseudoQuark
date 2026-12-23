@@ -10,7 +10,6 @@
   }
  ],
  "type": "minecraft:crafting_shapeless",
- "category": "building",
  "ingredients": [
   {
    "item": "pseudoquark:granite_brick_vertical_slab"

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import net.minecraft.client.*;
-import net.minecraft.client.gui.GuiGraphics;
+import io.github.pseudoquark.client.Draw;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -61,7 +61,7 @@ public final class CameraMode {
 		}
 	}
 
-	public static void draw(GuiGraphics g) {
+	public static void draw(Draw g) {
 		Minecraft mc = Minecraft.getInstance();
 		int w = g.guiWidth(), h = g.guiHeight(), m = Math.min(w, h) / 14;
 		if (frame == 1) { // cinema bars
@@ -85,7 +85,7 @@ public final class CameraMode {
 		g.drawCenteredString(mc.font, Component.translatable("pseudoquark.camera.hint"), w / 2, h - 14, 0xFFFFFFFF);
 	}
 
-	private static void lines(GuiGraphics g, int x, int y, int w, int h) {
+	private static void lines(Draw g, int x, int y, int w, int h) {
 		g.fill(x, 0, x + 1, h, 0x80FFFFFF);
 		g.fill(0, y, w, y + 1, 0x80FFFFFF);
 	}

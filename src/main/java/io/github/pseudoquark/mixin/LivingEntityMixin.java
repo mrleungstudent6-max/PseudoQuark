@@ -8,6 +8,7 @@ import io.github.pseudoquark.hooks.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -20,6 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class LivingEntityMixin extends Entity {
 	LivingEntityMixin(EntityType<?> type, Level level) {
 		super(type, level);
+	}
+
+	@ModifyReturnValue(method = "rideableUnderWater", at = @At("RETURN"))
+	private boolean pseudoquark$stay(boolean original) {
+		return original || (Object) this instanceof AbstractHorse && Features.on("swimming_horses");
 	}
 
 	@ModifyReturnValue(method = "onClimbable", at = @At("RETURN"))
@@ -43,8 +49,8 @@ abstract class LivingEntityMixin extends Entity {
 	@ModifyReturnValue(method = "randomTeleport(DDDZ)Z", at = @At("RETURN"))
 	private boolean pseudoquark$viaduct(boolean moved) {
 		LivingEntity self = (LivingEntity) (Object) this;
-		if (moved && self.getType() == EntityType.ENDERMAN && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
-			net.minecraft.world.phys.Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(self.level(), self.blockPosition().below(), self.getRandom());
+		if (moved && self.getType() == EntityType.ENDERMAN && self.level.getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
+			net.minecraft.world.phys.Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(self.level, self.blockPosition().below(), self.getRandom());
 			if (out != null) self.teleportTo(out.x, out.y, out.z);
 		}
 		return moved;

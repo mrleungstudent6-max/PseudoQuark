@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.EntityType;
@@ -29,7 +28,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	public record Config(String kind, Optional<Block> block) implements FeatureConfiguration {
 		public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.STRING.fieldOf("kind").forGetter(Config::kind),
-			BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("block").forGetter(Config::block)
+			Registry.BLOCK.byNameCodec().optionalFieldOf("block").forGetter(Config::block)
 		).apply(i, Config::new));
 	}
 
@@ -50,7 +49,6 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 			case "monster_box" -> monsterBox(l, r, o);
 			case "fairy_ring" -> fairyRing(l, r, o);
 			case "fallen_log" -> fallenLog(l, r, o, context.config().block.orElseThrow());
-			case "water_petals" -> waterPetals(l, r, o);
 			case "chorus_vegetation" -> chorus(l, r, o);
 			case "spiral_spire" -> spire(l, r, o);
 			case "obsidian_spike" -> spike(l, r, o);
@@ -83,7 +81,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 
 	/** Lumpy ellipsoid that replaces natural stone only, so ores and vanilla stone veins stay. */
 	private boolean cluster(WorldGenLevel l, RandomSource r, BlockPos o, Block b) {
-		String id = BuiltInRegistries.BLOCK.getKey(b).getPath();
+		String id = Registry.BLOCK.getKey(b).getPath();
 		if (Features.opt("stone_clusters", id) == 0 || r.nextInt(Math.max(1, Features.opt("stone_clusters", "rarity"))) != 0) return false;
 		int max = Mth.clamp(Features.opt("stone_clusters", "size"), 3, 14);
 		double rx = max * (0.6 + r.nextDouble() * 0.4), ry = max * (0.4 + r.nextDouble() * 0.4), rz = max * (0.6 + r.nextDouble() * 0.4), a = r.nextDouble() * 6.28, c = r.nextDouble() * 6.28;
@@ -135,8 +133,8 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 			int d = x * x + z * z;
 			if (d < 7 || d > 10) continue;
 			BlockPos p = l.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, o.offset(x, 0, z));
-			while (p.getY() > o.getY() - 3 && l.getBlockState(p.below()).canBeReplaced() && l.getFluidState(p.below()).isEmpty()) p = p.below();
-			if (Math.abs(p.getY() - o.getY()) > 2 || !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK) || !l.getBlockState(p).canBeReplaced()) return false;
+			while (p.getY() > o.getY() - 3 && l.getBlockState(p.below()).getMaterial().isReplaceable() && l.getFluidState(p.below()).isEmpty()) p = p.below();
+			if (Math.abs(p.getY() - o.getY()) > 2 || !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK) || !l.getBlockState(p).getMaterial().isReplaceable()) return false;
 			ring.add(p);
 		}
 		for (BlockPos p : ring) l.setBlock(p, flower.defaultBlockState(), 2);
@@ -151,46 +149,24 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	}
 
 	private boolean fallenLog(WorldGenLevel l, RandomSource r, BlockPos o, Block log) {
-		if (Features.on("hollow_logs")) log = Content.block("hollow_" + BuiltInRegistries.BLOCK.getKey(log).getPath());
+		if (Features.on("hollow_logs")) log = Content.block("hollow_" + Registry.BLOCK.getKey(log).getPath());
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
 		int n = 4 + r.nextInt(3);
 		// even ground without water or trees in the way
 		for (int i = 0; i < n; i++) {
 			BlockPos p = o.relative(d, i);
-			if (!l.getBlockState(p).canBeReplaced() || !l.getFluidState(p).isEmpty() || !l.getBlockState(p.below()).is(BlockTags.DIRT) && !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) return false;
+			if (!l.getBlockState(p).getMaterial().isReplaceable() || !l.getFluidState(p).isEmpty() || !l.getBlockState(p.below()).is(BlockTags.DIRT) && !l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) return false;
 		}
 		for (int i = 0; i < n; i++) {
 			BlockPos p = o.relative(d, i);
 			l.setBlock(p, log.defaultBlockState().setValue(BlockStateProperties.AXIS, d.getAxis()), 2);
-			if (!l.isEmptyBlock(p.above()) && !l.getBlockState(p.above()).canBeReplaced()) continue;
+			if (!l.isEmptyBlock(p.above()) && !l.getBlockState(p.above()).getMaterial().isReplaceable()) continue;
 			int pick = r.nextInt(10);
 			if (pick < 5) l.setBlock(p.above(), Blocks.MOSS_CARPET.defaultBlockState(), 2);
 			else if (pick == 5) l.setBlock(p.above(), (r.nextBoolean() ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM).defaultBlockState(), 2);
 			else l.setBlock(p.above(), Blocks.AIR.defaultBlockState(), 2);
 		}
 		return true;
-	}
-
-	private static boolean waterPetals(WorldGenLevel l, RandomSource r, BlockPos o) {
-		boolean near = false;
-		for (int[] d : new int[][]{{0, 0}, {14, 0}, {-14, 0}, {0, 14}, {0, -14}}) near |= l.getBiome(o.offset(d[0], 0, d[1])).is(net.minecraft.world.level.biome.Biomes.CHERRY_GROVE);
-		if (!near) return false;
-		int size = Mth.clamp(Features.opt("cherry_grove_water_petals", "size"), 1, 7);
-		boolean litter = Features.opt("cherry_grove_water_petals", "leaf_litter") != 0, any = false;
-		for (int c = 0; c < Features.opt("cherry_grove_water_petals", "clusters"); c++) {
-			BlockPos m = o.offset(r.nextInt(13) - 6, 0, r.nextInt(13) - 6);
-			for (int i = 0; i < size * size; i++) {
-				BlockPos p = new BlockPos(m.getX() + r.nextInt(size * 2 + 1) - size, 0, m.getZ() + r.nextInt(size * 2 + 1) - size);
-				p = p.atY(l.getHeight(Heightmap.Types.WORLD_SURFACE_WG, p.getX(), p.getZ()));
-				if (!l.isEmptyBlock(p) || !l.getFluidState(p.below()).isSourceOfType(Fluids.WATER) || !l.getBlockState(p.below()).is(Blocks.WATER)) continue;
-				Block b = litter && Content.ENTRIES.containsKey("cherry_leaf_carpet") ? Content.block("cherry_leaf_carpet") : Blocks.PINK_PETALS;
-				BlockState s = b.defaultBlockState();
-				if (s.hasProperty(PinkPetalsBlock.AMOUNT)) s = s.setValue(PinkPetalsBlock.AMOUNT, 1 + r.nextInt(4)).setValue(PinkPetalsBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(r));
-				l.setBlock(p, s, 2);
-				any = true;
-			}
-		}
-		return any;
 	}
 
 	private static boolean chorus(WorldGenLevel l, RandomSource r, BlockPos o) {
@@ -251,7 +227,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 			if (r.nextInt(2) == 0) {
 				BlockPos in = tip.below(3);
 				l.setBlock(in, Blocks.SPAWNER.defaultBlockState(), 2);
-				if (l.getBlockEntity(in) instanceof SpawnerBlockEntity be) be.setEntityId(EntityType.BLAZE, r);
+				if (l.getBlockEntity(in) instanceof SpawnerBlockEntity be) be.getSpawner().setEntityId(EntityType.BLAZE);
 				for (Direction d : Direction.Plane.HORIZONTAL) l.setBlock(in.relative(d), Blocks.AIR.defaultBlockState(), 2);
 			}
 		}

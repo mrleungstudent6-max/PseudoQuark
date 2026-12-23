@@ -882,14 +882,6 @@
   }
  },
  {
-  "id": "petals_on_water",
-  "category": "tweaks",
-  "side": "B",
-  "default": true,
-  "reload": "live",
-  "options": {}
- },
- {
   "id": "pig_litters",
   "category": "tweaks",
   "side": "S",
@@ -1066,18 +1058,6 @@
   "default": true,
   "reload": "data",
   "options": {}
- },
- {
-  "id": "cherry_grove_water_petals",
-  "category": "world",
-  "side": "S",
-  "default": true,
-  "reload": "restart",
-  "options": {
-   "clusters": 3,
-   "size": 4,
-   "leaf_litter": 0
-  }
  },
  {
   "id": "chorus_vegetation",

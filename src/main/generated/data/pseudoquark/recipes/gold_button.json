@@ -6,11 +6,15 @@
   }
  ],
  "type": "minecraft:crafting_shapeless",
- "category": "redstone",
  "ingredients": [
-  {
-   "tag": "minecraft:stone_buttons"
-  },
+  [
+   {
+    "item": "minecraft:stone_button"
+   },
+   {
+    "item": "minecraft:polished_blackstone_button"
+   }
+  ],
   {
    "item": "minecraft:gold_ingot"
   }

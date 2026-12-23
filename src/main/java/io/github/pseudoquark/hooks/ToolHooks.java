@@ -10,7 +10,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
@@ -36,9 +35,9 @@ import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.phys.*;
 
 public final class ToolHooks {
-	private static final TagKey<Block> REDIRECTORS = TagKey.create(Registries.BLOCK, PseudoQuark.id("beacon_redirectors"));
-	private static final TagKey<Block> PIKES = TagKey.create(Registries.BLOCK, PseudoQuark.id("skull_pikes")), POSTS = TagKey.create(Registries.BLOCK, PseudoQuark.id("skull_pike_posts"));
-	private static final TagKey<EntityType<?>> FEARLESS = TagKey.create(Registries.ENTITY_TYPE, PseudoQuark.id("ignores_skull_pikes"));
+	private static final TagKey<Block> REDIRECTORS = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("beacon_redirectors"));
+	private static final TagKey<Block> PIKES = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("skull_pikes")), POSTS = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("skull_pike_posts"));
+	private static final TagKey<EntityType<?>> FEARLESS = TagKey.create(Registry.ENTITY_TYPE_REGISTRY, PseudoQuark.id("ignores_skull_pikes"));
 	private static final List<String> DISCS = List.of("drips", "ocean", "rain", "wind", "fire", "clock", "crickets", "packed_ice");
 
 	private ToolHooks() {}
@@ -119,7 +118,7 @@ public final class ToolHooks {
 	}
 
 	private static int crystalColor(BlockState s) {
-		Content.Entry e = Content.ENTRIES.get(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath());
+		Content.Entry e = Content.ENTRIES.get(Registry.BLOCK.getKey(s.getBlock()).getPath());
 		return e != null && e.json().has("rgb") ? Integer.parseInt(e.json().get("rgb").getAsString(), 16) : 0xB38EF3;
 	}
 
@@ -162,7 +161,7 @@ public final class ToolHooks {
 	}
 
 	public static BlockPos nearest(Mob mob) {
-		Level l = mob.level();
+		Level l = mob.level;
 		int r = Features.opt("skull_pikes", "range");
 		BlockPos me = mob.blockPosition();
 		// skulls are block entities, so only those of the surrounding chunks need a look
@@ -170,7 +169,7 @@ public final class ToolHooks {
 			if (!l.hasChunk(cx, cz)) continue;
 			for (var e : l.getChunk(cx, cz).getBlockEntities().entrySet()) {
 				if (!(e.getValue() instanceof SkullBlockEntity) || !e.getKey().closerThan(me, r + 0.5) || !l.getBlockState(e.getKey()).is(PIKES) || !l.getBlockState(e.getKey().below()).is(POSTS)) continue;
-				BlockHitResult hit = l.clip(new ClipContext(mob.getEyePosition(), Vec3.atLowerCornerWithOffset(e.getKey(), 0.5, 0.25, 0.5), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mob));
+				BlockHitResult hit = l.clip(new ClipContext(mob.getEyePosition(), Vec3.atLowerCornerOf(e.getKey()).add(0.5, 0.25, 0.5), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mob));
 				if (hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(e.getKey())) return e.getKey();
 			}
 		}
@@ -251,7 +250,7 @@ public final class ToolHooks {
 			if (e instanceof PathfinderMob m && e instanceof Enemy) m.goalSelector.addGoal(1, new FleePike(m));
 		});
 		Hooks.DEATH.add((e, source) -> {
-			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level() instanceof ServerLevel l && Features.on("ambience_discs"))
+			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level instanceof ServerLevel l && Features.on("ambience_discs"))
 				e.spawnAtLocation(new ItemStack(Content.item("music_disc_" + DISCS.get(l.getRandom().nextInt(DISCS.size())))));
 		});
 		Hooks.EXTRA_LOOT.add((table, out) -> {

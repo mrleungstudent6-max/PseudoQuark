@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "redstone",
  "key": {
   "S": {
    "item": "minecraft:sand"

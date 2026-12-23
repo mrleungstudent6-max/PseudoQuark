@@ -20,6 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class AbstractCandleBlockMixin {
 	@ModifyExpressionValue(method = "addParticlesAndSound", at = @At(value = "FIELD", target = "Lnet/minecraft/core/particles/ParticleTypes;SMALL_FLAME:Lnet/minecraft/core/particles/SimpleParticleType;"))
 	private static SimpleParticleType pseudoquark$soul(SimpleParticleType flame, Level level, Vec3 pos, RandomSource random) {
-		return Features.on("soul_candles") && level.getBlockState(BlockPos.containing(pos).below()).is(BlockTags.SOUL_FIRE_BASE_BLOCKS) ? ParticleTypes.SOUL_FIRE_FLAME : flame;
+		return Features.on("soul_candles") && level.getBlockState(new BlockPos(pos).below()).is(BlockTags.SOUL_FIRE_BASE_BLOCKS) ? ParticleTypes.SOUL_FIRE_FLAME : flame;
 	}
 }

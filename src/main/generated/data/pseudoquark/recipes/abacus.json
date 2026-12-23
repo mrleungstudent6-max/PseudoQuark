@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "equipment",
  "key": {
   "W": {
    "item": "minecraft:stick"

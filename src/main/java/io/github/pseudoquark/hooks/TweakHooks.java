@@ -11,12 +11,12 @@ import java.util.function.ObjIntConsumer;
 import net.minecraft.core.*;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.*;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
+import net.minecraft.world.level.material.Material;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.*;
 import net.minecraft.world.effect.*;
@@ -50,11 +50,11 @@ import net.minecraft.world.phys.*;
 
 /** Everything in the Tweaks category that can be done from events; the rest lives in mixins that call back here. */
 public final class TweakHooks {
-	private static final TagKey<Item> WIDE_HOES = TagKey.create(Registries.ITEM, PseudoQuark.id("wide_hoes"));
-	private static final TagKey<Item> GOLD_TOOLS = TagKey.create(Registries.ITEM, PseudoQuark.id("fortunate_gold_tools"));
-	private static final TagKey<Item> GOLD_WEAPONS = TagKey.create(Registries.ITEM, PseudoQuark.id("fortunate_gold_weapons"));
-	private static final TagKey<Block> HOEABLE = TagKey.create(Registries.BLOCK, PseudoQuark.id("hoe_harvestable"));
-	private static final TagKey<EntityType<?>> PETTABLE = TagKey.create(Registries.ENTITY_TYPE, PseudoQuark.id("pettable"));
+	private static final TagKey<Item> WIDE_HOES = TagKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id("wide_hoes"));
+	private static final TagKey<Item> GOLD_TOOLS = TagKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id("fortunate_gold_tools"));
+	private static final TagKey<Item> GOLD_WEAPONS = TagKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id("fortunate_gold_weapons"));
+	private static final TagKey<Block> HOEABLE = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("hoe_harvestable"));
+	private static final TagKey<EntityType<?>> PETTABLE = TagKey.create(Registry.ENTITY_TYPE_REGISTRY, PseudoQuark.id("pettable"));
 	private static final ThreadLocal<Boolean> BREAKING = ThreadLocal.withInitial(() -> false);
 	private TweakHooks() {}
 
@@ -99,7 +99,7 @@ public final class TweakHooks {
 	public static void playerTick(Player p) {
 		if (p.isSpectator()) return;
 		if (p.isFallFlying() && p.isLocalPlayer() && Features.on("campfires_boost_elytra")) campfireBoost(p);
-		if (Features.on("enhanced_ladders") && p.isLocalPlayer() && p.onClimbable() && !p.onGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.jumping && p.getFeetBlockState().getBlock() instanceof LadderBlock) {
+		if (Features.on("enhanced_ladders") && p.isLocalPlayer() && p.onClimbable() && !p.isOnGround() && p.getXRot() > 70 && p.zza == 0 && p.xxa == 0 && !p.isShiftKeyDown() && !p.jumping && p.getFeetBlockState().getBlock() instanceof LadderBlock) {
 			Vec3 v = p.getDeltaMovement();
 			p.move(MoverType.SELF, new Vec3(0, -Features.opt("enhanced_ladders", "slide_speed") / 100.0, 0));
 			p.setDeltaMovement(v.x, Math.min(v.y, 0), v.z);
@@ -107,7 +107,7 @@ public final class TweakHooks {
 		}
 		if (carried(p) != null) {
 			Vec3 v = p.getDeltaMovement();
-			if (!p.onGround() && v.y < 0 && !p.isFallFlying() && !p.getAbilities().flying) p.setDeltaMovement(v.x, v.y * 0.6, v.z);
+			if (!p.isOnGround() && v.y < 0 && !p.isFallFlying() && !p.getAbilities().flying) p.setDeltaMovement(v.x, v.y * 0.6, v.z);
 			p.resetFallDistance();
 		}
 	}
@@ -115,7 +115,7 @@ public final class TweakHooks {
 	private static void campfireBoost(Player p) {
 		BlockPos.MutableBlockPos pos = p.blockPosition().mutable();
 		for (int i = 0; i < Features.opt("campfires_boost_elytra", "range"); i++, pos.move(Direction.DOWN)) {
-			BlockState s = p.level().getBlockState(pos);
+			BlockState s = p.level.getBlockState(pos);
 			if (s.isAir() || s.getBlock() instanceof io.github.pseudoquark.block.SimpleBlocks.Grate) continue;
 			if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT) && s.getValue(CampfireBlock.SIGNAL_FIRE)) {
 				double force = Features.opt("campfires_boost_elytra", "strength") / 400.0;
@@ -123,7 +123,7 @@ public final class TweakHooks {
 				p.setDeltaMovement(v.x, s.is(Blocks.SOUL_CAMPFIRE) ? Math.max(v.y - force, -1.5) : Math.min(v.y + force, 1.0), v.z);
 				return;
 			}
-			if (!s.getCollisionShape(p.level(), pos).isEmpty()) return;
+			if (!s.getCollisionShape(p.level, pos).isEmpty()) return;
 		}
 	}
 
@@ -132,7 +132,7 @@ public final class TweakHooks {
 		if (!Features.on("better_elytra_rockets") || p.isFallFlying() || p.isPassenger() || p.isInWater() || p.isInLava() || p.getAbilities().flying || p.hasEffect(MobEffects.LEVITATION)) return false;
 		ItemStack wings = p.getItemBySlot(EquipmentSlot.CHEST);
 		if (!wings.is(Items.ELYTRA) || !ElytraItem.isFlyEnabled(wings)) return false;
-		if (p.onGround()) {
+		if (p.isOnGround()) {
 			p.push(0, 0.6, 0);
 			p.setOnGround(false);
 		}
@@ -240,7 +240,7 @@ public final class TweakHooks {
 		BlockPos.MutableBlockPos at = pos.mutable();
 		while (l.getBlockState(at).getBlock() instanceof LadderBlock) at.move(Direction.DOWN);
 		BlockState old = l.getBlockState(at);
-		if (l.isOutsideBuildHeight(at) || !old.canBeReplaced() || !old.getFluidState().isEmpty() && !old.getFluidState().isSourceOfType(Fluids.WATER)) return InteractionResult.PASS;
+		if (l.isOutsideBuildHeight(at) || !old.getMaterial().isReplaceable() || !old.getFluidState().isEmpty() && !old.getFluidState().isSourceOfType(Fluids.WATER)) return InteractionResult.PASS;
 		BlockState place = ladder.getBlock().defaultBlockState().setValue(LadderBlock.FACING, top.getValue(LadderBlock.FACING)).setValue(LadderBlock.WATERLOGGED, old.getFluidState().isSourceOfType(Fluids.WATER));
 		if (!place.canSurvive(l, at)) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
@@ -306,7 +306,7 @@ public final class TweakHooks {
 	private static InteractionResult harvest(Player p, Level l, BlockPos pos, BlockState b, ItemStack tool) {
 		if (replanted(b) == null || tool.is(Items.BONE_MEAL)) return InteractionResult.PASS;
 		if (!(l instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
-		boolean hoe = tool.is(ItemTags.HOES), wide = hoe && Features.opt("simple_harvest", "hoe_area") != 0;
+		boolean hoe = tool.getItem() instanceof HoeItem, wide = hoe && Features.opt("simple_harvest", "hoe_area") != 0;
 		int r = wide ? Features.opt("simple_harvest", "hoe_radius") : 0;
 		for (BlockPos at : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 0, r))) {
 			BlockState s = l.getBlockState(at), next = replanted(s);
@@ -335,12 +335,12 @@ public final class TweakHooks {
 
 	private static void hoeBreak(ServerLevel l, ServerPlayer p, BlockPos pos, BlockState broken) {
 		ItemStack hoe = p.getMainHandItem();
-		if (BREAKING.get() || !hoe.is(ItemTags.HOES) || !hoeable(broken) || !Features.on("hoe_harvesting")) return;
+		if (BREAKING.get() || !(hoe.getItem() instanceof HoeItem) || !hoeable(broken) || !Features.on("hoe_harvesting")) return;
 		int r = hoe.is(WIDE_HOES) ? 2 : 1;
 		BREAKING.set(true);
 		try {
 			for (BlockPos at : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 0, r))) {
-				if (at.equals(pos) || !hoeable(l.getBlockState(at)) || !p.getMainHandItem().is(ItemTags.HOES)) continue;
+				if (at.equals(pos) || !hoeable(l.getBlockState(at)) || !(p.getMainHandItem().getItem() instanceof HoeItem)) continue;
 				p.gameMode.destroyBlock(at.immutable());
 				ItemData.hurt(p.getMainHandItem(), 1, p, InteractionHand.MAIN_HAND);
 			}
@@ -353,17 +353,12 @@ public final class TweakHooks {
 
 	private static InteractionResult onWater(Player p, Level l, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		boolean petals = s.getItem() instanceof BlockItem b && b.getBlock() instanceof PinkPetalsBlock && Features.on("petals_on_water"), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
-		if (!petals && !sponge) return InteractionResult.PASS;
+		if (!s.is(Items.SPONGE) || !Features.on("sponges_on_water")) return InteractionResult.PASS;
 		Vec3 from = p.getEyePosition(), to = from.add(p.getViewVector(1).scale(ItemData.reach(p)));
 		BlockHitResult hit = l.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, p));
 		BlockPos up = hit.getBlockPos().above();
-		if (hit.getType() != HitResult.Type.BLOCK || !l.getFluidState(hit.getBlockPos()).isSourceOfType(Fluids.WATER) || !l.getFluidState(up).isEmpty() || !l.getBlockState(up).canBeReplaced()) return InteractionResult.PASS;
+		if (hit.getType() != HitResult.Type.BLOCK || !l.getFluidState(hit.getBlockPos()).isSourceOfType(Fluids.WATER) || !l.getFluidState(up).isEmpty() || !l.getBlockState(up).getMaterial().isReplaceable()) return InteractionResult.PASS;
 		return ((BlockItem) s.getItem()).place(new BlockPlaceContext(p, hand, s, new BlockHitResult(Vec3.atBottomCenterOf(up), Direction.UP, up, false)));
-	}
-
-	public static boolean floats(Block self, BlockGetter l, BlockPos below) {
-		return self instanceof PinkPetalsBlock && Features.on("petals_on_water") && l.getFluidState(below).isSourceOfType(Fluids.WATER) && l.getFluidState(below.above()).isEmpty();
 	}
 
 	// ------------------------------------------------------------ doors
@@ -375,14 +370,14 @@ public final class TweakHooks {
 		boolean left = after.getValue(DoorBlock.HINGE) == DoorHingeSide.LEFT;
 		BlockPos at = pos.relative(left ? f.getClockWise() : f.getCounterClockWise());
 		BlockState s = l.getBlockState(at);
-		if (s.getBlock() instanceof DoorBlock d && d.type().canOpenByHand() && s.getValue(DoorBlock.FACING) == f && s.getValue(DoorBlock.HINGE) != after.getValue(DoorBlock.HINGE)
+		if (s.getBlock() instanceof DoorBlock && s.getMaterial() != Material.METAL && s.getValue(DoorBlock.FACING) == f && s.getValue(DoorBlock.HINGE) != after.getValue(DoorBlock.HINGE)
 			&& s.getValue(DoorBlock.HALF) == after.getValue(DoorBlock.HALF) && !s.getValue(DoorBlock.OPEN).equals(after.getValue(DoorBlock.OPEN))) l.setBlock(at, s.setValue(DoorBlock.OPEN, after.getValue(DoorBlock.OPEN)), 10);
 	}
 
 	// ------------------------------------------------------------ deaths
 
 	private static void onDeath(LivingEntity e, net.minecraft.world.damagesource.DamageSource source) {
-		if (!(e.level() instanceof ServerLevel l)) return;
+		if (!(e.level instanceof ServerLevel l)) return;
 		if (e instanceof Player p) release(p);
 		if (e instanceof Evoker && Features.on("vexes_die_with_masters"))
 			for (Vex v : l.getEntitiesOfClass(Vex.class, e.getBoundingBox().inflate(64), v -> v.isAlive() && v.getOwner() == e)) v.kill();
@@ -394,7 +389,7 @@ public final class TweakHooks {
 				g.spawnAtLocation(head);
 			}
 		}
-		if (e instanceof EnderDragon && Features.on("dragon_scales") && l.getDragonFight() != null && l.getDragonFight().hasPreviouslyKilledDragon()) {
+		if (e instanceof EnderDragon && Features.on("dragon_scales") && l.dragonFight() != null && l.dragonFight().hasPreviouslyKilledDragon()) {
 			// dropped beside the nearest player: the dragon itself dies above the exit portal
 			Player near = l.getNearestPlayer(e, 256);
 			Vec3 at = near != null ? near.position() : Vec3.atBottomCenterOf(l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, e.blockPosition()));
@@ -444,7 +439,7 @@ public final class TweakHooks {
 	private static void unlockRecipes(ServerPlayer p) {
 		if (!Features.on("automatic_recipe_unlock")) return;
 		boolean any = false;
-		for (var r : p.level().getServer().getRecipeManager().getRecipes()) {
+		for (var r : p.level.getServer().getRecipeManager().getRecipes()) {
 			if (r.isSpecial() || p.getRecipeBook().contains(r)) continue;
 			p.getRecipeBook().add(r);
 			any = true;

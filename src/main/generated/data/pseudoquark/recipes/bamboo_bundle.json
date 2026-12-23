@@ -6,15 +6,15 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "building",
  "key": {
   "#": {
-   "item": "minecraft:bamboo_block"
+   "item": "minecraft:bamboo"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "###",
+  "###",
+  "###"
  ],
  "result": {
   "item": "pseudoquark:bamboo_bundle"

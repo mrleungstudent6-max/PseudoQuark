@@ -2,7 +2,6 @@ package io.github.pseudoquark.entity;
 
 import io.github.pseudoquark.PseudoQuark;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -17,8 +16,8 @@ public final class PqEntities {
 	private PqEntities() {}
 
 	private static <T extends Entity> EntityType<T> reg(String id, EntityType.Builder<T> b) {
-		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, PseudoQuark.id(id));
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, b.build(key.location().toString()));
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registry.ENTITY_TYPE_REGISTRY, PseudoQuark.id(id));
+		return Registry.register(Registry.ENTITY_TYPE, key, b.build(key.location().toString()));
 	}
 
 	public static void init() {}

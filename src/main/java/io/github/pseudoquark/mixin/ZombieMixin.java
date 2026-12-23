@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(Zombie.class)
 abstract class ZombieMixin {
-	@ModifyExpressionValue(method = "killedEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextBoolean()Z"))
+	@ModifyExpressionValue(method = "wasKilled", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextBoolean()Z"))
 	private boolean pseudoquark$always(boolean skip) {
 		return skip && !Features.on("zombie_villagers_on_normal");
 	}

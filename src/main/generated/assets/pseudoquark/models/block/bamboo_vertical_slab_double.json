@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "minecraft:block/bamboo_planks",
-  "side": "minecraft:block/bamboo_planks",
-  "bottom": "minecraft:block/bamboo_planks"
- }
-}

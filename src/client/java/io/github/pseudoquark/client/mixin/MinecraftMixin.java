@@ -47,7 +47,7 @@ abstract class MinecraftMixin {
 	private void pseudoquark$farPick(CallbackInfo ci) {
 		if (hitResult != null && hitResult.getType() != HitResult.Type.MISS || player == null || !Features.on("long_range_pick_block")) return;
 		Vec3 eye = player.getEyePosition();
-		BlockHitResult hit = player.level().clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(Features.opt("long_range_pick_block", "range"))), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+		BlockHitResult hit = player.level.clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(Features.opt("long_range_pick_block", "range"))), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 		if (hit.getType() != HitResult.Type.BLOCK) return;
 		hitResult = hit;
 	}

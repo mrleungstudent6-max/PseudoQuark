@@ -4,7 +4,6 @@ import io.github.pseudoquark.platform.Platform;
 import java.util.Set;
 import io.github.pseudoquark.block.*;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.*;
 
 public final class PqBlockEntities {
@@ -16,7 +15,7 @@ public final class PqBlockEntities {
 	private PqBlockEntities() {}
 
 	private static <T extends BlockEntity> BlockEntityType<T> reg(String id, BlockEntityType.BlockEntitySupplier<T> f) {
-		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PseudoQuark.id(id), new BlockEntityType<T>(f, Set.of(Content.block(id)), null));
+		return Registry.register(Registry.BLOCK_ENTITY_TYPE, PseudoQuark.id(id), new BlockEntityType<T>(f, Set.of(Content.block(id)), null));
 	}
 
 	public static void init() {

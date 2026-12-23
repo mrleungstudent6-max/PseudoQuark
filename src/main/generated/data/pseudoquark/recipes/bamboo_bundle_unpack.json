@@ -6,14 +6,13 @@
   }
  ],
  "type": "minecraft:crafting_shapeless",
- "category": "building",
  "ingredients": [
   {
    "item": "pseudoquark:bamboo_bundle"
   }
  ],
  "result": {
-  "item": "minecraft:bamboo_block",
-  "count": 4
+  "item": "minecraft:bamboo",
+  "count": 9
  }
 }

@@ -68,7 +68,7 @@
  {
   "id": "bamboo_bundle",
   "type": "pillar",
-  "copy": "minecraft:bamboo_block",
+  "copy": "minecraft:oak_planks",
   "feature": "compressed_blocks",
   "fuel": 450
  },
@@ -811,7 +811,7 @@
  {
   "id": "ashen_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "ashen_wood",
   "flammable": [
    30,
@@ -1087,7 +1087,7 @@
  {
   "id": "frost_trumpet_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "trumpet_wood",
   "flammable": [
    30,
@@ -1105,7 +1105,7 @@
  {
   "id": "marsh_trumpet_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "trumpet_wood",
   "flammable": [
    30,
@@ -1123,7 +1123,7 @@
  {
   "id": "ember_trumpet_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "trumpet_wood",
   "flammable": [
    30,
@@ -1141,7 +1141,7 @@
  {
   "id": "sun_trumpet_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "trumpet_wood",
   "flammable": [
    30,
@@ -1159,7 +1159,7 @@
  {
   "id": "mesa_trumpet_leaves",
   "type": "leaves",
-  "copy": "minecraft:cherry_leaves",
+  "copy": "minecraft:oak_leaves",
   "feature": "trumpet_wood",
   "flammable": [
    30,
@@ -1673,80 +1673,6 @@
   ]
  },
  {
-  "id": "vertical_cherry_planks",
-  "type": "cube",
-  "copy": "minecraft:cherry_planks",
-  "feature": "vertical_planks",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "vertical",
-   "minecraft:cherry_planks"
-  ]
- },
- {
-  "id": "cherry_bookshelf",
-  "type": "cube",
-  "copy": "minecraft:bookshelf",
-  "feature": "variant_bookshelves",
-  "name": [
-   "bookshelf",
-   "minecraft:cherry_planks"
-  ]
- },
- {
-  "id": "cherry_ladder",
-  "type": "ladder",
-  "copy": "minecraft:ladder",
-  "feature": "variant_ladders",
-  "name": [
-   "ladder",
-   "minecraft:cherry_planks"
-  ]
- },
- {
-  "id": "cherry_chest",
-  "type": "chest",
-  "copy": "minecraft:chest",
-  "feature": "variant_chests",
-  "name": [
-   "chest",
-   "minecraft:cherry_planks"
-  ]
- },
- {
-  "id": "cherry_post",
-  "type": "post",
-  "copy": "minecraft:cherry_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:cherry_log"
-  ]
- },
- {
-  "id": "stripped_cherry_post",
-  "type": "post",
-  "copy": "minecraft:stripped_cherry_log",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:stripped_cherry_log"
-  ]
- },
- {
-  "id": "hollow_cherry_log",
-  "type": "hollow",
-  "copy": "minecraft:cherry_log",
-  "feature": "hollow_logs",
-  "name": [
-   "hollow",
-   "minecraft:cherry_log"
-  ]
- },
- {
   "id": "vertical_crimson_planks",
   "type": "cube",
   "copy": "minecraft:crimson_planks",
@@ -1886,70 +1812,6 @@
   "name": [
    "hollow",
    "minecraft:warped_stem"
-  ]
- },
- {
-  "id": "vertical_bamboo_planks",
-  "type": "cube",
-  "copy": "minecraft:bamboo_planks",
-  "feature": "vertical_planks",
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "vertical",
-   "minecraft:bamboo_planks"
-  ]
- },
- {
-  "id": "bamboo_bookshelf",
-  "type": "cube",
-  "copy": "minecraft:bookshelf",
-  "feature": "variant_bookshelves",
-  "name": [
-   "bookshelf",
-   "minecraft:bamboo_planks"
-  ]
- },
- {
-  "id": "bamboo_ladder",
-  "type": "ladder",
-  "copy": "minecraft:ladder",
-  "feature": "variant_ladders",
-  "name": [
-   "ladder",
-   "minecraft:bamboo_planks"
-  ]
- },
- {
-  "id": "bamboo_chest",
-  "type": "chest",
-  "copy": "minecraft:chest",
-  "feature": "variant_chests",
-  "name": [
-   "chest",
-   "minecraft:bamboo_planks"
-  ]
- },
- {
-  "id": "bamboo_post",
-  "type": "post",
-  "copy": "minecraft:bamboo_block",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:bamboo_block"
-  ]
- },
- {
-  "id": "stripped_bamboo_post",
-  "type": "post",
-  "copy": "minecraft:stripped_bamboo_block",
-  "feature": "wooden_posts",
-  "name": [
-   "post",
-   "minecraft:stripped_bamboo_block"
   ]
  },
  {
@@ -2382,36 +2244,6 @@
   "name": [
    "hedge",
    "minecraft:mangrove_leaves"
-  ]
- },
- {
-  "id": "cherry_leaf_carpet",
-  "type": "leaf_carpet",
-  "copy": "minecraft:cherry_leaves",
-  "feature": "leaf_carpet",
-  "tintof": null,
-  "flammable": [
-   30,
-   60
-  ],
-  "name": [
-   "carpet",
-   "minecraft:cherry_leaves"
-  ]
- },
- {
-  "id": "cherry_hedge",
-  "type": "hedge",
-  "copy": "minecraft:oak_fence",
-  "feature": "hedges",
-  "tintof": null,
-  "flammable": [
-   5,
-   20
-  ],
-  "name": [
-   "hedge",
-   "minecraft:cherry_leaves"
   ]
  },
  {
@@ -3423,20 +3255,6 @@
   ]
  },
  {
-  "id": "potted_pitcher_plant",
-  "type": "potted",
-  "copy": "minecraft:flower_pot",
-  "feature": "more_potted_plants",
-  "plant": "minecraft:pitcher_plant",
-  "noitem": true,
-  "tintof": null,
-  "light": 0,
-  "name": [
-   "potted",
-   "minecraft:pitcher_plant"
-  ]
- },
- {
   "id": "potted_hanging_roots",
   "type": "potted",
   "copy": "minecraft:flower_pot",
@@ -3462,20 +3280,6 @@
   "name": [
    "potted",
    "minecraft:glow_lichen"
-  ]
- },
- {
-  "id": "potted_pink_petals",
-  "type": "potted",
-  "copy": "minecraft:flower_pot",
-  "feature": "more_potted_plants",
-  "plant": "minecraft:pink_petals",
-  "noitem": true,
-  "tintof": null,
-  "light": 0,
-  "name": [
-   "potted",
-   "minecraft:pink_petals"
   ]
  },
  {
@@ -5823,28 +5627,6 @@
   ]
  },
  {
-  "id": "bamboo_mosaic_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:bamboo_mosaic_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:bamboo_mosaic_slab",
-  "name": [
-   "vertical",
-   "minecraft:bamboo_mosaic_slab"
-  ]
- },
- {
-  "id": "bamboo_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:bamboo_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:bamboo_slab",
-  "name": [
-   "vertical",
-   "minecraft:bamboo_slab"
-  ]
- },
- {
   "id": "birch_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:birch_slab",
@@ -5875,17 +5657,6 @@
   "name": [
    "vertical",
    "minecraft:brick_slab"
-  ]
- },
- {
-  "id": "cherry_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:cherry_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:cherry_slab",
-  "name": [
-   "vertical",
-   "minecraft:cherry_slab"
   ]
  },
  {

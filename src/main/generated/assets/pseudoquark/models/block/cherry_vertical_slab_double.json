@@ -1,8 +1,0 @@
-{
- "parent": "minecraft:block/cube_bottom_top",
- "textures": {
-  "top": "minecraft:block/cherry_planks",
-  "side": "minecraft:block/cherry_planks",
-  "bottom": "minecraft:block/cherry_planks"
- }
-}

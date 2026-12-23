@@ -1,7 +1,0 @@
-{
- "type": "pseudoquark:special",
- "config": {
-  "kind": "fallen_log",
-  "block": "minecraft:cherry_log"
- }
-}

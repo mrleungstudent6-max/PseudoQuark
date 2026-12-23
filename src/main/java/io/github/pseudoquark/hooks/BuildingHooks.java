@@ -8,7 +8,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.dispenser.*;
 import net.minecraft.sounds.*;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
@@ -19,6 +19,9 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BuildingHooks {
+	/** Further bookshelves that feed an enchanting table. */
+	public static final TagKey<Block> BOOKSHELVES = TagKey.create(Registry.BLOCK_REGISTRY, PseudoQuark.id("bookshelves"));
+
 	private BuildingHooks() {}
 
 	/** Fallback for block items without a behaviour of their own: place, or keep the item. */
@@ -57,9 +60,9 @@ public final class BuildingHooks {
 	public static boolean wantsToCrawl(Player p) {
 		if (!p.isShiftKeyDown() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) return false;
 		Direction d = p.getDirection();
-		BlockPos ahead = BlockPos.containing(p.position().add(d.getStepX() * 0.6, 0.2, d.getStepZ() * 0.6));
+		BlockPos ahead = new BlockPos(p.position().add(d.getStepX() * 0.6, 0.2, d.getStepZ() * 0.6));
 		if (ahead.equals(p.blockPosition())) return false;
-		BlockState s = p.level().getBlockState(ahead);
+		BlockState s = p.level.getBlockState(ahead);
 		if (s.getBlock() instanceof SimpleBlocks.HollowLog) return s.getValue(RotatedPillarBlock.AXIS) == d.getAxis() && Features.on("hollow_logs");
 		return s.getBlock() instanceof SimpleBlocks.Grate && Features.on("iron_grate");
 	}

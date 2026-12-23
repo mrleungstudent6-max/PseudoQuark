@@ -6,7 +6,6 @@
   }
  ],
  "type": "minecraft:crafting_shaped",
- "category": "redstone",
  "key": {
   "#": {
    "item": "pseudoquark:ashen_planks"
