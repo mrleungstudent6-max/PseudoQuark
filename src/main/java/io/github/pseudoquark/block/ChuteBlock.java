@@ -75,8 +75,8 @@ public class ChuteBlock extends Block implements EntityBlock {
 			ItemEntity e = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() - 0.3, worldPosition.getZ() + 0.5, stack);
 			e.setDeltaMovement(Vec3.ZERO);
 			e.setDefaultPickUpDelay();
+			if (!level.addFreshEntity(e)) return;
 			items.set(0, ItemStack.EMPTY);
-			level.addFreshEntity(e);
 			setChanged();
 		}
 

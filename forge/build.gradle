@@ -53,7 +53,7 @@ minecraft {
 			workingDir = file('run/server')
 			args '--nogui'
 		}
-		// ./gradlew -p forge runGameTestServer
+		// ./gradlew -p forge runGametestGameTestServer
 		register('gameTestServer') {
 			workingDir = file('run/gametest')
 			systemProperty 'forge.gameTestServer', 'true'
