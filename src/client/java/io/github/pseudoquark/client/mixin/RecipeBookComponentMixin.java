@@ -27,7 +27,9 @@ abstract class RecipeBookComponentMixin {
 	private RecipeDisplayId lastRecipe;
 
 	@Shadow
-	private void tryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipe, boolean useMaxItems) {}
+	private boolean tryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipe, boolean useMaxItems) {
+		throw new AssertionError();
+	}
 
 	@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$makeIngredient(Slot slot, CallbackInfo ci) {

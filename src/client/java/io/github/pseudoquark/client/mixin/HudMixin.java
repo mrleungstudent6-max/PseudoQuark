@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(Hud.class)
 abstract class HudMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void pseudoquark$camera(GuiGraphicsExtractor g, CallbackInfo ci) {
+	private void pseudoquark$camera(GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker delta, CallbackInfo ci) {
 		if (!CameraMode.active) return;
 		CameraMode.draw(g);
 		ci.cancel();

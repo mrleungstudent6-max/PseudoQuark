@@ -131,6 +131,11 @@ public class RandomizerBlock extends Block {
 		return d != null && d != s.getValue(FACING);
 	}
 
+	/** Forge and NeoForge ask the block itself. */
+	public boolean canConnectRedstone(BlockState s, BlockGetter l, BlockPos pos, @Nullable Direction d) {
+		return wireConnects(s, d);
+	}
+
 	@Override
 	protected BlockState rotate(BlockState s, Rotation r) {
 		return s.setValue(FACING, r.rotate(s.getValue(FACING)));
