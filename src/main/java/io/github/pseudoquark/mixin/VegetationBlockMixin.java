@@ -15,8 +15,13 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(VegetationBlock.class)
 abstract class VegetationBlockMixin {
+	@Shadow
+	protected abstract boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos);
+
 	@ModifyReturnValue(method = "canSurvive", at = @At("RETURN"))
 	private boolean pseudoquark$float(boolean original, BlockState state, LevelReader level, BlockPos pos) {
-		return original || TweakHooks.floats((Block) (Object) this, level, pos.below());
+		return original || TweakHooks.floats((Block) (Object) this, level, pos.below())
+			// what grows on dirt grows on hedges as well
+			|| level.getBlockState(pos.below()).is(io.github.pseudoquark.block.SimpleBlocks.Hedge.HEDGES) && mayPlaceOn(Blocks.DIRT.defaultBlockState(), level, pos.below());
 	}
 }

@@ -48,7 +48,7 @@ public class EnderWatcherBlock extends Block implements EntityBlock {
 	}
 
 	@Override
-	protected int ownSignal(BlockState s, BlockGetter l, BlockPos pos) {
+	protected int getSignal(BlockState s, BlockGetter l, BlockPos pos, Direction asked) {
 		return s.getValue(POWER);
 	}
 

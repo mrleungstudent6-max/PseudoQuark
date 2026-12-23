@@ -4,8 +4,8 @@ import io.github.pseudoquark.*;
 import java.nio.file.Path;
 import java.util.*;
 import net.fabricmc.fabric.api.attachment.v1.*;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -62,7 +62,7 @@ public final class Platform {
 	}
 
 	public static CreativeModeTab.Builder tab() {
-		return FabricCreativeModeTab.builder();
+		return FabricItemGroup.builder();
 	}
 
 	public static void flammable(Block b, int ignite, int burn) {
@@ -70,11 +70,11 @@ public final class Platform {
 	}
 
 	public static void strippable(Block from, Block to) {
-		BlockTransformerHelper.registerStripping(from, to);
+		StrippableBlockRegistry.register(from, to);
 	}
 
 	public static void addValid(BlockEntityType<?> type, Block b) {
-		type.addValidBlock(b);
+		type.addSupportedBlock(b);
 	}
 
 	public static WoodType wood(Identifier id) {

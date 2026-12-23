@@ -69,6 +69,27 @@ public final class PqItems {
 		return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, PseudoQuark.id(id), b.apply(DataComponentType.builder()).build());
 	}
 
+	/** Colour after adding dyes to one that may already have a colour, mixed the way leather armour does it. */
+	public static int dye(Integer old, List<DyeColor> dyes) {
+		int[] sum = new int[3];
+		int bright = 0, n = 0;
+		List<Integer> parts = new ArrayList<>();
+		if (old != null) parts.add(old);
+		for (DyeColor d : dyes) parts.add(d.getTextureDiffuseColor());
+		for (int c : parts) {
+			int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
+			sum[0] += r;
+			sum[1] += g;
+			sum[2] += b;
+			bright += Math.max(r, Math.max(g, b));
+			n++;
+		}
+		int out = 0;
+		float scale = (float) bright / n / Math.max(1, Math.max(sum[0] / n, Math.max(sum[1] / n, sum[2] / n)));
+		for (int v : sum) out = out << 8 | Math.min(255, (int) (v / n * scale));
+		return out;
+	}
+
 	public static void registerComponents() {
 		ABACUS = comp("abacus", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 		SEEDS = comp("seeds", b -> b.persistent(Seeds.CODEC).networkSynchronized(Seeds.STREAM));
@@ -184,7 +205,7 @@ public final class PqItems {
 			if (in != null && !seeds.is(in.item())) return false;
 			int have = in == null ? 0 : in.count(), n = Math.min(seeds.getCount(), Features.opt("seed_pouch", "max_items") - have);
 			if (n <= 0) return false;
-			pouch.set(SEEDS, new Seeds(seeds.typeHolder(), have + n));
+			pouch.set(SEEDS, new Seeds(seeds.getItemHolder(), have + n));
 			seeds.shrink(n);
 			return true;
 		}
@@ -302,7 +323,7 @@ public final class PqItems {
 		public void inventoryTick(ItemStack s, ServerLevel l, Entity owner, @Nullable EquipmentSlot slot) {
 			if (owner.tickCount % 20 != 0) return;
 			ChunkPos c = owner.chunkPosition();
-			boolean slime = l.dimension() == Level.OVERWORLD && WorldgenRandom.seedSlimeChunk(c.x(), c.z(), l.getSeed(), 987234911L).nextInt(10) == 0;
+			boolean slime = l.dimension() == Level.OVERWORLD && WorldgenRandom.seedSlimeChunk(c.x, c.z, l.getSeed(), 987234911L).nextInt(10) == 0;
 			if (slime && !s.has(EXCITED)) s.set(EXCITED, Unit.INSTANCE);
 			else if (!slime) s.remove(EXCITED);
 		}
@@ -312,7 +333,7 @@ public final class PqItems {
 			Player p = c.getPlayer();
 			if (p == null || !Features.on("slime_bucket")) return InteractionResult.PASS;
 			if (c.getLevel() instanceof ServerLevel l) {
-				var slime = EntityTypes.SLIME.create(l, EntitySpawnReason.BUCKET);
+				var slime = EntityType.SLIME.create(l, EntitySpawnReason.BUCKET);
 				if (slime == null) return InteractionResult.FAIL;
 				slime.setSize(1, true);
 				slime.setPersistenceRequired();
@@ -389,7 +410,7 @@ public final class PqItems {
 		private final boolean glowing;
 
 		FrameItem(Properties p, boolean glowing) {
-			super(EntityTypes.ITEM_FRAME, p);
+			super(EntityType.ITEM_FRAME, p);
 			this.glowing = glowing;
 		}
 
@@ -459,7 +480,7 @@ public final class PqItems {
 				return;
 			}
 			if (step >= total) {
-				p.sendOverlayMessage(Component.translatable("pseudoquark.quill.failed", biomeName(q.biome())));
+				p.displayClientMessage(Component.translatable("pseudoquark.quill.failed", biomeName(q.biome())), true);
 				step = Features.opt("pathfinder_maps", "retry") != 0 ? 0 : -1;
 				s.set(QUILL, new Quill(q.biome(), step == 0 ? Optional.empty() : Optional.of(o), step));
 				return;

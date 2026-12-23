@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -254,7 +253,7 @@ public final class Inventories {
 			return true;
 		}
 		Equippable e = inSlot.get(DataComponents.EQUIPPABLE);
-		if (e != null && e.swappable() && e.slot().isArmor() && inSlot.getCount() == 1 && slot.getContainerSlot() < 36 && e.canBeEquippedBy(p.typeHolder())) {
+		if (e != null && e.swappable() && e.slot().isArmor() && inSlot.getCount() == 1 && slot.getContainerSlot() < 36 && e.canBeEquippedBy(p.getType())) {
 			ItemStack worn = p.getItemBySlot(e.slot());
 			if (EnchantmentHelper.has(worn, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) && !p.hasInfiniteMaterials()) return false;
 			p.setItemSlot(e.slot(), inSlot.copy());
@@ -301,9 +300,9 @@ public final class Inventories {
 		HeldBox held = new HeldBox(p.getInventory(), slot, box);
 		p.openMenu(new SimpleMenuProvider((id, inv, player) -> new ShulkerBoxMenu(id, inv, held) {
 			@Override
-			public void clicked(int index, int button, ContainerInput input, Player who) {
+			public void clicked(int index, int button, ClickType input, Player who) {
 				// the box itself must not move while its contents are on screen
-				if (!held.present() || index >= 0 && index < slots.size() && slots.get(index).container == inv && slots.get(index).getContainerSlot() == slot || input == ContainerInput.SWAP && button == slot) return;
+				if (!held.present() || index >= 0 && index < slots.size() && slots.get(index).container == inv && slots.get(index).getContainerSlot() == slot || input == ClickType.SWAP && button == slot) return;
 				super.clicked(index, button, input, who);
 			}
 		}, box.getHoverName()));
@@ -331,7 +330,7 @@ public final class Inventories {
 		List<Slot> slots = container ? storage(p.containerMenu, p) : backpack(p.containerMenu, p, Features.opt("inventory_sorting", "sort_hotbar") != 0);
 		// the open box would lose track of its item if that moved
 		if (!container) slots.removeIf(s -> p.containerMenu.slots.stream().anyMatch(o -> o.container instanceof HeldBox h && s.getItem() == h.box));
-		if (!sort(slots, p)) p.sendOverlayMessage(Component.translatable("pseudoquark.sort.unsafe"));
+		if (!sort(slots, p)) p.displayClientMessage(Component.translatable("pseudoquark.sort.unsafe"), true);
 		p.containerMenu.broadcastChanges();
 	}
 

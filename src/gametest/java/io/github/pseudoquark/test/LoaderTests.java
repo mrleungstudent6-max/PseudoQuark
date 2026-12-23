@@ -12,7 +12,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.enchantment.*;
@@ -82,7 +82,7 @@ public class LoaderTests {
 	private static Set<Item> roll(GameTestHelper h, String table, int times) {
 		var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace(table));
 		LootTable t = h.getLevel().getServer().reloadableRegistries().getLootTable(key);
-		var sniffer = h.spawnWithNoFreeWill(EntityTypes.SNIFFER, 2, 2, 2);
+		var sniffer = h.spawnWithNoFreeWill(EntityType.SNIFFER, 2, 2, 2);
 		LootParams params = new LootParams.Builder(h.getLevel()).withParameter(LootContextParams.ORIGIN, sniffer.position()).withParameter(LootContextParams.THIS_ENTITY, sniffer).create(LootContextParamSets.GIFT);
 		Set<Item> out = new HashSet<>();
 		for (int i = 0; i < times; i++) t.getRandomItems(params, i + 1).forEach(s -> out.add(s.getItem()));

@@ -21,7 +21,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.monster.cubemob.Slime;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.*;
@@ -96,7 +96,7 @@ public final class ToolHooks {
 			} else if (s.getBlock() instanceof BeaconBeamBlock b && !(b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !s.getValue(RedstoneLampBlock.LIT))) {
 				next = mix(color, io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b));
 				if (s.getBlock() instanceof StainedGlassBlock || s.getBlock() instanceof StainedGlassPaneBlock) strength = Math.max(0.25F, strength * 0.75F);
-			} else if (s.getLightDampening() >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
+			} else if (s.getLightBlock() >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
 			if (next != color) {
 				if (length > 0) out.add(new Beam(start, dir, length, color, strength));
 				if (length > 0) start = at.immutable();
@@ -135,7 +135,7 @@ public final class ToolHooks {
 
 		@Override
 		public boolean canUse() {
-			if (mob.getRandom().nextInt(reducedTickDelay(8)) != 0 || !Features.on("skull_pikes") || mob.is(FEARLESS)) return false;
+			if (mob.getRandom().nextInt(reducedTickDelay(8)) != 0 || !Features.on("skull_pikes") || mob.getType().is(FEARLESS)) return false;
 			BlockPos pike = nearest(mob);
 			if (pike == null) return false;
 			Vec3 v = Vec3.atCenterOf(pike);
@@ -216,7 +216,7 @@ public final class ToolHooks {
 
 	private static InteractionResult useEntity(Player p, Level l, InteractionHand hand, Entity e) {
 		ItemStack s = p.getItemInHand(hand);
-		if (p.isSpectator() || !s.is(Items.BUCKET) || !(e instanceof Slime slime) || e.getType() != EntityTypes.SLIME || slime.getSize() != 1 || !slime.isAlive() || !Features.on("slime_bucket")) return InteractionResult.PASS;
+		if (p.isSpectator() || !s.is(Items.BUCKET) || !(e instanceof Slime slime) || e.getType() != EntityType.SLIME || slime.getSize() != 1 || !slime.isAlive() || !Features.on("slime_bucket")) return InteractionResult.PASS;
 		if (!l.isClientSide()) {
 			ItemStack out = new ItemStack(Content.item("slime_bucket"));
 			if (slime.hasCustomName()) out.set(DataComponents.CUSTOM_NAME, slime.getCustomName());
@@ -240,7 +240,7 @@ public final class ToolHooks {
 		Hooks.USE_ITEM.add(ToolHooks::useItem);
 		Hooks.USE_ENTITY.add(ToolHooks::useEntity);
 		Hooks.ENTITY_LOAD.add((e, l) -> {
-			if (e instanceof PathfinderMob m && e instanceof Enemy) m.getGoalSelector().addGoal(1, new FleePike(m));
+			if (e instanceof PathfinderMob m && e instanceof Enemy) m.goalSelector.addGoal(1, new FleePike(m));
 		});
 		Hooks.DEATH.add((e, source) -> {
 			if (e instanceof Spider && source.getEntity() instanceof AbstractSkeleton && e.level() instanceof ServerLevel l && Features.on("ambience_discs"))

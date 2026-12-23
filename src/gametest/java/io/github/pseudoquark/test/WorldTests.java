@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -57,7 +57,7 @@ public class WorldTests {
 		h.setBlock(2, 1, 2, Content.block("monster_box"));
 		h.runAfterDelay(80, () -> {
 			h.assertBlockPresent(Content.block("monster_box"), 2, 1, 2);
-			h.assertEntityNotPresent(EntityTypes.ZOMBIE);
+			h.assertEntityNotPresent(EntityType.ZOMBIE);
 			h.succeed();
 		});
 	}

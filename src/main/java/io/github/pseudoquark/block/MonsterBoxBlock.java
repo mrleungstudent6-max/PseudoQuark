@@ -60,7 +60,7 @@ public class MonsterBoxBlock extends Block implements EntityBlock {
 			}
 			l.sendParticles(ParticleTypes.FLAME, c.x, c.y, c.z, 2, 0.45, 0.45, 0.45, 0);
 			if (--fuse > 0) return;
-			EntityType<?>[] pool = {EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER, EntityTypes.CREEPER, EntityTypes.WITCH};
+			EntityType<?>[] pool = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER, EntityType.CREEPER, EntityType.WITCH};
 			int n = 5 + l.getRandom().nextInt(4);
 			l.destroyBlock(worldPosition, false);
 			for (int i = 0; i < n; i++) {

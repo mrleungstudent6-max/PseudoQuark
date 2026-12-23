@@ -45,7 +45,7 @@ public class GlassItemFrame extends ItemFrame {
 	}
 
 	@Override
-	public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
+	public InteractionResult interact(Player player, InteractionHand hand) {
 		if (!player.isSecondaryUseActive() && !getItem().isEmpty() && Features.on("glass_item_frames")) {
 			BlockPos behind = getPos().relative(getDirection().getOpposite());
 			MenuProvider menu = level().getBlockState(behind).getMenuProvider(level(), behind);
@@ -54,7 +54,7 @@ public class GlassItemFrame extends ItemFrame {
 				return level().getBlockState(behind).useWithoutItem(level(), player, new BlockHitResult(Vec3.atCenterOf(behind), getDirection(), behind, false));
 			}
 		}
-		return super.interact(player, hand, location);
+		return super.interact(player, hand);
 	}
 
 	@Override

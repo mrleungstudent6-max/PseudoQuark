@@ -6,6 +6,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -16,20 +17,38 @@ import net.minecraft.world.level.Level;
 public final class PqRecipes {
 	private static final RecipeSerializer<ElytraDuplication> ELYTRA = unit(ElytraDuplication.INSTANCE);
 	private static final RecipeSerializer<RunicEtching> RUNIC = unit(RunicEtching.INSTANCE);
+	private static final RecipeSerializer<DyeFrame> DYE_FRAME = unit(DyeFrame.INSTANCE);
 
 	private PqRecipes() {}
 
 	private static <T extends Recipe<?>> RecipeSerializer<T> unit(T r) {
-		return new RecipeSerializer<>(MapCodec.unit(r), StreamCodec.unit(r));
+		MapCodec<T> codec = MapCodec.unit(r);
+		StreamCodec<RegistryFriendlyByteBuf, T> stream = StreamCodec.unit(r);
+		return new RecipeSerializer<>() {
+			@Override
+			public MapCodec<T> codec() {
+				return codec;
+			}
+
+			@Override
+			public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+				return stream;
+			}
+		};
 	}
 
 	public static void init() {
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("elytra_duplication"), ELYTRA);
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("runic_etching"), RUNIC);
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PseudoQuark.id("dye_item_frame"), DYE_FRAME);
 	}
 
 	static class ElytraDuplication extends CustomRecipe {
 		static final ElytraDuplication INSTANCE = new ElytraDuplication();
+
+		private ElytraDuplication() {
+			super(CraftingBookCategory.EQUIPMENT);
+		}
 
 		@Override
 		public boolean matches(CraftingInput in, Level level) {
@@ -44,7 +63,7 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(CraftingInput in) {
+		public ItemStack assemble(CraftingInput in, HolderLookup.Provider registries) {
 			return new ItemStack(Items.ELYTRA);
 		}
 
@@ -61,6 +80,44 @@ public final class PqRecipes {
 		}
 	}
 
+	/** Item frames take dyes the way leather armour does. */
+	static class DyeFrame extends CustomRecipe {
+		static final DyeFrame INSTANCE = new DyeFrame();
+
+		private DyeFrame() {
+			super(CraftingBookCategory.MISC);
+		}
+
+		@Override
+		public boolean matches(CraftingInput in, Level level) {
+			int frames = 0, dyes = 0;
+			for (ItemStack s : in.items()) {
+				if (s.is(Items.ITEM_FRAME)) frames++;
+				else if (s.getItem() instanceof DyeItem) dyes++;
+				else if (!s.isEmpty()) return false;
+			}
+			return frames == 1 && dyes > 0;
+		}
+
+		@Override
+		public ItemStack assemble(CraftingInput in, HolderLookup.Provider registries) {
+			ItemStack out = ItemStack.EMPTY;
+			List<DyeColor> dyes = new ArrayList<>();
+			for (ItemStack s : in.items()) {
+				if (s.is(Items.ITEM_FRAME)) out = s.copyWithCount(1);
+				else if (s.getItem() instanceof DyeItem d) dyes.add(d.getDyeColor());
+			}
+			DyedItemColor old = out.get(DataComponents.DYED_COLOR);
+			if (!out.isEmpty()) out.set(DataComponents.DYED_COLOR, new DyedItemColor(PqItems.dye(old == null ? null : old.rgb(), dyes)));
+			return out;
+		}
+
+		@Override
+		public RecipeSerializer<DyeFrame> getSerializer() {
+			return DYE_FRAME;
+		}
+	}
+
 	static class RunicEtching implements SmithingRecipe {
 		static final RunicEtching INSTANCE = new RunicEtching();
 		private Ingredient bases;
@@ -69,8 +126,7 @@ public final class PqRecipes {
 		static Integer rune(ItemStack add) {
 			if (add.isEmpty()) return PqItems.NO_GLINT;
 			if (add.is(Items.BLAZE_POWDER)) return PqItems.RAINBOW;
-			DyeColor dye = add.get(DataComponents.DYE);
-			if (dye != null) return DyedItemColor.applyDyes((DyedItemColor) null, List.of(dye)).rgb() & 0xFFFFFF;
+			if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, List.of(dye.getDyeColor()));
 			String id = BuiltInRegistries.ITEM.getKey(add.getItem()).getPath();
 			Content.Entry e = Content.ENTRIES.get(id);
 			return e != null && e.item() == add.getItem() && e.json().get("type").getAsString().equals("cluster") && e.json().has("rgb") ? (Integer) Integer.parseInt(e.json().get("rgb").getAsString(), 16) : null;
@@ -84,7 +140,7 @@ public final class PqRecipes {
 		}
 
 		@Override
-		public ItemStack assemble(SmithingRecipeInput in) {
+		public ItemStack assemble(SmithingRecipeInput in, HolderLookup.Provider registries) {
 			ItemStack out = in.base().copyWithCount(1);
 			out.set(PqItems.RUNE, Objects.requireNonNull(rune(in.addition())));
 			return out;
@@ -115,11 +171,6 @@ public final class PqRecipes {
 		@Override
 		public boolean showNotification() {
 			return false;
-		}
-
-		@Override
-		public String group() {
-			return "";
 		}
 
 		@Override

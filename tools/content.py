@@ -247,7 +247,7 @@ for k, L in LEAVES.items():
     rawmodel(i+'_side', {'parent': 'minecraft:block/block', 'textures': lt, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 4], 'faces': fc('#a', al)}]})
     rawmodel(i+'_inventory', {'parent': 'minecraft:block/fence_inventory', 'textures': {**lt, 'texture': L['tex']}, 'elements': [{'from': [4, 3, 0], 'to': [12, 16, 16], 'faces': fc('#a', al)}, {'from': [6, 0, 6], 'to': [10, 3, 10], 'faces': fc('#l', al)}]})
     clone('blockstates', 'oak_fence', i, [('minecraft:block/oak_fence', mid(i))]); itemdef(i, mid(i+'_inventory'), L['tint']); drop(i)
-    shaped(i, ['hedges']+lf+logf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i)); tag('block', f'{NS}:supports_vegetation', P(i))
+    shaped(i, ['hedges']+lf+logf, ['L', 'W'], {'L': L['id'], 'W': L['log']}, i, 2); tag('block', f'{NS}:hedges', P(i))
 
 f = 'industrial_palette'; ic, rc = hexc('9a9ea2'), hexc('9a5a3a')
 for i, n, z, c in (('iron_plate', 'Iron Plate', '鐵板', ic), ('rusty_iron_plate', 'Rusty Iron Plate', '生鏽鐵板', rc)):

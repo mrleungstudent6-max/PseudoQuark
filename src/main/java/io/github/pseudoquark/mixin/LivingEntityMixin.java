@@ -8,7 +8,7 @@ import io.github.pseudoquark.hooks.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.rabbit.Rabbit;
-import net.minecraft.world.entity.monster.cubemob.Slime;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,7 +43,7 @@ abstract class LivingEntityMixin extends Entity {
 	@ModifyReturnValue(method = "randomTeleport(DDDZLjava/util/function/Predicate;)Z", at = @At("RETURN"))
 	private boolean pseudoquark$viaduct(boolean moved) {
 		LivingEntity self = (LivingEntity) (Object) this;
-		if (moved && self.is(EntityTypes.ENDERMAN) && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
+		if (moved && self.getType() == EntityType.ENDERMAN && self.level().getBlockState(self.blockPosition().below()).is(Content.block("myalite_crystal"))) {
 			net.minecraft.world.phys.Vec3 out = io.github.pseudoquark.world.WorldHooks.follow(self.level(), self.blockPosition().below(), self.getRandom());
 			if (out != null) self.teleportTo(out.x, out.y, out.z);
 		}

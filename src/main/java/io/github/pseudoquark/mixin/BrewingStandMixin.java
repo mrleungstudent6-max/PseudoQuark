@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(BrewingStandBlockEntity.class)
 abstract class BrewingStandMixin {
-	/** Read before the bottle itself is used up; the loaders ask for the remainder in different ways, but all keep it in this variable. */
-	@ModifyVariable(method = "doBrew", at = @At("STORE"))
-	private static ItemStackTemplate pseudoquark$breath(ItemStackTemplate remainder, @Local(argsOnly = true) BrewingStandBlockEntity stand) {
-		return stand.getItem(3).is(Items.DRAGON_BREATH) && Features.on("utility_recipes") && Features.opt("utility_recipes", "breath_consumes_bottle") != 0 ? null : remainder;
+	/** Dragon's breath is the only ingredient that leaves a bottle; the loaders ask for the remainder in different ways, but all keep it in this variable. */
+	@ModifyVariable(method = "doBrew", at = @At("STORE"), ordinal = 1)
+	private static ItemStack pseudoquark$breath(ItemStack remainder) {
+		return remainder.is(Items.GLASS_BOTTLE) && Features.on("utility_recipes") && Features.opt("utility_recipes", "breath_consumes_bottle") != 0 ? ItemStack.EMPTY : remainder;
 	}
 }

@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(EnchantmentHelper.class)
 abstract class EnchantmentHelperMixin {
 	@ModifyReturnValue(method = "getItemEnchantmentLevel", at = @At("RETURN"))
-	private static int pseudoquark$goldLevel(int original, @Local(argsOnly = true) Holder<Enchantment> enchantment, @Local(argsOnly = true) ItemInstance piece) {
-		return piece instanceof ItemStack stack ? Math.max(original, TweakHooks.builtIn(stack, stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)).getLevel(enchantment)) : original;
+	private static int pseudoquark$goldLevel(int original, @Local(argsOnly = true) Holder<Enchantment> enchantment, @Local(argsOnly = true) ItemStack stack) {
+		return Math.max(original, TweakHooks.builtIn(stack, stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)).getLevel(enchantment));
 	}
 
 	@ModifyExpressionValue(method = "runIterationOnItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))

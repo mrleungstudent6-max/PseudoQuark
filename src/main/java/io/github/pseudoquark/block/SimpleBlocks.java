@@ -1,5 +1,6 @@
 package io.github.pseudoquark.block;
 
+import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -210,8 +211,15 @@ public final class SimpleBlocks {
 
 	/** Grows on deepslate and other deep stone, whatever the light level. */
 	public static class GlowMushroom extends VegetationBlock implements BonemealableBlock {
+		public static final MapCodec<GlowMushroom> CODEC = simpleCodec(GlowMushroom::new);
+
 		public GlowMushroom(BlockBehaviour.Properties p) {
 			super(p);
+		}
+
+		@Override
+		protected MapCodec<GlowMushroom> codec() {
+			return CODEC;
 		}
 
 		@Override
@@ -238,17 +246,17 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, BonemealSource source) {
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
 			return true;
 		}
 
 		@Override
-		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
 			return true;
 		}
 
 		@Override
-		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
 			if (r.nextInt(4) == 0) growGiant(l, pos, r);
 			else for (int i = 0; i < 4; i++) spread(s, l, pos, r);
 		}
@@ -308,7 +316,7 @@ public final class SimpleBlocks {
 			for (int i = 0; i < inv.getContainerSize(); i++) {
 				if (inv.getItem(i).is(Items.GLASS_BOTTLE)) {
 					inv.getItem(i).shrink(1);
-					inv.placeItemBackInInventory(new ItemStack(Content.item("bottled_cloud")), net.minecraft.util.Prediction.SERVER_ONLY);
+					inv.placeItemBackInInventory(new ItemStack(Content.item("bottled_cloud")));
 					return;
 				}
 			}

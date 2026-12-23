@@ -5,8 +5,9 @@ import net.minecraft.core.component.DataComponentType;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
+import java.util.function.ObjIntConsumer;
 import net.minecraft.core.*;
-import net.minecraft.core.cauldron.CauldronInteractions;
+import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.*;
@@ -16,8 +17,6 @@ import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
@@ -174,7 +173,7 @@ public final class TweakHooks {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (s.isEmpty() && p.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND && e instanceof LivingEntity pet && Features.on("pat_the_dogs") && (e.is(PETTABLE) || e instanceof Cat && Features.opt("pat_the_dogs", "cats") != 0)) {
+		if (s.isEmpty() && p.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND && e instanceof LivingEntity pet && Features.on("pat_the_dogs") && (e.getType().is(PETTABLE) || e instanceof Cat && Features.opt("pat_the_dogs", "cats") != 0)) {
 			if (server) {
 				((ServerLevel) l).sendParticles(ParticleTypes.HEART, e.getX(), e.getY() + e.getBbHeight() + 0.2, e.getZ(), 1, 0.2, 0.1, 0.2, 0);
 				if (e instanceof Mob m) m.playAmbientSound();
@@ -182,23 +181,23 @@ public final class TweakHooks {
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (s.is(Items.POISONOUS_POTATO) && e instanceof Animal a && a.isBaby() && !a.isAgeLocked() && Features.on("poison_potato_usage")) {
+		if (s.is(Items.POISONOUS_POTATO) && e instanceof Animal a && a.isBaby() && !PqAttachments.AGE_LOCKED.get(a, false) && Features.on("poison_potato_usage")) {
 			if (server) {
 				s.consume(1, p);
 				a.playSound(SoundEvents.GENERIC_EAT.value(), 0.6F, 1.2F);
 				if (l.getRandom().nextInt(100) < Features.opt("poison_potato_usage", "chance")) {
 					a.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
-					a.setAgeLocked(true);
+					PqAttachments.AGE_LOCKED.set(a, true);
 					a.setPersistenceRequired();
 				}
 			}
 			return InteractionResult.SUCCESS;
 		}
 		if (e instanceof Pig pig && s.is(Items.GOLDEN_CARROT) && !pig.isBaby() && pig.getAge() == 0 && pig.canFallInLove() && Features.on("pig_litters") && server) PqAttachments.GOLDEN_FED.set(pig, true);
-		if (e instanceof ItemFrame frame && p.isShiftKeyDown() && s.get(DataComponents.DYE) != null && Features.on("dyeable_item_frames")) {
+		if (e instanceof ItemFrame frame && p.isShiftKeyDown() && s.getItem() instanceof DyeItem dye && Features.on("dyeable_item_frames")) {
 			if (server) {
 				Integer old = PqAttachments.FRAME_COLOR.get(frame);
-				PqAttachments.FRAME_COLOR.set(frame, DyedItemColor.applyDyes(old == null ? null : new DyedItemColor(old), List.of(s.get(DataComponents.DYE))).rgb() & 0xFFFFFF);
+				PqAttachments.FRAME_COLOR.set(frame, PqItems.dye(old, List.of(dye.getDyeColor())));
 				s.consume(1, p);
 				l.playSound(null, e, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1, 1);
 			}
@@ -487,7 +486,7 @@ public final class TweakHooks {
 				}
 			}
 		});
-		CauldronInteractions.WATER.put(Items.FILLED_MAP, (state, level, pos, player, hand, stack) -> {
+		CauldronInteraction.WATER.map().put(Items.FILLED_MAP, (state, level, pos, player, hand, stack) -> {
 			if (!Features.on("map_washing")) return InteractionResult.TRY_WITH_EMPTY_HAND;
 			if (!level.isClientSide()) {
 				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.MAP), false));
@@ -498,16 +497,19 @@ public final class TweakHooks {
 		});
 	}
 
-	public interface ComponentSetter {
-		<T> void set(Item item, DataComponentType<T> type, T value);
+	/** Burn times of our own items and of torches. Runs whenever the fuel table is built, that is when a world loads and on /reload. */
+	public static void fuels(ObjIntConsumer<Item> out) {
+		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) out.accept(e.item(), e.json().get("fuel").getAsInt());
+		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
+		compost();
 	}
 
-	/** Changed default components of vanilla items. */
-	public static void defaults(ComponentSetter out) {
-			if (!Features.on("utility_recipes")) return;
-			if (Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH))
-				out.set(i, DataComponents.COOKING_FUEL, new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_torch")), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER));
-			if (Features.opt("utility_recipes", "compost_rotten") != 0) for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO))
-				out.set(i, DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	/** Rotten food composts like seeds do; set together with the burn times. */
+	private static void compost() {
+		boolean on = Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;
+		for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO)) {
+			if (on) ComposterBlock.COMPOSTABLES.put(i, 0.3F);
+			else ComposterBlock.COMPOSTABLES.removeFloat(i);
+		}
 	}
 }
