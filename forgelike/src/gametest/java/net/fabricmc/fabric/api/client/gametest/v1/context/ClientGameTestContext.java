@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.world.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
 /** Used from the test thread; everything that touches the game is handed to the render thread. */
@@ -72,7 +71,7 @@ public final class ClientGameTestContext {
 	public void clickScreenButton(String key) {
 		runOnClient(mc -> {
 			for (var w : mc.screen.children()) if (w instanceof AbstractButton b && b.getMessage().getContents() instanceof TranslatableContents t && t.getKey().equals(key)) {
-				b.onPress(new KeyEvent(257, 0, 0));
+				b.onPress();
 				return;
 			}
 			throw new AssertionError("no button " + key);
@@ -81,17 +80,14 @@ public final class ClientGameTestContext {
 
 	public void takeScreenshot(String name) {
 		waitTicks(2);
-		var done = new java.util.concurrent.CompletableFuture<Void>();
-		runOnClient(mc -> Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
-			try (image) {
+		runOnClient(mc -> {
+			try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
 				Path dir = Files.createDirectories(mc.gameDirectory.toPath().resolve("screenshots"));
 				image.writeToFile(dir.resolve(name + ".png"));
-				done.complete(null);
-			} catch (Exception e) {
-				done.completeExceptionally(e);
+			} catch (java.io.IOException e) {
+				throw new AssertionError(name, e);
 			}
-		}));
-		done.orTimeout(60, TimeUnit.SECONDS).join();
+		});
 	}
 
 	public TestWorldBuilder worldBuilder() {

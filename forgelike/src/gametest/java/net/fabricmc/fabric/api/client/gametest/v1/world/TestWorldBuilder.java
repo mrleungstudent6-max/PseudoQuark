@@ -14,7 +14,7 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 		c.runOnClient(mc -> mc.createWorldOpenFlows().createFreshLevel(id, new LevelSettings(id, GameType.CREATIVE, false, net.minecraft.world.Difficulty.NORMAL, true, new net.minecraft.world.level.GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures()), WorldDataConfiguration.DEFAULT), new WorldOptions(1, false, false),
 			r -> r.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), new TitleScreen()));
 		TestSingleplayerContext w = new TestWorldSave(c, id).joined();
-		w.getServer().runCommand("gamerule minecraft:send_command_feedback false");
+		w.getServer().runCommand("gamerule sendCommandFeedback false");
 		return w;
 	}
 }

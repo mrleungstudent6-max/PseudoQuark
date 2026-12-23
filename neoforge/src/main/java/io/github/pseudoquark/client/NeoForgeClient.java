@@ -9,7 +9,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
@@ -27,7 +26,10 @@ public final class NeoForgeClient {
 		});
 		mod.addListener(RegisterKeyMappingsEvent.class, e -> PseudoQuarkClient.keys().forEach(e::register));
 		mod.addListener(RegisterColorHandlersEvent.Block.class, e -> Renderers.colours((tints, block) -> e.register(tints, block)));
-		mod.addListener(ModelEvent.RegisterStandalone.class, e -> ClientPlatform.MODELS.forEach((id, key) -> e.register(key, SimpleUnbakedStandaloneModel.blockStateModel(id))));
+		mod.addListener(ModelEvent.RegisterAdditional.class, e -> {
+			e.register(Renderers.FRAME);
+			e.register(Renderers.FRAME_MAP);
+		});
 		mod.addListener(RegisterClientTooltipComponentFactoriesEvent.class, e -> e.register(Tooltips.Picture.class, Tooltips::view));
 		mod.addListener(RegisterGuiLayersEvent.class, e -> {
 			e.registerAbove(VanillaGuiLayers.HOTBAR, PseudoQuark.id("usage_ticker"), (g, t) -> PqHud.ticker(g));
@@ -42,10 +44,10 @@ public final class NeoForgeClient {
 		game.addListener(ScreenEvent.Render.Post.class, e -> ScreenHooks.afterDraw(e.getScreen(), e.getGuiGraphics()));
 		game.addListener(ScreenEvent.Closing.class, e -> ScreenHooks.closed(e.getScreen()));
 		game.addListener(ScreenEvent.KeyPressed.Pre.class, e -> {
-			if (ScreenHooks.key(e.getScreen(), e.getKeyEvent())) e.setCanceled(true);
+			if (ScreenHooks.key(e.getScreen(), e.getKeyCode(), e.getScanCode())) e.setCanceled(true);
 		});
 		game.addListener(ScreenEvent.MouseButtonPressed.Pre.class, e -> {
-			if (ScreenHooks.mouse(e.getScreen(), e.getMouseButtonEvent())) e.setCanceled(true);
+			if (ScreenHooks.mouse(e.getScreen(), e.getButton())) e.setCanceled(true);
 		});
 		game.addListener(RegisterClientCommandsEvent.class, e -> PseudoQuarkClient.commands(e.getDispatcher()));
 		game.addListener(ClientTickEvent.Post.class, e -> PseudoQuarkClient.tick(Minecraft.getInstance()));

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(BannerItem.class)
 abstract class BannerItemMixin {
 	@ModifyConstant(method = "appendHoverTextFromBannerBlockEntityTag", constant = @Constant(intValue = 6))
-	private int pseudoquark$layers(int six) {
+	private static int pseudoquark$layers(int six) {
 		return TweakHooks.bannerLayers();
 	}
 }

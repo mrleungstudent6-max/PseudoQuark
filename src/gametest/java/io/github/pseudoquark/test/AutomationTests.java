@@ -143,7 +143,7 @@ public class AutomationTests {
 		dispense(h, new BlockPos(1, 2, 1), Direction.EAST, Items.DIRT);
 		dispense(h, new BlockPos(1, 2, 4), Direction.EAST, Items.TNT);
 		h.runAfterDelay(10, () -> {
-			h.assertContainerContains(new BlockPos(1, 2, 1), Items.DIRT);
+			h.assertTrue(((DispenserBlockEntity) h.getBlockEntity(new BlockPos(1, 2, 1))).countItem(Items.DIRT) == 2, "dirt stays inside");
 			h.assertItemEntityNotPresent(Items.DIRT);
 			h.assertEntityPresent(EntityType.TNT);
 			h.killAllEntities();

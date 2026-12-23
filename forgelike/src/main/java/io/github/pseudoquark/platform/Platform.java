@@ -30,12 +30,11 @@ public final class Platform {
 	private static CompoundTag data(Entity e, Attach<?> a, boolean create) {
 		CompoundTag at = e.getPersistentData();
 		for (String key : a.keepOnDeath() && e instanceof Player ? List.of(KEPT, PseudoQuark.ID) : List.of(PseudoQuark.ID)) {
-			Optional<CompoundTag> next = at.getCompound(key);
-			if (next.isEmpty()) {
+			if (!at.contains(key, Tag.TAG_COMPOUND)) {
 				if (!create) return null;
 				at.put(key, new CompoundTag());
 			}
-			at = at.getCompound(key).orElseThrow();
+			at = at.getCompound(key);
 		}
 		return at;
 	}

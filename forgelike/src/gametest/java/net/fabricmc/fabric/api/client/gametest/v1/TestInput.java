@@ -4,8 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.*;
-import MISSING.KeyEvent;
-import MISSING.MouseButtonInfo;
 
 /** Feeds the game's own key and mouse handlers. */
 public final class TestInput {
@@ -36,8 +34,8 @@ public final class TestInput {
 
 	private void key(InputConstants.Key k, int action) {
 		c.runOnClient(mc -> {
-			if (k.getType() == InputConstants.Type.MOUSE) call(mc.mouseHandler, "onButton", mc.getWindow().handle(), new MouseButtonInfo(k.getValue(), 0), action);
-			else call(mc.keyboardHandler, "keyPress", mc.getWindow().handle(), action, new KeyEvent(k.getValue(), 0, 0));
+			if (k.getType() == InputConstants.Type.MOUSE) call(mc.mouseHandler, "onPress", mc.getWindow().getWindow(), k.getValue(), action, 0);
+			else call(mc.keyboardHandler, "keyPress", mc.getWindow().getWindow(), k.getValue(), 0, action, 0);
 		});
 	}
 
@@ -77,6 +75,6 @@ public final class TestInput {
 
 	public void setCursorPos(double x, double y) {
 		// the first move after a screen change only sets the reference point
-		for (int i = 0; i < 2; i++) c.runOnClient(mc -> call(mc.mouseHandler, "onMove", mc.getWindow().handle(), x, y));
+		for (int i = 0; i < 2; i++) c.runOnClient(mc -> call(mc.mouseHandler, "onMove", mc.getWindow().getWindow(), x, y));
 	}
 }

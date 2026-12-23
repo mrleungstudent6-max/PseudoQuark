@@ -18,7 +18,8 @@ import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -69,7 +70,7 @@ public final class ForgeMain {
 	private static void registerAll() {
 		List<ForgeRegistry<?>> ours = new ArrayList<>();
 		for (var key : USED) {
-			ForgeRegistry<?> r = RegistryManager.ACTIVE.getRegistry(key.identifier());
+			ForgeRegistry<?> r = RegistryManager.ACTIVE.getRegistry(key.location());
 			if (r != null) ours.add(r);
 		}
 		ours.forEach(ForgeRegistry::unfreeze);
@@ -79,64 +80,67 @@ public final class ForgeMain {
 	}
 
 	public ForgeMain(FMLJavaModLoadingContext context) {
-		RegisterEvent.getBus(context.getModBusGroup()).addListener(e -> {
+		context.getModEventBus().addListener(EventPriority.NORMAL, false, RegisterEvent.class, e -> {
 			if (e.getRegistryKey() == Registries.BLOCK) registerAll();
 			e.register(ForgeRegistries.Keys.CONDITION_SERIALIZERS, PseudoQuark.id("feature"), () -> FeatureCondition.CODEC);
 			e.register(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, PseudoQuark.id("features"), () -> Features.CODEC);
 		});
-		PlayerInteractEvent.RightClickBlock.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.RightClickBlock.class, e -> {
 			InteractionResult r = Hooks.useBlock(e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec());
+			if (r == InteractionResult.PASS) return;
 			e.setCancellationResult(r);
-			return r != InteractionResult.PASS;
+			e.setCanceled(true);
 		});
-		PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.EntityInteractSpecific.class, e -> {
 			InteractionResult r = Hooks.useEntity(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget());
+			if (r == InteractionResult.PASS) return;
 			e.setCancellationResult(r);
-			return r != InteractionResult.PASS;
+			e.setCanceled(true);
 		});
-		PlayerInteractEvent.RightClickItem.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.RightClickItem.class, e -> {
 			InteractionResult r = Hooks.useItem(e.getEntity(), e.getLevel(), e.getHand());
+			if (r == InteractionResult.PASS) return;
 			e.setCancellationResult(r);
-			return r != InteractionResult.PASS;
+			e.setCanceled(true);
 		});
-		BlockEvent.BlockToolModificationEvent.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.BlockToolModificationEvent.class, e -> {
 			if (e.getToolAction() == ToolActions.AXE_STRIP && Stripping.of(e.getState()) != null) e.setFinalState(Stripping.of(e.getState()));
 		});
-		ItemStackedOnOtherEvent.BUS.addListener(e -> {
-			return Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer());
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ItemStackedOnOtherEvent.class, e -> {
+			if (Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
 		});
 		// last, so that nobody can still call it off; a mere monitor is not told when nobody else listens
-		LivingDeathEvent.BUS.addListener(Priority.LOWEST, e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDeathEvent.class, e -> {
 			if (!e.getEntity().level().isClientSide()) Hooks.fire(Hooks.DEATH, e.getEntity(), e.getSource());
 		});
-		EntityJoinLevelEvent.BUS.addListener(Priority.LOWEST, e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, e -> {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.ENTITY_LOAD, e.getEntity(), l);
 		});
-		PlayerEvent.PlayerChangedDimensionEvent.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerChangedDimensionEvent.class, e -> {
 			if (e.getEntity() instanceof ServerPlayer p) Hooks.fire(Hooks.CHANGED_LEVEL, p, p.level());
 		});
-		PlayerEvent.PlayerLoggedInEvent.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerLoggedInEvent.class, e -> {
 			if (!(e.getEntity() instanceof ServerPlayer p)) return;
 			Net.joined(p);
 			Hooks.fire(Hooks.JOIN, p);
 		});
-		PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerLoggedOutEvent.class, e -> {
 			if (!(e.getEntity() instanceof ServerPlayer p)) return;
 			Hooks.fire(Hooks.LEAVE, p);
 			Net.left(p);
 		});
-		PlayerEvent.StartTracking.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.StartTracking.class, e -> {
 			if (e.getEntity() instanceof ServerPlayer p) Platform.startTracking(e.getTarget(), p);
 		});
-		ServerAboutToStartEvent.BUS.addListener(e -> Hooks.fire(Hooks.SERVER_STARTING, e.getServer()));
-		ServerStoppedEvent.BUS.addListener(e -> Hooks.fire(Hooks.SERVER_STOPPED, e.getServer()));
-		TickEvent.ServerTickEvent.Post.BUS.addListener(e -> Hooks.fire(Hooks.SERVER_TICK, e.server()));
-		TickEvent.LevelTickEvent.Post.BUS.addListener(e -> {
-			if (e.level() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ServerAboutToStartEvent.class, e -> Hooks.fire(Hooks.SERVER_STARTING, e.getServer()));
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ServerStoppedEvent.class, e -> Hooks.fire(Hooks.SERVER_STOPPED, e.getServer()));
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.ServerTickEvent.Post.class, e -> Hooks.fire(Hooks.SERVER_TICK, e.getServer()));
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.LevelTickEvent.Post.class, e -> {
+			if (e.level instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
-		LootTableLoadEvent.BUS.addListener(e -> {
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, LootTableLoadEvent.class, e -> {
 			if (lootRegistries != null) Common.loot(e.getName(), lootRegistries, e.getTable());
 		});
-		if (FMLEnvironment.dist.isClient()) ForgeClient.init(context.getModBusGroup());
+		if (FMLEnvironment.dist.isClient()) ForgeClient.init(context.getModEventBus());
 	}
 }

@@ -3,7 +3,7 @@ package io.github.pseudoquark.client;
 import io.github.pseudoquark.PseudoQuark;
 import io.github.pseudoquark.platform.ForgeMain;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
@@ -23,7 +23,7 @@ public final class ClientPlatform {
 		if (c != null && ForgeMain.CHANNEL.isRemotePresent(c.getConnection())) ForgeMain.CHANNEL.send(payload, c.getConnection());
 	}
 
-	public static BlockStateModel model(ResourceLocation id) {
+	public static BakedModel model(ResourceLocation id) {
 		return Minecraft.getInstance().getModelManager().getBlockModelShaper().getBlockModel(FRAMES.any().setValue(BlockStateProperties.MAP, id.equals(Renderers.FRAME_MAP)));
 	}
 }

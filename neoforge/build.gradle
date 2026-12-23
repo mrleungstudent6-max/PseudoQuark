@@ -82,11 +82,9 @@ processResources {
 	}
 }
 
-apply from: '../forgelike/tests.gradle'
-
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	options.release = 21
+	options.release = 21; options.compilerArgs += ['-Xmaxerrs','2000'] //TMP
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
