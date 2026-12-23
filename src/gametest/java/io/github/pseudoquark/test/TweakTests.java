@@ -428,4 +428,16 @@ public class TweakTests {
 		}
 		h.succeed();
 	}
+
+	/** Each dye must lead to the glint of its own colour. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void runesKeepTheColourOfTheDye(GameTestHelper h) {
+		for (DyeColor d : DyeColor.values()) {
+			ItemStack dye = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getPath().equals(d.getSerializedName() + "_dye")).findFirst().orElseThrow());
+			var in = new net.minecraft.world.item.crafting.SmithingRecipeInput(new ItemStack(Content.item("runic_template")), new ItemStack(Items.ENCHANTED_BOOK), dye);
+			ItemStack out = h.getLevel().getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, in, h.getLevel()).orElseThrow().value().assemble(in, h.getLevel().registryAccess());
+			h.assertTrue(PqItems.glint(out.get(PqItems.RUNE)) == d, d + " dye glints as " + PqItems.glint(out.get(PqItems.RUNE)));
+		}
+		h.succeed();
+	}
 }
