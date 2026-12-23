@@ -38,6 +38,7 @@
     "ServerPlayerGameModeMixin",
     "SpringFeatureMixin",
     "ThrownEnderpearlMixin",
+    "VanillaRegistriesMixin",
     "VegetationBlockMixin",
     "WalkNodeEvaluatorMixin",
     "ZombieMixin"
