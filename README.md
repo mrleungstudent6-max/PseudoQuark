@@ -1,14 +1,14 @@
 # PseudoQuark
 
-Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **1.21.4** 模組，支援 **Fabric、Forge、NeoForge**：136 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch mod for Minecraft 1.21.11 (Fabric, Forge, NeoForge) with 136 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft 1.21.4 (Fabric, Forge, NeoForge) with 136 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 支援版本
 
-每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.21.11-pseudoquark-….jar`）。下表的載入器版本是最低要求。
+每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.21.4-pseudoquark-….jar`）。下表的載入器版本是最低要求。
 
 | Minecraft | 分支 | Java | Forge | NeoForge | Fabric API | 比 26.4.1 少了（原版沒有對應材料） |
 |---|---|---|---|---|---|---|
@@ -16,7 +16,9 @@ Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 �
 | 26.3 | [`26.3`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.3) | 25 | 66.1.13 | 26.3.0.119 | 0.170.0+26.3 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚 |
 | 26.2 | [`26.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.2) | 25 | 65.1.10 | 26.2.0.95 | 0.161.2+26.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚 |
 | 26.1.2 | [`26.1.2`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/26.1.2) | 25 | 64.1.8 | 26.1.2.130 | 0.155.5+26.1.2 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
-| **1.21.11**（本分支） | [`1.21.11`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.11) | 21 | 61.2.6 | 21.11.48 | 0.141.7+1.21.11 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
+| 1.21.11 | [`1.21.11`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.11) | 21 | 61.2.6 | 21.11.48 | 0.141.7+1.21.11 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動 |
+| **1.21.4**（本分支） | [`1.21.4`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.4) | 21 | 54.1.6 | 21.4.161 | 0.119.4+1.21.4 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge） |
+| 1.21.1 | [`1.21.1`](https://github.com/mrleungstudent6-max/PseudoQuark/tree/1.21.1) | 21 | — | — | 0.116.19+1.21.1 | 方解石、磨製方解石、磨製方解石磚、浮冰磚、雪磚的直立半磚；白楊木系列（直立木板、直立半磚、書架、梯子、箱子、柱、空心原木、三色樹葉的地毯與樹籬）；混凝土與羊毛的直立半磚；硫磺與硃砂系列的直立半磚；發射器對硫磺方塊怪的互動；灌木、螢火蟲灌木、仙人掌花、矮乾草與高乾草的盆栽；書卷沒有突刺（Lunge）；淺色橡木與樹脂系列 |
 
 ## 安裝
 
@@ -24,9 +26,9 @@ Minecraft Java **1.21.11** 模組，支援 **Fabric、Forge、NeoForge**：136 �
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `fabric-1.21.11-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.141.7+1.21.11 |
-| Forge | `forge-1.21.11-pseudoquark-*.jar` | Forge 61.2.6 或以上 |
-| NeoForge | `neoforge-1.21.11-pseudoquark-*.jar` | NeoForge 21.11.48 或以上 |
+| Fabric | `fabric-1.21.4-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.119.4+1.21.4 |
+| Forge | `forge-1.21.4-pseudoquark-*.jar` | Forge 54.1.6 或以上 |
+| NeoForge | `neoforge-1.21.4-pseudoquark-*.jar` | NeoForge 21.4.161 或以上 |
 
 多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
 
@@ -34,7 +36,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 
 ## 設定
 
-- 遊戲內：「選項」畫面的 **PQ** 按鈕，或在按鍵設定綁定「開啟設定」。可搜尋，並會標示需要重載的項目。
+- 遊戲內：「選項」畫面的 **PQ** 按鈕、在聊天欄輸入 `/PseudoQuarkconfig`（全小寫也可以）、在按鍵設定綁定「開啟設定」，或（Fabric）裝了 [Mod Menu](https://modrinth.com/mod/modmenu) 時按模組列表的設定按鈕。可搜尋，並會標示需要重載的項目。
 - 檔案：`config/pseudoquark.json`。未知的功能會忽略並在日誌警告；檔案損壞時會備份成 `pseudoquark.json.broken` 再用預設值。
 - 連到伺服器時，非客戶端功能一律跟隨伺服器的設定。
 - 關閉某功能後，它的配方、掉落、生成與互動會停用；已放置的方塊仍然保留，舊存檔可以照常載入。
