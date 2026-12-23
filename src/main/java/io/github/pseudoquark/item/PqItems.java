@@ -88,7 +88,7 @@ public final class PqItems {
 			int far = (a[3] - b[3]) * (a[3] - b[3]) / 4;
 			for (int i = 0; i < 3; i++) far += (a[i] - b[i]) * (a[i] - b[i]);
 			return far;
-		})).orElseThrow();
+		})).get();
 	}
 
 	/** Red, green and blue at full brightness, then the brightness. */

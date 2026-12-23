@@ -3,7 +3,7 @@ package io.github.pseudoquark.test;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import io.github.pseudoquark.hooks.Placement;
-import java.util.List;
+import java.util.Collections;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -41,7 +41,7 @@ public final class ClientRunner implements ClientModInitializer {
 		var c = new ClientGameTestContext();
 		int code = 0;
 		try {
-			var tests = what.contains(":") ? List.<FabricClientGameTest>of(x -> remote(x, what)) : FabricLoader.getInstance().getEntrypoints("fabric-client-gametest", FabricClientGameTest.class);
+			var tests = what.contains(":") ? Collections.<FabricClientGameTest>singletonList(x -> remote(x, what)) : FabricLoader.getInstance().getEntrypoints("fabric-client-gametest", FabricClientGameTest.class);
 			int done = 0;
 			for (FabricClientGameTest t : tests) {
 				if (!what.contains(":") && !what.equals("all") && !t.getClass().getSimpleName().equals(what)) continue;

@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 public class PostBlock extends Block implements SimpleWaterloggedBlock {
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	private static final Map<Direction.Axis, VoxelShape> SHAPES = Map.of(Direction.Axis.X, Block.box(0, 6, 6, 16, 10, 10), Direction.Axis.Y, Block.box(6, 0, 6, 10, 16, 10), Direction.Axis.Z, Block.box(6, 6, 0, 10, 10, 16));
+	private static final Map<Direction.Axis, VoxelShape> SHAPES = Java8.map(Java8.entry(Direction.Axis.X, Block.box(0, 6, 6, 16, 10, 10)), Java8.entry(Direction.Axis.Y, Block.box(6, 0, 6, 10, 16, 10)), Java8.entry(Direction.Axis.Z, Block.box(6, 6, 0, 10, 10, 16)));
 
 	public PostBlock(BlockBehaviour.Properties p) {
 		super(p);

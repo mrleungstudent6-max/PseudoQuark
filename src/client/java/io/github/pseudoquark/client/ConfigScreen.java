@@ -85,13 +85,13 @@ public class ConfigScreen extends Screen {
 			for (Features.Feature f : Features.all()) {
 				Component name = new TranslatableComponent("feature.pseudoquark." + f.id);
 				if (!f.id.contains(needle) && !name.getString().toLowerCase(Locale.ROOT).contains(needle)) continue;
-				if (!f.category.equals(category)) out.add(new Row(new TranslatableComponent("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, List.of(), null));
-				List<Component> tip = List.of(name, new TextComponent(f.id), new TranslatableComponent("pseudoquark.config.side." + f.side), new TranslatableComponent("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY));
+				if (!f.category.equals(category)) out.add(new Row(new TranslatableComponent("category.pseudoquark." + (category = f.category)).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW), 0, Java8.list(), null));
+				List<Component> tip = Java8.list(name, new TextComponent(f.id), new TranslatableComponent("pseudoquark.config.side." + f.side), new TranslatableComponent("pseudoquark.config." + f.reload).withStyle(ChatFormatting.GRAY));
 				Button toggle = Widgets.button(0, 0, 44, 18, state(f.enabled), null, b -> {
 					f.enabled = !f.enabled;
 					b.setMessage(state(f.enabled));
 				});
-				out.add(new Row(name, 0, List.of(toggle), tip));
+				out.add(new Row(name, 0, Java8.list(toggle), tip));
 				f.options.forEach((k, v) -> {
 					EditBox box = new EditBox(font, 0, 0, 60, 16, new TextComponent(k));
 					box.setMaxLength(9);
@@ -104,7 +104,7 @@ public class ConfigScreen extends Screen {
 							box.setTextColor(0xFFFF5555);
 						}
 					});
-					out.add(new Row(new TextComponent(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
+					out.add(new Row(new TextComponent(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, Java8.list(box), tip));
 				});
 			}
 			replaceEntries(out);

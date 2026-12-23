@@ -178,7 +178,7 @@ public class InventoryTests {
 	public void lavaBucketSparesFireproofItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		p.inventory.setItem(9, new ItemStack(Items.LAVA_BUCKET));
-		for (Item keep : List.of(Items.NETHERITE_INGOT, Items.SHULKER_BOX)) {
+		for (Item keep : Java8.list(Items.NETHERITE_INGOT, Items.SHULKER_BOX)) {
 			p.inventory.setCarried(new ItemStack(keep));
 			p.containerMenu.clicked(find(p, 9), 1, ClickType.PICKUP, p);
 			Kit.assertTrue(h, p.inventory.getItem(9).getItem() == keep || p.inventory.getCarried().getItem() == keep, keep + " survives");

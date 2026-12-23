@@ -11,8 +11,8 @@ public final class Features {
 	public static final int CONFIG_VERSION = 1;
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Map<String, Feature> ALL = new LinkedHashMap<>();
-	private static Map<String, Boolean> serverStates = Map.of();
-	private static Map<String, Integer> serverOptions = Map.of();
+	private static Map<String, Boolean> serverStates = Java8.map();
+	private static Map<String, Integer> serverOptions = Java8.map();
 
 	public static final class Feature {
 		public final String id, category, side, reload;
@@ -85,7 +85,7 @@ public final class Features {
 		Path p = file();
 		if (Files.exists(p)) {
 			try {
-				JsonObject root = new JsonParser().parse(Files.readString(p)).getAsJsonObject();
+				JsonObject root = new JsonParser().parse(Java8.read(p)).getAsJsonObject();
 				int version = root.has("version") ? root.get("version").getAsInt() : 0;
 				if (version != CONFIG_VERSION) PseudoQuark.LOG.warn("Config version {} -> {}: known settings are kept, new ones use defaults", version, CONFIG_VERSION);
 				JsonObject fs = root.getAsJsonObject("features");
@@ -123,7 +123,7 @@ public final class Features {
 		root.add("features", fs);
 		try {
 			Files.createDirectories(file().getParent());
-			Files.writeString(file(), GSON.toJson(root));
+			Java8.write(file(), GSON.toJson(root));
 		} catch (IOException e) {
 			PseudoQuark.LOG.error("Could not save config", e);
 		}

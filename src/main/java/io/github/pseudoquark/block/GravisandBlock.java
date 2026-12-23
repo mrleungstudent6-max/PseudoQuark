@@ -47,7 +47,7 @@ public class GravisandBlock extends Block {
 
 	@Override
 	public void tick(BlockState s, ServerLevel l, BlockPos pos, Random r) {
-		Set<BlockPos> group = new LinkedHashSet<>(List.of(pos));
+		Set<BlockPos> group = new LinkedHashSet<>(Java8.list(pos));
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>(group);
 		boolean powered = false;
 		while (!queue.isEmpty() && group.size() < MAX_GROUP) {

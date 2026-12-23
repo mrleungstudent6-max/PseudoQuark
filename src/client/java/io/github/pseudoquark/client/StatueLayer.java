@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import io.github.pseudoquark.Java8;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.client.resources.DefaultPlayerSkin;
@@ -45,7 +46,7 @@ public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
 		if (t.contains("SkullOwner", 10)) return NbtUtils.readGameProfile(t.getCompound("SkullOwner"));
 		// a name the server has not looked up yet
 		String name = t.getString("SkullOwner");
-		return name.isBlank() ? null : new GameProfile(null, name);
+		return Java8.blank(name) ? null : new GameProfile(null, name);
 	}
 
 	private static void turn(ModelPart part, ModelPart outer, Rotations r) {

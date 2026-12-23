@@ -39,7 +39,19 @@ public final class TestRunner implements DedicatedServerModInitializer, PreLaunc
 		if (wanted()) ServerTickEvents.END_SERVER_TICK.register(this::tick);
 	}
 
+	/** A crashing server ends without an error code of its own. */
 	private void tick(MinecraftServer server) {
+		try {
+			step(server);
+		} catch (Throwable t) {
+			t.printStackTrace(System.out);
+			System.out.println("TEST FAILED: the runner broke, " + t);
+			System.out.flush();
+			Runtime.getRuntime().halt(1);
+		}
+	}
+
+	private void step(MinecraftServer server) {
 		ServerLevel l = server.overworld();
 		ticks++;
 		if (ticks == 1) {
@@ -65,13 +77,22 @@ public final class TestRunner implements DedicatedServerModInitializer, PreLaunc
 		Runtime.getRuntime().halt(failed == 0 && !tests.isEmpty() ? 0 : 1);
 	}
 
+	/** The tool that makes the classes fit for Java 8 swaps every direct question for an annotation for one to its own library. */
+	private static GameTest annotation(Method m) {
+		try {
+			return (GameTest) Method.class.getMethod("getAnnotation", Class.class).invoke(m, GameTest.class);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
+	}
+
 	private void start(ServerLevel l) {
 		String only = System.getProperty("pseudoquark.servertest");
 		for (Class<?> c : AllTests.CLASSES) {
 			Method[] all = c.getDeclaredMethods();
 			Arrays.sort(all, Comparator.comparing(Method::getName));
 			for (Method m : all) {
-				GameTest t = m.getAnnotation(GameTest.class);
+				GameTest t = annotation(m);
 				String name = c.getSimpleName() + "." + m.getName();
 				if (t == null || !only.equals("all") && !name.contains(only)) continue;
 				int n = tests.size();

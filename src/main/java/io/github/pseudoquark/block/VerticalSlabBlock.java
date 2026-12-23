@@ -56,7 +56,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
 
 	public static final EnumProperty<Type> TYPE = EnumProperty.create("type", Type.class);
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-	private static final Map<Type, VoxelShape> SHAPES = Map.of(Type.NORTH, Block.box(0, 0, 0, 16, 16, 8), Type.SOUTH, Block.box(0, 0, 8, 16, 16, 16), Type.WEST, Block.box(0, 0, 0, 8, 16, 16), Type.EAST, Block.box(8, 0, 0, 16, 16, 16), Type.DOUBLE, Shapes.block());
+	private static final Map<Type, VoxelShape> SHAPES = Java8.map(Java8.entry(Type.NORTH, Block.box(0, 0, 0, 16, 16, 8)), Java8.entry(Type.SOUTH, Block.box(0, 0, 8, 16, 16, 16)), Java8.entry(Type.WEST, Block.box(0, 0, 0, 8, 16, 16)), Java8.entry(Type.EAST, Block.box(8, 0, 0, 16, 16, 16)), Java8.entry(Type.DOUBLE, Shapes.block()));
 
 	public VerticalSlabBlock(BlockBehaviour.Properties p) {
 		super(p);

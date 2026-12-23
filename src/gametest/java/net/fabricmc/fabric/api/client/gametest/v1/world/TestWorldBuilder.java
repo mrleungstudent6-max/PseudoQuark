@@ -1,5 +1,6 @@
 package net.fabricmc.fabric.api.client.gametest.v1.world;
 
+import io.github.pseudoquark.Java8;
 import java.io.*;
 import java.net.ServerSocket;
 import java.nio.file.*;
@@ -45,10 +46,10 @@ public record TestWorldBuilder(ClientGameTestContext c) {
 			p.setProperty("server-ip", "127.0.0.1");
 			p.setProperty("online-mode", "false");
 			p.setProperty("level-name", "server" + System.currentTimeMillis());
-			try (Writer out = Files.newBufferedWriter(Path.of("server.properties"))) {
+			try (Writer out = Files.newBufferedWriter(Paths.get("server.properties"))) {
 				p.store(out, null);
 			}
-			Files.writeString(Path.of("eula.txt"), "eula=true");
+			Java8.write(Paths.get("eula.txt"), "eula=true");
 			net.minecraft.server.Main.main(new String[]{"--nogui"});
 			return new TestDedicatedServerContext(c, started.get(120, TimeUnit.SECONDS));
 		} catch (Exception e) {

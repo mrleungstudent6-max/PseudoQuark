@@ -42,7 +42,7 @@ public final class ScreenHooks {
 		String q = query.trim().toLowerCase(Locale.ROOT);
 		if (q.isEmpty()) return true;
 		if (s.isEmpty()) return false;
-		List<String> names = new ArrayList<>(List.of(s.getHoverName().getString()));
+		List<String> names = new ArrayList<>(Java8.list(s.getHoverName().getString()));
 		ItemData.enchantments(s).forEach((e, level) -> {
 			names.add(new TranslatableComponent(e.getDescriptionId()).getString());
 			names.add(e.getFullname(level).getString());
@@ -156,7 +156,7 @@ public final class ScreenHooks {
 
 	/** Presses the first Back / Done / Cancel style button; false when the screen has none. */
 	public static boolean back(Screen screen) {
-		for (Component text : List.of(CommonComponents.GUI_BACK, CommonComponents.GUI_DONE, CommonComponents.GUI_CANCEL, CommonComponents.GUI_NO, new TranslatableComponent("menu.returnToGame"))) {
+		for (Component text : Java8.list(CommonComponents.GUI_BACK, CommonComponents.GUI_DONE, CommonComponents.GUI_CANCEL, CommonComponents.GUI_NO, new TranslatableComponent("menu.returnToGame"))) {
 			AbstractButton b = find(screen.children(), text.getString());
 			if (b == null) continue;
 			b.playDownSound(Minecraft.getInstance().getSoundManager());

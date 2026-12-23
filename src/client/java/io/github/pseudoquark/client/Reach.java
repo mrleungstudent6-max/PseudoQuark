@@ -21,7 +21,7 @@ public final class Reach {
 		Vec3 eye = p.getEyePosition(1), to = eye.add(p.getLookAngle().scale(ItemData.reach(p)));
 		for (Direction d : new Direction[]{p.getDirection(), Direction.DOWN}) {
 			BlockPos at = on.relative(d);
-			if (!mc.level.getBlockState(at).getMaterial().isReplaceable() || new AABB(at).clip(eye, to).isEmpty()) continue;
+			if (!mc.level.getBlockState(at).getMaterial().isReplaceable() || !new AABB(at).clip(eye, to).isPresent()) continue;
 			return new BlockHitResult(Vec3.atCenterOf(on).add(d.getStepX() * 0.5, d.getStepY() * 0.5, d.getStepZ() * 0.5), d, on, false);
 		}
 		return null;

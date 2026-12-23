@@ -113,7 +113,7 @@ public final class PqRecipes {
 	/** Rune value for an addition, or null when it is not usable. */
 	static Integer rune(ItemStack add) {
 		if (add.getItem() == Items.BLAZE_POWDER) return PqItems.RAINBOW;
-		if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, List.of(dye.getDyeColor()));
+		if (add.getItem() instanceof DyeItem dye) return PqItems.dye(null, Java8.list(dye.getDyeColor()));
 		String id = Registry.ITEM.getKey(add.getItem()).getPath();
 		Content.Entry e = Content.ENTRIES.get(id);
 		return e != null && e.item() == add.getItem() && e.json().get("type").getAsString().equals("cluster") && e.json().has("rgb") ? (Integer) Integer.parseInt(e.json().get("rgb").getAsString(), 16) : null;

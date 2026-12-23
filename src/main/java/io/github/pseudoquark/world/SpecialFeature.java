@@ -33,7 +33,7 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 		).apply(i, Config::new));
 	}
 
-	private static final List<String> CORUNDUM = List.of("red", "orange", "yellow", "green", "blue", "indigo", "violet", "white", "black");
+	private static final List<String> CORUNDUM = Java8.list("red", "orange", "yellow", "green", "blue", "indigo", "violet", "white", "black");
 
 	public SpecialFeature() {
 		super(Config.CODEC);
@@ -42,11 +42,11 @@ public final class SpecialFeature extends Feature<SpecialFeature.Config> {
 	@Override
 	public boolean place(WorldGenLevel l, ChunkGenerator generator, Random r, BlockPos o, Config config) {
 		return switch (config.kind) {
-			case "cluster" -> cluster(l, r, o, config.block.orElseThrow());
+			case "cluster" -> cluster(l, r, o, config.block.get());
 			case "corundum_growth" -> corundum(l, r, o);
 			case "monster_box" -> monsterBox(l, r, o);
 			case "fairy_ring" -> fairyRing(l, r, o);
-			case "fallen_log" -> fallenLog(l, r, o, config.block.orElseThrow());
+			case "fallen_log" -> fallenLog(l, r, o, config.block.get());
 			case "chorus_vegetation" -> chorus(l, r, o);
 			case "spiral_spire" -> spire(l, r, o);
 			case "obsidian_spike" -> spike(l, r, o);

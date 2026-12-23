@@ -22,7 +22,7 @@ import net.minecraft.world.level.saveddata.maps.*;
 /** Extra tooltip pictures. Vanilla's text stays; anything that already has a picture (bundles) is left alone. */
 public final class Tooltips {
 	private static final String F = "improved_tooltips";
-	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
+	private static final List<Item> GEAR = Java8.list(Items.DIAMOND_SWORD, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
 
 	public record Picture(ItemStack stack) {}
 
@@ -31,15 +31,15 @@ public final class Tooltips {
 	private Tooltips() {}
 
 	private static List<ItemStack> contents(ItemStack s) {
-		if (!(s.getItem() instanceof BlockItem b) || !(b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock)) return List.of();
+		if (!(s.getItem() instanceof BlockItem b) || !(b.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock)) return Java8.list();
 		net.minecraft.core.NonNullList<ItemStack> out = ItemData.contents(s);
-		return out.stream().allMatch(ItemStack::isEmpty) ? List.of() : out;
+		return out.stream().allMatch(ItemStack::isEmpty) ? Java8.list() : out;
 	}
 
 	private static List<ItemStack> suitable(ItemStack s) {
-		if (s.getItem() != Items.ENCHANTED_BOOK) return List.of();
+		if (s.getItem() != Items.ENCHANTED_BOOK) return Java8.list();
 		Set<Enchantment> all = ItemData.enchantments(s).keySet();
-		return GEAR.stream().map(ItemStack::new).filter(i -> all.stream().anyMatch(e -> e.canEnchant(i))).toList();
+		return GEAR.stream().map(ItemStack::new).filter(i -> all.stream().anyMatch(e -> e.canEnchant(i))).collect(Java8.toList());
 	}
 
 	private static List<Stat> stats(ItemStack s) {
@@ -47,7 +47,7 @@ public final class Tooltips {
 		// a modifier without a slot is reported for each of them
 		Set<Object> seen = new HashSet<>();
 		for (EquipmentSlot slot : EquipmentSlot.values()) s.getAttributeModifiers(slot).forEach((a, m) -> {
-			if (m.getOperation() == AttributeModifier.Operation.ADDITION && seen.add(Map.entry(a, m.getId()))) sum.merge(a, m.getAmount(), Double::sum);
+			if (m.getOperation() == AttributeModifier.Operation.ADDITION && seen.add(Java8.entry(a, m.getId()))) sum.merge(a, m.getAmount(), Double::sum);
 		});
 		List<Stat> out = new ArrayList<>();
 		sum.forEach((a, v) -> {
@@ -73,7 +73,7 @@ public final class Tooltips {
 		private final MapItemSavedData data;
 
 		View(ItemStack s) {
-			List<ItemStack> g = Features.opt(F, "shulker") != 0 ? contents(s) : List.of();
+			List<ItemStack> g = Features.opt(F, "shulker") != 0 ? contents(s) : Java8.list();
 			grid = g.isEmpty() && Features.opt(F, "enchanted_book") != 0 ? suitable(s) : g;
 			stats = stats(s);
 			data = Features.opt(F, "map") == 0 || s.getItem() != Items.FILLED_MAP || Minecraft.getInstance().level == null ? null : MapItem.getSavedData(s, Minecraft.getInstance().level);
@@ -164,7 +164,7 @@ public final class Tooltips {
 	public static List<? extends FormattedCharSequence> widen(Font font, List<? extends FormattedCharSequence> lines, int x, int y, int screenWidth, int screenHeight) {
 		if (showing == null || lines.isEmpty()) return lines;
 		List<FormattedCharSequence> out = new ArrayList<>(lines);
-		FormattedCharSequence space = FormattedCharSequence.forward(" ".repeat((showing.getWidth(font) + 3) / 4), Style.EMPTY);
+		FormattedCharSequence space = FormattedCharSequence.forward(org.apache.commons.lang3.StringUtils.repeat(' ', (showing.getWidth(font) + 3) / 4), Style.EMPTY);
 		for (int i = 0; i < (showing.getHeight() + 9) / 10; i++) out.add(1, space);
 		int w = out.stream().mapToInt(font::width).max().orElse(0), h = 8 + (out.size() > 1 ? 2 + (out.size() - 1) * 10 : 0);
 		// the same sums as in Screen.renderTooltip

@@ -165,7 +165,7 @@ public class Pickarang extends ThrowableItemProjectile {
 		out.putInt("age", age);
 		out.putInt("broken", broken);
 		out.putBoolean("returning", returning);
-		out.put("cargo", ItemStack.CODEC.listOf().encodeStart(NbtOps.INSTANCE, List.copyOf(cargo)).getOrThrow(false, PseudoQuark.LOG::error));
+		out.put("cargo", ItemStack.CODEC.listOf().encodeStart(NbtOps.INSTANCE, Java8.copy(cargo)).getOrThrow(false, PseudoQuark.LOG::error));
 	}
 
 	@Override

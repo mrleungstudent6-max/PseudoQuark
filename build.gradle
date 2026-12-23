@@ -2,6 +2,7 @@ import javax.inject.Inject
 import net.fabricmc.loom.task.AbstractRunTask
 import org.objectweb.asm.*
 import org.objectweb.asm.Type
+import org.objectweb.asm.commons.*
 
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
@@ -82,7 +83,7 @@ loom.runs {
 }
 
 // The game runs on Java 8. The source is written for a newer one and JvmDowngrader rewrites the classes: every compiled class at once,
-// so that all runs and tests use what is shipped, and what they need of the newer library goes into the jar under our own name.
+// so that all runs and tests use what is shipped. The library stays Java 8's: write Java8.list() and the like, checkJar finds what is not there.
 configurations {
 	downgrader
 	downgraderApi
@@ -110,9 +111,33 @@ def modern = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.
 		def classes = it.destinationDirectory.get().asFile, out = scratch.get().asFile
 		files.fs.delete { delete out }
 		with.run(tool, modern.get().executablePath.asFile, ['-c', '52', '-a', api.singleFile.path, 'downgrade', '-t', classes.path, out.path, '-cp', it.classpath.files.findAll { f -> f.exists() }.join(File.pathSeparator)])
+		Renamer.run(out)
 		files.fs.sync {
 			from out
 			into classes
+		}
+	}
+}
+
+/** Records become plain classes, and the methods the tool had to make for them and for private access get names of ours. */
+class Renamer {
+	static void run(File dir) {
+		dir.eachFileRecurse { f ->
+			if (!f.name.endsWith('.class')) return
+			def out = new ClassWriter(0)
+			def named = new ClassRemapper(out, new Remapper(Opcodes.ASM9) {
+				@Override String map(String type) {
+					if (type.endsWith('/java_base/J_L_Record')) return 'java/lang/Object'
+					if (type.startsWith('xyz/wagyourtail/') && type.contains('/stub/')) throw new GradleException("$f.name uses what Java 8 does not have: $type")
+					type
+				}
+				@Override String mapMethodName(String owner, String name, String desc) { name.replace('jvmdowngrader$', 'made$') }
+			})
+			// its notes of what the class once was serve nobody at runtime
+			new ClassReader(f.bytes).accept(new ClassVisitor(Opcodes.ASM9, named) {
+				@Override AnnotationVisitor visitAnnotation(String type, boolean visible) { type.startsWith('Lxyz/wagyourtail/') ? null : super.visitAnnotation(type, visible) }
+			}, 0)
+			f.bytes = out.toByteArray()
 		}
 	}
 }
@@ -128,10 +153,6 @@ tasks.withType(AbstractRunTask).configureEach {
 dependencies {
 	downgrader "xyz.wagyourtail.jvmdowngrader:jvmdowngrader:${project.jvmdowngrader_version}"
 	downgraderApi("xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:${project.jvmdowngrader_version}") { transitive = false }
-	def stubs = "xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:${project.jvmdowngrader_version}:downgraded-8"
-	clientCompileOnly(stubs) { transitive = false }
-	gametestCompileOnly(stubs) { transitive = false }
-	localRuntime(stubs) { transitive = false }
 	gametestRuntimeOnly files(sourceSets.modmenu.java.classesDirectory)
 
 	// To change the versions see the gradle.properties file
@@ -156,6 +177,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = it.name == 'compileModmenuJava' ? 8 : 17
+	it.options.compilerArgs << '-XDstringConcat=inline'
 }
 
 java {
@@ -173,10 +195,6 @@ sourcesJar {
 
 jar {
 	from sourceSets.client.output
-	from({ zipTree(configurations.downgrader.files.find { it.name.startsWith('jvmdowngrader-') }) }) {
-		include 'LICENSE.md', 'license/LGPLv2.1.md'
-		into 'META-INF/licenses/jvmdowngrader'
-	}
 
 	def projectName = project.name
 	inputs.property "projectName", projectName
@@ -210,23 +228,24 @@ tasks.withType(AbstractArchiveTask).configureEach {
 	archiveFileName = archiveClassifier.map { c -> "fabric-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
 }
 
-// what the finished jar is made of
-remapJar {
-	destinationDirectory = layout.buildDirectory.dir('unshaded')
-}
-
-def shadeStubs = tasks.register('shadeStubs') {
-	group = 'build'
-	description = 'Puts the parts of the newer Java library that the classes need into the jar, under a name of our own'
-	def tool = configurations.downgrader, api = configurations.downgraderApi, with = objects.newInstance(Downgrader), input = remapJar.archiveFile, output = layout.buildDirectory.dir('libs').flatMap { it.file(remapJar.archiveFileName) }
-	inputs.files(tool, api, input)
-	outputs.file(output)
+// the finished jar holds our own classes only, readable for Java 8, and nothing of the tool that made them so
+def checkJar = tasks.register('checkJar') {
+	group = 'verification'
+	def input = remapJar.archiveFile
+	inputs.file(input)
 	doLast {
-		// nothing is written into single classes: mixins must not grow methods
-		with.run(tool, modern.get().executablePath.asFile, ['-c', '52', '-a', api.singleFile.path, '--disable-inlining', 'shade', '-p', 'io/github/pseudoquark/jvmdg', '-t', input.get().asFile.path, output.get().asFile.path])
+		def bad = new TreeSet<String>()
+		new java.util.zip.ZipFile(input.get().asFile).withCloseable { zip -> zip.entries().findAll { !it.directory }.each { e ->
+			def bytes = zip.getInputStream(e).bytes, text = new String(bytes, 'ISO-8859-1')
+			['wagyourtail', 'jvmdg', 'jvmdowngrader'].each { if ((e.name + text).toLowerCase(Locale.ROOT).contains(it)) bad << "$e.name names $it".toString() }
+			if (!e.name.endsWith('.class')) return
+			if (!e.name.startsWith('io/github/pseudoquark/')) bad << "$e.name is not ours".toString()
+			if (((bytes[6] & 255) << 8 | bytes[7] & 255) != 52) bad << "$e.name is not for Java 8".toString()
+		} }
+		if (bad) throw new GradleException('The jar must not hold this:\n' + bad.join('\n'))
 	}
 }
-assemble.dependsOn shadeStubs
+check.dependsOn checkJar
 
 // main runs on the server too: it must not touch anything that only the client has
 def checkSides = tasks.register('checkSides') {

@@ -198,7 +198,7 @@ public final class TweakHooks {
 		if (e instanceof ItemFrame frame && p.isShiftKeyDown() && s.getItem() instanceof DyeItem dye && Features.on("dyeable_item_frames")) {
 			if (server) {
 				Integer old = PqAttachments.FRAME_COLOR.get(frame);
-				PqAttachments.FRAME_COLOR.set(frame, PqItems.dye(old, List.of(dye.getDyeColor())));
+				PqAttachments.FRAME_COLOR.set(frame, PqItems.dye(old, Java8.list(dye.getDyeColor())));
 				ItemData.consume(s, 1, p);
 				l.playSound(null, e, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.PLAYERS, 1, 1);
 			}
@@ -481,7 +481,7 @@ public final class TweakHooks {
 	public static void fuels(ObjIntConsumer<Item> out) {
 		if (FUELS.isEmpty()) for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) FUELS.put(e.item(), e.json().get("fuel").getAsInt());
 		FUELS.forEach(out::accept);
-		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
+		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : Java8.list(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
 	}
 
 	/** Whenever our settings may have changed: when a world loads and on /reload. */
@@ -489,7 +489,7 @@ public final class TweakHooks {
 		compost();
 	}
 
-	public static final List<Item> ROTTEN = List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO);
+	public static final List<Item> ROTTEN = Java8.list(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO);
 
 	public static boolean compostRotten() {
 		return Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;

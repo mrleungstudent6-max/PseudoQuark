@@ -65,10 +65,10 @@ public final class Inventories {
 		for (Slot s : menu.slots) {
 			if (s.container == p.inventory) continue;
 			// subclasses usually mean special rules (results, fuel, filters...), so those menus are left alone
-			if (s.getClass() != Slot.class && s.getClass() != ShulkerBoxSlot.class || s.container instanceof CraftingContainer || s.container instanceof ResultContainer) return List.of();
+			if (s.getClass() != Slot.class && s.getClass() != ShulkerBoxSlot.class || s.container instanceof CraftingContainer || s.container instanceof ResultContainer) return Java8.list();
 			out.add(s);
 		}
-		return out.size() < 5 ? List.of() : out;
+		return out.size() < 5 ? Java8.list() : out;
 	}
 
 	public static List<Slot> backpack(AbstractContainerMenu menu, Player p, boolean hotbar) {
@@ -112,7 +112,7 @@ public final class Inventories {
 		return true;
 	}
 
-	private static final List<Class<? extends Item>> TOOLS = List.of(PickaxeItem.class, AxeItem.class, ShovelItem.class, HoeItem.class, SwordItem.class);
+	private static final List<Class<? extends Item>> TOOLS = Java8.list(PickaxeItem.class, AxeItem.class, ShovelItem.class, HoeItem.class, SwordItem.class);
 
 	private static int category(ItemStack s) {
 		if (s.isEdible()) return 0;
@@ -153,7 +153,7 @@ public final class Inventories {
 
 	public static int transfer(List<Slot> from, List<Slot> to, boolean matching, Player p) {
 		int moved = 0;
-		List<ItemStack> kinds = to.stream().filter(Slot::hasItem).map(s -> s.getItem().copy()).toList();
+		List<ItemStack> kinds = to.stream().filter(Slot::hasItem).map(s -> s.getItem().copy()).collect(Java8.toList());
 		for (Slot s : from) {
 			ItemStack in = s.getItem();
 			if (in.isEmpty() || !s.mayPickup(p) || matching && kinds.stream().noneMatch(k -> ItemData.same(k, in))) continue;
@@ -199,7 +199,7 @@ public final class Inventories {
 	}
 
 	public static void flush() {
-		List<Restock> todo = List.copyOf(RESTOCKS);
+		List<Restock> todo = Java8.copy(RESTOCKS);
 		RESTOCKS.clear();
 		for (Restock r : todo) {
 			Inventory inv = r.player.inventory;
@@ -218,7 +218,7 @@ public final class Inventories {
 			inv.setItem(best, ItemStack.EMPTY);
 			inv.setItem(r.slot, s);
 		}
-		List<Runnable> later = List.copyOf(LATER);
+		List<Runnable> later = Java8.copy(LATER);
 		LATER.clear();
 		later.forEach(Runnable::run);
 	}
@@ -347,7 +347,7 @@ public final class Inventories {
 	private static InteractionResult swapArmor(Player p, ArmorStand stand) {
 		if (p.level.isClientSide()) return InteractionResult.SUCCESS;
 		boolean any = false;
-		for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+		for (EquipmentSlot slot : Java8.list(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
 			ItemStack mine = p.getItemBySlot(slot), theirs = stand.getItemBySlot(slot);
 			if (mine.isEmpty() && theirs.isEmpty() || EnchantmentHelper.hasBindingCurse(mine) && !p.abilities.instabuild) continue;
 			p.setItemSlot(slot, theirs.copy());

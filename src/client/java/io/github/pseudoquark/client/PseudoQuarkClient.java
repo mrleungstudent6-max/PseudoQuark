@@ -25,7 +25,7 @@ public final class PseudoQuarkClient {
 		HOTBAR = key("hotbar", GLFW.GLFW_KEY_Z), LOCK_ROTATION = key("lock_rotation", GLFW.GLFW_KEY_K), SHARE = key("share", InputConstants.UNKNOWN.getValue()),
 		BACK = new KeyMapping("key.pseudoquark.back", InputConstants.Type.MOUSE, 3, CATEGORY);
 	private static boolean openConfig;
-	private static final List<KeyMapping> EMOTES = Net.EMOTES.stream().map(e -> key("emote." + e, InputConstants.UNKNOWN.getValue())).toList();
+	private static final List<KeyMapping> EMOTES = Net.EMOTES.stream().map(e -> key("emote." + e, InputConstants.UNKNOWN.getValue())).collect(Java8.toList());
 	public static boolean autoWalk;
 
 	private PseudoQuarkClient() {}
@@ -56,7 +56,7 @@ public final class PseudoQuarkClient {
 
 	/** Client only, so it also works on servers without the mod. The screen opens on the next tick, once the chat has closed. */
 	public static <S> void commands(CommandDispatcher<S> d) {
-		for (String name : List.of("PseudoQuarkconfig", "pseudoquarkconfig")) d.register(LiteralArgumentBuilder.<S>literal(name).executes(c -> {
+		for (String name : Java8.list("PseudoQuarkconfig", "pseudoquarkconfig")) d.register(LiteralArgumentBuilder.<S>literal(name).executes(c -> {
 			openConfig = true;
 			return 1;
 		}));
@@ -86,7 +86,7 @@ public final class PseudoQuarkClient {
 	}
 
 	public static List<KeyMapping> keys() {
-		List<KeyMapping> all = new ArrayList<>(List.of(CONFIG, AUTO_WALK, CAMERA, HOTBAR, LOCK_ROTATION, SHARE, BACK));
+		List<KeyMapping> all = new ArrayList<>(Java8.list(CONFIG, AUTO_WALK, CAMERA, HOTBAR, LOCK_ROTATION, SHARE, BACK));
 		all.addAll(EMOTES);
 		return all;
 	}
@@ -128,7 +128,7 @@ public final class PseudoQuarkClient {
 	}
 
 	public static void disconnected() {
-		Features.setRemote(Map.of(), Map.of());
+		Features.setRemote(Java8.map(), Java8.map());
 		Emotes.clear();
 		PqHud.rows = false;
 	}

@@ -38,7 +38,7 @@ public final class ToolHooks {
 	private static final Tag<Block> REDIRECTORS = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("beacon_redirectors"));
 	private static final Tag<Block> PIKES = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("skull_pikes")), POSTS = net.fabricmc.fabric.api.tag.TagRegistry.block(PseudoQuark.id("skull_pike_posts"));
 	private static final Tag<EntityType<?>> FEARLESS = net.fabricmc.fabric.api.tag.TagRegistry.entityType(PseudoQuark.id("ignores_skull_pikes"));
-	private static final List<String> DISCS = List.of("drips", "ocean", "rain", "wind", "fire", "clock", "crickets", "packed_ice");
+	private static final List<String> DISCS = Java8.list("drips", "ocean", "rain", "wind", "fire", "clock", "crickets", "packed_ice");
 
 	private ToolHooks() {}
 
@@ -81,13 +81,13 @@ public final class ToolHooks {
 				out.add(new Beam(start, dir, 1024, color, strength));
 				return out;
 			}
-			if (Level.isOutsideBuildHeight(at) || !level.isLoaded(at)) return turned.isEmpty() ? null : List.of();
+			if (Level.isOutsideBuildHeight(at) || !level.isLoaded(at)) return turned.isEmpty() ? null : Java8.list();
 			BlockState s = level.getBlockState(at);
 			int next = color;
 			if (s.is(REDIRECTORS)) {
 				Direction to = s.getValue(io.github.pseudoquark.block.SimpleBlocks.Cluster.FACING);
 				if (to != dir) {
-					if (to == dir.getOpposite() || !turned.add(at.immutable()) || out.size() + 1 >= max) return List.of();
+					if (to == dir.getOpposite() || !turned.add(at.immutable()) || out.size() + 1 >= max) return Java8.list();
 					out.add(new Beam(start, dir, length, color, strength));
 					start = at.immutable();
 					dir = to;
@@ -97,7 +97,7 @@ public final class ToolHooks {
 			} else if (s.getBlock() instanceof BeaconBeamBlock b && !(b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp && !s.getValue(RedstoneLampBlock.LIT))) {
 				next = mix(color, io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b));
 				if (s.getBlock() instanceof StainedGlassBlock || s.getBlock() instanceof StainedGlassPaneBlock) strength = Math.max(0.25F, strength * 0.75F);
-			} else if (s.getLightBlock(level, at) >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : List.of();
+			} else if (s.getLightBlock(level, at) >= 15 && !s.is(Blocks.BEDROCK)) return turned.isEmpty() ? null : Java8.list();
 			if (next != color) {
 				if (length > 0) out.add(new Beam(start, dir, length, color, strength));
 				if (length > 0) start = at.immutable();
@@ -106,7 +106,7 @@ public final class ToolHooks {
 			}
 			length++;
 		}
-		return turned.isEmpty() ? null : List.of();
+		return turned.isEmpty() ? null : Java8.list();
 	}
 
 	private static int mix(int a, int b) {

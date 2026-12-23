@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import io.github.pseudoquark.Java8;
 import net.minecraft.network.chat.TranslatableComponent;
 import io.github.pseudoquark.Features;
 import java.util.*;
@@ -49,7 +50,7 @@ public final class Microcrafting {
 		if (menu != id) QUEUE.clear();
 		menu = id;
 		ItemStack name = recipe.getResultItem();
-		if (QUEUE.size() < 16) QUEUE.push(new Step(recipe, name, List.copyOf(need), count(need)));
+		if (QUEUE.size() < 16) QUEUE.push(new Step(recipe, name, Java8.copy(need), count(need)));
 	}
 
 	/** The step to return to, once the missing item has been made. */

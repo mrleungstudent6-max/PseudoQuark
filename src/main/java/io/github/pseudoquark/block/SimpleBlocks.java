@@ -103,10 +103,10 @@ public final class SimpleBlocks {
 
 	public static class HollowLog extends RotatedPillarBlock implements SimpleWaterloggedBlock {
 		public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-		private static final Map<Direction.Axis, VoxelShape> SHAPES = Map.of(
-			Direction.Axis.Y, Shapes.join(Shapes.block(), Block.box(2, 0, 2, 14, 16, 14), BooleanOp.ONLY_FIRST),
-			Direction.Axis.X, Shapes.join(Shapes.block(), Block.box(0, 2, 2, 16, 14, 14), BooleanOp.ONLY_FIRST),
-			Direction.Axis.Z, Shapes.join(Shapes.block(), Block.box(2, 2, 0, 14, 14, 16), BooleanOp.ONLY_FIRST));
+		private static final Map<Direction.Axis, VoxelShape> SHAPES = Java8.map(
+			Java8.entry(Direction.Axis.Y, Shapes.join(Shapes.block(), Block.box(2, 0, 2, 14, 16, 14), BooleanOp.ONLY_FIRST)),
+			Java8.entry(Direction.Axis.X, Shapes.join(Shapes.block(), Block.box(0, 2, 2, 16, 14, 14), BooleanOp.ONLY_FIRST)),
+			Java8.entry(Direction.Axis.Z, Shapes.join(Shapes.block(), Block.box(2, 2, 0, 14, 14, 16), BooleanOp.ONLY_FIRST)));
 
 		public HollowLog(BlockBehaviour.Properties p) {
 			super(p);
@@ -294,10 +294,10 @@ public final class SimpleBlocks {
 	public static class Cluster extends Block implements SimpleWaterloggedBlock {
 		public static final DirectionProperty FACING = BlockStateProperties.FACING;
 		public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-		private static final Map<Direction, VoxelShape> SHAPES = Map.of(
-			Direction.UP, Block.box(3, 0, 3, 13, 7, 13), Direction.DOWN, Block.box(3, 9, 3, 13, 16, 13),
-			Direction.NORTH, Block.box(3, 3, 9, 13, 13, 16), Direction.SOUTH, Block.box(3, 3, 0, 13, 13, 7),
-			Direction.EAST, Block.box(0, 3, 3, 7, 13, 13), Direction.WEST, Block.box(9, 3, 3, 16, 13, 13));
+		private static final Map<Direction, VoxelShape> SHAPES = Java8.map(
+			Java8.entry(Direction.UP, Block.box(3, 0, 3, 13, 7, 13)), Java8.entry(Direction.DOWN, Block.box(3, 9, 3, 13, 16, 13)),
+			Java8.entry(Direction.NORTH, Block.box(3, 3, 9, 13, 13, 16)), Java8.entry(Direction.SOUTH, Block.box(3, 3, 0, 13, 13, 7)),
+			Java8.entry(Direction.EAST, Block.box(0, 3, 3, 7, 13, 13)), Java8.entry(Direction.WEST, Block.box(9, 3, 3, 16, 13, 13)));
 
 		public Cluster(BlockBehaviour.Properties p) {
 			super(p);

@@ -104,7 +104,7 @@ public final class WorldHooks {
 			at = at.relative(last);
 		}
 		if (last == null) return null;
-		List<Direction> tries = new ArrayList<>(List.of(last));
+		List<Direction> tries = new ArrayList<>(Java8.list(last));
 		for (Direction d : Direction.values()) if (d != last && d != last.getOpposite()) tries.add(d);
 		for (Direction d : tries) {
 			BlockPos p = d == Direction.DOWN ? at.below(2) : at.relative(d);

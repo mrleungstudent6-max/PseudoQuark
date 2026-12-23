@@ -16,10 +16,10 @@ import net.minecraft.world.item.trading.*;
 public final class Trades {
 	private record Tier(int level, int cost, List<String> biomes) {}
 
-	private static final List<Tier> TIERS = List.of(
-		new Tier(2, 8, List.of("snowy_plains", "windswept_hills", "dark_forest", "desert", "savanna")),
-		new Tier(3, 12, List.of("swamp", "old_growth_pine_taiga", "flower_forest", "jungle", "bamboo_jungle")),
-		new Tier(4, 18, List.of("badlands", "mushroom_fields", "ice_spikes", "eroded_badlands")));
+	private static final List<Tier> TIERS = Java8.list(
+		new Tier(2, 8, Java8.list("snowy_plains", "windswept_hills", "dark_forest", "desert", "savanna")),
+		new Tier(3, 12, Java8.list("swamp", "old_growth_pine_taiga", "flower_forest", "jungle", "bamboo_jungle")),
+		new Tier(4, 18, Java8.list("badlands", "mushroom_fields", "ice_spikes", "eroded_badlands")));
 
 	private Trades() {}
 
@@ -45,13 +45,13 @@ public final class Trades {
 
 	public static VillagerTrades.ItemListing[] join(AbstractVillager who, VillagerTrades.ItemListing[] pool) {
 		if (!Features.on("pathfinder_maps")) return pool;
-		List<VillagerTrades.ItemListing> more = List.of();
+		List<VillagerTrades.ItemListing> more = Java8.list();
 		if (who instanceof Villager v && v.getVillagerData().getProfession() == VillagerProfession.CARTOGRAPHER) more = cartographer(v.getVillagerData().getLevel());
 		// the second group holds the special goods
 		else if (who instanceof WanderingTrader && pool == VillagerTrades.WANDERING_TRADER_TRADES.get(2)) more = wandering();
 		if (more.isEmpty()) return pool;
 		List<VillagerTrades.ItemListing> all = new ArrayList<>(Arrays.asList(pool));
 		all.addAll(more);
-		return all.toArray(VillagerTrades.ItemListing[]::new);
+		return all.toArray(new VillagerTrades.ItemListing[0]);
 	}
 }

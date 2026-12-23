@@ -16,7 +16,7 @@ public final class PseudoQuark {
 
 	/** Data files carry {"feature": "<id>", "option": "<optional switch>"}; every loader wraps this in its own condition type. */
 	public static boolean enabled(String feature, java.util.Optional<String> option) {
-		return Features.on(feature) && (option.isEmpty() || Features.opt(feature, option.get()) != 0);
+		return Features.on(feature) && (!option.isPresent() || Features.opt(feature, option.get()) != 0);
 	}
 
 	/** Registers all content and handlers. The registries must be open. */

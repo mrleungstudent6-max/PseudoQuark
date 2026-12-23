@@ -18,7 +18,7 @@ public final class PqAttachments {
 	/** RGB colour of a dyed item frame, synced to clients. */
 	public static final Attach<Integer> FRAME_COLOR = new Attach<>("frame_color", Codec.INT, false, true);
 
-	public static final List<Attach<?>> ALL = List.of(TROUGH_COOLDOWN, TROUGH_FED, FROM_MONSTER_BOX, GOLDEN_FED, AGE_LOCKED, NETHER_PORTAL, FRAME_COLOR);
+	public static final List<Attach<?>> ALL = Java8.list(TROUGH_COOLDOWN, TROUGH_FED, FROM_MONSTER_BOX, GOLDEN_FED, AGE_LOCKED, NETHER_PORTAL, FRAME_COLOR);
 
 	private PqAttachments() {}
 }

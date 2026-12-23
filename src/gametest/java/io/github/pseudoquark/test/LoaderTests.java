@@ -28,7 +28,7 @@ public class LoaderTests {
 		var p = Kit.survivor(h);
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
 		BlockPos at = new BlockPos(2, 1, 2);
-		for (String wood : List.of("ashen", "azalea", "trumpet")) {
+		for (String wood : Java8.list("ashen", "azalea", "trumpet")) {
 			h.setBlock(at, Content.block(wood + "_log"));
 			Kit.placeAt(h, p, p.getMainHandItem(), at.below(), Direction.UP);
 			h.assertBlockPresent(Content.block("stripped_" + wood + "_log"), at);
@@ -129,9 +129,9 @@ public class LoaderTests {
 		CraftingContainer grid = new CraftingContainer(new CraftingMenu(0, p.inventory, access), 2, 1);
 		grid.setItem(0, template);
 		grid.setItem(1, new ItemStack(Items.BLUE_DYE));
-		ItemStack blue = recipes.getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).orElseThrow().assemble(grid);
+		ItemStack blue = recipes.getRecipeFor(RecipeType.CRAFTING, grid, h.getLevel()).get().assemble(grid);
 		Kit.assertTrue(h, PqItems.RUNE.get(blue) != null && PqItems.glint(PqItems.RUNE.get(blue)) == DyeColor.BLUE, "blue template: " + blue.getTag());
-		for (ItemStack add : List.of(blue, template)) {
+		for (ItemStack add : Java8.list(blue, template)) {
 			SmithingMenu m = new SmithingMenu(0, p.inventory, access);
 			m.getSlot(0).set(sword.copy());
 			m.getSlot(1).set(add.copy());
@@ -144,8 +144,8 @@ public class LoaderTests {
 			Kit.assertTrue(h, out.getItem() == Items.DIAMOND_SWORD && want.equals(PqItems.RUNE.get(out)) && out.isEnchanted(), "etched: " + out.getTag());
 		}
 		// every dye leads to the glint picture of its own colour
-		for (DyeColor d : DyeColor.values()) Kit.assertTrue(h, PqItems.glint(PqItems.dye(null, List.of(d))) == d, d + " keeps its colour");
-		Map<String, DyeColor> crystals = Map.of("red", DyeColor.RED, "orange", DyeColor.ORANGE, "yellow", DyeColor.YELLOW, "green", DyeColor.LIME, "blue", DyeColor.BLUE, "indigo", DyeColor.PURPLE, "violet", DyeColor.PURPLE, "white", DyeColor.WHITE);
+		for (DyeColor d : DyeColor.values()) Kit.assertTrue(h, PqItems.glint(PqItems.dye(null, Java8.list(d))) == d, d + " keeps its colour");
+		Map<String, DyeColor> crystals = Java8.map(Java8.entry("red", DyeColor.RED), Java8.entry("orange", DyeColor.ORANGE), Java8.entry("yellow", DyeColor.YELLOW), Java8.entry("green", DyeColor.LIME), Java8.entry("blue", DyeColor.BLUE), Java8.entry("indigo", DyeColor.PURPLE), Java8.entry("violet", DyeColor.PURPLE), Java8.entry("white", DyeColor.WHITE));
 		crystals.forEach((k, want) -> {
 			DyeColor got = PqItems.glint(Integer.parseInt(Content.ENTRIES.get(k + "_corundum_cluster").json().get("rgb").getAsString(), 16));
 			Kit.assertTrue(h, got == want, k + " corundum glints " + got);
@@ -176,7 +176,7 @@ public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void toolsFitOwnBlocks(GameTestHelper h) {
 		ItemStack pick = new ItemStack(Items.WOODEN_PICKAXE);
-		for (String b : List.of("limestone", "limestone_slab", "limestone_vertical_slab", "limestone_wall", "limestone_brick_stairs", "red_corundum", "duskbound_block")) {
+		for (String b : Java8.list("limestone", "limestone_slab", "limestone_vertical_slab", "limestone_wall", "limestone_brick_stairs", "red_corundum", "duskbound_block")) {
 			var s = Content.block(b).defaultBlockState();
 			Kit.assertTrue(h, s.requiresCorrectToolForDrops() && !ItemStack.EMPTY.isCorrectToolForDrops(s) && pick.isCorrectToolForDrops(s) != b.startsWith("dusk"), b + " and a wooden pickaxe");
 		}

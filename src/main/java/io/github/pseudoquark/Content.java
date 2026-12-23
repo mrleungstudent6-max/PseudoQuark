@@ -38,7 +38,7 @@ public final class Content {
 	}
 
 	public static List<Block> blocksOfType(String type) {
-		return ENTRIES.values().stream().filter(e -> e.block() != null && e.json().get("type").getAsString().equals(type)).map(Entry::block).toList();
+		return ENTRIES.values().stream().filter(e -> e.block() != null && e.json().get("type").getAsString().equals(type)).map(Entry::block).collect(Java8.toList());
 	}
 
 	/** Registers a sound of our own. */
@@ -124,7 +124,7 @@ public final class Content {
 			public boolean growTree(net.minecraft.server.level.ServerLevel l, net.minecraft.world.level.chunk.ChunkGenerator generator, BlockPos pos, BlockState sapling, java.util.Random random) {
 				l.setBlock(pos, l.getFluidState(pos).createLegacyBlock(), 4);
 				// a copy that starts where the sapling stands; the one in the registry looks for the surface
-				var tree = ((net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration) l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).config).withDecorators(List.of());
+				var tree = ((net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration) l.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(key).config).withDecorators(Java8.list());
 				tree.setFromSapling();
 				if (net.minecraft.world.level.levelgen.feature.Feature.TREE.place(l, generator, random, pos, tree)) return true;
 				l.setBlock(pos, sapling, 4);

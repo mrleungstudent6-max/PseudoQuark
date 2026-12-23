@@ -140,7 +140,7 @@ public class ClientTests implements FabricClientGameTest {
 				double[] at = c.computeOnClient(mc -> {
 					var s = (InventoryScreen) mc.screen;
 					var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) s;
-					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.inventory && q.slot == slot).findFirst().orElseThrow();
+					var sl = s.getMenu().slots.stream().filter(q -> q.container == mc.player.inventory && q.slot == slot).findFirst().get();
 					double k = mc.getWindow().getGuiScale();
 					return new double[]{(acc.pseudoquark$left() + sl.x + 8) * k, (acc.pseudoquark$top() + sl.y + 8) * k};
 				});

@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Photo mode: replaces the HUD and swallows every action key, so nothing in the world can be touched. */
 public final class CameraMode {
-	private static final List<String> FILTERS = List.of("", "mono", "sepia", "warm", "cold", "vivid", "faded");
+	private static final List<String> FILTERS = Java8.list("", "mono", "sepia", "warm", "cold", "vivid", "faded");
 	private static final int[] KEYS = {GLFW.GLFW_KEY_1, GLFW.GLFW_KEY_2, GLFW.GLFW_KEY_3, GLFW.GLFW_KEY_ENTER};
 	private static final boolean[] DOWN = new boolean[4];
 	public static boolean active;

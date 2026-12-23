@@ -44,7 +44,7 @@ abstract class RecipeBookComponentMixin {
 		if (slot == null || slot.hasItem() || slot.index >= menu.getSize() || recipe == null || !Features.on("microcrafting_helper")) return;
 		// the first ghost is the result
 		for (int i = 1; i < ghostRecipe.size(); i++) if (ghostRecipe.get(i).getX() == slot.x && ghostRecipe.get(i).getY() == slot.y) {
-			List<ItemStack> need = List.of(((GhostIngredientAccess) ghostRecipe.get(i)).pseudoquark$ingredient().getItems());
+			List<ItemStack> need = Java8.list(((GhostIngredientAccess) ghostRecipe.get(i)).pseudoquark$ingredient().getItems());
 			// the game only keeps the open tab up to date
 			for (RecipeCollection c : book.getCollections()) c.canCraft(stackedContents, menu.getGridWidth(), menu.getGridHeight(), book);
 			Recipe<?> found = Microcrafting.find(book.getCollections(), need, recipe);

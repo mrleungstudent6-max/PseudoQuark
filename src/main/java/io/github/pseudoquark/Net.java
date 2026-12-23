@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 /** The two directions of traffic: small requests from the client, feature states and emotes from the server. */
 public final class Net {
 	public static final int SORT_PLAYER = 0, SORT_CONTAINER = 1, INSERT = 2, EXTRACT = 3, HOTBAR = 4, SHARE = 5, LOCK_ROTATION = 6, EMOTE = 7;
-	public static final List<String> EMOTES = List.of("wave", "nod", "shake", "salute", "cheer", "clap", "point", "shrug", "facepalm", "headbang", "weep", "dance");
+	public static final List<String> EMOTES = Java8.list("wave", "nod", "shake", "salute", "cheer", "clap", "point", "shrug", "facepalm", "headbang", "weep", "dance");
 	private static final Map<UUID, long[]> LAST = new HashMap<>();
 
 	/** Something that knows its channel and how to write itself; the constructor taking a buffer reads it back. */

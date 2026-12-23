@@ -1,7 +1,0 @@
-The classes in io/github/pseudoquark/jvmdg are parts of the JvmDowngrader API library (jvmdowngrader-java-api 2.0.1),
-Copyright (c) William Gray, https://github.com/unimined/JvmDowngrader
-They were only renamed. That library is licensed under the GNU Lesser General Public License, version 2.1, whose text is next to
-this file (license/LGPLv2.1.md, with the library's own LICENSE.md); it is not covered by the licence of PseudoQuark.
-
-You may replace these classes with a changed version of the library, change this mod for your own use to that end, and reverse
-engineer it to debug such changes. The mod's sources jar and its build script (tasks compileJava and shadeStubs) show how the jar is made.
