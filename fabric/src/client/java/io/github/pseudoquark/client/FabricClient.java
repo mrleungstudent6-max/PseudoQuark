@@ -2,6 +2,7 @@ package io.github.pseudoquark.client;
 
 import io.github.pseudoquark.*;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -40,6 +41,7 @@ public final class FabricClient implements ClientModInitializer {
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, e) -> !ScreenHooks.key(s, e));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> !ScreenHooks.mouse(s, e));
 		});
+		ClientCommandRegistrationCallback.EVENT.register((d, access) -> PseudoQuarkClient.commands(d));
 		ClientTickEvents.END_CLIENT_TICK.register(PseudoQuarkClient::tick);
 		ClientPlayNetworking.registerGlobalReceiver(Net.State.TYPE, (state, c) -> PseudoQuarkClient.onState(state));
 		ClientPlayNetworking.registerGlobalReceiver(Net.Emote.TYPE, (e, c) -> PseudoQuarkClient.onEmote(e));

@@ -11,7 +11,8 @@
 	"accessWidener": "pseudoquark.accesswidener",
 	"entrypoints": {
 		"main": ["io.github.pseudoquark.platform.FabricMain"],
-		"client": ["io.github.pseudoquark.client.FabricClient"]
+		"client": ["io.github.pseudoquark.client.FabricClient"],
+		"modmenu": ["io.github.pseudoquark.client.ModMenuEntry"]
 	},
 	"mixins": ["pseudoquark.mixins.json", "pseudoquark.fabric.mixins.json", { "config": "pseudoquark.client.mixins.json", "environment": "client" }],
 	"depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.1.2", "java": ">=25", "fabric-api": "*" }
