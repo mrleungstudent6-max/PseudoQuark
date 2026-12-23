@@ -250,6 +250,7 @@ def opacity(t):
 def models(o): return [o['model']] if isinstance(o, dict) and isinstance(o.get('model'), str) else [m for x in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else []) for m in models(x)]
 layers = {'cutout': [], 'translucent': []}
 for f in sorted(os.listdir(os.path.join(ROOT, A+'blockstates'))):
+    if f.endswith('_leaves.json'): continue  # the game knows these by their class
     a = {x for m in set(models(json.load(open(os.path.join(ROOT, A+'blockstates', f))))) for t in textures(m) for x in opacity(t)}
     if a - {0, 255}: layers['translucent'].append(f[:-5])
     elif 0 in a: layers['cutout'].append(f[:-5])

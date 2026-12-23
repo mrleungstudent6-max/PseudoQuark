@@ -13,6 +13,12 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraftforge.registries.*;
+import net.minecraftforge.network.*;
+import net.minecraftforge.event.server.*;
+import net.minecraftforge.event.entity.player.*;
+import net.minecraftforge.event.*;
+import net.minecraftforge.common.world.*;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -106,8 +112,9 @@ public final class ForgeMain {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.BlockToolModificationEvent.class, e -> {
 			if (e.getToolAction() == ToolActions.AXE_STRIP && Stripping.of(e.getState()) != null) e.setFinalState(Stripping.of(e.getState()));
 		});
+		// the event mixes up its two stacks in this version, so ask the slots
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ItemStackedOnOtherEvent.class, e -> {
-			if (Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
+			if (Hooks.itemClick(e.getSlot().getItem(), e.getSlot(), e.getCarriedSlotAccess().get(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
 		});
 		// last, so that nobody can still call it off; a mere monitor is not told when nobody else listens
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDeathEvent.class, e -> {
@@ -117,7 +124,7 @@ public final class ForgeMain {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.ENTITY_LOAD, e.getEntity(), l);
 		});
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerChangedDimensionEvent.class, e -> {
-			if (e.getEntity() instanceof ServerPlayer p) Hooks.fire(Hooks.CHANGED_LEVEL, p, p.level());
+			if (e.getEntity() instanceof ServerPlayer p) Hooks.fire(Hooks.CHANGED_LEVEL, p, p.serverLevel());
 		});
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerLoggedInEvent.class, e -> {
 			if (!(e.getEntity() instanceof ServerPlayer p)) return;

@@ -92,8 +92,9 @@ public final class NeoForgeMain {
 		game.addListener(BlockEvent.BlockToolModificationEvent.class, e -> {
 			if (e.getItemAbility() == ItemAbilities.AXE_STRIP && Stripping.of(e.getState()) != null) e.setFinalState(Stripping.of(e.getState()));
 		});
+		// the event mixes up its two stacks in this version, so ask the slots
 		game.addListener(ItemStackedOnOtherEvent.class, e -> {
-			if (Hooks.itemClick(e.getStackedOnItem(), e.getSlot(), e.getCarriedItem(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
+			if (Hooks.itemClick(e.getSlot().getItem(), e.getSlot(), e.getCarriedSlotAccess().get(), e.getCarriedSlotAccess(), e.getClickAction(), e.getPlayer())) e.setCanceled(true);
 		});
 		// last, so that nobody can still call the death off
 		game.addListener(EventPriority.LOWEST, LivingDeathEvent.class, e -> {
@@ -103,7 +104,7 @@ public final class NeoForgeMain {
 			if (e.getLevel() instanceof ServerLevel l) Hooks.fire(Hooks.ENTITY_LOAD, e.getEntity(), l);
 		});
 		game.addListener(PlayerEvent.PlayerChangedDimensionEvent.class, e -> {
-			if (e.getEntity() instanceof ServerPlayer p) Hooks.fire(Hooks.CHANGED_LEVEL, p, p.level());
+			if (e.getEntity() instanceof ServerPlayer p) Hooks.fire(Hooks.CHANGED_LEVEL, p, p.serverLevel());
 		});
 		game.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
 			if (!(e.getEntity() instanceof ServerPlayer p)) return;

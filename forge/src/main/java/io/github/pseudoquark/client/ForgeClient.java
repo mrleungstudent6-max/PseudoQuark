@@ -27,7 +27,11 @@ public final class ForgeClient {
 					e.registerEntityRenderer(type, renderer);
 				}
 			});
-			Renderers.layers((block, type) -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(block, type));
+			Renderers.layers((block, type) -> {
+				net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(block, type);
+				// the loader keeps a table of its own for chunks; items and moving blocks still read this one
+				io.github.pseudoquark.client.mixin.BlockLayerAccess.pseudoquark$layers().put(block, type);
+			});
 			ItemLooks.init();
 		});
 		mod.addListener(EventPriority.NORMAL, false, RegisterKeyMappingsEvent.class, e -> PseudoQuarkClient.keys().forEach(e::register));

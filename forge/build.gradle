@@ -69,9 +69,18 @@ repositories {
 	mavenCentral()
 }
 
+configurations {
+	embedded
+	implementation.extendsFrom embedded
+}
+
 dependencies {
+	// this Forge does not come with it yet
+	embedded('io.github.llamalad7:mixinextras-forge:0.5.4') { transitive = false }
+	compileOnly('io.github.llamalad7:mixinextras-common:0.5.4') { transitive = false }
 	implementation minecraft.dependency('net.minecraftforge:forge:1.21.4-54.1.6')
 	gametestImplementation sourceSets.main.output
+	gametestCompileOnly('io.github.llamalad7:mixinextras-common:0.5.4') { transitive = false }
 }
 configurations.gametestImplementation.extendsFrom configurations.implementation
 
@@ -100,6 +109,11 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 jar {
 	manifest.attributes 'MixinConfigs': mixins.join(',')
+	into('META-INF/jarjar') {
+		from configurations.embedded
+		from(resources.text.fromString(JsonOutput.toJson([jars: [[identifier: [group: 'io.github.llamalad7', artifact: 'mixinextras-forge'], version: [range: '[0.5.4,)', artifactVersion: '0.5.4'],
+			path: 'META-INF/jarjar/mixinextras-forge-0.5.4.jar', isObfuscated: false]]]))) { rename { 'metadata.json' } }
+	}
 	from(new File(root, 'LICENSE')) { rename { "${it}_pseudoquark" } }
 }
 

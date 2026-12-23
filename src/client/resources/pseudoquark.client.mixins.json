@@ -8,9 +8,9 @@
     "AnimalRendererMixin",
     "ArmorStandRendererMixin",
     "BeaconRendererMixin",
+    "BlockLayerAccess",
     "BlockModelWrapperMixin",
     "BufferSourceMixin",
-    "ChestRendererMixin",
     "ClientLevelMixin",
     "CompassAngleStateMixin",
     "ContainerScreenAccess",
@@ -37,6 +37,7 @@
     "RecipeSearchAccess",
     "RenderStateMixin",
     "RidingMinecartSoundInstanceMixin",
+    "SheetsMixin",
     "SlotWidgetMixin",
     "SoundVolumeAccess",
     "TimeMixin"

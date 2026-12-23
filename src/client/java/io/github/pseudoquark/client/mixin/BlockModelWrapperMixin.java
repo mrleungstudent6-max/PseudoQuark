@@ -13,8 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(BlockModelWrapper.class)
 abstract class BlockModelWrapperMixin {
+	/** NeoForge makes the layers in a lambda, so go through all of them; they belong to the same item. */
 	@Inject(method = "update", at = @At("RETURN"))
-	private void pseudoquark$glint(CallbackInfo ci, @Local(argsOnly = true) ItemStack item, @Local ItemStackRenderState.LayerRenderState layer) {
-		((RuneHolder) layer).pseudoquark$rune(item.hasFoil() ? ItemLooks.rune(item) : null);
+	private void pseudoquark$glint(CallbackInfo ci, @Local(argsOnly = true) ItemStackRenderState state, @Local(argsOnly = true) ItemStack item) {
+		var rune = item.hasFoil() ? ItemLooks.rune(item) : null;
+		for (int i = 0; i < state.activeLayerCount; i++) ((RuneHolder) state.layers[i]).pseudoquark$rune(rune);
 	}
 }
