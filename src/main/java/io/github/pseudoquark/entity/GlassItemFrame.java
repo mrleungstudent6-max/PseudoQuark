@@ -38,6 +38,12 @@ public class GlassItemFrame extends ItemFrame {
 		return entityData.get(GLOWING);
 	}
 
+	/** There is no frame to be drawn, only what is in it; the renderer adds the glass. */
+	@Override
+	public boolean isInvisible() {
+		return true;
+	}
+
 	/** A standing or wall sign is a valid backing even though it has no sturdy face. */
 	@Override
 	public boolean survives() {

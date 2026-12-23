@@ -6,7 +6,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -81,7 +80,7 @@ public final class Tooltips {
 		}
 
 		@Override
-		public int getHeight(Font font) {
+		public int getHeight() {
 			return (grid.isEmpty() ? 0 : (grid.size() + 8) / 9 * 18 + 2) + (stats.isEmpty() ? 0 : 12) + (data == null ? 0 : 68);
 		}
 
@@ -93,7 +92,7 @@ public final class Tooltips {
 		}
 
 		@Override
-		public void renderImage(Font font, int x, int y, int w, int h, GuiGraphics g) {
+		public void renderImage(Font font, int x, int y, GuiGraphics g) {
 			int sx = x;
 			for (Stat s : stats) {
 				g.pose().pushPose();
@@ -113,12 +112,11 @@ public final class Tooltips {
 			}
 			if (!grid.isEmpty()) y += (grid.size() + 8) / 9 * 18 + 2;
 			if (data == null) return;
-			MapRenderState state = new MapRenderState();
-			Minecraft.getInstance().getMapRenderer().extractRenderState(map, data, state);
 			g.pose().pushPose();
 			g.pose().translate(x + 1, y + 1, 0F);
 			g.pose().scale(0.5F, 0.5F, 1);
-			g.drawSpecial(out -> Minecraft.getInstance().getMapRenderer().render(state, g.pose(), out, true, 0xF000F0));
+			Minecraft.getInstance().gameRenderer.getMapRenderer().render(g.pose(), g.bufferSource(), map, data, true, 0xF000F0);
+			g.flush();
 			g.pose().popPose();
 		}
 	}
@@ -132,8 +130,7 @@ public final class Tooltips {
 	}
 
 	private static int burnTime(ItemStack s) {
-		var c = Minecraft.getInstance().getConnection();
-		return c == null ? 0 : c.fuelValues().burnDuration(s);
+		return Minecraft.getInstance().level == null ? 0 : net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(s.getItem(), 0);
 	}
 
 	public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent view(Picture p) {

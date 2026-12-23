@@ -1,82 +1,36 @@
 package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.vertex.*;
-import net.minecraft.client.renderer.item.properties.select.*;
 import net.minecraft.client.renderer.RenderStateShard;
-import com.mojang.serialization.*;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.item.PqItems;
 import java.io.IOException;
 import java.util.*;
+import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.*;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.item.properties.conditional.*;
+import net.minecraft.client.color.item.ItemColor;
+import net.minecraft.client.renderer.item.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.*;
-import net.minecraft.core.Registry;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.*;
 import net.minecraft.util.*;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import org.jetbrains.annotations.Nullable;
 
 /** Coloured glints, bucket tints and the recoloured animal textures. */
 public final class ItemLooks {
-	/** Item model condition: is a feature switched on? */
-	public record FeatureProperty(String feature) implements ConditionalItemModelProperty {
-		public static final MapCodec<FeatureProperty> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.STRING.fieldOf("feature").forGetter(FeatureProperty::feature)).apply(i, FeatureProperty::new));
-
-		@Override
-		public boolean get(ItemStack s, @Nullable ClientLevel l, @Nullable LivingEntity e, int seed, ItemDisplayContext c) {
-			return Features.on(feature);
-		}
-
-		@Override
-		public MapCodec<FeatureProperty> type() {
-			return CODEC;
-		}
-	}
-
 	/** Colours of the fish in a bucket. */
 	private static final int[] COLORS = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52, 0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
 
-	public record FishTint(boolean pattern) implements ItemTintSource {
-		public static final MapCodec<FishTint> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.BOOL.fieldOf("pattern").forGetter(FishTint::pattern)).apply(i, FishTint::new));
-
-		@Override
-		public int calculate(ItemStack s, @Nullable ClientLevel l, @Nullable LivingEntity e) {
-			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
-			int v = data == null ? 0 : data.copyTag().getInt("BucketVariantTag");
-			DyeColor c = v == 0 ? null : DyeColor.byId(v >> (pattern ? 24 : 16) & 255);
-			return ARGB.opaque(COLORS[c == null ? pattern ? 0 : 1 : c.getId()]);
-		}
-
-		@Override
-		public MapCodec<FishTint> type() {
-			return CODEC;
-		}
-	}
-
-	/** Which axolotl is in the bucket. */
-	public record AxolotlProperty() implements SelectItemModelProperty<String> {
-		private static final String[] NAMES = {"lucy", "wild", "gold", "cyan", "blue"};
-		public static final SelectItemModelProperty.Type<AxolotlProperty, String> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new AxolotlProperty()), Codec.STRING);
-
-		@Override
-		public @Nullable String get(ItemStack s, @Nullable ClientLevel l, @Nullable LivingEntity e, int seed, ItemDisplayContext c) {
-			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
-			return data == null ? null : NAMES[Math.floorMod(data.copyTag().getInt("Variant"), NAMES.length)];
-		}
-
-		@Override
-		public SelectItemModelProperty.Type<AxolotlProperty, String> type() {
-			return TYPE;
-		}
+	private static int fish(ItemStack s, boolean pattern) {
+		var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
+		int v = data == null ? 0 : data.copyTag().getInt("BucketVariantTag");
+		DyeColor c = v == 0 ? null : DyeColor.byId(v >> (pattern ? 24 : 16) & 255);
+		return FastColor.ARGB32.opaque(COLORS[c == null ? pattern ? 0 : 1 : c.getId()]);
 	}
 
 	/** Rune of what is being drawn right now, null for the normal glint. */
@@ -111,7 +65,7 @@ public final class ItemLooks {
 		}
 
 		private static RenderType make(String name, RenderType.CompositeState.CompositeStateBuilder b, ResourceLocation texture) {
-			RenderType t = RenderType.create(name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 1536, b.setTextureState(new TextureStateShard(texture, TriState.DEFAULT, false))
+			RenderType t = RenderType.create(name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 1536, b.setTextureState(new TextureStateShard(texture, true, false))
 				.setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setDepthTestState(EQUAL_DEPTH_TEST).setTransparencyState(GLINT_TRANSPARENCY).createCompositeState(false));
 			ALL_GLINTS.add(t);
 			return t;
@@ -165,29 +119,36 @@ public final class ItemLooks {
 		if (variant == 0) return base;
 		return ANIMALS.computeIfAbsent(base + "#" + variant, k -> {
 			ResourceLocation id = PseudoQuark.id("dynamic/" + base.getPath().replace(".png", "") + "_" + variant);
-			Minecraft.getInstance().getTextureManager().registerAndLoad(id, new Recoloured(base, variant));
+			Minecraft.getInstance().getTextureManager().register(id, new Recoloured(base, variant));
 			return id;
 		});
 	}
 
 	/** Loaded again together with the resource packs. */
-	private static class Recoloured extends ReloadableTexture {
-		private final ResourceLocation base;
+	private static class Recoloured extends SimpleTexture {
 		private final int variant;
 
 		Recoloured(ResourceLocation base, int variant) {
 			super(base);
-			this.base = base;
 			this.variant = variant;
 		}
 
 		@Override
-		public TextureContents loadContents(ResourceManager resources) throws IOException {
-			TextureContents t = TextureContents.load(resources, base);
-			NativeImage img = t.image();
-			for (int x = 0; x < img.getWidth(); x++) for (int y = 0; y < img.getHeight(); y++) img.setPixel(x, y, paint(img.getPixel(x, y), variant, x, y));
+		protected TextureImage getTextureImage(ResourceManager resources) {
+			TextureImage t = super.getTextureImage(resources);
+			try {
+				NativeImage img = t.getImage();
+				for (int x = 0; x < img.getWidth(); x++) for (int y = 0; y < img.getHeight(); y++) img.setPixelRGBA(x, y, swap(paint(swap(img.getPixelRGBA(x, y)), variant, x, y)));
+			} catch (IOException e) {
+				return new TextureImage(e);
+			}
 			return t;
 		}
+	}
+
+	/** Images keep red and blue the other way round. */
+	private static int swap(int c) {
+		return c & 0xFF00FF00 | c >> 16 & 255 | (c & 255) << 16;
 	}
 
 	private static int paint(int c, int variant, int x, int y) {
@@ -207,9 +168,38 @@ public final class ItemLooks {
 		return a << 24 | (int) (r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
 	}
 
-	static void init() {
-		net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties.ID_MAPPER.put(PseudoQuark.id("feature"), FeatureProperty.CODEC);
-		SelectItemModelProperties.ID_MAPPER.put(PseudoQuark.id("axolotl"), AxolotlProperty.TYPE);
-		net.minecraft.client.color.item.ItemTintSources.ID_MAPPER.put(PseudoQuark.id("fish"), FishTint.CODEC);
+	private static void property(Item item, String id, ClampedItemPropertyFunction f) {
+		ItemProperties.register(item, ResourceLocation.parse(id), f);
+	}
+
+	/** Compasses and clocks nobody has used yet show nothing. */
+	private static boolean hidden(ItemStack s) {
+		return Features.on("compasses_work_everywhere") && Features.opt("compasses_work_everywhere", "hide_uncrafted") != 0 && !s.has(PqItems.ACTIVATED) && !s.has(DataComponents.LODESTONE_TRACKER);
+	}
+
+	/** Puts a condition in front of a vanilla property. */
+	private static void hide(Item item, String id, ItemPropertyFunction shown) {
+		property(item, id, (s, l, e, seed) -> hidden(s) ? 0 : shown.call(s, l, e, seed));
+	}
+
+	/** Item model predicates and item colours. */
+	static void init(BiConsumer<ItemColor, Item> colours) {
+		property(Items.TROPICAL_FISH_BUCKET, "pseudoquark:inhabitant", (s, l, e, seed) -> Features.on("buckets_show_inhabitants") ? 1 : 0);
+		colours.accept((s, layer) -> layer == 0 ? -1 : fish(s, layer == 2), Items.TROPICAL_FISH_BUCKET);
+		// 0 is the plain bucket
+		ItemProperties.PROPERTIES.computeIfAbsent(Items.AXOLOTL_BUCKET, i -> new HashMap<>()).put(PseudoQuark.id("inhabitant"), (s, l, e, seed) -> {
+			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
+			return data == null || !Features.on("buckets_show_inhabitants") ? 0 : 1 + Math.floorMod(data.copyTag().getInt("Variant"), 5);
+		});
+		CompassItemPropertyFunction compass = (CompassItemPropertyFunction) ItemProperties.getProperty(new ItemStack(Items.COMPASS), ResourceLocation.withDefaultNamespace("angle"));
+		hide(Items.COMPASS, "angle", new CompassItemPropertyFunction((l, s, e) -> {
+			GlobalPos own = Features.on("compasses_work_everywhere") ? s.get(PqItems.COMPASS_TARGET) : null;
+			return own != null ? own : compass.compassTarget.getPos(l, s, e);
+		}));
+		hide(Items.CLOCK, "time", ItemProperties.getProperty(new ItemStack(Items.CLOCK), ResourceLocation.withDefaultNamespace("time")));
+		for (var e : Features.readResource("pseudoquark_tints.json").get(0).getAsJsonObject().entrySet()) {
+			int argb = e.getValue().getAsInt();
+			colours.accept((s, layer) -> argb, Content.item(e.getKey()));
+		}
 	}
 }

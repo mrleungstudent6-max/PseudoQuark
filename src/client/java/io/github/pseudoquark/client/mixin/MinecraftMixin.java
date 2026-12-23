@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
@@ -20,8 +19,6 @@ abstract class MinecraftMixin {
 	public HitResult hitResult;
 	@Shadow
 	public LocalPlayer player;
-	@Shadow
-	public MultiPlayerGameMode gameMode;
 
 	@Inject(method = "handleKeybinds", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$keys(CallbackInfo ci) {
@@ -45,13 +42,13 @@ abstract class MinecraftMixin {
 		if (hit != null) hitResult = hit;
 	}
 
-	@Inject(method = "pickBlock", at = @At("HEAD"), cancellable = true)
+	/** The game picks whatever is aimed at, so it only has to be told about the block further away. */
+	@Inject(method = "pickBlock", at = @At("HEAD"))
 	private void pseudoquark$farPick(CallbackInfo ci) {
 		if (hitResult != null && hitResult.getType() != HitResult.Type.MISS || player == null || !Features.on("long_range_pick_block")) return;
 		Vec3 eye = player.getEyePosition();
 		BlockHitResult hit = player.level().clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(Features.opt("long_range_pick_block", "range"))), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 		if (hit.getType() != HitResult.Type.BLOCK) return;
-		gameMode.handlePickItemFromBlock(hit.getBlockPos(), net.minecraft.client.gui.screens.Screen.hasControlDown());
-		ci.cancel();
+		hitResult = hit;
 	}
 }

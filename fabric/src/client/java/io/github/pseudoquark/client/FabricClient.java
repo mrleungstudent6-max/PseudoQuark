@@ -27,12 +27,9 @@ public final class FabricClient implements ClientModInitializer {
 		Renderers.layers(BlockRenderLayerMap.INSTANCE::putBlock);
 		Renderers.colours(ColorProviderRegistry.BLOCK::register);
 		ModelLoadingPlugin.register(c -> c.addModels(Renderers.FRAME, Renderers.FRAME_MAP));
-		ItemLooks.init();
-		HudLayerRegistrationCallback.EVENT.register(d -> d
-			.attachLayerAfter(IdentifiedLayer.HOTBAR_AND_BARS, PseudoQuark.id("usage_ticker"), (g, t) -> PqHud.ticker(g))
-			.attachLayerAfter(IdentifiedLayer.HOTBAR_AND_BARS, PseudoQuark.id("hotbar_rows"), (g, t) -> PqHud.hotbarRows(g))
-			.attachLayerAfter(IdentifiedLayer.HOTBAR_AND_BARS, PseudoQuark.id("elytra"), (g, t) -> PqHud.elytra(g))
-			.attachLayerAfter(IdentifiedLayer.CROSSHAIR, PseudoQuark.id("crosshair"), (g, t) -> PqHud.aroundCrosshair(g)));
+		ItemLooks.init(ColorProviderRegistry.ITEM::register);
+		Renderers.chests((item, be) -> BuiltinItemRendererRegistry.INSTANCE.register(item, (stack, mode, pose, out, light, overlay) ->
+			net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(be.get(), pose, out, light, overlay)));
 		ItemTooltipCallback.EVENT.register(Tooltips::lines);
 		TooltipComponentCallback.EVENT.register(d -> d instanceof Tooltips.Picture p ? Tooltips.view(p) : null);
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {

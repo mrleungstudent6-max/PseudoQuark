@@ -12,109 +12,101 @@ import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.entity.state.*;
-import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.renderer.texture.*;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public final class Renderers {
-	public static final StateKey<Integer> ANIMAL = new StateKey<>();
-	/** The dye on an item frame. */
-	public static final StateKey<Integer> DYE = new StateKey<>();
 	/** The tinted item frame models, loaded next to the block models. */
 	public static final ResourceLocation FRAME = PseudoQuark.id("block/tinted_item_frame"), FRAME_MAP = PseudoQuark.id("block/tinted_item_frame_map");
 
 	private Renderers() {}
 
-	private static class SeatRenderer extends EntityRenderer<SeatEntity, EntityRenderState> {
+	private static class SeatRenderer extends EntityRenderer<SeatEntity> {
 		SeatRenderer(EntityRendererProvider.Context c) {
 			super(c);
 		}
 
 		@Override
-		public EntityRenderState createRenderState() {
-			return new EntityRenderState();
+		public ResourceLocation getTextureLocation(SeatEntity e) {
+			return TextureAtlas.LOCATION_BLOCKS;
 		}
 	}
 
-	private static class TorchArrowRenderer extends ArrowRenderer<TorchArrow, ArrowRenderState> {
+	private static class TorchArrowRenderer extends ArrowRenderer<TorchArrow> {
 		TorchArrowRenderer(EntityRendererProvider.Context c) {
 			super(c);
 		}
 
 		@Override
-		protected ResourceLocation getTextureLocation(ArrowRenderState s) {
+		public ResourceLocation getTextureLocation(TorchArrow e) {
 			return PseudoQuark.id("textures/entity/torch_arrow.png");
 		}
-
-		@Override
-		public ArrowRenderState createRenderState() {
-			return new ArrowRenderState();
-		}
-	}
-
-	private static class SpinningState extends EntityRenderState {
-		final ItemStackRenderState item = new ItemStackRenderState();
 	}
 
 	/** The thrown tool lies flat and spins. */
-	private static class PickarangRenderer extends EntityRenderer<Pickarang, SpinningState> {
-		private final ItemModelResolver items;
+	private static class PickarangRenderer extends EntityRenderer<Pickarang> {
+		private final ItemRenderer items;
 
 		PickarangRenderer(EntityRendererProvider.Context c) {
 			super(c);
-			items = c.getItemModelResolver();
+			items = c.getItemRenderer();
 		}
 
 		@Override
-		public SpinningState createRenderState() {
-			return new SpinningState();
+		public ResourceLocation getTextureLocation(Pickarang e) {
+			return TextureAtlas.LOCATION_BLOCKS;
 		}
 
 		@Override
-		public void extractRenderState(Pickarang e, SpinningState s, float partial) {
-			super.extractRenderState(e, s, partial);
-			items.updateForNonLiving(s.item, ((ItemSupplier) e).getItem(), ItemDisplayContext.FIXED, e);
-		}
-
-		@Override
-		public void render(SpinningState s, PoseStack pose, MultiBufferSource out, int light) {
+		public void render(Pickarang e, float yaw, float partial, PoseStack pose, MultiBufferSource out, int light) {
 			pose.pushPose();
 			pose.translate(0, 0.2, 0);
-			pose.mulPose(Axis.YP.rotationDegrees(s.ageInTicks * 40 % 360));
+			pose.mulPose(Axis.YP.rotationDegrees((e.tickCount + partial) * 40 % 360));
 			pose.mulPose(Axis.XP.rotationDegrees(90));
-			s.item.render(pose, out, light, OverlayTexture.NO_OVERLAY);
+			items.renderStatic(e.getItem(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level(), e.getId());
 			pose.popPose();
-			super.render(s, pose, out, light);
+			super.render(e, yaw, partial, pose, out, light);
 		}
 	}
 
-	/** Shows nothing but the item; the glass itself only appears while the frame is empty. */
+	/** Shows nothing but the item, as the entity counts as invisible; the glass itself only appears while the frame is empty. */
 	private static class GlassFrameRenderer extends ItemFrameRenderer<GlassItemFrame> {
-		private final ItemModelResolver items;
+		private final ItemRenderer items;
 
 		GlassFrameRenderer(EntityRendererProvider.Context c) {
 			super(c);
-			items = c.getItemModelResolver();
+			items = c.getItemRenderer();
 		}
 
 		@Override
-		public void extractRenderState(GlassItemFrame e, ItemFrameRenderState s, float partial) {
-			super.extractRenderState(e, s, partial);
-			s.isGlowFrame = e.isGlowing();
-			s.isInvisible = true;
-			if (e.getItem().isEmpty()) {
-				items.updateForNonLiving(s.item, new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, e);
-				s.rotation = 0;
-			}
+		public void render(GlassItemFrame e, float yaw, float partial, PoseStack pose, MultiBufferSource out, int light) {
+			if (e.isGlowing()) light = LightTexture.FULL_BRIGHT;
+			super.render(e, yaw, partial, pose, out, light);
+			if (!e.getItem().isEmpty()) return;
+			Vec3 at = getRenderOffset(e, partial);
+			Direction d = e.getDirection();
+			pose.pushPose();
+			pose.translate(d.getStepX() * 0.46875 - at.x, d.getStepY() * 0.46875 - at.y, d.getStepZ() * 0.46875 - at.z);
+			pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));
+			pose.mulPose(Axis.YP.rotationDegrees(180 - e.getYRot()));
+			pose.translate(0, 0, 0.5);
+			pose.scale(0.5F, 0.5F, 0.5F);
+			items.renderStatic(new ItemStack(Content.item(e.isGlowing() ? "glowing_glass_item_frame" : "glass_item_frame")), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, out, e.level(), e.getId());
+			pose.popPose();
+		}
+	}
+
+	/** Our chests have no item model of their own; they are drawn like the block. */
+	public static void chests(BiConsumer<Item, java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntity>> out) {
+		for (JsonElement e : Features.readResource("pseudoquark_manifest.json")) {
+			String id = e.getAsJsonObject().get("id").getAsString();
+			if (Content.block(id) instanceof ChestBlock b) out.accept(Content.item(id), com.google.common.base.Suppliers.memoize(() -> b.newBlockEntity(BlockPos.ZERO, b.defaultBlockState())));
 		}
 	}
 
@@ -135,9 +127,9 @@ public final class Renderers {
 			String of = o.get("tintof").getAsString();
 			BlockColor tint = switch (of) {
 				case "minecraft:short_grass" -> (state, l, p, i) -> l == null || p == null ? GrassColor.getDefaultColor() : BiomeColors.getAverageGrassColor(l, p);
-				case "minecraft:spruce_leaves" -> (state, l, p, i) -> FoliageColor.FOLIAGE_EVERGREEN;
-				case "minecraft:birch_leaves" -> (state, l, p, i) -> FoliageColor.FOLIAGE_BIRCH;
-				default -> (state, l, p, i) -> l == null || p == null ? FoliageColor.FOLIAGE_DEFAULT : BiomeColors.getAverageFoliageColor(l, p);
+				case "minecraft:spruce_leaves" -> (state, l, p, i) -> FoliageColor.getEvergreenColor();
+				case "minecraft:birch_leaves" -> (state, l, p, i) -> FoliageColor.getBirchColor();
+				default -> (state, l, p, i) -> l == null || p == null ? FoliageColor.getDefaultColor() : BiomeColors.getAverageFoliageColor(l, p);
 			};
 			out.accept(tint, Content.block(o.get("id").getAsString()));
 		}

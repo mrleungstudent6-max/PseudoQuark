@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.*;
 import net.minecraft.world.inventory.*;
@@ -105,7 +106,7 @@ public final class ScreenHooks {
 	}
 
 	public static void afterDraw(Screen screen, GuiGraphics g) {
-		if (screen instanceof AbstractRecipeBookScreen<?> && screen == owner) Microcrafting.draw(g, ((ContainerScreenAccess) screen).pseudoquark$left(), ((ContainerScreenAccess) screen).pseudoquark$top());
+		if (screen instanceof RecipeUpdateListener && screen == owner) Microcrafting.draw(g, ((ContainerScreenAccess) screen).pseudoquark$left(), ((ContainerScreenAccess) screen).pseudoquark$top());
 	}
 
 	public static void closed(Screen screen) {
@@ -118,7 +119,7 @@ public final class ScreenHooks {
 	/** Do keys go into a text field? */
 	private static boolean typing(Screen screen) {
 		if (screen instanceof AbstractSignEditScreen) return true;
-		if (screen instanceof AbstractRecipeBookScreen<?> r && ((RecipeSearchAccess) ((RecipeBookAccess) r).pseudoquark$book()).pseudoquark$search() instanceof EditBox b && b.canConsumeInput()) return true;
+		if (screen instanceof RecipeUpdateListener r && ((RecipeSearchAccess) r.getRecipeBookComponent()).pseudoquark$search() instanceof EditBox b && b.canConsumeInput()) return true;
 		var at = screen.getFocused();
 		while (at instanceof net.minecraft.client.gui.components.events.ContainerEventHandler c && c.getFocused() != null) at = c.getFocused();
 		return at instanceof EditBox b && b.canConsumeInput() || at instanceof MultiLineEditBox m && m.visible && m.isFocused();
@@ -152,7 +153,7 @@ public final class ScreenHooks {
 		for (Component text : List.of(CommonComponents.GUI_BACK, CommonComponents.GUI_DONE, CommonComponents.GUI_CANCEL, CommonComponents.GUI_NO, Component.translatable("menu.returnToGame"))) {
 			AbstractButton b = find(screen.children(), text.getString());
 			if (b == null) continue;
-			AbstractWidget.playButtonClickSound(Minecraft.getInstance().getSoundManager());
+			b.playDownSound(Minecraft.getInstance().getSoundManager());
 			b.onPress();
 			return true;
 		}

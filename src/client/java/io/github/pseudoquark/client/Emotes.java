@@ -10,7 +10,6 @@ import net.minecraft.world.entity.Entity;
 public final class Emotes {
 	public record Pose(int emote, float time) {}
 
-	public static final StateKey<Pose> KEY = new StateKey<>();
 	private static final float LENGTH = 50, DANCE = 120;
 	private static final Map<Integer, float[]> PLAYING = new HashMap<>();
 

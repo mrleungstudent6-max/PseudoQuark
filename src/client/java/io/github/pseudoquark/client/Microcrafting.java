@@ -6,17 +6,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.display.*;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 /** Click a missing ingredient to craft it first; the original recipe waits in a queue. */
 public final class Microcrafting {
 	/** What waits, what it waits for, and how much of that existed when the step began. */
-	public record Step(RecipeCollection collection, RecipeDisplayId recipe, ItemStack name, List<ItemStack> need, int before) {}
-
-	public record Found(RecipeCollection collection, RecipeDisplayId recipe) {}
+	public record Step(RecipeHolder<?> recipe, ItemStack name, List<ItemStack> need, int before) {}
 
 	public static final Deque<Step> QUEUE = new ArrayDeque<>();
 	private static int menu = -1;
@@ -36,24 +33,22 @@ public final class Microcrafting {
 	}
 
 	/** Prefers something that can be made right now. */
-	public static Found find(List<RecipeCollection> book, List<ItemStack> wanted, RecipeDisplayId not) {
-		ContextMap context = SlotDisplayContext.fromLevel(Minecraft.getInstance().level);
-		Found any = null;
-		for (RecipeCollection c : book) for (RecipeDisplayEntry e : c.getSelectedRecipes(RecipeCollection.CraftableStatus.ANY)) {
-			if (e.id().equals(not) || e.resultItems(context).stream().noneMatch(r -> wanted.stream().anyMatch(w -> ItemStack.isSameItem(r, w)))) continue;
-			if (c.isCraftable(e.id())) return new Found(c, e.id());
-			if (any == null) any = new Found(c, e.id());
+	public static RecipeHolder<?> find(List<RecipeCollection> book, List<ItemStack> wanted, RecipeHolder<?> not) {
+		RecipeHolder<?> any = null;
+		for (RecipeCollection c : book) for (RecipeHolder<?> e : c.getRecipes(false)) {
+			if (e.equals(not) || e.value().getType() != not.value().getType() || wanted.stream().noneMatch(w -> ItemStack.isSameItem(e.value().getResultItem(c.registryAccess()), w))) continue;
+			if (c.isCraftable(e)) return e;
+			if (any == null) any = e;
 		}
 		return any;
 	}
 
-	public static void push(RecipeCollection c, RecipeDisplayId recipe, List<ItemStack> need) {
+	public static void push(RecipeHolder<?> recipe, List<ItemStack> need) {
 		int id = Minecraft.getInstance().player.containerMenu.containerId;
 		if (menu != id) QUEUE.clear();
 		menu = id;
-		ItemStack name = ItemStack.EMPTY;
-		for (RecipeDisplayEntry e : c.getRecipes()) if (e.id().equals(recipe)) for (ItemStack s : e.resultItems(SlotDisplayContext.fromLevel(Minecraft.getInstance().level))) name = s;
-		if (QUEUE.size() < 16) QUEUE.push(new Step(c, recipe, name, List.copyOf(need), count(need)));
+		ItemStack name = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
+		if (QUEUE.size() < 16) QUEUE.push(new Step(recipe, name, List.copyOf(need), count(need)));
 	}
 
 	/** The step to return to, once the missing item has been made. */

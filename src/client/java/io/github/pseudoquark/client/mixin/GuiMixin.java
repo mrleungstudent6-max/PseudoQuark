@@ -24,8 +24,20 @@ abstract class GuiMixin {
 		ci.cancel();
 	}
 
-	@ModifyExpressionValue(method = "renderCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/equipment/Equippable;cameraOverlay()Ljava/util/Optional;"))
-	private Optional<ResourceLocation> pseudoquark$clearView(Optional<ResourceLocation> overlay, @Local ItemStack stack) {
-		return Features.on("uses_for_curses") && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP) ? Optional.empty() : overlay;
+	@Inject(method = "renderHotbarAndDecorations", at = @At("RETURN"))
+	private void pseudoquark$aroundHotbar(GuiGraphics g, net.minecraft.client.DeltaTracker t, CallbackInfo ci) {
+		PqHud.ticker(g);
+		PqHud.hotbarRows(g);
+		PqHud.elytra(g);
+	}
+
+	@Inject(method = "renderCrosshair", at = @At("RETURN"))
+	private void pseudoquark$aroundCrosshair(GuiGraphics g, net.minecraft.client.DeltaTracker t, CallbackInfo ci) {
+		PqHud.aroundCrosshair(g);
+	}
+
+	@ModifyExpressionValue(method = "renderCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
+	private boolean pseudoquark$clearView(boolean pumpkin, @Local ItemStack stack) {
+		return pumpkin && !(Features.on("uses_for_curses") && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP));
 	}
 }

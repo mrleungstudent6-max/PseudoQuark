@@ -7,7 +7,6 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -93,7 +92,7 @@ public final class PqHud {
 		Player p = mc.player;
 		if (p == null || !Features.on("elytra_indicator") || !mc.gameMode.canHurtPlayer()) return;
 		ItemStack chest = p.getItemBySlot(EquipmentSlot.CHEST);
-		if (!chest.has(DataComponents.GLIDER)) return;
+		if (!(chest.getItem() instanceof ElytraItem)) return;
 		int lines = Mth.ceil((Math.max(p.getAttributeValue(Attributes.MAX_HEALTH), Mth.ceil(p.getHealth())) + Mth.ceil(p.getAbsorptionAmount())) / 20);
 		int y = g.guiHeight() - 39 - (lines - 1) * Math.max(10 - (lines - 2), 3) - 10, x = g.guiWidth() / 2 - 91 - 11;
 		g.pose().pushPose();

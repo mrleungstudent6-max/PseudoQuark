@@ -1,35 +1,60 @@
 package io.github.pseudoquark.client;
 
-import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.ArmorStandArmorModel;
+import io.github.pseudoquark.Features;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.*;
+import net.minecraft.client.model.geom.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.Rotations;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.item.enchantment.*;
+import org.jetbrains.annotations.Nullable;
 
 /** An armour stand wearing a player head with Curse of Binding looks like that player. */
-public class StatueLayer extends RenderLayer<ArmorStandRenderState, ArmorStandArmorModel> {
-	public static final StateKey<ResolvableProfile> KEY = new StateKey<>();
-	private final ArmorStandArmorModel wide, slim;
+public class StatueLayer extends RenderLayer<ArmorStand, ArmorStandArmorModel> {
+	private final PlayerModel<ArmorStand> wide, slim;
 
-	public StatueLayer(RenderLayerParent<ArmorStandRenderState, ArmorStandArmorModel> parent, EntityRendererProvider.Context c) {
+	public StatueLayer(RenderLayerParent<ArmorStand, ArmorStandArmorModel> parent, EntityRendererProvider.Context c) {
 		super(parent);
-		wide = new ArmorStandArmorModel(c.bakeLayer(ModelLayers.PLAYER));
-		slim = new ArmorStandArmorModel(c.bakeLayer(ModelLayers.PLAYER_SLIM));
+		wide = new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER), false);
+		slim = new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+	}
+
+	/** Whom the armour stand depicts, null for all others. */
+	public static @Nullable ResolvableProfile of(LivingEntity e) {
+		if (!(e instanceof ArmorStand) || !Features.on("uses_for_curses")) return null;
+		ItemStack head = e.getItemBySlot(EquipmentSlot.HEAD);
+		ResolvableProfile profile = head.get(DataComponents.PROFILE);
+		return profile != null && EnchantmentHelper.has(head, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) ? profile : null;
+	}
+
+	private static void turn(ModelPart part, ModelPart outer, Rotations r) {
+		part.setRotation((float) Math.toRadians(r.getX()), (float) Math.toRadians(r.getY()), (float) Math.toRadians(r.getZ()));
+		outer.copyFrom(part);
 	}
 
 	@Override
-	public void render(PoseStack pose, MultiBufferSource out, int light, ArmorStandRenderState state, float yRot, float xRot) {
-		ResolvableProfile profile = KEY.get(state);
+	public void render(PoseStack pose, MultiBufferSource out, int light, ArmorStand stand, float walk, float speed, float partial, float age, float yaw, float pitch) {
+		ResolvableProfile profile = of(stand);
 		if (profile == null) return;
 		PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile.gameProfile());
-		ArmorStandArmorModel model = skin.model() == PlayerSkin.Model.SLIM ? slim : wide;
-		model.setupAnim(state);
-		model.renderToBuffer(pose, out.getBuffer(RenderType.entityTranslucent(skin.texture())), light, OverlayTexture.NO_OVERLAY);
+		PlayerModel<ArmorStand> m = skin.model() == PlayerSkin.Model.SLIM ? slim : wide;
+		m.young = stand.isBaby();
+		turn(m.head, m.hat, stand.getHeadPose());
+		turn(m.body, m.jacket, stand.getBodyPose());
+		turn(m.leftArm, m.leftSleeve, stand.getLeftArmPose());
+		turn(m.rightArm, m.rightSleeve, stand.getRightArmPose());
+		turn(m.leftLeg, m.leftPants, stand.getLeftLegPose());
+		turn(m.rightLeg, m.rightPants, stand.getRightLegPose());
+		m.renderToBuffer(pose, out.getBuffer(RenderType.entityTranslucent(skin.texture())), light, OverlayTexture.NO_OVERLAY);
 	}
 }
