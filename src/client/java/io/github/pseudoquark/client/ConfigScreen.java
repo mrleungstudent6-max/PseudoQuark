@@ -31,8 +31,9 @@ public class ConfigScreen extends Screen {
 			filter = s;
 			rows.fill();
 		});
-		addRenderableWidget(search);
+		// the list paints the strips above and below itself, so it comes first
 		rows = addRenderableWidget(new Rows());
+		addRenderableWidget(search);
 		rows.fill();
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).bounds(width / 2 - 75, height - 25, 150, 20).build());
 	}
@@ -65,6 +66,11 @@ public class ConfigScreen extends Screen {
 		@Override
 		public int getRowWidth() {
 			return 320;
+		}
+
+		@Override
+		protected int getScrollbarPosition() {
+			return getRowRight() + 10;
 		}
 
 		void fill() {
