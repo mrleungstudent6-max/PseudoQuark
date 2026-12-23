@@ -1,1 +1,1 @@
-{ "pack": { "description": "PseudoQuark", "min_format": 75, "max_format": [94, 0] } }
+{ "pack": { "description": "PseudoQuark", "min_format": [94, 1], "max_format": 94 } }
