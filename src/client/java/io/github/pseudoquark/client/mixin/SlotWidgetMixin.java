@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 abstract class SlotWidgetMixin {
 	@Inject(method = "renderSlot", at = @At("RETURN"))
-	private void pseudoquark$dim(GuiGraphics g, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+	private void pseudoquark$dim(GuiGraphics g, Slot slot, CallbackInfo ci) {
 		if (slot.isActive() && ScreenHooks.dimmed(slot)) g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xB0202020);
 	}
 }

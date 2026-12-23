@@ -7,9 +7,6 @@ import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.GuiGraphics;
-import MISSING.KeyEvent;
-import MISSING.MouseButtonEvent;
-import MISSING.MouseButtonInfo;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -83,8 +80,8 @@ public final class ScreenHooks {
 			if (box || screen instanceof InventoryScreen) own.add(new Placed(button("⇅", "pseudoquark.sort", b -> PseudoQuarkClient.send(Net.SORT_PLAYER, 0, 0)), 2, -83, true));
 		}
 		if (box && Features.on("easy_transferring")) {
-			own.add(new Placed(button("▲", "pseudoquark.insert", b -> PseudoQuarkClient.send(Net.INSERT, mc.hasShiftDown() ^ shiftLocked ? 1 : 0, 0)), 2, -67, true));
-			own.add(new Placed(button("▼", "pseudoquark.extract", b -> PseudoQuarkClient.send(Net.EXTRACT, mc.hasShiftDown() ^ shiftLocked ? 1 : 0, 0)), 2, -51, true));
+			own.add(new Placed(button("▲", "pseudoquark.insert", b -> PseudoQuarkClient.send(Net.INSERT, Screen.hasShiftDown() ^ shiftLocked ? 1 : 0, 0)), 2, -67, true));
+			own.add(new Placed(button("▼", "pseudoquark.extract", b -> PseudoQuarkClient.send(Net.EXTRACT, Screen.hasShiftDown() ^ shiftLocked ? 1 : 0, 0)), 2, -51, true));
 			own.add(new Placed(button(shiftLocked ? "●" : "○", "pseudoquark.lockshift", b -> {
 				shiftLocked = !shiftLocked;
 				b.setMessage(Component.literal(shiftLocked ? "●" : "○"));
@@ -127,16 +124,16 @@ public final class ScreenHooks {
 		return at instanceof EditBox b && b.canConsumeInput() || at instanceof MultiLineEditBox m && m.visible && m.isFocused();
 	}
 
-	private static boolean pressed(KeyMapping k, KeyEvent e) {
-		return !k.isUnbound() && k.matches(e);
+	private static boolean pressed(KeyMapping k, int key, int scan) {
+		return !k.isUnbound() && k.matches(key, scan);
 	}
 
 	/** True when the key has been used up. */
-	public static boolean key(Screen screen, KeyEvent key) {
-		if (Features.on("back_button") && !typing(screen) && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
+	public static boolean key(Screen screen, int key, int scan) {
+		if (Features.on("back_button") && !typing(screen) && pressed(PseudoQuarkClient.BACK, key, scan) && back(screen)) return true;
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
 		Minecraft mc = Minecraft.getInstance();
-		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
+		boolean combo = mc.options.keyChat.matches(key, scan) && Screen.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key, scan);
 		Slot hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
 		if (!combo || typing(screen) || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
 		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered), 0);
@@ -144,8 +141,8 @@ public final class ScreenHooks {
 	}
 
 	/** True when the click has been used up. */
-	public static boolean mouse(Screen screen, MouseButtonEvent e) {
-		return Features.on("back_button") && !PseudoQuarkClient.BACK.isUnbound() && PseudoQuarkClient.BACK.matchesMouse(e) && back(screen);
+	public static boolean mouse(Screen screen, int button) {
+		return Features.on("back_button") && !PseudoQuarkClient.BACK.isUnbound() && PseudoQuarkClient.BACK.matchesMouse(button) && back(screen);
 	}
 
 	// ------------------------------------------------------------ other screens
@@ -156,7 +153,7 @@ public final class ScreenHooks {
 			AbstractButton b = find(screen.children(), text.getString());
 			if (b == null) continue;
 			AbstractWidget.playButtonClickSound(Minecraft.getInstance().getSoundManager());
-			b.onPress(new net.minecraft.client.input.MouseButtonInfo(0, 0));
+			b.onPress();
 			return true;
 		}
 		return false;

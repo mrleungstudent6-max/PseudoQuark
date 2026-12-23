@@ -6,7 +6,6 @@ import io.github.pseudoquark.client.ItemLooks;
 import java.util.SequencedMap;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,6 +21,6 @@ abstract class BufferSourceMixin {
 
 	@Inject(method = "getBuffer", at = @At("HEAD"))
 	private void pseudoquark$glints(RenderType type, CallbackInfoReturnable<VertexConsumer> cir) {
-		if (ItemLooks.ownBuffer(type) && fixedBuffers.containsKey(RenderTypes.glint()) && !fixedBuffers.containsKey(type)) fixedBuffers.put(type, new ByteBufferBuilder(type.bufferSize()));
+		if (ItemLooks.ownBuffer(type) && fixedBuffers.containsKey(RenderType.glint()) && !fixedBuffers.containsKey(type)) fixedBuffers.put(type, new ByteBufferBuilder(type.bufferSize()));
 	}
 }

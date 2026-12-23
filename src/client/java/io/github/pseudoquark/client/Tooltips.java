@@ -22,7 +22,7 @@ import net.minecraft.world.level.saveddata.maps.*;
 /** Extra tooltip pictures. Vanilla's text stays; anything that already has a picture (bundles) is left alone. */
 public final class Tooltips {
 	private static final String F = "improved_tooltips";
-	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.DIAMOND_SPEAR, Items.MACE, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
+	private static final List<Item> GEAR = List.of(Items.DIAMOND_SWORD, Items.MACE, Items.TRIDENT, Items.DIAMOND_AXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.BOW, Items.CROSSBOW, Items.FISHING_ROD, Items.SHEARS, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.ELYTRA, Items.SHIELD);
 
 	public record Picture(ItemStack stack) implements TooltipComponent {}
 
@@ -96,11 +96,11 @@ public final class Tooltips {
 		public void renderImage(Font font, int x, int y, int w, int h, GuiGraphics g) {
 			int sx = x;
 			for (Stat s : stats) {
-				g.pose().pushMatrix();
-				g.pose().translate(sx, y);
-				g.pose().scale(0.6F, 0.6F);
+				g.pose().pushPose();
+				g.pose().translate(sx, y, 0F);
+				g.pose().scale(0.6F, 0.6F, 1);
 				g.renderFakeItem(s.icon, 0, 0);
-				g.pose().popMatrix();
+				g.pose().popPose();
 				g.drawString(font, s.text, sx + 11, y + 1, 0xFFC8C8C8);
 				sx += 15 + font.width(s.text);
 			}
@@ -115,11 +115,11 @@ public final class Tooltips {
 			if (data == null) return;
 			MapRenderState state = new MapRenderState();
 			Minecraft.getInstance().getMapRenderer().extractRenderState(map, data, state);
-			g.pose().pushMatrix();
-			g.pose().translate(x + 1, y + 1);
-			g.pose().scale(0.5F, 0.5F);
-			g.submitMapRenderState(state);
-			g.pose().popMatrix();
+			g.pose().pushPose();
+			g.pose().translate(x + 1, y + 1, 0F);
+			g.pose().scale(0.5F, 0.5F, 1);
+			g.drawSpecial(out -> Minecraft.getInstance().getMapRenderer().render(state, g.pose(), out, true, 0xF000F0));
+			g.pose().popPose();
 		}
 	}
 

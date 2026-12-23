@@ -51,7 +51,7 @@ abstract class MinecraftMixin {
 		Vec3 eye = player.getEyePosition();
 		BlockHitResult hit = player.level().clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(Features.opt("long_range_pick_block", "range"))), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 		if (hit.getType() != HitResult.Type.BLOCK) return;
-		gameMode.handlePickItemFromBlock(hit.getBlockPos(), ((Minecraft) (Object) this).hasControlDown());
+		gameMode.handlePickItemFromBlock(hit.getBlockPos(), net.minecraft.client.gui.screens.Screen.hasControlDown());
 		ci.cancel();
 	}
 }

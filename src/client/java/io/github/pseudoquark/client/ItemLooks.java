@@ -1,10 +1,12 @@
 package io.github.pseudoquark.client;
 
+import com.mojang.blaze3d.vertex.*;
+import net.minecraft.client.renderer.item.properties.select.*;
+import net.minecraft.client.renderer.RenderStateShard;
 import com.mojang.serialization.*;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.pseudoquark.*;
-import io.github.pseudoquark.client.mixin.RenderTypeAccess;
 import io.github.pseudoquark.item.PqItems;
 import java.io.IOException;
 import java.util.*;
@@ -12,12 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.*;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.*;
-import net.minecraft.client.renderer.RenderPipelines;
-import MISSING.LayeringTransform;
-import MISSING.OutputTarget;
-import MISSING.RenderSetup;
 import net.minecraft.client.renderer.RenderType;
-import MISSING.TextureTransform;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -53,7 +50,9 @@ public final class ItemLooks {
 
 		@Override
 		public int calculate(ItemStack s, @Nullable ClientLevel l, @Nullable LivingEntity e) {
-			DyeColor c = s.get(pattern ? DataComponents.TROPICAL_FISH_PATTERN_COLOR : DataComponents.TROPICAL_FISH_BASE_COLOR);
+			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
+			int v = data == null ? 0 : data.copyTag().getInt("BucketVariantTag");
+			DyeColor c = v == 0 ? null : DyeColor.byId(v >> (pattern ? 24 : 16) & 255);
 			return ARGB.opaque(COLORS[c == null ? pattern ? 0 : 1 : c.getId()]);
 		}
 
@@ -63,11 +62,25 @@ public final class ItemLooks {
 		}
 	}
 
-	private record Coloured(RenderType base, int rune) {}
+	/** Which axolotl is in the bucket. */
+	public record AxolotlProperty() implements SelectItemModelProperty<String> {
+		private static final String[] NAMES = {"lucy", "wild", "gold", "cyan", "blue"};
+		public static final SelectItemModelProperty.Type<AxolotlProperty, String> TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(new AxolotlProperty()), Codec.STRING);
 
-	/** Copies of the item render types, one per colour: an etched item carries one, so the glint pass can tell the colour. */
-	private static final Map<Coloured, RenderType> BASES = new HashMap<>();
-	private static final Map<RenderType, Coloured> RUNES = new IdentityHashMap<>();
+		@Override
+		public @Nullable String get(ItemStack s, @Nullable ClientLevel l, @Nullable LivingEntity e, int seed, ItemDisplayContext c) {
+			var data = s.get(DataComponents.BUCKET_ENTITY_DATA);
+			return data == null ? null : NAMES[Math.floorMod(data.copyTag().getInt("Variant"), NAMES.length)];
+		}
+
+		@Override
+		public SelectItemModelProperty.Type<AxolotlProperty, String> type() {
+			return TYPE;
+		}
+	}
+
+	/** Rune of what is being drawn right now, null for the normal glint. */
+	private static Integer current;
 	private static final Map<Integer, RenderType> GLINTS = new HashMap<>(), CLEAR_GLINTS = new HashMap<>(), ARMOR = new HashMap<>();
 	private static final Set<RenderType> ALL_GLINTS = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final Map<String, ResourceLocation> ANIMALS = new HashMap<>();
@@ -83,42 +96,55 @@ public final class ItemLooks {
 		return PseudoQuark.id("textures/misc/glint_" + part + (rune == PqItems.RAINBOW ? "rainbow" : DyeColor.byId(rune).getSerializedName()) + ".png");
 	}
 
-	/** The glint to draw over something of the given render type. */
-	public static RenderType glintOver(RenderType base, RenderType vanilla, boolean translucent) {
-		Coloured c = RUNES.get(base);
-		if (c == null) return vanilla;
-		return (translucent ? CLEAR_GLINTS : GLINTS).computeIfAbsent(c.rune, r -> {
-			RenderSetup.RenderSetupBuilder b = RenderSetup.builder(RenderPipelines.GLINT).withTexture("Sampler0", glint("", r)).setTextureTransform(TextureTransform.GLINT_TEXTURING);
-			if (translucent) b.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET);
-			RenderType t = RenderType.create("pseudoquark_glint", b.createRenderSetup());
-			ALL_GLINTS.add(t);
-			return t;
-		});
+	public static void begin(@Nullable Integer rune) {
+		current = rune == null || rune == PqItems.NO_GLINT ? null : rune;
 	}
 
-	/** Vanilla's own render type behind one of the copies. */
-	public static RenderType plain(RenderType t) {
-		Coloured c = RUNES.get(t);
-		return c == null ? t : c.base;
+	public static void end() {
+		current = null;
+	}
+
+	/** Vanilla's glints with another texture; the building blocks are only visible to subclasses. */
+	private abstract static class Glints extends RenderStateShard {
+		private Glints() {
+			super("", () -> {}, () -> {});
+		}
+
+		private static RenderType make(String name, RenderType.CompositeState.CompositeStateBuilder b, ResourceLocation texture) {
+			RenderType t = RenderType.create(name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 1536, b.setTextureState(new TextureStateShard(texture, TriState.DEFAULT, false))
+				.setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setDepthTestState(EQUAL_DEPTH_TEST).setTransparencyState(GLINT_TRANSPARENCY).createCompositeState(false));
+			ALL_GLINTS.add(t);
+			return t;
+		}
+
+		static RenderType item(int rune) {
+			return make("pseudoquark_glint", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_GLINT_SHADER).setTexturingState(GLINT_TEXTURING), glint("", rune));
+		}
+
+		static RenderType clear(int rune) {
+			return make("pseudoquark_glint_translucent", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_GLINT_TRANSLUCENT_SHADER).setTexturingState(GLINT_TEXTURING).setOutputState(ITEM_ENTITY_TARGET), glint("", rune));
+		}
+
+		static RenderType armor(int rune) {
+			return make("pseudoquark_armor_glint", RenderType.CompositeState.builder().setShaderState(RENDERTYPE_ARMOR_ENTITY_GLINT_SHADER).setTexturingState(ENTITY_GLINT_TEXTURING).setLayeringState(VIEW_OFFSET_Z_LAYERING), glint("armor_", rune));
+		}
+	}
+
+	public static RenderType itemGlint(RenderType vanilla) {
+		return current == null ? vanilla : GLINTS.computeIfAbsent(current, Glints::item);
+	}
+
+	public static RenderType clearGlint(RenderType vanilla) {
+		return current == null ? vanilla : CLEAR_GLINTS.computeIfAbsent(current, Glints::clear);
+	}
+
+	public static RenderType armorGlint(RenderType vanilla) {
+		return current == null ? vanilla : ARMOR.computeIfAbsent(current, Glints::armor);
 	}
 
 	/** Glints must be drawn after the items they lie on, so they need buffers of their own. */
 	public static boolean ownBuffer(RenderType t) {
 		return ALL_GLINTS.contains(t);
-	}
-
-	public static RenderType recolour(RenderType base, int rune) {
-		if (rune == PqItems.NO_GLINT) return base;
-		return BASES.computeIfAbsent(new Coloured(base, rune), k -> {
-			RenderType t = RenderType.create("pseudoquark_etched_item", ((RenderTypeAccess) base).pseudoquark$state());
-			RUNES.put(t, k);
-			return t;
-		});
-	}
-
-	public static RenderType armorGlint(int rune) {
-		return ARMOR.computeIfAbsent(rune, r -> RenderType.create("pseudoquark_armor_glint", RenderSetup.builder(RenderPipelines.GLINT).withTexture("Sampler0", glint("armor_", r))
-			.setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING).setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup()));
 	}
 
 	// ------------------------------------------------------------ animals
@@ -183,6 +209,7 @@ public final class ItemLooks {
 
 	static void init() {
 		net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties.ID_MAPPER.put(PseudoQuark.id("feature"), FeatureProperty.CODEC);
+		SelectItemModelProperties.ID_MAPPER.put(PseudoQuark.id("axolotl"), AxolotlProperty.TYPE);
 		net.minecraft.client.color.item.ItemTintSources.ID_MAPPER.put(PseudoQuark.id("fish"), FishTint.CODEC);
 	}
 }

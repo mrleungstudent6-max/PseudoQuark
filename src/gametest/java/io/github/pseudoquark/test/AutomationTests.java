@@ -4,10 +4,9 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.block.VerticalSlabBlock;
 import io.github.pseudoquark.entity.SeatEntity;
 import io.github.pseudoquark.platform.Hooks;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
@@ -23,23 +22,23 @@ public class AutomationTests {
 		return b.defaultBlockState().setValue(BlockStateProperties.FACING, d);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pistonMovesChestWithContents(GameTestHelper h) {
 		BlockPos chest = new BlockPos(2, 1, 1);
 		h.setBlock(chest, Blocks.CHEST);
-		h.getBlockEntity(chest, ChestBlockEntity.class).setItem(5, new ItemStack(Items.DIAMOND, 13));
+		((ChestBlockEntity) h.getBlockEntity(chest)).setItem(5, new ItemStack(Items.DIAMOND, 13));
 		h.setBlock(1, 1, 1, facing(Blocks.PISTON, Direction.EAST));
 		h.setBlock(0, 1, 1, Blocks.REDSTONE_BLOCK);
 		h.runAfterDelay(8, () -> {
 			h.assertBlockPresent(Blocks.CHEST, 3, 1, 1);
-			ItemStack s = h.getBlockEntity(new BlockPos(3, 1, 1), ChestBlockEntity.class).getItem(5);
+			ItemStack s = ((ChestBlockEntity) h.getBlockEntity(new BlockPos(3, 1, 1))).getItem(5);
 			h.assertTrue(s.is(Items.DIAMOND) && s.getCount() == 13, "contents moved: " + s);
 			h.assertItemEntityNotPresent(Items.DIAMOND);
 			h.succeed();
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pistonRefusesSpawner(GameTestHelper h) {
 		h.setBlock(2, 1, 1, Blocks.SPAWNER);
 		h.setBlock(1, 1, 1, facing(Blocks.PISTON, Direction.EAST));
@@ -51,11 +50,11 @@ public class AutomationTests {
 	}
 
 	/** Half way through a push the data has to survive a save. */
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void movingChestSavesContents(GameTestHelper h) {
 		BlockPos chest = new BlockPos(2, 1, 1);
 		h.setBlock(chest, Blocks.CHEST);
-		h.getBlockEntity(chest, ChestBlockEntity.class).setItem(0, new ItemStack(Items.EMERALD, 3));
+		((ChestBlockEntity) h.getBlockEntity(chest)).setItem(0, new ItemStack(Items.EMERALD, 3));
 		h.setBlock(1, 1, 1, facing(Blocks.PISTON, Direction.EAST));
 		h.setBlock(0, 1, 1, Blocks.REDSTONE_BLOCK);
 		boolean[] seen = {false};
@@ -69,36 +68,36 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void chainPullsBlockAlong(GameTestHelper h) {
 		h.setBlock(2, 1, 1, Blocks.STONE);
-		h.setBlock(2, 1, 2, Blocks.IRON_CHAIN.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+		h.setBlock(2, 1, 2, Blocks.CHAIN.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
 		h.setBlock(2, 1, 3, Blocks.GOLD_BLOCK);
 		h.setBlock(2, 1, 4, Blocks.DIAMOND_BLOCK);
 		h.setBlock(1, 1, 1, facing(Blocks.PISTON, Direction.EAST));
 		h.setBlock(0, 1, 1, Blocks.REDSTONE_BLOCK);
 		h.runAfterDelay(8, () -> {
 			h.assertBlockPresent(Blocks.STONE, 3, 1, 1);
-			h.assertBlockPresent(Blocks.IRON_CHAIN, 3, 1, 2);
+			h.assertBlockPresent(Blocks.CHAIN, 3, 1, 2);
 			h.assertBlockPresent(Blocks.GOLD_BLOCK, 3, 1, 3);
 			h.assertBlockPresent(Blocks.DIAMOND_BLOCK, 2, 1, 4);
 			h.succeed();
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void crossChainDoesNotConnect(GameTestHelper h) {
 		h.setBlock(2, 1, 1, Blocks.STONE);
-		h.setBlock(2, 1, 2, Blocks.IRON_CHAIN.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+		h.setBlock(2, 1, 2, Blocks.CHAIN.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
 		h.setBlock(1, 1, 1, facing(Blocks.PISTON, Direction.EAST));
 		h.setBlock(0, 1, 1, Blocks.REDSTONE_BLOCK);
 		h.runAfterDelay(8, () -> {
-			h.assertBlockPresent(Blocks.IRON_CHAIN, 2, 1, 2);
+			h.assertBlockPresent(Blocks.CHAIN, 2, 1, 2);
 			h.succeed();
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void ironRodBreaksBlock(GameTestHelper h) {
 		h.setBlock(2, 1, 1, facing(Content.block("iron_rod"), Direction.EAST));
 		h.setBlock(3, 1, 1, Blocks.COBBLESTONE);
@@ -111,7 +110,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void ironRodStopsAtObsidian(GameTestHelper h) {
 		h.setBlock(2, 1, 1, facing(Content.block("iron_rod"), Direction.EAST));
 		h.setBlock(3, 1, 1, Blocks.OBSIDIAN);
@@ -125,11 +124,11 @@ public class AutomationTests {
 
 	private static void dispense(GameTestHelper h, BlockPos at, Direction d, Item item) {
 		h.setBlock(at, facing(Blocks.DISPENSER, d));
-		h.getBlockEntity(at, DispenserBlockEntity.class).setItem(0, new ItemStack(item, 2));
+		((DispenserBlockEntity) h.getBlockEntity(at)).setItem(0, new ItemStack(item, 2));
 		h.pulseRedstone(at.below(), 2);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void dispenserPlacesRotatedBlock(GameTestHelper h) {
 		dispense(h, new BlockPos(1, 2, 1), Direction.EAST, Items.OAK_LOG);
 		h.runAfterDelay(10, () -> {
@@ -138,7 +137,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void dispenserKeepsNativeBehaviourAndBlockedItems(GameTestHelper h) {
 		h.setBlock(2, 2, 1, Blocks.STONE);
 		dispense(h, new BlockPos(1, 2, 1), Direction.EAST, Items.DIRT);
@@ -152,7 +151,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void dispenserPlantsSeedsAndExtendsRope(GameTestHelper h) {
 		h.setBlock(2, 1, 1, Blocks.FARMLAND);
 		dispense(h, new BlockPos(1, 2, 1), Direction.EAST, Items.WHEAT_SEEDS);
@@ -166,16 +165,16 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 100)
 	public void chuteEjectsAndRedstoneStops(GameTestHelper h) {
 		Block chute = Content.block("chute");
 		h.setBlock(1, 4, 1, chute);
 		h.setBlock(1, 5, 1, Blocks.HOPPER);
-		h.getBlockEntity(new BlockPos(1, 5, 1), HopperBlockEntity.class).setItem(0, new ItemStack(Items.APPLE, 2));
+		((HopperBlockEntity) h.getBlockEntity(new BlockPos(1, 5, 1))).setItem(0, new ItemStack(Items.APPLE, 2));
 		h.setBlock(4, 4, 1, chute);
 		h.setBlock(5, 4, 1, Blocks.REDSTONE_BLOCK);
 		h.setBlock(4, 5, 1, Blocks.HOPPER);
-		h.getBlockEntity(new BlockPos(4, 5, 1), HopperBlockEntity.class).setItem(0, new ItemStack(Items.CARROT, 2));
+		((HopperBlockEntity) h.getBlockEntity(new BlockPos(4, 5, 1))).setItem(0, new ItemStack(Items.CARROT, 2));
 		h.runAfterDelay(40, () -> {
 			h.assertItemEntityCountIs(Items.APPLE, new BlockPos(1, 1, 1), 3, 2);
 			h.assertItemEntityNotPresent(Items.CARROT);
@@ -183,7 +182,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void obsidianPlateIgnoresMobs(GameTestHelper h) {
 		BlockPos p = new BlockPos(1, 1, 1);
 		h.setBlock(p, Content.block("obsidian_pressure_plate"));
@@ -194,7 +193,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void randomizerPowersExactlyOneSide(GameTestHelper h) {
 		BlockPos p = new BlockPos(3, 1, 3);
 		for (int x = 1; x < 6; x++) for (int z = 1; z < 6; z++) h.setBlock(x, 0, z, Blocks.STONE);
@@ -210,7 +209,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest(maxTicks = 200)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 200)
 	public void troughBreedsWithoutExperience(GameTestHelper h) {
 		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) h.setBlock(x, 0, z, Blocks.GRASS_BLOCK);
 		BlockPos p = new BlockPos(3, 1, 3);
@@ -224,7 +223,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 100)
 	public void gravisandFloatsWhenPowered(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.STONE);
 		h.setBlock(1, 2, 1, Content.block("gravisand"));
@@ -238,7 +237,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void verticalSlabsMerge(GameTestHelper h) {
 		Item slab = Content.item("oak_vertical_slab");
 		var p = h.makeMockPlayer(GameType.SURVIVAL);
@@ -253,7 +252,7 @@ public class AutomationTests {
 	}
 
 	/** Seats are never saved, which vanilla takes as a reason to refuse riders. */
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void stoolCanBeSatOn(GameTestHelper h) {
 		BlockPos at = new BlockPos(1, 1, 1);
 		h.setBlock(at, Content.block("white_stool"));
@@ -271,7 +270,7 @@ public class AutomationTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void chickenCanBeCarried(GameTestHelper h) {
 		var chicken = h.spawn(EntityType.CHICKEN, new BlockPos(1, 1, 1));
 		var p = h.makeMockPlayer(GameType.SURVIVAL);

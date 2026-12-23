@@ -2,48 +2,28 @@ package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.blockentity.*;
-import MISSING.BlockEntityRenderState;
-import MISSING.PistonHeadRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 
 /** Chests and the like have no plain block model, so a moving one is drawn by its own renderer. */
 public final class MovingBlockEntities {
-	public static final StateKey<BlockEntityRenderState> KEY = new StateKey<>();
-
 	private MovingBlockEntities() {}
 
-	private static <T extends BlockEntity, S extends BlockEntityRenderState> S state(BlockEntityRenderer<T, S> r, T be, float partial, Vec3 camera) {
-		S s = r.createRenderState();
-		r.extractRenderState(be, s, partial, camera, null);
-		return s;
-	}
-
-	public static BlockEntityRenderState extract(PistonMovingBlockEntity moving, float partial, Vec3 camera) {
+	public static void render(PistonMovingBlockEntity moving, float partial, PoseStack pose, MultiBufferSource out, int light, int overlay) {
 		BlockState s = moving.getMovedState();
-		if (!s.hasBlockEntity() || moving.isSourcePiston() || moving.getLevel() == null || !(s.getBlock() instanceof EntityBlock b)) return null;
+		if (!s.hasBlockEntity() || moving.isSourcePiston() || moving.getLevel() == null || !(s.getBlock() instanceof EntityBlock b)) return;
 		BlockEntity be = b.newBlockEntity(moving.getBlockPos(), s);
-		if (be == null) return null;
+		if (be == null) return;
 		be.setLevel(moving.getLevel());
-		BlockEntityRenderer<BlockEntity, BlockEntityRenderState> r = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(be);
-		return r == null ? null : state(r, be, partial, camera);
-	}
-
-	public static void submit(PistonHeadRenderState piston, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
-		BlockEntityRenderState s = KEY.get(piston);
-		if (s == null) return;
-		BlockEntityRenderer<BlockEntity, BlockEntityRenderState> r = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(s);
+		BlockEntityRenderer<BlockEntity> r = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(be);
 		if (r == null) return;
 		pose.pushPose();
-		pose.translate(piston.xOffset, piston.yOffset, piston.zOffset);
-		s.lightCoords = piston.lightCoords;
-		r.submit(s, pose, out, camera);
+		pose.translate(moving.getXOff(partial), moving.getYOff(partial), moving.getZOff(partial));
+		r.render(be, partial, pose, out, light, overlay);
 		pose.popPose();
 	}
 }

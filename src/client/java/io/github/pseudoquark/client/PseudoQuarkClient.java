@@ -1,6 +1,8 @@
 package io.github.pseudoquark.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.Placement;
 import java.util.*;
@@ -9,10 +11,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.*;
 
 public final class PseudoQuarkClient {
-	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(PseudoQuark.id("main"));
+	private static final String CATEGORY = "key.category.pseudoquark.main";
 	public static final KeyMapping CONFIG = key("config", InputConstants.UNKNOWN.getValue()), AUTO_WALK = key("auto_walk", InputConstants.UNKNOWN.getValue()), CAMERA = key("camera", InputConstants.UNKNOWN.getValue()),
 		HOTBAR = key("hotbar", InputConstants.KEY_Z), LOCK_ROTATION = key("lock_rotation", InputConstants.KEY_K), SHARE = key("share", InputConstants.UNKNOWN.getValue()),
 		BACK = new KeyMapping("key.pseudoquark.back", InputConstants.Type.MOUSE, 3, CATEGORY);
+	private static boolean openConfig;
 	private static final List<KeyMapping> EMOTES = Net.EMOTES.stream().map(e -> key("emote." + e, InputConstants.UNKNOWN.getValue())).toList();
 	public static boolean autoWalk;
 
@@ -42,8 +45,20 @@ public final class PseudoQuarkClient {
 		mc.player.displayClientMessage(Component.translatable("pseudoquark.rotation_locked", lock.dir().getName()), true);
 	}
 
+	/** Client only, so it also works on servers without the mod. The screen opens on the next tick, once the chat has closed. */
+	public static <S> void commands(CommandDispatcher<S> d) {
+		for (String name : List.of("PseudoQuarkconfig", "pseudoquarkconfig")) d.register(LiteralArgumentBuilder.<S>literal(name).executes(c -> {
+			openConfig = true;
+			return 1;
+		}));
+	}
+
 	public static void tick(Minecraft mc) {
 		while (CONFIG.consumeClick()) mc.setScreen(new ConfigScreen(mc.screen));
+		if (openConfig) {
+			openConfig = false;
+			mc.setScreen(new ConfigScreen(null));
+		}
 		if (mc.player == null || mc.level == null) {
 			autoWalk = false;
 			CameraMode.stop();

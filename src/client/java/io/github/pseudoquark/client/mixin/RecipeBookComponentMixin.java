@@ -27,7 +27,7 @@ abstract class RecipeBookComponentMixin {
 	private RecipeDisplayId lastRecipe;
 
 	@Shadow
-	private boolean tryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipe, boolean useMaxItems) {
+	private boolean tryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipe) {
 		return false;
 	}
 
@@ -38,13 +38,13 @@ abstract class RecipeBookComponentMixin {
 		Microcrafting.Found found = Microcrafting.find(book.getCollections(), ghost.pseudoquark$items(), lastRecipe);
 		if (found == null) return;
 		Microcrafting.push(lastRecipeCollection, lastRecipe, ghost.pseudoquark$items());
-		tryPlaceRecipe(found.collection(), found.recipe(), false);
+		tryPlaceRecipe(found.collection(), found.recipe());
 		ci.cancel();
 	}
 
 	@Inject(method = "tick", at = @At("RETURN"))
 	private void pseudoquark$resume(CallbackInfo ci) {
 		Microcrafting.Step step = Microcrafting.ready();
-		if (step != null) tryPlaceRecipe(step.collection(), step.recipe(), false);
+		if (step != null) tryPlaceRecipe(step.collection(), step.recipe());
 	}
 }

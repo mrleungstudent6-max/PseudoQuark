@@ -33,7 +33,7 @@ abstract class ArmorStandRendererMixin {
 		}
 	}
 
-	@Inject(method = "getRenderType(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;ZZZ)Lnet/minecraft/client/renderer/rendertype/RenderType;", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "getRenderType(Lnet/minecraft/client/renderer/entity/state/ArmorStandRenderState;ZZZ)Lnet/minecraft/client/renderer/RenderType;", at = @At("HEAD"), cancellable = true)
 	private void pseudoquark$hideStand(ArmorStandRenderState state, boolean visible, boolean transparent, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
 		if (StatueLayer.KEY.get(state) != null) cir.setReturnValue(null);
 	}

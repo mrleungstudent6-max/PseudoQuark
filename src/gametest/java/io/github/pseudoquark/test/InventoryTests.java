@@ -4,11 +4,10 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
@@ -40,12 +39,12 @@ public class InventoryTests {
 	private static ChestBlockEntity open(GameTestHelper h, ServerPlayer p) {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		h.setBlock(pos, Blocks.CHEST);
-		ChestBlockEntity chest = h.getBlockEntity(pos, ChestBlockEntity.class);
+		ChestBlockEntity chest = ((ChestBlockEntity) h.getBlockEntity(pos));
 		p.openMenu(chest);
 		return chest;
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void sortingMergesAndKeepsEverything(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		ChestBlockEntity chest = open(h, p);
@@ -59,7 +58,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void hotbarIsNotSortedByDefault(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		p.getInventory().setItem(5, new ItemStack(Items.DIRT));
@@ -69,11 +68,11 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void furnaceIsNeverSorted(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		h.setBlock(1, 1, 1, Blocks.FURNACE);
-		var be = h.getBlockEntity(new BlockPos(1, 1, 1), net.minecraft.world.level.block.entity.FurnaceBlockEntity.class);
+		var be = ((net.minecraft.world.level.block.entity.FurnaceBlockEntity) h.getBlockEntity(new BlockPos(1, 1, 1)));
 		be.setItem(2, new ItemStack(Items.IRON_INGOT, 5));
 		p.openMenu(be);
 		Net.handle(p, new Net.Act(Net.SORT_CONTAINER, 0, 0));
@@ -82,7 +81,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void transferConservesItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		ChestBlockEntity chest = open(h, p);
@@ -99,7 +98,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void transferIntoFullChestLosesNothing(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		ChestBlockEntity chest = open(h, p);
@@ -110,7 +109,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void restockPrefersSameEnchantment(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		var silk = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
@@ -127,7 +126,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void rowSwapKeepsItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		p.getInventory().setItem(2, new ItemStack(Items.STICK));
@@ -144,7 +143,7 @@ public class InventoryTests {
 		return -1;
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void shulkerBoxAcceptsItemsByClick(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		p.getInventory().setItem(9, new ItemStack(Items.SHULKER_BOX));
@@ -160,7 +159,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void heldBoxCannotBeDuplicated(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		ItemStack box = new ItemStack(Items.SHULKER_BOX);
@@ -179,7 +178,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lavaBucketSparesFireproofItems(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		p.getInventory().setItem(9, new ItemStack(Items.LAVA_BUCKET));
@@ -196,7 +195,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void armorStandSwap(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		h.setBlock(1, 1, 1, Blocks.STONE);
@@ -210,7 +209,7 @@ public class InventoryTests {
 		done(h, p);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lockedRotationApplies(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		h.setBlock(1, 1, 1, Blocks.STONE);

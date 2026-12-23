@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.client.renderer.MultiBufferSource;
 import com.google.gson.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -10,13 +11,11 @@ import java.util.*;
 import java.util.function.BiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.*;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.state.*;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.*;
@@ -28,8 +27,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class Renderers {
-	public static final StateKey<String> CHEST = new StateKey<>();
-	public static final StateKey<List<ToolHooks.Beam>> BEAMS = new StateKey<>();
 	public static final StateKey<Integer> ANIMAL = new StateKey<>();
 	/** The dye on an item frame. */
 	public static final StateKey<Integer> DYE = new StateKey<>();
@@ -90,14 +87,14 @@ public final class Renderers {
 		}
 
 		@Override
-		public void submit(SpinningState s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+		public void render(SpinningState s, PoseStack pose, MultiBufferSource out, int light) {
 			pose.pushPose();
 			pose.translate(0, 0.2, 0);
 			pose.mulPose(Axis.YP.rotationDegrees(s.ageInTicks * 40 % 360));
 			pose.mulPose(Axis.XP.rotationDegrees(90));
-			s.item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
+			s.item.render(pose, out, light, OverlayTexture.NO_OVERLAY);
 			pose.popPose();
-			super.submit(s, pose, out, camera);
+			super.render(s, pose, out, light);
 		}
 	}
 

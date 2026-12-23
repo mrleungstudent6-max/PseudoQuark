@@ -2,10 +2,9 @@ package io.github.pseudoquark.test;
 
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.world.WorldHooks;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -18,7 +17,7 @@ public class WorldTests {
 		return Content.block("myalite_crystal");
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void viaductLeadsToItsEnd(GameTestHelper h) {
 		for (int x = 1; x <= 5; x++) h.setBlock(x, 2, 1, crystal());
 		for (int z = 2; z <= 4; z++) h.setBlock(5, 2, z, crystal());
@@ -27,7 +26,7 @@ public class WorldTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void viaductLoopsAndSingleCrystalsDoNothing(GameTestHelper h) {
 		BlockPos[] ring = {new BlockPos(1, 2, 1), new BlockPos(2, 2, 1), new BlockPos(3, 2, 1), new BlockPos(3, 2, 2), new BlockPos(3, 2, 3), new BlockPos(2, 2, 3), new BlockPos(1, 2, 3), new BlockPos(1, 2, 2)};
 		for (BlockPos p : ring) h.setBlock(p, crystal());
@@ -37,7 +36,7 @@ public class WorldTests {
 		h.succeed();
 	}
 
-	@GameTest(skyAccess = true)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20, skyAccess = true)
 	public void saplingsGrowTheirOwnTree(GameTestHelper h) {
 		var features = h.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
 		for (String k : new String[]{"ashen", "frost_trumpet", "marsh_trumpet", "ember_trumpet", "sun_trumpet", "mesa_trumpet"}) {
@@ -52,7 +51,7 @@ public class WorldTests {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 100)
 	public void monsterBoxNeedsAPlayer(GameTestHelper h) {
 		h.setBlock(2, 1, 2, Content.block("monster_box"));
 		h.runAfterDelay(80, () -> {

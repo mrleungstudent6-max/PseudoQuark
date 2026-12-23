@@ -6,14 +6,11 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.ChestRenderer;
-import net.minecraft.client.renderer.blockentity.state.ChestRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.gen.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -21,15 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ChestRenderer.class)
 abstract class ChestRendererMixin {
-	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V", at = @At("RETURN"))
-	private void pseudoquark$wood(BlockEntity be, ChestRenderState state, float partial, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay overlay, CallbackInfo ci) {
+	@ModifyExpressionValue(method = "render(Lnet/minecraft/world/level/block/entity/BlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;chooseMaterial(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/level/block/state/properties/ChestType;Z)Lnet/minecraft/client/resources/model/Material;"))
+	private Material pseudoquark$sprite(Material vanilla, @Local(argsOnly = true) BlockEntity be, @Local ChestType type) {
 		ResourceLocation id = BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock());
-		Renderers.CHEST.set(state, id.getNamespace().equals(PseudoQuark.ID) ? id.getPath() : null);
-	}
-
-	@ModifyExpressionValue(method = "submit(Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;chooseMaterial(Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState$ChestMaterialType;Lnet/minecraft/world/level/block/state/properties/ChestType;)Lnet/minecraft/client/resources/model/Material;"))
-	private Material pseudoquark$sprite(Material vanilla, ChestRenderState state) {
-		String wood = Renderers.CHEST.get(state);
-		return wood == null ? vanilla : Sheets.CHEST_MAPPER.apply(PseudoQuark.id(wood + (state.type == ChestType.LEFT ? "_left" : state.type == ChestType.RIGHT ? "_right" : "")));
+		return !id.getNamespace().equals(PseudoQuark.ID) ? vanilla : new Material(Sheets.CHEST_SHEET, PseudoQuark.id("entity/chest/" + id.getPath() + (type == ChestType.LEFT ? "_left" : type == ChestType.RIGHT ? "_right" : "")));
 	}
 }

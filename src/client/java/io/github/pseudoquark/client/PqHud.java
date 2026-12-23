@@ -96,11 +96,11 @@ public final class PqHud {
 		if (!chest.has(DataComponents.GLIDER)) return;
 		int lines = Mth.ceil((Math.max(p.getAttributeValue(Attributes.MAX_HEALTH), Mth.ceil(p.getHealth())) + Mth.ceil(p.getAbsorptionAmount())) / 20);
 		int y = g.guiHeight() - 39 - (lines - 1) * Math.max(10 - (lines - 2), 3) - 10, x = g.guiWidth() / 2 - 91 - 11;
-		g.pose().pushMatrix();
-		g.pose().translate(x, y);
-		g.pose().scale(0.6F, 0.6F);
+		g.pose().pushPose();
+		g.pose().translate(x, y, 0F);
+		g.pose().scale(0.6F, 0.6F, 1);
 		g.renderFakeItem(chest, 0, 0);
-		g.pose().popMatrix();
+		g.pose().popPose();
 	}
 
 	public static void aroundCrosshair(GuiGraphics g) {

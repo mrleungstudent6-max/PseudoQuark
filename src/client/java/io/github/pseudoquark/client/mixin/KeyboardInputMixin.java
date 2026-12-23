@@ -24,6 +24,7 @@ abstract class KeyboardInputMixin {
 			return;
 		}
 		self.keyPresses = new Input(true, false, false, false, k.jump(), k.shift(), k.sprint());
-		((ClientInputAccess) self).pseudoquark$move(new Vec2(0, 1));
+		self.forwardImpulse = 1;
+		self.leftImpulse = 0;
 	}
 }

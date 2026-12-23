@@ -5,11 +5,10 @@ import io.github.pseudoquark.hooks.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
 import io.github.pseudoquark.platform.Hooks;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
@@ -52,7 +51,7 @@ public class TweakTests {
 		return h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(k);
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void harvestReplantsAndPaysOneSeed(GameTestHelper h) {
 		BlockPos pos = new BlockPos(1, 2, 1);
 		h.setBlock(pos.below(), Blocks.FARMLAND);
@@ -68,7 +67,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void doubleDoorOpensTogether(GameTestHelper h) {
 		for (int x = 1; x <= 2; x++) for (int y = 1; y <= 2; y++)
 			h.setBlock(x, y, 1, Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH).setValue(DoorBlock.HINGE, x == 1 ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT).setValue(DoorBlock.HALF, y == 1 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER));
@@ -79,28 +78,28 @@ public class TweakTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void shulkerPackingKeepsItems(GameTestHelper h) {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		h.setBlock(pos, Blocks.CHEST);
-		ChestBlockEntity chest = h.getBlockEntity(pos, ChestBlockEntity.class);
+		ChestBlockEntity chest = ((ChestBlockEntity) h.getBlockEntity(pos));
 		chest.setItem(26, new ItemStack(Items.DIAMOND, 7));
 		Player p = player(h, new ItemStack(Items.SHULKER_SHELL));
 		p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHULKER_SHELL, 2));
 		p.setShiftKeyDown(true);
 		click(h, p, pos, Direction.UP);
 		h.assertBlockPresent(Blocks.SHULKER_BOX, pos);
-		h.assertTrue(h.getBlockEntity(pos, ShulkerBoxBlockEntity.class).getItem(26).getCount() == 7, "items kept");
+		h.assertTrue(((ShulkerBoxBlockEntity) h.getBlockEntity(pos)).getItem(26).getCount() == 7, "items kept");
 		h.assertTrue(p.getMainHandItem().isEmpty() && p.getOffhandItem().getCount() == 1, "two shells used");
 		h.assertItemEntityNotPresent(Items.DIAMOND);
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void shulkerPackingRefusesNestedShulker(GameTestHelper h) {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		h.setBlock(pos, Blocks.CHEST);
-		h.getBlockEntity(pos, ChestBlockEntity.class).setItem(0, new ItemStack(Items.SHULKER_BOX));
+		((ChestBlockEntity) h.getBlockEntity(pos)).setItem(0, new ItemStack(Items.SHULKER_BOX));
 		Player p = player(h, new ItemStack(Items.SHULKER_SHELL));
 		p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHULKER_SHELL));
 		p.setShiftKeyDown(true);
@@ -110,7 +109,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void ladderExtendsDown(GameTestHelper h) {
 		for (int y = 1; y <= 4; y++) h.setBlock(1, y, 2, Blocks.STONE);
 		BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.NORTH);
@@ -122,7 +121,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void scaffoldingSubstitutionReachesTop(GameTestHelper h) {
 		for (int y = 1; y <= 4; y++) h.setBlock(1, y, 1, Blocks.SCAFFOLDING.defaultBlockState().setValue(ScaffoldingBlock.DISTANCE, 0));
 		Player p = player(h, new ItemStack(Items.STONE, 2));
@@ -133,7 +132,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void magmaKeepsPowder(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.MAGMA_BLOCK);
 		h.setBlock(1, 2, 1, Blocks.RED_CONCRETE_POWDER);
@@ -148,7 +147,7 @@ public class TweakTests {
 		});
 	}
 
-	@GameTest(maxTicks = 200)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 200)
 	public void coralLivesOnCactus(GameTestHelper h) {
 		h.setBlock(1, 0, 1, Blocks.STONE);
 		h.setBlock(1, 1, 1, Blocks.SAND);
@@ -163,7 +162,7 @@ public class TweakTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void fortunateGoldAddsLevels(GameTestHelper h) {
 		var fortune = ench(h, Enchantments.FORTUNE);
 		h.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(fortune, new ItemStack(Items.GOLDEN_PICKAXE)) == 2, "golden pickaxe has fortune");
@@ -176,7 +175,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void glassDropsShards(GameTestHelper h) {
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		var l = h.getLevel();
@@ -189,7 +188,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void chickenRidesHeadAndIsReleased(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.STONE);
 		Chicken c = h.spawnWithNoFreeWill(EntityType.CHICKEN, 1, 2, 1);
@@ -203,7 +202,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void poisonPotatoStopsGrowth(GameTestHelper h) {
 		Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
 		pig.setBaby(true);
@@ -216,7 +215,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pigsHaveLitters(GameTestHelper h) {
 		Pig a = h.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1), b = h.spawnWithNoFreeWill(EntityType.PIG, 2, 2, 1);
 		int min = Features.opt("pig_litters", "min"), max = Features.opt("pig_litters", "max");
@@ -226,7 +225,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest(maxTicks = 100)
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 100)
 	public void slimeOnMagmaSplitsIntoMagmaCubes(GameTestHelper h) {
 		for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(x, 1, z, Blocks.MAGMA_BLOCK);
 		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 2, 2, 2);
@@ -238,7 +237,7 @@ public class TweakTests {
 		});
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void saferFalls(GameTestHelper h) {
 		var rabbit = h.spawnWithNoFreeWill(EntityType.RABBIT, 1, 2, 1);
 		var slime = h.spawnWithNoFreeWill(EntityType.SLIME, 3, 2, 3);
@@ -251,7 +250,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void vexesDieWithEvoker(GameTestHelper h) {
 		var evoker = h.spawnWithNoFreeWill(EntityType.EVOKER, 1, 2, 1);
 		Vex mine = h.spawnWithNoFreeWill(EntityType.VEX, 2, 2, 2), wild = h.spawnWithNoFreeWill(EntityType.VEX, 3, 2, 3);
@@ -262,7 +261,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void snowGolemDropsNamedHead(GameTestHelper h) {
 		var golem = h.spawnWithNoFreeWill(EntityType.SNOW_GOLEM, 1, 2, 1);
 		golem.setCustomName(net.minecraft.network.chat.Component.literal("Tester_1"));
@@ -272,7 +271,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void petalsFloatOnlyOnWater(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.WATER);
 		BlockState petals = Blocks.PINK_PETALS.defaultBlockState();
@@ -282,7 +281,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void renamingCostsNoAnvilDurability(GameTestHelper h) {
 		BlockPos pos = new BlockPos(1, 1, 1);
 		h.setBlock(pos, Blocks.ANVIL);
@@ -298,7 +297,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void tomeRaisesOnePastMaximum(GameTestHelper h) {
 		var loot = ench(h, Enchantments.LOOTING);
 		ItemStack sword = new ItemStack(Items.DIAMOND_SWORD), tome = new ItemStack(Content.item("ancient_tome"));
@@ -316,7 +315,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void beaconBeamTurns(GameTestHelper h) {
 		BlockPos b = new BlockPos(1, 1, 1);
 		h.setBlock(b, Blocks.BEACON);
@@ -333,7 +332,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pouchAbsorbsSameSeeds(GameTestHelper h) {
 		ItemStack pouch = new ItemStack(Content.item("seed_pouch"));
 		PqItems.SeedPouch.insert(pouch, new ItemStack(Items.WHEAT_SEEDS, 3));
@@ -349,7 +348,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void slimeBucketRoundTrip(GameTestHelper h) {
 		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 1, 2, 1);
 		s.setSize(1, true);
@@ -366,7 +365,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pikesScareOnlyInSight(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.OAK_FENCE);
 		h.setBlock(1, 2, 1, Blocks.ZOMBIE_HEAD);
@@ -378,7 +377,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void bannerTakesSixteenLayers(GameTestHelper h) {
 		var patterns = h.getLevel().registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
 		var layer = new BannerPatternLayers.Layer(patterns.getOrThrow(BannerPatterns.STRIPE_TOP), DyeColor.RED);
@@ -395,14 +394,14 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void quillTradesAreLoaded(GameTestHelper h) {
 		// trades are code in this version: ask for what a cartographer of the second level can offer
 		Villager v = h.spawnWithNoFreeWill(EntityType.VILLAGER, 1, 2, 1);
-		v.setVillagerData(v.getVillagerData().withProfession(h.getLevel().registryAccess(), VillagerProfession.CARTOGRAPHER).withLevel(2));
+		v.setVillagerData(v.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(2));
 		boolean found = false;
 		for (var t : Trades.join(v, new VillagerTrades.ItemListing[0])) {
-			PqItems.Quill q = t.getOffer(h.getLevel(), v, h.getLevel().getRandom()).getResult().get(PqItems.QUILL);
+			PqItems.Quill q = t.getOffer(v, h.getLevel().getRandom()).getResult().get(PqItems.QUILL);
 			found |= q != null && q.toString().contains("minecraft:desert");
 		}
 		h.assertTrue(found, "trade is offered");

@@ -4,11 +4,10 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.platform.BiomeRule;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -25,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** What every mod loader does in its own way. */
 public class LoaderTests {
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void axeStripsOwnLogs(GameTestHelper h) {
 		var p = h.makeMockPlayer(GameType.SURVIVAL);
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
@@ -38,7 +37,7 @@ public class LoaderTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void hoeHarvestsAround(GameTestHelper h) {
 		ServerPlayer p = h.makeMockServerPlayerInLevel();
 		p.setGameMode(GameType.SURVIVAL);
@@ -64,7 +63,7 @@ public class LoaderTests {
 		return EnchantmentHelper.getItemEnchantmentLevel(e, m.getSlot(2).getItem()) == 1;
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void pickarangTakesPiercing(GameTestHelper h) {
 		var piercing = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.PIERCING);
 		h.assertTrue(anvilTakes(h, Content.item("pickarang"), piercing), "pickarang takes piercing");
@@ -72,7 +71,7 @@ public class LoaderTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void defaultComponentsAreSet(GameTestHelper h) {
 		h.assertTrue(h.getLevel().fuelValues().isFuel(new ItemStack(Items.TORCH)), "torches burn");
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
@@ -94,7 +93,7 @@ public class LoaderTests {
 		return out;
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void lootIsExtended(GameTestHelper h) {
 		Set<Item> dug = roll(h, "gameplay/sniffer_digging", 200);
 		h.assertTrue(dug.contains(Content.item("ashen_sapling")) && dug.contains(Items.TORCHFLOWER_SEEDS), "sniffers find " + dug);
@@ -103,7 +102,7 @@ public class LoaderTests {
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void generatorsReachTheirBiomes(GameTestHelper h) {
 		var access = h.getLevel().registryAccess();
 		var placed = access.lookupOrThrow(Registries.PLACED_FEATURE);
@@ -114,18 +113,18 @@ public class LoaderTests {
 				if (!r.where().test(b)) continue;
 				any = true;
 				var steps = b.value().getGenerationSettings().features();
-				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().identifier() + " in " + b.getRegisteredName());
+				h.assertTrue(steps.size() > r.step().ordinal() && steps.get(r.step().ordinal()).contains(placed.getOrThrow(r.placed())), r.placed().location() + " in " + b.getRegisteredName());
 			}
-			h.assertTrue(any, r.placed().identifier() + " has a biome");
+			h.assertTrue(any, r.placed().location() + " has a biome");
 			found++;
 		}
 		h.assertTrue(found > 20, "rules are loaded");
 		h.succeed();
 	}
 
-	@GameTest
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void recipesFollowTheSwitches(GameTestHelper h) {
-		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().identifier().getNamespace().equals(PseudoQuark.ID)).count();
+		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().location().getNamespace().equals(PseudoQuark.ID)).count();
 		h.assertTrue(own > 1000, "only " + own + " recipes");
 		h.succeed();
 	}

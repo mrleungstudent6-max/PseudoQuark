@@ -112,10 +112,10 @@ public class ConfigScreen extends Screen {
 		}
 
 		@Override
-		public void renderContent(GuiGraphics g, int mouseX, int mouseY, boolean hovered, float partial) {
-			g.drawString(font, label, getContentX() + indent, getContentYMiddle() - 4, -1);
+		public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partial) {
+			g.drawString(font, label, left + indent, top + height / 2 - 4, -1);
 			for (AbstractWidget w : widgets) {
-				w.setPosition(getContentRight() - w.getWidth(), getContentYMiddle() - w.getHeight() / 2);
+				w.setPosition(left + width - w.getWidth(), top + (height - w.getHeight()) / 2);
 				w.render(g, mouseX, mouseY, partial);
 			}
 		}

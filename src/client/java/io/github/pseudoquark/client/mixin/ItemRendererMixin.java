@@ -1,28 +1,30 @@
 package io.github.pseudoquark.client.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.*;
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.pseudoquark.client.ItemLooks;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import io.github.pseudoquark.*;
+import io.github.pseudoquark.client.*;
 import net.minecraft.client.renderer.RenderType;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.gen.*;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(ItemRenderer.class)
 abstract class ItemRendererMixin {
-	@ModifyExpressionValue(method = {"getFoilBuffer", "getSpecialFoilBuffer"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;glint()Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-	private static RenderType pseudoquark$glint(RenderType original, @Local(argsOnly = true) RenderType base) {
-		return ItemLooks.glintOver(base, original, false);
+	@ModifyExpressionValue(method = {"getFoilBuffer", "getCompassFoilBuffer"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;glint()Lnet/minecraft/client/renderer/RenderType;"))
+	private static RenderType pseudoquark$glint(RenderType original) {
+		return ItemLooks.itemGlint(original);
 	}
 
-	@ModifyExpressionValue(method = {"getFoilBuffer", "getSpecialFoilBuffer"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;glintTranslucent()Lnet/minecraft/client/renderer/rendertype/RenderType;"))
-	private static RenderType pseudoquark$clearGlint(RenderType original, @Local(argsOnly = true) RenderType base) {
-		return ItemLooks.glintOver(base, original, true);
+	@ModifyExpressionValue(method = "getFoilBuffer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;glintTranslucent()Lnet/minecraft/client/renderer/RenderType;"))
+	private static RenderType pseudoquark$clearGlint(RenderType original) {
+		return ItemLooks.clearGlint(original);
 	}
 
-	@ModifyVariable(method = "useTransparentGlint", at = @At("HEAD"), argsOnly = true)
-	private static RenderType pseudoquark$plain(RenderType type) {
-		return ItemLooks.plain(type);
+	@ModifyExpressionValue(method = "getArmorFoilBuffer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorEntityGlint()Lnet/minecraft/client/renderer/RenderType;"))
+	private static RenderType pseudoquark$armorGlint(RenderType original) {
+		return ItemLooks.armorGlint(original);
 	}
 }
