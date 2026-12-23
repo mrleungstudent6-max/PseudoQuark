@@ -17,4 +17,9 @@ abstract class PlayerMixin {
 	private Pose pseudoquark$crawl(Pose original) {
 		return original == Pose.CROUCHING && BuildingHooks.wantsToCrawl((Player) (Object) this) ? Pose.SWIMMING : original;
 	}
+
+	@Inject(method = "tick", at = @At("TAIL"))
+	private void pseudoquark$tick(CallbackInfo ci) {
+		TweakHooks.playerTick((Player) (Object) this);
+	}
 }

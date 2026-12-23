@@ -1,0 +1,422 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "condition": {
+    "type": "minecraft:random_chance",
+    "chance": 0.2
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:bane_of_arthropods"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:blast_protection"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:breach"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:density"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:depth_strider"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:efficiency"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:feather_falling"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:fire_aspect"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:fire_protection"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:fortune"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:frost_walker"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:impaling"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:knockback"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:looting"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:loyalty"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:luck_of_the_sea"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:lunge"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:lure"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:piercing"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:power"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:projectile_protection"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:protection"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:punch"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:quick_charge"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:respiration"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:riptide"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:sharpness"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:smite"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:soul_speed"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:sweeping_edge"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:swift_sneak"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:thorns"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:unbreaking"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "pseudoquark:ancient_tome",
+     "modifier": [
+      {
+       "type": "minecraft:set_components",
+       "components": {
+        "pseudoquark:tome": "minecraft:wind_burst"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

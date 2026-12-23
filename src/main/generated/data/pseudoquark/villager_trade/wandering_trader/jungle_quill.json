@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "pathfinder_maps"
+  }
+ ],
+ "gives": {
+  "id": "pseudoquark:pathfinder_quill",
+  "components": {
+   "pseudoquark:quill": {
+    "biome": "minecraft:jungle"
+   }
+  }
+ },
+ "max_uses": 1,
+ "wants": {
+  "count": 18,
+  "id": "minecraft:emerald"
+ }
+}

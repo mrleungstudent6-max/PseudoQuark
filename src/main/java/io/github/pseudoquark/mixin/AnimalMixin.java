@@ -27,4 +27,9 @@ abstract class AnimalMixin extends AgeableMob {
 		partner.removeAttached(PqAttachments.TROUGH_FED);
 		return !fed && op.call(level, orb);
 	}
+
+	@Inject(method = "spawnChildFromBreeding", at = @At("TAIL"))
+	private void pseudoquark$litter(ServerLevel level, Animal partner, CallbackInfo ci) {
+		TweakHooks.extraPiglets(level, (Animal) (Object) this, partner);
+	}
 }

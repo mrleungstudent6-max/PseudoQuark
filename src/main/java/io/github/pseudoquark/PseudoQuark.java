@@ -42,5 +42,7 @@ public class PseudoQuark implements ModInitializer {
 		Content.init();
 		io.github.pseudoquark.item.PqRecipes.init();
 		io.github.pseudoquark.hooks.BuildingHooks.init();
+		io.github.pseudoquark.hooks.TweakHooks.init();
+		io.github.pseudoquark.hooks.ToolHooks.init();
 	}
 }

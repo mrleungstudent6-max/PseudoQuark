@@ -83,14 +83,14 @@ tweaks|armed_armor_stands|S|1|live|Armed Armor Stands|有手臂的盔甲架
 tweaks|automatic_recipe_unlock|S|1|live|Automatic Recipe Unlock|自動解鎖配方
 tweaks|better_elytra_rockets|B|1|live|Better Elytra Rockets|改良鞘翅煙火
 tweaks|campfires_boost_elytra|B|1|live|Campfires Boost Elytra|營火推升鞘翅|strength=40;range=25
-tweaks|compasses_work_everywhere|B|1|live|Compasses Work Everywhere|指南針隨處可用
+tweaks|compasses_work_everywhere|B|1|live|Compasses Work Everywhere|指南針隨處可用|hide_uncrafted=0
 tweaks|coral_on_cactus|S|1|live|Coral on Cactus|仙人掌珊瑚
 tweaks|double_door_opening|B|1|live|Double Door Opening|雙門同開
 tweaks|dragon_scales|B|1|data|Dragon Scales|龍鱗
 tweaks|dyeable_item_frames|B|1|live|Dyeable Item Frames|可染色展示框
 tweaks|emotes|B|1|live|Emotes|表情動作
 tweaks|enhanced_ladders|B|1|live|Enhanced Ladders|強化梯子|slide_speed=30
-tweaks|fortunate_gold|S|1|live|Fortunate Gold|幸運金器|fortune=2;looting=2
+tweaks|fortunate_gold|S|1|live|Fortunate Gold|幸運金器|fortune=2;looting=2;efficiency=0;unbreaking=0;sharpness=0;silk_touch=0
 tweaks|glass_shards|B|1|data|Glass Shards|玻璃碎片
 tweaks|grab_chickens|B|1|live|Grab Chickens|抓起雞
 tweaks|hoe_harvesting|S|1|live|Hoe Harvesting|鋤頭收割
@@ -114,7 +114,7 @@ tweaks|slimes_to_magma_cubes|S|1|live|Slimes to Magma Cubes|史萊姆變岩漿�
 tweaks|snow_golem_player_heads|S|1|live|Snow Golem Player Heads|雪人玩家頭顱
 tweaks|sponges_on_water|B|1|live|Sponges on the Water|水面海綿
 tweaks|swimming_horses|B|1|live|Swimming Horses|會游泳的馬
-tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;raw_blocks=1;compact_food=1;charcoal_dye=1;shortcuts=1;keep_breath_bottle=1;torch_fuel=1;compost_rotten=1
+tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;raw_blocks=1;compact_food=1;charcoal_dye=1;shortcuts=1;breath_consumes_bottle=1;torch_fuel=1;compost_rotten=1
 tweaks|vexes_die_with_masters|S|1|live|Vexes Die With Their Masters|惱鬼隨主死亡
 tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨綠寶石
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民

@@ -56,6 +56,9 @@ public final class PqItems {
 	public static DataComponentType<Unit> EXCITED;
 	public static DataComponentType<Holder<Enchantment>> TOME;
 	public static DataComponentType<Quill> QUILL;
+	/** Portal a compass points to outside the Overworld. */
+	public static DataComponentType<GlobalPos> COMPASS_TARGET;
+	public static DataComponentType<Unit> ACTIVATED;
 	/** Glint colour: RGB, or NO_GLINT / RAINBOW. */
 	public static DataComponentType<Integer> RUNE;
 	public static final int NO_GLINT = -1, RAINBOW = -2;
@@ -72,6 +75,8 @@ public final class PqItems {
 		EXCITED = comp("excited", b -> b.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 		TOME = comp("tome", b -> b.persistent(Enchantment.CODEC).networkSynchronized(Enchantment.STREAM_CODEC));
 		QUILL = comp("quill", b -> b.persistent(Quill.CODEC));
+		COMPASS_TARGET = comp("compass_target", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+		ACTIVATED = comp("activated", b -> b.persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC));
 		RUNE = comp("rune", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
 	}
 

@@ -202,7 +202,7 @@ def sprite(rows, pal, name, kind='item'):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- write
-for (n, k, p), v in tags.items(): w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted(set(v))})
+for (n, k, p), v in tags.items(): w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
 w('pseudoquark_manifest.json', manifest)
 for l in ('zh_tw', 'zh_hk'): w(A+f'lang/{l}.json', zh)
 w(A+'lang/en_us.json', en)

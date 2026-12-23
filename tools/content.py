@@ -498,6 +498,44 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-for m in manifest:
+for m in manifest + [{'id': 'torch', 'fuel': 400}]:
     if 'fuel' in m: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
 w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})
+
+# ---- data used by the tweak hooks
+tag('item', f'{NS}:wide_hoes', 'minecraft:diamond_hoe'); tag('item', f'{NS}:wide_hoes', 'minecraft:netherite_hoe')
+for t_ in ('pickaxe', 'axe', 'shovel', 'hoe'): tag('item', f'{NS}:fortunate_gold_tools', f'minecraft:golden_{t_}')
+for t_ in ('sword', 'spear'): tag('item', f'{NS}:fortunate_gold_weapons', f'minecraft:golden_{t_}')
+for t_ in ('minecraft:small_flowers',): pass
+tag('entity_type', f'{NS}:pettable', 'minecraft:wolf')
+for t_ in ('minecraft:warden', 'minecraft:wither', 'minecraft:ender_dragon', 'minecraft:elder_guardian', '#minecraft:raiders'): tag('entity_type', f'{NS}:ignores_skull_pikes', t_)
+for t_ in ('fence', ): tag('block', f'{NS}:skull_pike_posts', '#minecraft:fences')
+for t_ in ('skeleton_skull', 'wither_skeleton_skull', 'zombie_head', 'creeper_head', 'piglin_head'): tag('block', f'{NS}:skull_pikes', f'minecraft:{t_}')
+for t_ in ('short_grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'bush', 'short_dry_grass', 'tall_dry_grass', 'nether_sprouts', 'crimson_roots', 'warped_roots', 'sugar_cane'): tag('block', f'{NS}:hoe_harvestable', f'minecraft:{t_}')
+w('pseudoquark_inject/clear_shard.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:inverted', 'term': 'minecraft:tool/can_silk_touch'}, 'entries': [{'type': 'minecraft:item', 'name': P('clear_shard'), 'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}}, {'type': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:uniform_bonus_count', 'parameters': {'bonusMultiplier': 1}}, {'type': 'minecraft:limit_count', 'limit': {'max': 4}}, {'type': 'minecraft:explosion_decay'}]}]}]})
+for col in COLORS:
+    j_ = json.load(open(os.path.join(ROOT, 'pseudoquark_inject/clear_shard.json'))); j_['pools'][0]['entries'][0]['name'] = P(col+'_shard'); w(f'pseudoquark_inject/{col}_shard.json', j_)
+w(D+'recipe/dye_item_frame.json', {'fabric:load_conditions': cond('dyeable_item_frames'), 'type': 'minecraft:crafting_dye', 'dye': '#minecraft:dyes', 'target': 'minecraft:item_frame', 'result': {'id': 'minecraft:item_frame'}})
+
+# ---- data used by the tool hooks
+def inject(name, chance, entries): w(f'pseudoquark_inject/{name}.json', {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': chance}, 'entries': entries}]})
+ench = sorted(x[:-5] for x in os.listdir(os.path.join(V, 'data/minecraft/enchantment')) if x.endswith('.json') and vj('data/minecraft/enchantment/'+x)['max_level'] > 1)
+tomes = [{'type': 'minecraft:item', 'name': P('ancient_tome'), 'modifier': [{'type': 'minecraft:set_components', 'components': {'pseudoquark:tome': 'minecraft:'+e}}]} for e in ench]
+inject('tome_dungeon', .2, tomes); inject('tome_library', .4, tomes)
+for n_, c_ in (('dungeon', .3), ('temple', .3), ('fortress', .25)): inject('rune_'+n_, c_, [{'type': 'minecraft:item', 'name': P('runic_template')}])
+for e in ench:
+    if os.path.exists(os.path.join(V, 'data/minecraft/enchantment', e+'.json')): pass
+for t_ in ('mining', 'mining_loot', 'durability', 'vanishing'): tag('item', f'minecraft:enchantable/{t_}', P('pickarang'))
+for b_ in ('small_amethyst_bud', 'medium_amethyst_bud', 'large_amethyst_bud'): pass
+tag('block', f'{NS}:beacon_redirectors', 'minecraft:amethyst_cluster')
+for m in manifest:
+    if m.get('type') == 'cluster': tag('block', f'{NS}:beacon_redirectors', P(m['id']))
+QUILL = {'level_2': (8, ['snowy_plains', 'windswept_hills', 'dark_forest', 'desert', 'savanna']), 'level_3': (12, ['swamp', 'old_growth_pine_taiga', 'flower_forest', 'jungle', 'bamboo_jungle', 'cherry_grove']), 'level_4': (18, ['badlands', 'mushroom_fields', 'ice_spikes', 'mangrove_swamp', 'pale_garden', 'eroded_badlands'])}
+for lv, (cost, bs) in QUILL.items():
+    for b_ in bs:
+        assert os.path.exists(os.path.join(V, 'data/minecraft/worldgen/biome', b_+'.json')), b_
+        base = {'fabric:load_conditions': cond('pathfinder_maps'), 'gives': {'id': P('pathfinder_quill'), 'components': {'pseudoquark:quill': {'biome': 'minecraft:'+b_}}}}
+        w(D+f'villager_trade/cartographer/{b_}_quill.json', {**base, 'max_uses': 4, 'reputation_discount': .2, 'additional_wants': {'id': 'minecraft:compass'}, 'wants': {'count': cost, 'id': 'minecraft:emerald'}, 'xp': 10})
+        tag('villager_trade', 'minecraft:cartographer/'+lv, {'id': P(f'cartographer/{b_}_quill'), 'required': False})
+        w(D+f'villager_trade/wandering_trader/{b_}_quill.json', {**base, 'max_uses': 1, 'wants': {'count': cost+6, 'id': 'minecraft:emerald'}})
+        tag('villager_trade', 'minecraft:wandering_trader/uncommon', {'id': P(f'wandering_trader/{b_}_quill'), 'required': False})
