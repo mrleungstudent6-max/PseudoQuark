@@ -32,6 +32,9 @@ sourceSets {
 		resources.srcDirs 'fabric/src/main/resources', 'src/main/generated'
 	}
 	client.java.srcDir 'fabric/src/client/java'
+	// the two interfaces of Mod Menu's API that ModMenuEntry needs; not packaged
+	modmenu.java.srcDir 'fabric/src/modmenu/java'
+	modmenu.compileClasspath += client.compileClasspath
 }
 
 // ./gradlew runGameTest (server) and ./gradlew runClientGameTest
@@ -46,6 +49,8 @@ fabricApi {
 }
 
 dependencies {
+	gametestRuntimeOnly files(sourceSets.modmenu.java.classesDirectory)
+
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -53,6 +58,8 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
+
+[compileClientJava, compileGametestJava].each { it.classpath += files(sourceSets.modmenu.java.classesDirectory) }
 
 processResources {
 	def version = project.version
