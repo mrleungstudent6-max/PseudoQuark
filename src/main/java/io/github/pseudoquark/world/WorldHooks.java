@@ -18,7 +18,7 @@ import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.*;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.phys.Vec3;
 
@@ -29,18 +29,17 @@ public final class WorldHooks {
 	public static final List<BiomeRule> RULES = new ArrayList<>();
 
 	/** Trunk of azalea trees: our wood when enabled, vanilla oak otherwise. */
-	public enum AzaleaLog implements BlockStateProvider {
-		INSTANCE;
-
-		public static final MapCodec<AzaleaLog> CODEC = MapCodec.unit(INSTANCE);
+	public static final class AzaleaLog extends BlockStateProvider {
+		public static final AzaleaLog INSTANCE = new AzaleaLog();
+		public static final BlockStateProviderType<AzaleaLog> TYPE = new BlockStateProviderType<>(MapCodec.unit(INSTANCE));
 
 		@Override
-		public MapCodec<AzaleaLog> codec() {
-			return CODEC;
+		protected BlockStateProviderType<AzaleaLog> type() {
+			return TYPE;
 		}
 
 		@Override
-		public BlockState getState(LevelAccessor level, RandomSource random, BlockPos pos) {
+		public BlockState getState(WorldGenLevel level, RandomSource random, BlockPos pos) {
 			return (Features.on("azalea_wood") ? Content.block("azalea_log") : Blocks.OAK_LOG).defaultBlockState();
 		}
 	}
@@ -124,8 +123,8 @@ public final class WorldHooks {
 	}
 
 	public static void init() {
-		Registry.register(BuiltInRegistries.FEATURE_TYPE, PseudoQuark.id("special"), SpecialFeature.CODEC);
-		Registry.register(BuiltInRegistries.BLOCK_STATE_PROVIDER_TYPE, PseudoQuark.id("azalea_log"), AzaleaLog.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE, PseudoQuark.id("special"), new SpecialFeature());
+		Registry.register(BuiltInRegistries.BLOCKSTATE_PROVIDER_TYPE, PseudoQuark.id("azalea_log"), AzaleaLog.TYPE);
 		biomes();
 		Hooks.DEATH.add((e, source) -> {
 			if (e.level() instanceof ServerLevel l && PqAttachments.FROM_MONSTER_BOX.get(e, false) && Features.on("monster_boxes"))

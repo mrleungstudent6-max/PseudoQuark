@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class LivingEntityRendererMixin {
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V", at = @At("RETURN"))
 	private void pseudoquark$extra(LivingEntity e, LivingEntityRenderState state, float partial, CallbackInfo ci) {
-		if (e.is(EntityTypes.COW) || e.is(EntityTypes.PIG) || e.is(EntityTypes.CHICKEN)) Renderers.ANIMAL.set(state, ItemLooks.animalVariant(e.getUUID()));
+		if (e.is(EntityType.COW) || e.is(EntityType.PIG) || e.is(EntityType.CHICKEN)) Renderers.ANIMAL.set(state, ItemLooks.animalVariant(e.getUUID()));
 		else if (e instanceof net.minecraft.world.entity.player.Player) Emotes.KEY.set(state, Emotes.of(e, partial));
 	}
 }

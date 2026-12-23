@@ -27,10 +27,6 @@ public final class BuildingHooks {
 		@Override
 		protected ItemStack execute(BlockSource source, ItemStack stack) {
 			BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-			if (SulfurCubeBlockDispenseItemBehavior.dispenseBlock(source.level(), front, stack)) {
-				setSuccess(true);
-				return stack;
-			}
 			if (stack.getItem() instanceof BlockItem b && b.getBlock() instanceof RopeBlock rope && source.level().getBlockState(front).is(rope)) {
 				setSuccess(rope.extend(source.level(), front));
 				if (isSuccess()) stack.shrink(1);
@@ -42,7 +38,7 @@ public final class BuildingHooks {
 
 	public static DispenseItemBehavior dispense(ItemStack stack, DispenseItemBehavior original) {
 		if (!Features.on("dispensers_place_blocks") || !(stack.getItem() instanceof BlockItem) || stack.getItem() instanceof GameMasterBlockItem) return original;
-		return original.getClass() == DefaultDispenseItemBehavior.class || original instanceof SulfurCubeBlockDispenseItemBehavior ? PlaceAny.INSTANCE : original;
+		return original.getClass() == DefaultDispenseItemBehavior.class ? PlaceAny.INSTANCE : original;
 	}
 
 	/** Ladders may hang from a ladder of the same orientation. */

@@ -87,6 +87,6 @@ public final class PistonHooks {
 		if (!Features.on("iron_rod")) return false;
 		BlockState rod = level.getBlockState(target.relative(push.getOpposite())), s = level.getBlockState(target);
 		return rod.getBlock() instanceof IronRodBlock && rod.getValue(RodBlock.FACING) == push && !s.isAir() && s.getDestroySpeed(level, target) >= 0
-			&& s.getPistonPushReaction() != PushReaction.IMMOVEABLE && (!s.hasBlockEntity() || movable(s)) && !(s.getBlock() instanceof PistonBaseBlock && s.getValue(PistonBaseBlock.EXTENDED));
+			&& s.getPistonPushReaction() != PushReaction.BLOCK && (!s.hasBlockEntity() || movable(s)) && !(s.getBlock() instanceof PistonBaseBlock && s.getValue(PistonBaseBlock.EXTENDED));
 	}
 }

@@ -143,7 +143,7 @@ public class AutomationTests {
 		h.runAfterDelay(10, () -> {
 			h.assertContainerContains(new BlockPos(1, 2, 1), Items.DIRT);
 			h.assertItemEntityNotPresent(Items.DIRT);
-			h.assertEntityPresent(EntityTypes.TNT);
+			h.assertEntityPresent(EntityType.TNT);
 			h.killAllEntities();
 			h.succeed();
 		});
@@ -184,7 +184,7 @@ public class AutomationTests {
 	public void obsidianPlateIgnoresMobs(GameTestHelper h) {
 		BlockPos p = new BlockPos(1, 1, 1);
 		h.setBlock(p, Content.block("obsidian_pressure_plate"));
-		h.spawnWithNoFreeWill(EntityTypes.PIG, p);
+		h.spawnWithNoFreeWill(EntityType.PIG, p);
 		h.runAfterDelay(20, () -> {
 			h.assertBlockProperty(p, BlockStateProperties.POWERED, false);
 			h.succeed();
@@ -213,11 +213,11 @@ public class AutomationTests {
 		BlockPos p = new BlockPos(3, 1, 3);
 		h.setBlock(p, Content.block("feeding_trough"));
 		((net.minecraft.world.Container) h.getLevel().getBlockEntity(h.absolutePos(p))).setItem(0, new ItemStack(Items.WHEAT, 64));
-		h.spawn(EntityTypes.COW, new BlockPos(2, 1, 3));
-		h.spawn(EntityTypes.COW, new BlockPos(4, 1, 3));
+		h.spawn(EntityType.COW, new BlockPos(2, 1, 3));
+		h.spawn(EntityType.COW, new BlockPos(4, 1, 3));
 		h.succeedWhen(() -> {
-			h.assertTrue(h.getEntities(EntityTypes.COW).size() >= 3, "calf born");
-			h.assertEntityNotPresent(EntityTypes.EXPERIENCE_ORB);
+			h.assertTrue(h.getEntities(EntityType.COW).size() >= 3, "calf born");
+			h.assertEntityNotPresent(EntityType.EXPERIENCE_ORB);
 		});
 	}
 

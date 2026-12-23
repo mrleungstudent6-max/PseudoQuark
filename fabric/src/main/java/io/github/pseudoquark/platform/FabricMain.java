@@ -18,8 +18,6 @@ import net.fabricmc.fabric.api.resource.conditions.v1.*;
 import net.fabricmc.fabric.api.util.*;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.world.item.Item;
 
 public final class FabricMain implements ModInitializer {
 	/** Data condition: {"condition": "pseudoquark:feature", "feature": "<id>", "option": "<optional switch>"}. */
@@ -50,7 +48,6 @@ public final class FabricMain implements ModInitializer {
 		UseEntityCallback.EVENT.register((p, l, hand, e, hit) -> Hooks.useEntity(p, l, hand, e));
 		UseItemCallback.EVENT.register(Hooks::useItem);
 		PlayerBlockBreakEvents.AFTER.register((l, p, pos, state, be) -> Hooks.afterBreak(l, p, pos, state));
-		ItemClickBehaviorCallback.EVENT.register((inSlot, slot, carried, cursor, action, p) -> Hooks.itemClick(inSlot, slot, carried, cursor, action, p) ? EventResult.DENY : EventResult.PASS);
 		ServerLivingEntityEvents.AFTER_DEATH.register((e, source) -> Hooks.fire(Hooks.DEATH, e, source));
 		ServerEntityEvents.ENTITY_LOAD.register((e, l) -> Hooks.fire(Hooks.ENTITY_LOAD, e, l));
 		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((p, from, to) -> Hooks.fire(Hooks.CHANGED_LEVEL, p, to));
@@ -67,12 +64,6 @@ public final class FabricMain implements ModInitializer {
 			if (extra != null) builder.modifyPools(p -> p.add(extra));
 		});
 		EnchantmentEvents.ALLOW_ENCHANTING.register((e, stack, context) -> ToolHooks.alsoTakes(stack, e) ? TriState.TRUE : TriState.DEFAULT);
-		DefaultItemComponentEvents.MODIFY.register(c -> TweakHooks.defaults(new TweakHooks.ComponentSetter() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				c.modify(item, (b, lookup, i) -> b.set(type, value));
-			}
-		}));
 		PayloadTypeRegistry.serverboundPlay().register(Net.Act.TYPE, Net.Act.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Net.State.TYPE, Net.State.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Net.Emote.TYPE, Net.Emote.CODEC);

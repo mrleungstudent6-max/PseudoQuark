@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponentType;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.item.PqItems;
 import java.util.*;
+import java.util.function.ObjIntConsumer;
 import net.minecraft.core.*;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.component.DataComponents;
@@ -16,8 +17,6 @@ import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
@@ -498,16 +497,19 @@ public final class TweakHooks {
 		});
 	}
 
-	public interface ComponentSetter {
-		<T> void set(Item item, DataComponentType<T> type, T value);
+	/** Burn times of our own items and of torches. Runs whenever the fuel table is built, that is when a world loads and on /reload. */
+	public static void fuels(ObjIntConsumer<Item> out) {
+		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) out.accept(e.item(), e.json().get("fuel").getAsInt());
+		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
+		compost();
 	}
 
-	/** Changed default components of vanilla items. */
-	public static void defaults(ComponentSetter out) {
-			if (!Features.on("utility_recipes")) return;
-			if (Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH))
-				out.set(i, DataComponents.COOKING_FUEL, new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_torch")), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER));
-			if (Features.opt("utility_recipes", "compost_rotten") != 0) for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO))
-				out.set(i, DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	/** Rotten food composts like seeds do; set together with the burn times. */
+	private static void compost() {
+		boolean on = Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;
+		for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO)) {
+			if (on) ComposterBlock.COMPOSTABLES.put(i, 0.3F);
+			else ComposterBlock.COMPOSTABLES.removeFloat(i);
+		}
 	}
 }

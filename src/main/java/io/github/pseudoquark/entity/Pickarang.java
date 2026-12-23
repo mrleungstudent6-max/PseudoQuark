@@ -86,7 +86,7 @@ public class Pickarang extends ThrowableItemProjectile {
 	private void give(ServerLevel l, Player p, ItemStack s) {
 		if (s.isEmpty()) return;
 		if (p == null) spawnAtLocation(l, s);
-		else if (!p.getInventory().add(s)) p.drop(s, false, net.minecraft.util.Prediction.SERVER_ONLY);
+		else if (!p.getInventory().add(s)) p.drop(s, false);
 	}
 
 	private void dropAll(ServerLevel l, Player p) {

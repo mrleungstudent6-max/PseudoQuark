@@ -200,7 +200,7 @@ public class InventoryTests {
 	public void armorStandSwap(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		h.setBlock(1, 1, 1, Blocks.STONE);
-		var stand = h.spawn(EntityTypes.ARMOR_STAND, 1, 2, 1);
+		var stand = h.spawn(EntityType.ARMOR_STAND, 1, 2, 1);
 		stand.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
 		p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
 		p.setShiftKeyDown(true);

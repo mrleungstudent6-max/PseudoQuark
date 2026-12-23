@@ -84,7 +84,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	/** Moves the block at `from` one cell, or reports false when it has to stay. */
 	private static boolean moveLoad(Level l, BlockPos from, BlockPos to) {
 		BlockState load = l.getBlockState(from);
-		if (load.isAir() || load.hasBlockEntity() || load.getDestroySpeed(l, from) < 0 || load.getPistonPushReaction() != PushReaction.PUSH_PULL) return false;
+		if (load.isAir() || load.hasBlockEntity() || load.getDestroySpeed(l, from) < 0 || load.getPistonPushReaction() != PushReaction.NORMAL) return false;
 		FluidState into = l.getFluidState(to);
 		l.setBlock(from, l.getFluidState(from).createLegacyBlock(), 3);
 		BlockState placed = Block.updateFromNeighbourShapes(load, l, to);
@@ -124,7 +124,7 @@ public class RopeBlock extends Block implements SimpleWaterloggedBlock {
 	@Override
 	protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos pos, Player player, BlockHitResult hit) {
 		if (!player.mayBuild()) return InteractionResult.PASS;
-		if (!l.isClientSide() && retract(l, pos) && !player.hasInfiniteMaterials()) player.getInventory().placeItemBackInInventory(new ItemStack(this), net.minecraft.util.Prediction.SERVER_ONLY);
+		if (!l.isClientSide() && retract(l, pos) && !player.hasInfiniteMaterials()) player.getInventory().placeItemBackInInventory(new ItemStack(this));
 		return InteractionResult.SUCCESS;
 	}
 }

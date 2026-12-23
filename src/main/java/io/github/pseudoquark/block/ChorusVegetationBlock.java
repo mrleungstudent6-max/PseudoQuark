@@ -1,5 +1,6 @@
 package io.github.pseudoquark.block;
 
+import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -30,8 +31,15 @@ import org.jspecify.annotations.Nullable;
 
 /** End plant that hops around: on random ticks, when stepped on, when wetted and when fertilised. */
 public class ChorusVegetationBlock extends VegetationBlock implements BonemealableBlock {
+	public static final MapCodec<ChorusVegetationBlock> CODEC = simpleCodec(ChorusVegetationBlock::new);
+
 	public ChorusVegetationBlock(BlockBehaviour.Properties p) {
 		super(p);
+	}
+
+	@Override
+	protected MapCodec<ChorusVegetationBlock> codec() {
+		return CODEC;
 	}
 
 	@Override
@@ -60,7 +68,7 @@ public class ChorusVegetationBlock extends VegetationBlock implements Bonemealab
 			l.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 16, 0.2, 0.2, 0.2, 0.4);
 			l.sendParticles(ParticleTypes.REVERSE_PORTAL, to.getX() + 0.5, to.getY() + 0.3, to.getZ() + 0.5, 16, 0.2, 0.2, 0.2, 0.05);
 			l.playSound(null, to, SoundEvents.CHORUS_FLOWER_GROW, SoundSource.BLOCKS, 0.4F, 1.4F);
-			if (!copy && r.nextInt(100) < Features.opt("chorus_vegetation", "endermite_chance")) EntityTypes.ENDERMITE.spawn(l, pos, EntitySpawnReason.TRIGGERED);
+			if (!copy && r.nextInt(100) < Features.opt("chorus_vegetation", "endermite_chance")) EntityType.ENDERMITE.spawn(l, pos, EntitySpawnReason.TRIGGERED);
 			return true;
 		}
 		return false;
@@ -82,17 +90,17 @@ public class ChorusVegetationBlock extends VegetationBlock implements Bonemealab
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, BonemealSource source) {
+	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
 		return true;
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+	public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+	public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
 		for (int i = 0, n = 2 + r.nextInt(3); i < n; i++) teleport(l, pos, s, true);
 		teleport(l, pos, s, false);
 	}

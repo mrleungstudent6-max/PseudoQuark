@@ -312,7 +312,7 @@ public final class PqItems {
 			Player p = c.getPlayer();
 			if (p == null || !Features.on("slime_bucket")) return InteractionResult.PASS;
 			if (c.getLevel() instanceof ServerLevel l) {
-				var slime = EntityTypes.SLIME.create(l, EntitySpawnReason.BUCKET);
+				var slime = EntityType.SLIME.create(l, EntitySpawnReason.BUCKET);
 				if (slime == null) return InteractionResult.FAIL;
 				slime.setSize(1, true);
 				slime.setPersistenceRequired();
@@ -389,7 +389,7 @@ public final class PqItems {
 		private final boolean glowing;
 
 		FrameItem(Properties p, boolean glowing) {
-			super(EntityTypes.ITEM_FRAME, p);
+			super(EntityType.ITEM_FRAME, p);
 			this.glowing = glowing;
 		}
 

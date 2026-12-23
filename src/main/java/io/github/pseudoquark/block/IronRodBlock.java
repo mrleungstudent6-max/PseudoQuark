@@ -1,5 +1,6 @@
 package io.github.pseudoquark.block;
 
+import com.mojang.serialization.MapCodec;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.entity.*;
 import java.util.*;
@@ -30,9 +31,16 @@ import org.jspecify.annotations.Nullable;
 
 /** Passive end-rod shaped tool head; see PistonHooks for the breaking logic. */
 public class IronRodBlock extends RodBlock {
+	public static final MapCodec<IronRodBlock> CODEC = simpleCodec(IronRodBlock::new);
+
 	public IronRodBlock(BlockBehaviour.Properties p) {
 		super(p);
 		registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
+	}
+
+	@Override
+	protected MapCodec<IronRodBlock> codec() {
+		return CODEC;
 	}
 
 	@Override

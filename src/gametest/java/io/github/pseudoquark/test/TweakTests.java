@@ -16,7 +16,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.monster.cubemob.*;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -190,7 +189,7 @@ public class TweakTests {
 	@GameTest
 	public void chickenRidesHeadAndIsReleased(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.STONE);
-		Chicken c = h.spawnWithNoFreeWill(EntityTypes.CHICKEN, 1, 2, 1);
+		Chicken c = h.spawnWithNoFreeWill(EntityType.CHICKEN, 1, 2, 1);
 		Player p = player(h, ItemStack.EMPTY);
 		h.getLevel().addFreshEntity(p);
 		click(h, p, c);
@@ -203,7 +202,7 @@ public class TweakTests {
 
 	@GameTest
 	public void poisonPotatoStopsGrowth(GameTestHelper h) {
-		Pig pig = h.spawnWithNoFreeWill(EntityTypes.PIG, 1, 2, 1);
+		Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
 		pig.setBaby(true);
 		Player p = player(h, new ItemStack(Items.POISONOUS_POTATO, 64));
 		for (int i = 0; i < 40 && !pig.isAgeLocked(); i++) click(h, p, pig);
@@ -216,10 +215,10 @@ public class TweakTests {
 
 	@GameTest
 	public void pigsHaveLitters(GameTestHelper h) {
-		Pig a = h.spawnWithNoFreeWill(EntityTypes.PIG, 1, 2, 1), b = h.spawnWithNoFreeWill(EntityTypes.PIG, 2, 2, 1);
+		Pig a = h.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1), b = h.spawnWithNoFreeWill(EntityType.PIG, 2, 2, 1);
 		int min = Features.opt("pig_litters", "min"), max = Features.opt("pig_litters", "max");
 		a.spawnChildFromBreeding(h.getLevel(), b);
-		int babies = (int) h.getEntities(EntityTypes.PIG).stream().filter(Pig::isBaby).count();
+		int babies = (int) h.getEntities(EntityType.PIG).stream().filter(Pig::isBaby).count();
 		h.assertTrue(babies >= min && babies <= max, "litter of " + babies);
 		h.succeed();
 	}
@@ -227,19 +226,19 @@ public class TweakTests {
 	@GameTest(maxTicks = 100)
 	public void slimeOnMagmaSplitsIntoMagmaCubes(GameTestHelper h) {
 		for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(x, 1, z, Blocks.MAGMA_BLOCK);
-		Slime s = h.spawnWithNoFreeWill(EntityTypes.SLIME, 2, 2, 2);
+		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 2, 2, 2);
 		s.setSize(2, true);
 		h.runAfterDelay(5, () -> s.kill(h.getLevel()));
 		h.succeedWhen(() -> {
-			h.assertEntityPresent(EntityTypes.MAGMA_CUBE);
-			h.assertEntityNotPresent(EntityTypes.SLIME);
+			h.assertEntityPresent(EntityType.MAGMA_CUBE);
+			h.assertEntityNotPresent(EntityType.SLIME);
 		});
 	}
 
 	@GameTest
 	public void saferFalls(GameTestHelper h) {
-		var rabbit = h.spawnWithNoFreeWill(EntityTypes.RABBIT, 1, 2, 1);
-		var slime = h.spawnWithNoFreeWill(EntityTypes.SLIME, 3, 2, 3);
+		var rabbit = h.spawnWithNoFreeWill(EntityType.RABBIT, 1, 2, 1);
+		var slime = h.spawnWithNoFreeWill(EntityType.SLIME, 3, 2, 3);
 		slime.setSize(1, true);
 		var src = h.getLevel().damageSources().fall();
 		float full = rabbit.getMaxHealth();
@@ -251,8 +250,8 @@ public class TweakTests {
 
 	@GameTest
 	public void vexesDieWithEvoker(GameTestHelper h) {
-		var evoker = h.spawnWithNoFreeWill(EntityTypes.EVOKER, 1, 2, 1);
-		Vex mine = h.spawnWithNoFreeWill(EntityTypes.VEX, 2, 2, 2), wild = h.spawnWithNoFreeWill(EntityTypes.VEX, 3, 2, 3);
+		var evoker = h.spawnWithNoFreeWill(EntityType.EVOKER, 1, 2, 1);
+		Vex mine = h.spawnWithNoFreeWill(EntityType.VEX, 2, 2, 2), wild = h.spawnWithNoFreeWill(EntityType.VEX, 3, 2, 3);
 		mine.setOwner(evoker);
 		evoker.kill(h.getLevel());
 		h.assertTrue(!mine.isAlive() && wild.isAlive(), "only the summoned vex dies");
@@ -262,9 +261,9 @@ public class TweakTests {
 
 	@GameTest
 	public void snowGolemDropsNamedHead(GameTestHelper h) {
-		var golem = h.spawnWithNoFreeWill(EntityTypes.SNOW_GOLEM, 1, 2, 1);
+		var golem = h.spawnWithNoFreeWill(EntityType.SNOW_GOLEM, 1, 2, 1);
 		golem.setCustomName(net.minecraft.network.chat.Component.literal("Tester_1"));
-		var witch = h.spawnWithNoFreeWill(EntityTypes.WITCH, 3, 2, 3);
+		var witch = h.spawnWithNoFreeWill(EntityType.WITCH, 3, 2, 3);
 		golem.hurtServer(h.getLevel(), h.getLevel().damageSources().mobAttack(witch), 1000);
 		h.assertItemEntityPresent(Items.PLAYER_HEAD);
 		h.succeed();
@@ -349,7 +348,7 @@ public class TweakTests {
 
 	@GameTest
 	public void slimeBucketRoundTrip(GameTestHelper h) {
-		Slime s = h.spawnWithNoFreeWill(EntityTypes.SLIME, 1, 2, 1);
+		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 1, 2, 1);
 		s.setSize(1, true);
 		s.setCustomName(net.minecraft.network.chat.Component.literal("Gel"));
 		Player p = player(h, new ItemStack(Items.BUCKET));
@@ -359,7 +358,7 @@ public class TweakTests {
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		p.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
 		h.assertTrue(p.getMainHandItem().is(Items.BUCKET), "bucket returned");
-		var out = h.getEntities(EntityTypes.SLIME);
+		var out = h.getEntities(EntityType.SLIME);
 		h.assertTrue(out.size() == 1 && out.getFirst().getSize() == 1 && out.getFirst().hasCustomName(), "one named slime");
 		h.succeed();
 	}
@@ -368,7 +367,7 @@ public class TweakTests {
 	public void pikesScareOnlyInSight(GameTestHelper h) {
 		h.setBlock(1, 1, 1, Blocks.OAK_FENCE);
 		h.setBlock(1, 2, 1, Blocks.ZOMBIE_HEAD);
-		Zombie z = h.spawnWithNoFreeWill(EntityTypes.ZOMBIE, 4, 1, 1);
+		Zombie z = h.spawnWithNoFreeWill(EntityType.ZOMBIE, 4, 1, 1);
 		h.assertTrue(ToolHooks.nearest(z) != null, "seen");
 		for (int y = 1; y <= 3; y++) for (int zz = 0; zz <= 2; zz++) h.setBlock(2, y, zz, Blocks.STONE);
 		h.assertTrue(ToolHooks.nearest(z) == null, "hidden behind a wall");

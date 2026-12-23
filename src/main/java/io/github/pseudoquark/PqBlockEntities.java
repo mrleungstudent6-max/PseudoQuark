@@ -24,7 +24,7 @@ public final class PqBlockEntities {
 		ENDER_WATCHER = reg("ender_watcher", EnderWatcherBlock.Entity::new);
 		TROUGH = reg("feeding_trough", TroughBlock.Entity::new);
 		MONSTER_BOX = reg("monster_box", MonsterBoxBlock.Entity::new);
-		Content.blocksOfType("chest").forEach(b -> Platform.addValid(BlockEntityTypes.CHEST, b));
-		Content.blocksOfType("furnace").forEach(b -> Platform.addValid(BlockEntityTypes.FURNACE, b));
+		Content.blocksOfType("chest").forEach(b -> Platform.addValid(BlockEntityType.CHEST, b));
+		Content.blocksOfType("furnace").forEach(b -> Platform.addValid(BlockEntityType.FURNACE, b));
 	}
 }

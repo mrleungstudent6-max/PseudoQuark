@@ -5922,7 +5922,7 @@
   "type": "cube",
   "copy": "minecraft:stone",
   "feature": "sturdy_stone",
-  "push": "IMMOVEABLE",
+  "push": "BLOCK",
   "hard": [
    4,
    10
