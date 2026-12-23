@@ -158,6 +158,15 @@ public class ClientTests implements FabricClientGameTest {
 			run(w, "tp @a 0.5 -60 0.5 0 20", "setblock 0 -60 3 pseudoquark:white_stool");
 			c.waitTicks(10);
 			sit(c);
+			// the config command, typed into the chat
+			c.runOnClient(mc -> mc.setScreen(new ChatScreen("/PseudoQuarkconfig", false)));
+			c.waitTicks(3);
+			c.getInput().pressKey(InputConstants.KEY_RETURN);
+			c.waitTicks(5);
+			check(c.computeOnClient(mc -> mc.screen instanceof ConfigScreen), "the command did not open the config screen");
+			c.runOnClient(mc -> mc.screen.onClose());
+			c.waitTicks(3);
+			check(c.computeOnClient(mc -> mc.screen == null), "config screen did not close");
 			// auto walk
 			double z = c.computeOnClient(mc -> mc.player.getZ());
 			run(w, "kill @e[type=!minecraft:player]", "tp @a 0.5 -60 3.5 0 0");

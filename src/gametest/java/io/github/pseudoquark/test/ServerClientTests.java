@@ -17,6 +17,9 @@ public class ServerClientTests implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext c) {
 		// the blurred loading screen is too slow for software rendering in this version
 		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
+		// what Mod Menu does for its settings button
+		var entries = net.fabricmc.loader.api.FabricLoader.getInstance().getEntrypointContainers("modmenu", com.terraformersmc.modmenu.api.ModMenuApi.class);
+		check(entries.stream().anyMatch(e -> e.getProvider().getMetadata().getId().equals(PseudoQuark.ID) && c.computeOnClient(mc -> e.getEntrypoint().getModConfigScreenFactory().create(null) instanceof ConfigScreen)), "no Mod Menu entry");
 		Properties p = new Properties();
 		p.setProperty("level-type", "minecraft:flat");
 		p.setProperty("spawn-protection", "0");
