@@ -68,6 +68,11 @@ public final class Platform {
 		FlammableBlockRegistry.getDefaultInstance().add(b, ignite, burn);
 	}
 
+	/** A lamp whose own colour also reaches the beacon's beam. */
+	public static io.github.pseudoquark.block.SimpleBlocks.CrystalLamp lamp(int rgb, net.minecraft.world.level.block.state.BlockBehaviour.Properties p) {
+		return new io.github.pseudoquark.block.SimpleBlocks.CrystalLamp(rgb, p);
+	}
+
 	public static void strippable(Block from, Block to) {
 		StrippableBlockRegistry.register(from, to);
 	}

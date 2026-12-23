@@ -69,7 +69,7 @@ public final class ForgeMain {
 		.addMain(EntityData.TYPE, EntityData.CODEC, (d, c) -> ForgeClient.apply(d))
 		.build();
 	/** Set right before the loot tables load. */
-	public static volatile HolderGetter.Provider lootRegistries;
+	public static volatile net.minecraft.resources.RegistryOps.RegistryInfoLookup lootRegistries;
 
 	/** Forge opens its registries one at a time; ours are filled in one go, so all of them are opened for that moment. */
 	private static void registerAll() {
@@ -145,7 +145,7 @@ public final class ForgeMain {
 			if (e.level() instanceof ServerLevel l) Hooks.fire(Hooks.LEVEL_TICK, l);
 		});
 		LootTableLoadEvent.BUS.addListener(e -> {
-			if (lootRegistries != null) Common.loot(e.getName(), lootRegistries, e.getTable());
+			if (lootRegistries != null) Common.loot(e.getName(), net.minecraft.resources.RegistryOps.create(JsonOps.INSTANCE, lootRegistries), e.getTable());
 		});
 		if (FMLEnvironment.dist.isClient()) ForgeClient.init(context.getModBusGroup());
 	}

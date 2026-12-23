@@ -38,7 +38,7 @@ public final class Common {
 		for (BiomeRule r : WorldHooks.RULES) if (r.where().test(biome)) placed.get(r.placed()).ifPresent(f -> add.accept(r.step(), f));
 	}
 
-	public static void loot(Identifier id, HolderGetter.Provider registries, LootTable table) {
+	public static void loot(Identifier id, RegistryOps<com.google.gson.JsonElement> registries, LootTable table) {
 		if (!id.getNamespace().equals("minecraft")) return;
 		LootPoolEntryContainer extra = WorldHooks.extraChoice(id);
 		if (extra != null) for (LootPool p : table.pools) {

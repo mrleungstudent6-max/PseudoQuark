@@ -1,8 +1,6 @@
 package io.github.pseudoquark.mixin;
 
 import com.llamalad7.mixinextras.injector.*;
-import com.llamalad7.mixinextras.injector.wrapoperation.*;
-import com.llamalad7.mixinextras.sugar.Local;
 import io.github.pseudoquark.*;
 import io.github.pseudoquark.hooks.*;
 import java.util.List;
@@ -35,12 +33,6 @@ abstract class BeaconBlockEntityMixin implements ToolHooks.RedirectedBeacon {
 		// vanilla decides on effects and activation by whether there are any sections
 		if (self.pseudoquark$beams.isEmpty()) self.beamSections = List.of();
 		else if (self.beamSections.isEmpty()) self.beamSections = List.of(new BeaconBeamOwner.Section(self.pseudoquark$beams.getFirst().color()));
-	}
-
-
-	@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColor()I"))
-	private static int pseudoquark$lampColour(net.minecraft.world.item.DyeColor c, Operation<Integer> op, @Local net.minecraft.world.level.block.BeaconBeamBlock b) {
-		return b instanceof io.github.pseudoquark.block.SimpleBlocks.CrystalLamp ? io.github.pseudoquark.block.SimpleBlocks.CrystalLamp.beam(b) : op.call(c);
 	}
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))

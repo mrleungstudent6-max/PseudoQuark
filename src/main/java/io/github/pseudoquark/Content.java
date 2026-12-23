@@ -92,7 +92,7 @@ public final class Content {
 			case "corundum" -> p -> new CorundumBlock(true, p);
 			case "waxed_corundum" -> p -> new CorundumBlock(false, p);
 			case "cluster" -> p -> new AmethystClusterBlock(7.0F, 10.0F, p);
-			case "crystal_lamp" -> p -> new SimpleBlocks.CrystalLamp(Integer.parseInt(j.get("rgb").getAsString(), 16), p);
+			case "crystal_lamp" -> p -> Platform.lamp(Integer.parseInt(j.get("rgb").getAsString(), 16), p);
 			case "cut_vine" -> SimpleBlocks.CutVine::new;
 			case "stool" -> StoolBlock::new;
 			case "rope" -> RopeBlock::new;

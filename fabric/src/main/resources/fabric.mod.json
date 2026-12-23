@@ -13,6 +13,6 @@
 		"main": ["io.github.pseudoquark.platform.FabricMain"],
 		"client": ["io.github.pseudoquark.client.FabricClient"]
 	},
-	"mixins": ["pseudoquark.mixins.json", { "config": "pseudoquark.client.mixins.json", "environment": "client" }],
+	"mixins": ["pseudoquark.mixins.json", "pseudoquark.fabric.mixins.json", { "config": "pseudoquark.client.mixins.json", "environment": "client" }],
 	"depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
 }
