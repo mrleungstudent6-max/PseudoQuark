@@ -13,7 +13,7 @@ def P(i): return i if ':' in i else f'{NS}:{i}'
 def B(i):  # block texture/model id
     n, p = P(i).split(':'); return f'{n}:block/{p}'
 # loot is described in the short form of newer versions; this spells it out the way this version reads it
-PREDICATES = {'can_shear': {'items': 'minecraft:shears'}, 'can_silk_touch': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}
+PREDICATES = {'can_shear': {'items': ['minecraft:shears']}, 'can_silk_touch': {'enchantments': [{'enchantment': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}
 def predicate(c):
     if isinstance(c, str): return {'condition': 'minecraft:match_tool', 'predicate': PREDICATES[c.split('/')[1]]}
     if 'type' not in c: return c
@@ -33,7 +33,7 @@ def loot(o):
         o['conditions'] = [predicate(x) for x in (c['terms'] if isinstance(c, dict) and c.get('type') == 'minecraft:all_of' else [c])]
     return {k: v if k in ('conditions', 'components') else loot(v) for k, v in o.items()}
 def w(path, obj):
-    if 'loot_table/' in path or 'pseudoquark_inject/' in path: obj = loot(obj)
+    if 'loot_tables/' in path or 'pseudoquark_inject/' in path: obj = loot(obj)
     f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(obj, open(f, 'w'), ensure_ascii=False, indent=1)
 # whatever this version does not have yet is left out of tags
@@ -65,9 +65,9 @@ def clone(kind, src, dst, sub):
 def drop(name, item=None, count=None, cond=None):
     e = {'type': 'minecraft:item', 'name': P(item or name)}
     if count: e['modifier'] = [{'type': 'minecraft:set_count', 'count': count}, {'type': 'minecraft:explosion_decay'}]
-    w(D+f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': cond or {'type': 'minecraft:survives_explosion'}, 'entries': [e], 'rolls': 1}]})
+    w(D+f'loot_tables/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'condition': cond or {'type': 'minecraft:survives_explosion'}, 'entries': [e], 'rolls': 1}]})
 def dropdouble(name, prop='type', val='double'):
-    w(D+f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'entries': [{'type': 'minecraft:item', 'name': P(name), 'modifier': [
+    w(D+f'loot_tables/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'entries': [{'type': 'minecraft:item', 'name': P(name), 'modifier': [
         {'type': 'minecraft:set_count', 'condition': {'type': 'minecraft:match_block', 'blocks': P(name), 'state': {prop: val}}, 'count': 2}, {'type': 'minecraft:explosion_decay'}]}], 'rolls': 1}]})
 SHEAR = {'type': 'minecraft:any_of', 'terms': ['minecraft:tool/can_shear', 'minecraft:tool/can_silk_touch']}
 def cond(*f): return [{'condition': f'{NS}:feature', 'feature': x} for x in f]
@@ -78,8 +78,12 @@ def ingredient(i):
 def recipe(name, feature, body):
     global rcount; rcount += 1
     body = {k: {c: ingredient(i) for c, i in v.items()} if k == 'key' else ingredient(v) if k in ('ingredient', 'ingredients') else v for k, v in body.items()}
+    out = body.get('result') # this version names what comes out with "item", cooking and stonecutting with a plain string
+    if isinstance(out, dict):
+        if 'crafting' in body['type']: body['result'] = {'item': out['id'], **{k: v for k, v in out.items() if k != 'id'}}
+        else: body['result'] = out['id']; body.update({'count': out.get('count', 1)} if 'stonecutting' in body['type'] else {})
     fs = [feature] if isinstance(feature, str) else feature
-    w(D+f'recipe/{name}.json', {'fabric:load_conditions': cond(*fs), **body})
+    w(D+f'recipes/{name}.json', {'fabric:load_conditions': cond(*fs), **body})
 def res(i, n): return {'id': P(i), **({'count': n} if n > 1 else {})}
 def shaped(name, f, pat, key, out, n=1, cat='building'):
     recipe(name, f, {'type': 'minecraft:crafting_shaped', 'category': cat, 'key': key, 'pattern': pat, 'result': res(out, n)})
@@ -93,7 +97,7 @@ _vt = {}
 def rtag(p):
     if p not in _vt:
         out = set()
-        for v in vj(f'data/minecraft/tags/block/{p}.json')['values']:
+        for v in vj(f'data/minecraft/tags/blocks/{p}.json')['values']:
             v = v if isinstance(v, str) else v['id']
             out |= rtag(v[11:]) if v.startswith('#') else {v}
         _vt[p] = out
@@ -233,10 +237,11 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'world.py'), 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'client.py'), encoding='utf-8').read())
 
 # ---------------------------------------------------------------- write
+FOLDER = {'block': 'blocks', 'item': 'items', 'entity_type': 'entity_types'}
 for (n, k, p), v in tags.items():
-    if n == 'minecraft' and not os.path.exists(os.path.join(V, f'data/minecraft/tags/{k}/{p}.json')): print('no vanilla tag', k, p); continue
+    if n == 'minecraft' and not os.path.exists(os.path.join(V, f'data/minecraft/tags/{FOLDER.get(k, k)}/{p}.json')): print('no vanilla tag', k, p); continue
     for x in [x for x in v if isinstance(x, str) and not known(k, x)]: print('not in this version:', k, p, x); v.remove(x)
-    w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
+    w(f'data/{n}/tags/{FOLDER.get(k, k)}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
 # this version draws every block solid unless it is told otherwise: read it off the textures
 def textures(m):
     out, at = {}, m

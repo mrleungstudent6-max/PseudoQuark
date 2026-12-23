@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "duskbound_blocks"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "pseudoquark:duskbound_block"
+ },
+ "result": "pseudoquark:duskbound_wall",
+ "count": 1
+}

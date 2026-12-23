@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "glass_shards"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:gray_shard"
+  }
+ },
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "result": {
+  "item": "minecraft:gray_stained_glass"
+ }
+}

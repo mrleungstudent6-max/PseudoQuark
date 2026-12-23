@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "wooden_posts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "minecraft:stripped_mangrove_log"
+  }
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "item": "pseudoquark:stripped_mangrove_post",
+  "count": 8
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "pseudoquark:shingles"
+ },
+ "result": "pseudoquark:shingle_slab",
+ "count": 2
+}

@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:ashen_vertical_slab"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:ashen_slab"
+ }
+}

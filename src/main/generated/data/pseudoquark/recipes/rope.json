@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "rope"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  }
+ },
+ "pattern": [
+  "SS",
+  "SS",
+  "SS"
+ ],
+ "result": {
+  "item": "pseudoquark:rope",
+  "count": 4
+ }
+}

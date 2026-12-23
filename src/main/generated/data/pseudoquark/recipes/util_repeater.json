@@ -1,0 +1,30 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "shortcuts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "#": {
+   "item": "minecraft:stone"
+  }
+ },
+ "pattern": [
+  "R R",
+  "SRS",
+  "###"
+ ],
+ "result": {
+  "item": "minecraft:repeater"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "minecraft:jungle_slab"
+  }
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "item": "pseudoquark:jungle_vertical_slab",
+  "count": 3
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_planks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:vertical_birch_planks"
+  }
+ ],
+ "result": {
+  "item": "minecraft:birch_planks"
+ }
+}

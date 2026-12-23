@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "industrial_palette"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:rusty_iron_plate_vertical_slab"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:rusty_iron_plate_slab"
+ }
+}

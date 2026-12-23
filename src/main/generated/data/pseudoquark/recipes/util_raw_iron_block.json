@@ -1,0 +1,16 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "raw_blocks"
+  }
+ ],
+ "type": "minecraft:smelting",
+ "cookingtime": 1800,
+ "experience": 6,
+ "ingredient": {
+  "item": "minecraft:raw_iron_block"
+ },
+ "result": "minecraft:iron_block"
+}

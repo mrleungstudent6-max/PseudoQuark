@@ -1,0 +1,19 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "raw_ore_bricks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "pseudoquark:raw_copper_bricks"
+  }
+ ],
+ "result": {
+  "item": "minecraft:raw_copper",
+  "count": 9
+ }
+}

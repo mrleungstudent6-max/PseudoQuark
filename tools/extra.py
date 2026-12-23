@@ -7,12 +7,12 @@ for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'featu
     en[f'feature.{NS}.{i}'] = n; zh[f'feature.{NS}.{i}'] = z
 w('pseudoquark_features.json', feats); ids = {x['id'] for x in feats}
 missing = {m['feature'] for m in manifest} - ids; assert not missing, missing
-for f_ in glob.glob(os.path.join(ROOT, D, 'recipe', '*.json')):
+for f_ in glob.glob(os.path.join(ROOT, D, 'recipes', '*.json')):
     for c_ in json.load(open(f_))['fabric:load_conditions']: assert c_['feature'] in ids, (f_, c_)
 for c_, n, z in (('automation', 'Automation', '自動化'), ('building', 'Building', '建築'), ('client', 'Client', '客戶端'), ('management', 'Management', '管理'), ('tools', 'Tools', '工具'), ('tweaks', 'Tweaks', '調整'), ('world', 'World', '世界')): en[f'category.{NS}.{c_}'] = n; zh[f'category.{NS}.{c_}'] = z
 
 f = 'utility_recipes'
-_r0 = set(glob.glob(os.path.join(ROOT, D, 'recipe', '*.json')))
+_r0 = set(glob.glob(os.path.join(ROOT, D, 'recipes', '*.json')))
 for k in VW: shaped(f'util_{k}_chest_from_logs', f, ['###', '# #', '###'], {'#': WOODS[k]['log']}, 'minecraft:chest', 4)
 for col in COLORS: shapeless(f'util_{col}_wool_redye', f, ['#minecraft:wool', f'minecraft:{col}_dye'], f'minecraft:{col}_wool')
 shaped('util_bread', f, ['##', '# '], {'#': 'minecraft:wheat'}, 'minecraft:bread', 1, 'misc'); shaped('util_paper', f, ['##', '# '], {'#': 'minecraft:sugar_cane'}, 'minecraft:paper', 3, 'misc'); shaped('util_cookie', f, ['W ', 'CW'], {'W': 'minecraft:wheat', 'C': 'minecraft:cocoa_beans'}, 'minecraft:cookie', 8, 'misc')
@@ -23,10 +23,10 @@ for k in ('iron', 'gold', 'copper'):
 shaped('util_hopper_logs', f, ['ILI', 'ILI', ' I '], {'I': 'minecraft:iron_ingot', 'L': '#minecraft:logs'}, 'minecraft:hopper', 1, 'redstone'); shaped('util_repeater', f, ['R R', 'SRS', '###'], {'R': 'minecraft:redstone', 'S': 'minecraft:stick', '#': 'minecraft:stone'}, 'minecraft:repeater', 1, 'redstone')
 shaped('util_dispenser_from_dropper', f, [' SI', 'SDI', ' SI'], {'S': 'minecraft:stick', 'I': 'minecraft:string', 'D': 'minecraft:dropper'}, 'minecraft:dispenser', 1, 'redstone')
 for k in ('chest', 'hopper', 'furnace', 'tnt'): 
-    if k == 'chest': shaped('util_chest_minecart', f, ['ICI', 'III'], {'I': 'minecraft:iron_ingot', 'C': '#c:chests/wooden'}, 'minecraft:chest_minecart', 1, 'equipment')
+    if k == 'chest': shaped('util_chest_minecart', f, ['ICI', 'III'], {'I': 'minecraft:iron_ingot', 'C': ['minecraft:chest', 'minecraft:trapped_chest']}, 'minecraft:chest_minecart', 1, 'equipment')
 # every utility recipe group has its own switch
 GROUPS = [('chest_from_logs', '_chest_from_logs'), ('redye', '_redye'), ('coral_dye', '_coral_dye'), ('raw_blocks', 'util_raw_'), ('compact_food', ('util_bread', 'util_paper', 'util_cookie')), ('charcoal_dye', 'charcoal'), ('shortcuts', '')]
-for f_ in set(glob.glob(os.path.join(ROOT, D, 'recipe', '*.json'))) - _r0:
+for f_ in set(glob.glob(os.path.join(ROOT, D, 'recipes', '*.json'))) - _r0:
     b = os.path.basename(f_)[:-5]; j = json.load(open(f_))
     g = next(g for g, m in GROUPS if any(x in b for x in ((m,) if isinstance(m, str) else m)))
     j['fabric:load_conditions'][0]['option'] = g; json.dump(j, open(f_, 'w'), indent=1)

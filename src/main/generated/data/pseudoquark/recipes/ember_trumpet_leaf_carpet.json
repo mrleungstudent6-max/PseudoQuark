@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "leaf_carpet"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:ember_trumpet_leaves"
+  }
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "item": "pseudoquark:ember_trumpet_leaf_carpet",
+  "count": 3
+ }
+}

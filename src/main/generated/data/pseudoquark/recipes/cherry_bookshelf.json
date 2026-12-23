@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_bookshelves"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "minecraft:cherry_planks"
+  },
+  "X": {
+   "item": "minecraft:book"
+  }
+ },
+ "pattern": [
+  "###",
+  "XXX",
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:cherry_bookshelf"
+ }
+}

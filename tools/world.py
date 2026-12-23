@@ -43,6 +43,6 @@ for e_ in sp['underground_water_creature']: e_['weight'] = 30
 b['features'][9] = ['minecraft:glow_lichen', P('weald_floor'), P('weald_giant')]; b['features'][6].append(P('weald_lapis'))
 w(WG+'biome/glimmering_weald.json', b)
 for t in ('is_overworld',): tag('worldgen/biome', f'minecraft:{t}', P('glimmering_weald'))
-w(D+'loot_table/gameplay/monster_box.json', {'type': 'minecraft:entity', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': .35}, 'entries': [
+w(D+'loot_tables/gameplay/monster_box.json', {'type': 'minecraft:entity', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': .35}, 'entries': [
     {'type': 'minecraft:item', 'name': n_, 'weight': w_, **({'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 1, 'max': m_}}]} if m_ > 1 else {})}
     for n_, w_, m_ in (('minecraft:infested_deepslate', 6, 3), ('minecraft:infested_stone', 6, 3), ('minecraft:coal', 12, 4), ('minecraft:raw_iron', 10, 3), ('minecraft:raw_copper', 10, 5), ('minecraft:raw_gold', 6, 2), ('minecraft:lapis_lazuli', 6, 4), ('minecraft:redstone', 8, 4), ('minecraft:emerald', 2, 1), ('minecraft:diamond', 1, 1), (P('monster_box'), 2, 1))]}]})

@@ -1,0 +1,24 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "coral_dye"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "item": "minecraft:brain_coral"
+   },
+   {
+    "item": "minecraft:brain_coral_fan"
+   }
+  ]
+ ],
+ "result": {
+  "item": "minecraft:pink_dye"
+ }
+}

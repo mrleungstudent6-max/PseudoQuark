@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "minecraft:polished_andesite_slab"
+  },
+  {
+   "item": "minecraft:polished_andesite_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:polished_andesite"
+ }
+}

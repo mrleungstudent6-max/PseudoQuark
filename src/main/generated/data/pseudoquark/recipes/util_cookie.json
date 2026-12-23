@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "compact_food"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "C": {
+   "item": "minecraft:cocoa_beans"
+  }
+ },
+ "pattern": [
+  "W ",
+  "CW"
+ ],
+ "result": {
+  "item": "minecraft:cookie",
+  "count": 8
+ }
+}

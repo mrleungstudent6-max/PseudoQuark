@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "midori"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:midori_slab"
+  },
+  {
+   "item": "pseudoquark:midori_slab"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:midori_block"
+ }
+}

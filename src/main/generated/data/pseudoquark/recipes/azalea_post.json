@@ -1,0 +1,28 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "wooden_posts"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:azalea_log"
+  }
+ },
+ "pattern": [
+  "#",
+  "#",
+  "#"
+ ],
+ "result": {
+  "item": "pseudoquark:azalea_post",
+  "count": 8
+ }
+}

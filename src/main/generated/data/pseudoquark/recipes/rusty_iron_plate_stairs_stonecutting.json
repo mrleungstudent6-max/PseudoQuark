@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "industrial_palette"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "pseudoquark:rusty_iron_plate"
+ },
+ "result": "pseudoquark:rusty_iron_plate_stairs",
+ "count": 1
+}

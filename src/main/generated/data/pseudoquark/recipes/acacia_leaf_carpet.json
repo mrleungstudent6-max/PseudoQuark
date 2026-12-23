@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "leaf_carpet"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "minecraft:acacia_leaves"
+  }
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "item": "pseudoquark:acacia_leaf_carpet",
+  "count": 3
+ }
+}

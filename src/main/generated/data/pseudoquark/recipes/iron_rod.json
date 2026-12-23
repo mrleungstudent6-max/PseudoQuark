@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "iron_rod"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "item": "minecraft:iron_block"
+  }
+ },
+ "pattern": [
+  "I",
+  "I",
+  "P"
+ ],
+ "result": {
+  "item": "pseudoquark:iron_rod"
+ }
+}

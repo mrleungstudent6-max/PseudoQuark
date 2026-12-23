@@ -1,0 +1,31 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "variant_ladders"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:azalea_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  "S S",
+  "S#S",
+  "S S"
+ ],
+ "result": {
+  "item": "pseudoquark:azalea_ladder",
+  "count": 4
+ }
+}

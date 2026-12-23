@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "soul_sandstone"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:smooth_soul_sandstone_vertical_slab"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:smooth_soul_sandstone_slab"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "raw_blocks"
+  }
+ ],
+ "type": "minecraft:blasting",
+ "cookingtime": 900,
+ "experience": 6,
+ "ingredient": {
+  "item": "minecraft:raw_copper_block"
+ },
+ "result": "minecraft:copper_block"
+}

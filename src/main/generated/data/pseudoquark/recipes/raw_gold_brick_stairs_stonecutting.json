@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "raw_ore_bricks"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "pseudoquark:raw_gold_bricks"
+ },
+ "result": "pseudoquark:raw_gold_brick_stairs",
+ "count": 1
+}

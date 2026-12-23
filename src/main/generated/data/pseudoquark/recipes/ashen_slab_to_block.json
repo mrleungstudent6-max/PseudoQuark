@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:ashen_slab"
+  },
+  {
+   "item": "pseudoquark:ashen_slab"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:ashen_planks"
+ }
+}

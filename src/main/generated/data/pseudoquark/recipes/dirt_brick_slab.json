@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:dirt_bricks"
+  }
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:dirt_brick_slab",
+  "count": 6
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_stone_variants"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:diorite_bricks"
+  }
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:diorite_brick_slab",
+  "count": 6
+ }
+}

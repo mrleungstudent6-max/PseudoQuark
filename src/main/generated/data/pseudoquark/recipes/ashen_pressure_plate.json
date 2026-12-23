@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": {
+   "item": "pseudoquark:ashen_planks"
+  }
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "item": "pseudoquark:ashen_pressure_plate"
+ }
+}

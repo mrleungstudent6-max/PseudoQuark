@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "new_stone_types"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:jasper_bricks"
+  }
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:jasper_brick_slab",
+  "count": 6
+ }
+}

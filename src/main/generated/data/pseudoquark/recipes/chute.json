@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "chute"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  "WWW",
+  "S S",
+  " W "
+ ],
+ "result": {
+  "item": "pseudoquark:chute",
+  "count": 4
+ }
+}

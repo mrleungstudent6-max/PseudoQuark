@@ -1,0 +1,19 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "charcoal_dye"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:charcoal"
+  }
+ ],
+ "result": {
+  "item": "minecraft:black_dye"
+ }
+}

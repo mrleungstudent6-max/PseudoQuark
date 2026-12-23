@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "obsidian_pressure_plate"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": {
+   "item": "minecraft:obsidian"
+  }
+ },
+ "pattern": [
+  "##"
+ ],
+ "result": {
+  "item": "pseudoquark:obsidian_pressure_plate"
+ }
+}

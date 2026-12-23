@@ -1,0 +1,30 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "japanese_palette"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "B": {
+   "item": "minecraft:bamboo"
+  },
+  "T": {
+   "item": "minecraft:torch"
+  }
+ },
+ "pattern": [
+  "PBP",
+  "BTB",
+  "PBP"
+ ],
+ "result": {
+  "item": "pseudoquark:paper_lantern",
+  "count": 4
+ }
+}

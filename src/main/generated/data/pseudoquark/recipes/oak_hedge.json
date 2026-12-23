@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "hedges"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "L": {
+   "item": "minecraft:oak_leaves"
+  },
+  "W": {
+   "item": "minecraft:oak_log"
+  }
+ },
+ "pattern": [
+  "L",
+  "W"
+ ],
+ "result": {
+  "item": "pseudoquark:oak_hedge",
+  "count": 2
+ }
+}

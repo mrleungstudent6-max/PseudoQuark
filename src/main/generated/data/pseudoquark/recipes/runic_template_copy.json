@@ -1,0 +1,34 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "runic_etching"
+  },
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "corundum"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "C": {
+   "tag": "pseudoquark:corundum"
+  },
+  "T": {
+   "item": "pseudoquark:runic_template"
+  },
+  "S": {
+   "item": "minecraft:cobblestone"
+  }
+ },
+ "pattern": [
+  "CTC",
+  "CSC",
+  "CCC"
+ ],
+ "result": {
+  "item": "pseudoquark:runic_template",
+  "count": 2
+ }
+}

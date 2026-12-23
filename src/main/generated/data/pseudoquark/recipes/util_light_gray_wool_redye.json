@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "redye"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "tag": "minecraft:wool"
+  },
+  {
+   "item": "minecraft:light_gray_dye"
+  }
+ ],
+ "result": {
+  "item": "minecraft:light_gray_wool"
+ }
+}

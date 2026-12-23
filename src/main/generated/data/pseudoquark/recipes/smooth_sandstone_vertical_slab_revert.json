@@ -1,0 +1,18 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "vertical_slabs"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:smooth_sandstone_vertical_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:smooth_sandstone_slab"
+ }
+}

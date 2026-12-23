@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "framed_glass"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:framed_glass"
+  },
+  "D": {
+   "item": "minecraft:pink_dye"
+  }
+ },
+ "pattern": [
+  "###",
+  "#D#",
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:pink_framed_glass",
+  "count": 8
+ }
+}

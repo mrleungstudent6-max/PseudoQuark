@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "minecraft:light_gray_terracotta"
+ },
+ "result": "pseudoquark:light_gray_shingle_stairs",
+ "count": 1
+}

@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "stools"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "minecraft:light_blue_wool"
+  },
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  }
+ },
+ "pattern": [
+  "#",
+  "S"
+ ],
+ "result": {
+  "item": "pseudoquark:light_blue_stool"
+ }
+}

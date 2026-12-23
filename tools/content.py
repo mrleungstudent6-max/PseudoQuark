@@ -170,10 +170,10 @@ for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 
         log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'cherry_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
-    s = k+'_sapling'; lt = vj('data/minecraft/loot_table/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
+    s = k+'_sapling'; lt = vj('data/minecraft/loot_tables/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
     js.pop('random_sequence', None); js['pools'] = js['pools'][:2]
     if extra: js['pools'].append(extra)
-    w(D+f'loot_table/blocks/{i}.json', js); LEAVES[k] = dict(id=P(i), tex=B(i), tint=None, f=f, log=log)
+    w(D+f'loot_tables/blocks/{i}.json', js); LEAVES[k] = dict(id=P(i), tex=B(i), tint=None, f=f, log=log)
     block(s, 'sapling', 'oak_sapling', f, n+' Sapling', z+'樹苗', tree=k); save(s, sapling_tex(s, c)); model(s, 'cross', {'cross': B(s)}); state(s, {'variants': {'': {'model': mid(s)}}}); flat(s, B(s)); drop(s); tag('block', 'saplings', P(s)); tag('item', 'saplings', P(s))
 woodset('ashen', 'ashen_wood', 'Ashen', '灰燼', hexc('8f8780'), hexc('4a4644'))
 fruit = {'condition': {'type': 'minecraft:all_of', 'terms': [{'type': 'minecraft:survives_explosion'}, {'type': 'minecraft:table_bonus', 'chances': [.03, .04, .05, .07], 'enchantment': 'minecraft:fortune'}]}, 'entries': [{'type': 'minecraft:item', 'name': P('enchanted_fruit')}], 'rolls': 1}
@@ -200,7 +200,7 @@ for k, W in WOODS.items():
             while x < 15:
                 wd = int(r.integers(1, 3)); h = int(r.integers(4, 7)); cc = hexc(['8a2f2f', '2f5a8a', '3f7a3f', 'b08a3a', '6a3f7a', 'c9c0a8'][r.integers(0, 6)]); a[y0+6-h:y0+6, x:min(15, x+wd)] = cc; a[y0+6-h, x:min(15, x+wd)] = cc*1.25; x += wd
         save(i, a); block(i, 'cube', 'bookshelf', 'variant_bookshelves', derive=('bookshelf', pl)); model(i, 'cube_column', {'end': W['ptex'], 'side': B(i)}); one(i); itemdef(i, mid(i))
-        w(D+f'loot_table/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'entries': [{'type': 'minecraft:alternatives', 'children': [{'type': 'minecraft:item', 'condition': 'minecraft:tool/can_silk_touch', 'name': P(i)}, {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_count', 'count': 3}, {'type': 'minecraft:explosion_decay'}]}]}], 'rolls': 1}]})
+        w(D+f'loot_tables/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'entries': [{'type': 'minecraft:alternatives', 'children': [{'type': 'minecraft:item', 'condition': 'minecraft:tool/can_silk_touch', 'name': P(i)}, {'type': 'minecraft:item', 'name': 'minecraft:book', 'modifier': [{'type': 'minecraft:set_count', 'count': 3}, {'type': 'minecraft:explosion_decay'}]}]}], 'rolls': 1}]})
         tag('block', 'enchantment_power_provider', P(i)); shaped(i, wf(k, 'variant_bookshelves'), ['###', 'XXX', '###'], {'#': pl, 'X': 'minecraft:book'}, i)
         i = f'{k}_ladder'; save(i, ladder_tex(i, c)); block(i, 'ladder', 'ladder', 'variant_ladders', derive=('ladder', pl)); clone('models/block', 'ladder', i, [('block/ladder', B(i))]); clone('blockstates', 'ladder', i, [('minecraft:block/ladder', mid(i))]); flat(i, B(i)); drop(i); tag('block', 'climbable', P(i))
         shaped(i, wf(k, 'variant_ladders'), ['S S', 'S#S', 'S S'], {'#': pl, 'S': 'minecraft:stick'}, i, 4)
@@ -298,12 +298,12 @@ save('mud_brick_lattice', grid_alpha('mud_brick_lattice', c, 5, 2)); pane('mud_b
 
 f = 'more_potted_plants'
 def exists(t): return os.path.exists(os.path.join(V, f'assets/minecraft/textures/block/{t}.png'))
-for p, t in {'short_grass': 'short_grass', 'beetroots': 'beetroots_stage3', 'sweet_berry_bush': 'sweet_berry_bush_stage3', 'carrots': 'carrots_stage3', 'potatoes': 'potatoes_stage3', 'wheat': 'wheat_stage7', 'nether_wart': 'nether_wart_stage2', 'cocoa': None, 'sea_pickle': None, 'sugar_cane': 'sugar_cane', 'vine': 'vine', 'cave_vines': 'cave_vines', 'chorus_flower': None, 'weeping_vines': 'weeping_vines', 'twisting_vines': 'twisting_vines', 'nether_sprouts': 'nether_sprouts',
+for p, t in {'grass': 'grass', 'beetroots': 'beetroots_stage3', 'sweet_berry_bush': 'sweet_berry_bush_stage3', 'carrots': 'carrots_stage3', 'potatoes': 'potatoes_stage3', 'wheat': 'wheat_stage7', 'nether_wart': 'nether_wart_stage2', 'cocoa': None, 'sea_pickle': None, 'sugar_cane': 'sugar_cane', 'vine': 'vine', 'cave_vines': 'cave_vines', 'chorus_flower': None, 'weeping_vines': 'weeping_vines', 'twisting_vines': 'twisting_vines', 'nether_sprouts': 'nether_sprouts',
     'large_fern': 'large_fern_top', 'tall_grass': 'tall_grass_top', 'lilac': 'lilac_top', 'rose_bush': 'rose_bush_top', 'peony': 'peony_top', 'sunflower': 'sunflower_front', 'pitcher_plant': 'pitcher_crop_top_stage_4', 'small_dripleaf': None, 'hanging_roots': 'hanging_roots', 'short_dry_grass': 'short_dry_grass', 'tall_dry_grass': 'tall_dry_grass', 'bush': 'bush', 'firefly_bush': 'firefly_bush', 'cactus_flower': 'cactus_flower', 'glow_lichen': 'glow_lichen', 'pink_petals': 'pink_petals'}.items():
     if t is None or not exists(t): continue
-    i = 'potted_'+p; tint = p in ('short_grass', 'large_fern', 'tall_grass', 'bush', 'vine', 'sugar_cane'); block(i, 'potted', 'flower_pot', f, derive=('potted', 'minecraft:'+p), plant='minecraft:'+p, noitem=True, tintof='minecraft:short_grass' if tint else None, light=2 if p == 'firefly_bush' else 0)
+    i = 'potted_'+{'grass': 'short_grass'}.get(p, p); tint = p in ('grass', 'large_fern', 'tall_grass', 'bush', 'vine', 'sugar_cane'); block(i, 'potted', 'flower_pot', f, derive=('potted', 'minecraft:'+p), plant='minecraft:'+p, noitem=True, tintof='minecraft:grass' if tint else None, light=2 if p == 'firefly_bush' else 0)
     model(i, ('tinted_' if tint else '')+'flower_pot_cross', {'plant': 'minecraft:block/'+t}); one(i); tag('block', 'flower_pots', P(i))
-    w(D+f'loot_table/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flower_pot'}], 'rolls': 1}, {'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:'+{'beetroots': 'beetroot_seeds', 'sweet_berry_bush': 'sweet_berries', 'carrots': 'carrot', 'potatoes': 'potato', 'wheat': 'wheat_seeds', 'cave_vines': 'glow_berries'}.get(p, p)}], 'rolls': 1}]})
+    w(D+f'loot_tables/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flower_pot'}], 'rolls': 1}, {'condition': {'type': 'minecraft:survives_explosion'}, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:'+{'beetroots': 'beetroot_seeds', 'sweet_berry_bush': 'sweet_berries', 'carrots': 'carrot', 'potatoes': 'potato', 'wheat': 'wheat_seeds', 'cave_vines': 'glow_berries'}.get(p, p)}], 'rolls': 1}]})
 en[f'{NS}.derived.potted'] = 'Potted %s'; zh[f'{NS}.derived.potted'] = '%s盆栽'
 
 f = 'more_stone_variants'
@@ -400,7 +400,7 @@ for p in sorted(glob.glob(os.path.join(V, 'assets/minecraft/blockstates/*_slab.j
     vslab(k[:-5]+'_vertical_slab', 'minecraft:'+k, 'minecraft:'+k, f, {q: t[q] for q in ('top', 'side', 'bottom')})
     # slabs -> block
     d = s['type=double']; dn = (d[0] if isinstance(d, list) else d)['model'].split('/')[-1]; dn = {'smooth_stone_slab_double': 'smooth_stone', 'stone_brick': 'stone_bricks'}.get(dn, dn)
-    if os.path.exists(os.path.join(V, f'data/minecraft/loot_table/blocks/{dn}.json')): shapeless(k+'_to_block', 'slabs_to_blocks', ['minecraft:'+k]*2, 'minecraft:'+dn)
+    if os.path.exists(os.path.join(V, f'data/minecraft/loot_tables/blocks/{dn}.json')): shapeless(k+'_to_block', 'slabs_to_blocks', ['minecraft:'+k]*2, 'minecraft:'+dn)
 
 f = 'rope'; i = f; block(i, 'rope', 'white_wool', f, 'Rope', '繩索', hard=[.5, .5]); a = np.zeros((16, 16, 4)); r = rng(i)
 for y in range(16): a[y, 7:9] = [*(hexc('b8935a')*(1 if (y//2) % 2 else .75)), 255]
@@ -478,10 +478,9 @@ item('dirty_shard', f, 'Dirty Glass Shard', '骯髒玻璃碎片'); shard('dirty_
 for col in COLORS:
     i = col+'_shard'; manifest.append({'id': i, 'type': 'item', 'feature': f, 'item': True, 'name': ['shard', CNAME(col)]}); shard(i, RGB[col]); flat(i); tag('item', f'{NS}:shards', P(i)); shaped(col+'_glass_from_shards', f, ['##', '##'], {'#': P(i)}, f'minecraft:{col}_stained_glass')
 i = 'dirty_glass'; a = np.zeros((16, 16, 4)); a[..., :3] = hexc('6a5030'); a[..., 3] = 140; a[[0, 15], :, 3] = 255; a[:, [0, 15], 3] = 255; save(i, a); cube(i, 'glass', f, 'Dirty Glass', '骯髒玻璃'); manifest[-1]['type'] = 'glass'; shaped(i, f, ['##', '##'], {'#': f'#{NS}:shards'}, i)
-w(D+f'loot_table/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:alternatives', 'children': [{'type': 'minecraft:item', 'condition': 'minecraft:tool/can_silk_touch', 'name': P(i)}, {'type': 'minecraft:item', 'name': P('dirty_shard'), 'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}}]}]}]}]})
+w(D+f'loot_tables/blocks/{i}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:alternatives', 'children': [{'type': 'minecraft:item', 'condition': 'minecraft:tool/can_silk_touch', 'name': P(i)}, {'type': 'minecraft:item', 'name': P('dirty_shard'), 'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}}]}]}]}]})
 pane(i+'_pane', 'glass_pane', f, B(i), B(i), 'Dirty Glass Pane', '骯髒玻璃片'); drop(i+'_pane', cond='minecraft:tool/can_silk_touch'); shaped(i+'_pane', f, ['###', '###'], {'#': P(i)}, i+'_pane', 16)
 f = 'pickarang'; item(f, f, 'Pickarang', '迴旋鎬', type='pickarang'); sprite(['', '    dddddd', '   dcccccckd', '  dccddddddk', '  dcd     dkd', '  dcd      dd', '  dcd', '  dcd', '  dccd', '   dkd', '   dkkd', '    dkd', '     dd'], {'d': '2a7a78', 'c': '6af0e0', 'k': '6b4a2b'}, f); shaped(f, f, ['DWH', '  W', '  D'], {'D': 'minecraft:diamond', 'W': '#minecraft:planks', 'H': 'minecraft:diamond_pickaxe'}, f, 1, 'equipment')
-for t in ('mining', 'mining_loot', 'durability', 'vanishing'): tag('item', f'enchantable/{t}', P(f))
 f = 'runic_etching'; item('runic_template', f, 'Runic Etching Template', '符文蝕刻模板'); sprite(['', '    kkkkkkkk', '   kbbbbbbbbk', '   kbbgbbgbbk', '   kbbbggbbbk', '   kbgbggbgbk', '   kbbgbbgbbk', '   kbbgbbgbbk', '   kbgbggbgbk', '   kbbbggbbbk', '   kbbgbbgbbk', '   kbbbbbbbbk', '    kkkkkkkk'], {'k': '2a2a30', 'b': '5a5a66', 'g': 'b04af0'}, 'runic_template'); shaped('runic_template_copy', [f, 'corundum'], ['CTC', 'CSC', 'CCC'], {'C': f'#{NS}:corundum', 'T': P('runic_template'), 'S': 'minecraft:cobblestone'}, 'runic_template', 2, 'misc')
 recipe('runic_etching', f, {'type': f'{NS}:runic_etching'})
 f = 'pathfinder_maps'; item('pathfinder_quill', f, "Pathfinder's Quill", '尋路者羽毛筆', type='quill'); sprite(['', '           ww', '          wwg', '         wwwg', '        wwwg', '       wwwgg', '      wwwgg', '      wwgg', '     wggg', '     kg', '    k', '   k', '  kbbb', '   bbb'], {'w': 'f4f0e4', 'g': 'c8c0a8', 'k': '3a3a3a', 'b': '2a4a8a'}, 'pathfinder_quill')
@@ -490,14 +489,14 @@ AMB = [('drips', 'Drips', '滴水'), ('ocean', 'Ocean', '海洋'), ('rain', 'Rai
 for k, (i, n, z) in enumerate(AMB):
     q = 'music_disc_'+i; item(q, f, 'Ambience Disc - '+n, '環境唱片 - '+z, type='disc', song=i); c = '%02x%02x%02x' % tuple(int(v) for v in np.clip(hexc(['3a7ac8', '2a5a9a', '5a7a9a', 'b8c8d0', 'e87a2a', 'c8a03a', '4a9a3a', '8ac8e8'][k]), 0, 255))
     sprite(['', '', '', '     kkkkkk', '   kkddddddkk', '  kddddddddddk', '  kdddcccdddlk', ' kdddccwccdddlk', ' kdddccwccddllk', '  kdddcccdddlk', '  kddddddddllk', '   kkddddddkk', '     kkkkkk'], {'k': '14141a', 'd': '2f2f38', 'l': '4a4a56', 'c': c, 'w': 'f0f0f0'}, q)
-    w(D+f'jukebox_song/{i}.json', {'comparator_output': k+1, 'description': {'translate': f'item.{NS}.{q}'}, 'length_in_seconds': 86400.0, 'sound_event': {'sound_id': f'{NS}:ambience.{i}'}}); tag('item', f'{NS}:ambience_discs', P(q))
+    manifest[-1]['signal'] = k+1; en[f'item.{NS}.{q}.desc'] = en[f'item.{NS}.{q}']; zh[f'item.{NS}.{q}.desc'] = zh[f'item.{NS}.{q}']; tag('item', f'{NS}:ambience_discs', P(q)); tag('item', 'music_discs', P(q))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), encoding='utf-8').read())
 
 # sheared vine: a vine that no longer spreads
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
+w(D+'tags/blocks/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks
 tag('item', f'{NS}:wide_hoes', 'minecraft:diamond_hoe'); tag('item', f'{NS}:wide_hoes', 'minecraft:netherite_hoe')
@@ -508,7 +507,7 @@ tag('entity_type', f'{NS}:pettable', 'minecraft:wolf')
 for t_ in ('minecraft:warden', 'minecraft:wither', 'minecraft:ender_dragon', 'minecraft:elder_guardian', '#minecraft:raiders'): tag('entity_type', f'{NS}:ignores_skull_pikes', t_)
 for t_ in ('fence', ): tag('block', f'{NS}:skull_pike_posts', '#minecraft:fences')
 for t_ in ('skeleton_skull', 'wither_skeleton_skull', 'zombie_head', 'creeper_head', 'piglin_head'): tag('block', f'{NS}:skull_pikes', f'minecraft:{t_}')
-for t_ in ('short_grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'bush', 'short_dry_grass', 'tall_dry_grass', 'nether_sprouts', 'crimson_roots', 'warped_roots', 'sugar_cane'): tag('block', f'{NS}:hoe_harvestable', f'minecraft:{t_}')
+for t_ in ('grass', 'tall_grass', 'fern', 'large_fern', 'dead_bush', 'bush', 'short_dry_grass', 'tall_dry_grass', 'nether_sprouts', 'crimson_roots', 'warped_roots', 'sugar_cane'): tag('block', f'{NS}:hoe_harvestable', f'minecraft:{t_}')
 w('pseudoquark_inject/clear_shard.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:inverted', 'term': 'minecraft:tool/can_silk_touch'}, 'entries': [{'type': 'minecraft:item', 'name': P('clear_shard'), 'modifier': [{'type': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2, 'max': 4}}, {'type': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:uniform_bonus_count', 'parameters': {'bonusMultiplier': 1}}, {'type': 'minecraft:limit_count', 'limit': {'max': 4}}, {'type': 'minecraft:explosion_decay'}]}]}]})
 for col in COLORS:
     j_ = json.load(open(os.path.join(ROOT, 'pseudoquark_inject/clear_shard.json'))); j_['pools'][0]['entries'][0]['name'] = P(col+'_shard'); w(f'pseudoquark_inject/{col}_shard.json', j_)
@@ -516,13 +515,11 @@ recipe('dye_item_frame', 'dyeable_item_frames', {'type': f'{NS}:dye_item_frame'}
 
 # ---- data used by the tool hooks
 def inject(name, chance, entries): w(f'pseudoquark_inject/{name}.json', {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'condition': {'type': 'minecraft:random_chance', 'chance': chance}, 'entries': entries}]})
-ench = sorted(x[:-5] for x in os.listdir(os.path.join(V, 'data/minecraft/enchantment')) if x.endswith('.json') and vj('data/minecraft/enchantment/'+x)['max_level'] > 1)
-tomes = [{'type': 'minecraft:item', 'name': P('ancient_tome'), 'modifier': [{'type': 'minecraft:set_components', 'components': {'pseudoquark:tome': 'minecraft:'+e}}]} for e in ench]
+# enchantments are code in this version; these have more than one level
+ench = sorted('protection fire_protection feather_falling blast_protection projectile_protection respiration thorns depth_strider frost_walker soul_speed swift_sneak sharpness smite bane_of_arthropods knockback fire_aspect looting sweeping efficiency unbreaking fortune power punch luck_of_the_sea lure loyalty impaling riptide quick_charge piercing'.split())
+tomes = [{'type': 'minecraft:item', 'name': P('ancient_tome'), 'modifier': [{'type': 'minecraft:set_nbt', 'tag': '{pseudoquark:{tome:"minecraft:%s"}}' % e}]} for e in ench]
 inject('tome_dungeon', .2, tomes); inject('tome_library', .4, tomes)
 for n_, c_ in (('dungeon', .3), ('temple', .3), ('fortress', .25)): inject('rune_'+n_, c_, [{'type': 'minecraft:item', 'name': P('runic_template')}])
-for e in ench:
-    if os.path.exists(os.path.join(V, 'data/minecraft/enchantment', e+'.json')): pass
-for t_ in ('mining', 'mining_loot', 'durability', 'vanishing'): tag('item', f'minecraft:enchantable/{t_}', P('pickarang'))
 for b_ in ('small_amethyst_bud', 'medium_amethyst_bud', 'large_amethyst_bud'): pass
 tag('block', f'{NS}:beacon_redirectors', 'minecraft:amethyst_cluster')
 for m in manifest:

@@ -1,0 +1,29 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "redstone_randomizer"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "T": {
+   "item": "minecraft:redstone_torch"
+  },
+  "P": {
+   "item": "minecraft:prismarine_crystals"
+  },
+  "S": {
+   "item": "minecraft:stone"
+  }
+ },
+ "pattern": [
+  " T ",
+  "TPT",
+  "SSS"
+ ],
+ "result": {
+  "item": "pseudoquark:redstone_randomizer"
+ }
+}

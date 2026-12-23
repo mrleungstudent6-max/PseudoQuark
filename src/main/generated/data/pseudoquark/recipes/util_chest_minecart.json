@@ -1,0 +1,31 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "utility_recipes",
+   "option": "shortcuts"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": [
+   {
+    "item": "minecraft:chest"
+   },
+   {
+    "item": "minecraft:trapped_chest"
+   }
+  ]
+ },
+ "pattern": [
+  "ICI",
+  "III"
+ ],
+ "result": {
+  "item": "minecraft:chest_minecart"
+ }
+}

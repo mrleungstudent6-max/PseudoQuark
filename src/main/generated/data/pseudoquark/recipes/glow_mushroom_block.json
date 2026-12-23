@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "glimmering_weald"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "pseudoquark:glow_mushroom"
+  },
+  {
+   "item": "pseudoquark:glow_mushroom"
+  },
+  {
+   "item": "pseudoquark:glow_mushroom"
+  },
+  {
+   "item": "pseudoquark:glow_mushroom"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:glow_mushroom_block"
+ }
+}

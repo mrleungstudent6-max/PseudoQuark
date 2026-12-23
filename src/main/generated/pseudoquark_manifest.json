@@ -3161,13 +3161,13 @@
   "type": "potted",
   "copy": "minecraft:flower_pot",
   "feature": "more_potted_plants",
-  "plant": "minecraft:short_grass",
+  "plant": "minecraft:grass",
   "noitem": true,
-  "tintof": "minecraft:short_grass",
+  "tintof": "minecraft:grass",
   "light": 0,
   "name": [
    "potted",
-   "minecraft:short_grass"
+   "minecraft:grass"
   ]
  },
  {
@@ -3261,7 +3261,7 @@
   "feature": "more_potted_plants",
   "plant": "minecraft:sugar_cane",
   "noitem": true,
-  "tintof": "minecraft:short_grass",
+  "tintof": "minecraft:grass",
   "light": 0,
   "name": [
    "potted",
@@ -3275,7 +3275,7 @@
   "feature": "more_potted_plants",
   "plant": "minecraft:vine",
   "noitem": true,
-  "tintof": "minecraft:short_grass",
+  "tintof": "minecraft:grass",
   "light": 0,
   "name": [
    "potted",
@@ -3345,7 +3345,7 @@
   "feature": "more_potted_plants",
   "plant": "minecraft:large_fern",
   "noitem": true,
-  "tintof": "minecraft:short_grass",
+  "tintof": "minecraft:grass",
   "light": 0,
   "name": [
    "potted",
@@ -3359,7 +3359,7 @@
   "feature": "more_potted_plants",
   "plant": "minecraft:tall_grass",
   "noitem": true,
-  "tintof": "minecraft:short_grass",
+  "tintof": "minecraft:grass",
   "light": 0,
   "name": [
    "potted",
@@ -6197,17 +6197,6 @@
   ]
  },
  {
-  "id": "polished_tuff_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:polished_tuff_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:polished_tuff_slab",
-  "name": [
-   "vertical",
-   "minecraft:polished_tuff_slab"
-  ]
- },
- {
   "id": "prismarine_brick_vertical_slab",
   "type": "vslab",
   "copy": "minecraft:prismarine_brick_slab",
@@ -6359,28 +6348,6 @@
   "name": [
    "vertical",
    "minecraft:stone_slab"
-  ]
- },
- {
-  "id": "tuff_brick_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:tuff_brick_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:tuff_brick_slab",
-  "name": [
-   "vertical",
-   "minecraft:tuff_brick_slab"
-  ]
- },
- {
-  "id": "tuff_vertical_slab",
-  "type": "vslab",
-  "copy": "minecraft:tuff_slab",
-  "feature": "vertical_slabs",
-  "base": "minecraft:tuff_slab",
-  "name": [
-   "vertical",
-   "minecraft:tuff_slab"
   ]
  },
  {
@@ -6849,56 +6816,64 @@
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "drips"
+  "song": "drips",
+  "signal": 1
  },
  {
   "id": "music_disc_ocean",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "ocean"
+  "song": "ocean",
+  "signal": 2
  },
  {
   "id": "music_disc_rain",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "rain"
+  "song": "rain",
+  "signal": 3
  },
  {
   "id": "music_disc_wind",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "wind"
+  "song": "wind",
+  "signal": 4
  },
  {
   "id": "music_disc_fire",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "fire"
+  "song": "fire",
+  "signal": 5
  },
  {
   "id": "music_disc_clock",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "clock"
+  "song": "clock",
+  "signal": 6
  },
  {
   "id": "music_disc_crickets",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "crickets"
+  "song": "crickets",
+  "signal": 7
  },
  {
   "id": "music_disc_packed_ice",
   "type": "disc",
   "feature": "ambience_discs",
   "item": true,
-  "song": "packed_ice"
+  "song": "packed_ice",
+  "signal": 8
  },
  {
   "id": "cut_vine",

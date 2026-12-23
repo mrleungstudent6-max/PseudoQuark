@@ -1,0 +1,29 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "seed_pouch"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "H": {
+   "item": "minecraft:rabbit_hide"
+  },
+  "W": {
+   "tag": "minecraft:wool"
+  }
+ },
+ "pattern": [
+  " S ",
+  "HWH",
+  " H "
+ ],
+ "result": {
+  "item": "pseudoquark:seed_pouch"
+ }
+}

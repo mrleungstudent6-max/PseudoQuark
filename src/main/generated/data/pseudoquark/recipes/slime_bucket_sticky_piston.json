@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slime_bucket"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "redstone",
+ "ingredients": [
+  {
+   "item": "minecraft:piston"
+  },
+  {
+   "item": "pseudoquark:slime_bucket"
+  }
+ ],
+ "result": {
+  "item": "minecraft:sticky_piston"
+ }
+}

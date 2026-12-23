@@ -1,0 +1,14 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "more_brick_types"
+  }
+ ],
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "pseudoquark:blue_nether_bricks"
+ },
+ "result": "pseudoquark:blue_nether_brick_stairs",
+ "count": 1
+}

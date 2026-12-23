@@ -1,0 +1,21 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "slabs_to_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "minecraft:red_nether_brick_slab"
+  },
+  {
+   "item": "minecraft:red_nether_brick_slab"
+  }
+ ],
+ "result": {
+  "item": "minecraft:red_nether_bricks"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "shingles"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": {
+   "item": "pseudoquark:purple_shingles"
+  }
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:purple_shingle_slab",
+  "count": 6
+ }
+}

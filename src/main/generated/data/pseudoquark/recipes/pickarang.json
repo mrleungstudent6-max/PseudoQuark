@@ -1,0 +1,29 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "pickarang"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "key": {
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "W": {
+   "tag": "minecraft:planks"
+  },
+  "H": {
+   "item": "minecraft:diamond_pickaxe"
+  }
+ },
+ "pattern": [
+  "DWH",
+  "  W",
+  "  D"
+ ],
+ "result": {
+  "item": "pseudoquark:pickarang"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "key": {
+  "#": {
+   "item": "pseudoquark:trumpet_planks"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  "S#S",
+  "S#S"
+ ],
+ "result": {
+  "item": "pseudoquark:trumpet_fence_gate"
+ }
+}
