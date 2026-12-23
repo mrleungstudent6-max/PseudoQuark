@@ -73,7 +73,7 @@ public class LoaderTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void defaultComponentsAreSet(GameTestHelper h) {
-		h.assertTrue(h.getLevel().fuelValues().isFuel(new ItemStack(Items.TORCH)), "torches burn");
+		h.assertTrue(net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.isFuel(new ItemStack(Items.TORCH)), "torches burn");
 		BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
 		var composter = net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState();
 		h.getLevel().setBlock(at, composter, 2);
@@ -124,7 +124,7 @@ public class LoaderTests {
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void recipesFollowTheSwitches(GameTestHelper h) {
-		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().location().getNamespace().equals(PseudoQuark.ID)).count();
+		long own = h.getLevel().getServer().getRecipeManager().getRecipes().stream().filter(r -> r.id().getNamespace().equals(PseudoQuark.ID)).count();
 		h.assertTrue(own > 1000, "only " + own + " recipes");
 		h.succeed();
 	}

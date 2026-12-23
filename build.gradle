@@ -48,6 +48,11 @@ fabricApi {
 	}
 }
 
+// Fabric's API runs no client tests in this version; ClientRunner does. -Pclienttest=... picks a test or the address of a server
+loom.runs.configureEach {
+	if (name == 'clientGameTest') property 'pseudoquark.clienttest', project.findProperty('clienttest') ?: 'all'
+}
+
 dependencies {
 	gametestRuntimeOnly files(sourceSets.modmenu.java.classesDirectory)
 

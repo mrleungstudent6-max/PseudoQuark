@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(AnvilMenu.class)
 abstract class AnvilMenuMixin extends ItemCombinerMenu {
 	@Shadow
-	private boolean onlyRenaming;
-	@Shadow
 	@Final
 	private DataSlot cost;
 	@Unique
@@ -30,10 +28,10 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 		super(type, id, inv, access);
 	}
 
-	/** Emptying the slots clears the flag before the wear step comes. */
+	/** Whatever comes out without a second item has merely been renamed. The slots are empty by the time of the wear step. */
 	@Inject(method = "onTake", at = @At("HEAD"))
 	private void pseudoquark$remember(Player player, ItemStack carried, CallbackInfo ci) {
-		pseudoquark$cosmetic = onlyRenaming && Features.on("cosmetic_anvil");
+		pseudoquark$cosmetic = inputSlots.getItem(1).isEmpty() && Features.on("cosmetic_anvil");
 	}
 
 	/** Takes the place of the whole wear step, leaving only the sound of its harmless outcome. */
@@ -46,7 +44,6 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 	private void pseudoquark$tome(CallbackInfo ci) {
 		ItemStack out = ToolHooks.applyTome(inputSlots.getItem(0), inputSlots.getItem(1));
 		if (out.isEmpty()) return;
-		onlyRenaming = false;
 		repairItemCountCost = 0;
 		cost.set(Features.opt("ancient_tomes", "xp_cost"));
 		resultSlots.setItem(0, out);

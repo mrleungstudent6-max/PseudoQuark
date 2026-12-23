@@ -230,7 +230,7 @@ public class TweakTests {
 		for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(x, 1, z, Blocks.MAGMA_BLOCK);
 		Slime s = h.spawnWithNoFreeWill(EntityType.SLIME, 2, 2, 2);
 		s.setSize(2, true);
-		h.runAfterDelay(5, () -> s.kill(h.getLevel()));
+		h.runAfterDelay(5, () -> s.kill());
 		h.succeedWhen(() -> {
 			h.assertEntityPresent(EntityType.MAGMA_CUBE);
 			h.assertEntityNotPresent(EntityType.SLIME);
@@ -255,7 +255,7 @@ public class TweakTests {
 		var evoker = h.spawnWithNoFreeWill(EntityType.EVOKER, 1, 2, 1);
 		Vex mine = h.spawnWithNoFreeWill(EntityType.VEX, 2, 2, 2), wild = h.spawnWithNoFreeWill(EntityType.VEX, 3, 2, 3);
 		mine.setOwner(evoker);
-		evoker.kill(h.getLevel());
+		evoker.kill();
 		h.assertTrue(!mine.isAlive() && wild.isAlive(), "only the summoned vex dies");
 		wild.discard();
 		h.succeed();
@@ -266,7 +266,7 @@ public class TweakTests {
 		var golem = h.spawnWithNoFreeWill(EntityType.SNOW_GOLEM, 1, 2, 1);
 		golem.setCustomName(net.minecraft.network.chat.Component.literal("Tester_1"));
 		var witch = h.spawnWithNoFreeWill(EntityType.WITCH, 3, 2, 3);
-		golem.hurtServer(h.getLevel(), h.getLevel().damageSources().mobAttack(witch), 1000);
+		golem.hurt(h.getLevel().damageSources().mobAttack(witch), 1000);
 		h.assertItemEntityPresent(Items.PLAYER_HEAD);
 		h.succeed();
 	}
