@@ -1,1 +1,0 @@
-{ "variants": { "map=false": { "model": "pseudoquark:block/tinted_item_frame" }, "map=true": { "model": "pseudoquark:block/tinted_item_frame_map" } } }
