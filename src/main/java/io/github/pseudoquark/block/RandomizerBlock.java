@@ -76,7 +76,7 @@ public class RandomizerBlock extends Block {
 		Direction in = s.getValue(FACING);
 		BlockPos p = pos.relative(in);
 		BlockState n = l.getBlockState(p);
-		return l.getSignal(p, in) > 0 || n.is(Blocks.REDSTONE_WIRE) && n.getValue(RedstoneWireBlock.POWER) > 0;
+		return l.getSignal(p, in) > 0 || n.is(Blocks.REDSTONE_WIRE) && n.getValue(RedStoneWireBlock.POWER) > 0;
 	}
 
 	@Override
@@ -126,8 +126,8 @@ public class RandomizerBlock extends Block {
 		return getSignal(s, l, pos, asked);
 	}
 
-	@Override
-	protected boolean shouldRedstoneWireConnectTo(BlockState s, BlockGetter l, BlockPos pos, @Nullable Direction d) {
+	/** Wire bends towards the input and the two outputs, not towards the back. */
+	public static boolean wireConnects(BlockState s, @Nullable Direction d) {
 		return d != null && d != s.getValue(FACING);
 	}
 

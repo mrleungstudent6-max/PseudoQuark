@@ -1,7 +1,7 @@
 package io.github.pseudoquark.client;
 
 import io.github.pseudoquark.*;
-import io.github.pseudoquark.client.mixin.ContainerScreenAccess;
+import io.github.pseudoquark.client.mixin.*;
 import io.github.pseudoquark.hooks.Inventories;
 import java.util.*;
 import java.util.function.Consumer;
@@ -120,14 +120,24 @@ public final class ScreenHooks {
 		return !k.isUnbound() && k.matches(e);
 	}
 
+	/** Whether keys currently go into a text field. */
+	private static boolean typing(Screen screen) {
+		if (screen instanceof AbstractSignEditScreen || screen instanceof BookEditScreen) return true;
+		for (var w : screen.children()) {
+			if (w instanceof EditBox b && b.canConsumeInput() || w instanceof MultiLineEditBox m && m.visible && m.isFocused()) return true;
+			if (w instanceof RecipeBookAccess r && r.pseudoquark$search() != null && r.pseudoquark$search().canConsumeInput()) return true;
+		}
+		return false;
+	}
+
 	/** True when the key has been used up. */
 	public static boolean key(Screen screen, KeyEvent key) {
-		if (Features.on("back_button") && !screen.isInputCaptured() && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
+		if (Features.on("back_button") && !typing(screen) && pressed(PseudoQuarkClient.BACK, key) && back(screen)) return true;
 		if (!(screen instanceof AbstractContainerScreen<?> c) || screen != owner) return false;
 		Minecraft mc = Minecraft.getInstance();
 		boolean combo = mc.options.keyChat.matches(key) && mc.hasShiftDown() || pressed(PseudoQuarkClient.SHARE, key);
 		Slot hovered = ((ContainerScreenAccess) screen).pseudoquark$hovered();
-		if (!combo || screen.isInputCaptured() || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
+		if (!combo || typing(screen) || hovered == null || !hovered.hasItem() || !Features.on("item_sharing")) return false;
 		PseudoQuarkClient.send(Net.SHARE, c.getMenu().slots.indexOf(hovered), 0);
 		return true;
 	}

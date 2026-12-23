@@ -35,6 +35,11 @@ public class ChorusVegetationBlock extends VegetationBlock implements Bonemealab
 	}
 
 	@Override
+	protected com.mojang.serialization.MapCodec<ChorusVegetationBlock> codec() {
+		return simpleCodec(ChorusVegetationBlock::new);
+	}
+
+	@Override
 	protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos pos) {
 		return s.is(Blocks.END_STONE) || s.is(Content.block("myalite"));
 	}
@@ -82,17 +87,17 @@ public class ChorusVegetationBlock extends VegetationBlock implements Bonemealab
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, BonemealSource source) {
+	public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
 		return true;
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+	public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+	public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
 		for (int i = 0, n = 2 + r.nextInt(3); i < n; i++) teleport(l, pos, s, true);
 		teleport(l, pos, s, false);
 	}

@@ -20,7 +20,9 @@
    "type": "minecraft:block_predicate_filter",
    "predicate": {
     "type": "minecraft:would_survive",
-    "state": "pseudoquark:sun_trumpet_sapling"
+    "state": {
+     "Name": "pseudoquark:sun_trumpet_sapling"
+    }
    }
   },
   {

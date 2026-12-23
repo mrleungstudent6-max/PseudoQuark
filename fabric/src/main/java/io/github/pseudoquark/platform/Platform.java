@@ -5,10 +5,9 @@ import java.nio.file.Path;
 import java.util.*;
 import net.fabricmc.fabric.api.attachment.v1.*;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.*;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.fabric.api.registry.*;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -70,7 +69,7 @@ public final class Platform {
 	}
 
 	public static void strippable(Block from, Block to) {
-		BlockTransformerHelper.registerStripping(from, to);
+		StrippableBlockRegistry.register(from, to);
 	}
 
 	public static void addValid(BlockEntityType<?> type, Block b) {

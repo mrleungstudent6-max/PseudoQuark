@@ -215,6 +215,11 @@ public final class SimpleBlocks {
 		}
 
 		@Override
+		protected com.mojang.serialization.MapCodec<GlowMushroom> codec() {
+			return simpleCodec(GlowMushroom::new);
+		}
+
+		@Override
 		protected boolean mayPlaceOn(BlockState s, BlockGetter l, BlockPos pos) {
 			return s.is(BlockTags.BASE_STONE_OVERWORLD) || s.is(BlockTags.DIRT) || s.is(Content.block("glow_mushroom_block"));
 		}
@@ -238,17 +243,17 @@ public final class SimpleBlocks {
 		}
 
 		@Override
-		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s, BonemealSource source) {
+		public boolean isValidBonemealTarget(LevelReader l, BlockPos pos, BlockState s) {
 			return true;
 		}
 
 		@Override
-		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+		public boolean isBonemealSuccess(Level l, RandomSource r, BlockPos pos, BlockState s) {
 			return true;
 		}
 
 		@Override
-		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s, BonemealSource source) {
+		public void performBonemeal(ServerLevel l, RandomSource r, BlockPos pos, BlockState s) {
 			if (r.nextInt(4) == 0) growGiant(l, pos, r);
 			else for (int i = 0; i < 4; i++) spread(s, l, pos, r);
 		}
@@ -308,7 +313,7 @@ public final class SimpleBlocks {
 			for (int i = 0; i < inv.getContainerSize(); i++) {
 				if (inv.getItem(i).is(Items.GLASS_BOTTLE)) {
 					inv.getItem(i).shrink(1);
-					inv.placeItemBackInInventory(new ItemStack(Content.item("bottled_cloud")), net.minecraft.util.Prediction.SERVER_ONLY);
+					inv.placeItemBackInInventory(new ItemStack(Content.item("bottled_cloud")));
 					return;
 				}
 			}

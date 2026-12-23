@@ -36,6 +36,11 @@ public class IronRodBlock extends RodBlock {
 	}
 
 	@Override
+	protected com.mojang.serialization.MapCodec<IronRodBlock> codec() {
+		return simpleCodec(IronRodBlock::new);
+	}
+
+	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext c) {
 		return defaultBlockState().setValue(FACING, c.getClickedFace());
 	}

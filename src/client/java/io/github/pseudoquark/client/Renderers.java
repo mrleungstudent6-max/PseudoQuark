@@ -90,8 +90,8 @@ public final class Renderers {
 		public void submit(SpinningState s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
 			pose.pushPose();
 			pose.translate(0, 0.2, 0);
-			pose.rotateDegrees(Axis.YP, s.ageInTicks * 40 % 360);
-			pose.rotateDegrees(Axis.XP, 90);
+			pose.mulPose(Axis.YP.rotationDegrees(s.ageInTicks * 40 % 360));
+			pose.mulPose(Axis.XP.rotationDegrees(90));
 			s.item.submit(pose, out, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
 			pose.popPose();
 			super.submit(s, pose, out, camera);

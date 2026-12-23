@@ -6,6 +6,7 @@ import json, os, sys, shutil, glob, re, zlib
 import numpy as np
 from PIL import Image
 V = sys.argv[1]
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shapes.py'), encoding='utf-8').read())
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'generated')
 NS = 'pseudoquark'
 shutil.rmtree(ROOT, ignore_errors=True)
@@ -14,7 +15,7 @@ def B(i):  # block texture/model id
     n, p = P(i).split(':'); return f'{n}:block/{p}'
 def w(path, obj):
     f = os.path.join(ROOT, path); os.makedirs(os.path.dirname(f), exist_ok=True)
-    json.dump(obj, open(f, 'w'), ensure_ascii=False, indent=1)
+    json.dump(shape(path, obj), open(f, 'w'), ensure_ascii=False, indent=1)
 def vj(path): return json.load(open(os.path.join(V, path)))
 A = f'assets/{NS}/'; D = f'data/{NS}/'
 manifest, en, zh, tags = [], {}, {}, {}

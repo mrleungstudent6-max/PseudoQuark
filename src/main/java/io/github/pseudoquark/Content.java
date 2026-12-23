@@ -11,7 +11,6 @@ import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -112,8 +111,8 @@ public final class Content {
 	}
 
 	private static TreeGrower grower(String tree) {
-		var key = ResourceKey.create(Registries.FEATURE, PseudoQuark.id(tree + "_tree"));
-		return new TreeGrower(PseudoQuark.id(tree).toString(), WeightedList.of(key), WeightedList.of(), WeightedList.of(), key);
+		var key = ResourceKey.create(Registries.CONFIGURED_FEATURE, PseudoQuark.id(tree + "_tree"));
+		return new TreeGrower(PseudoQuark.id(tree).toString(), Optional.empty(), Optional.of(key), Optional.empty());
 	}
 
 	private static BlockBehaviour.Properties properties(String type, JsonObject j) {
@@ -128,9 +127,9 @@ public final class Content {
 		if (j.has("push")) p.pushReaction(PushReaction.valueOf(j.get("push").getAsString()));
 		switch (type) {
 			case "post", "hollow", "hedge", "chute", "trough", "iron_rod", "grate", "iron_ladder", "pane", "cluster", "chest", "stool", "randomizer", "monster_box" -> p.noOcclusion();
-			case "leaf_carpet" -> p.noOcclusion().noCollision().instabreak().pushReaction(PushReaction.POPPED);
+			case "leaf_carpet" -> p.noOcclusion().noCollision().instabreak().pushReaction(PushReaction.DESTROY);
 			case "hcarpet" -> p.noOcclusion();
-			case "rope" -> p.noOcclusion().noCollision().pushReaction(PushReaction.POPPED);
+			case "rope" -> p.noOcclusion().noCollision().pushReaction(PushReaction.DESTROY);
 			case "corundum" -> p.noOcclusion().randomTicks().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "waxed_corundum" -> p.noOcclusion().requiresCorrectToolForDrops().strength(0.8F, 0.8F);
 			case "ender_watcher" -> p.lightLevel(s -> s.getValue(BlockStateProperties.POWER) > 0 ? 3 : 0);
@@ -160,7 +159,6 @@ public final class Content {
 		if (!j.has("noitem")) {
 			ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, PseudoQuark.id(id));
 			Item.Properties p = new Item.Properties().setId(key);
-			if (j.has("fuel")) p.cookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_" + id)));
 			if (block != null) {
 				item = new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);

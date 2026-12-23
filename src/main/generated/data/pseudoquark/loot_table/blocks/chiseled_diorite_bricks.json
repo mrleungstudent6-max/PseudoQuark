@@ -2,16 +2,18 @@
  "type": "minecraft:block",
  "pools": [
   {
-   "condition": {
-    "type": "minecraft:survives_explosion"
-   },
    "entries": [
     {
      "type": "minecraft:item",
      "name": "pseudoquark:chiseled_diorite_bricks"
     }
    ],
-   "rolls": 1
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ]
   }
  ]
 }

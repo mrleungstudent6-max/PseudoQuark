@@ -66,6 +66,6 @@ abstract class PistonStructureResolverMixin {
 
 	@ModifyExpressionValue(method = "addBlockLine", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getPistonPushReaction()Lnet/minecraft/world/level/material/PushReaction;"))
 	private PushReaction pseudoquark$rod(PushReaction original, @Local(ordinal = 1) BlockPos pos) {
-		return PistonHooks.drills(level, pos, pushDirection) ? PushReaction.POPPED : original;
+		return PistonHooks.drills(level, pos, pushDirection) ? PushReaction.DESTROY : original;
 	}
 }

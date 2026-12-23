@@ -124,7 +124,7 @@ f = 'gold_bars'; save('gold_bars', grid_alpha('gold_bars', hexc('f0c93a'))); pan
 shaped('gold_bars', f, ['###', '###'], {'#': 'minecraft:gold_ingot'}, 'gold_bars', 16)
 
 # ---- wood types (own sets first so every derived family can use them)
-VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'poplar', 'crimson', 'warped', 'bamboo']
+VW = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'crimson', 'warped', 'bamboo']
 def logname(k): return {'crimson': 'crimson_stem', 'warped': 'warped_stem', 'bamboo': 'bamboo_block'}.get(k, k+'_log')
 WOODS = {k: dict(planks=f'minecraft:{k}_planks', log='minecraft:'+logname(k), strip='minecraft:stripped_'+logname(k), c=avg(k+'_planks'), ptex=f'minecraft:block/{k}_planks', ltex='minecraft:block/'+logname(k), f=None) for k in VW}
 def woodset(k, f, n, z, c, barkc):
@@ -165,9 +165,9 @@ def woodset(k, f, n, z, c, barkc):
     for kd in ('block', 'item'): tag(kd, 'fence_gates', P(k+'_fence_gate'))
     WOODS[k] = dict(planks=P(p), log=P(k+'_log'), strip=P(f'stripped_{k}_log'), c=c, ptex=B(p), ltex=B(k+'_log'), f=f)
 LEAVES = {}
-for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea', 'orange_poplar', 'red_poplar', 'yellow_poplar']:
+for k in ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'pale_oak', 'azalea', 'flowering_azalea']:
     t = vj(f'assets/minecraft/items/{k}_leaves.json')['model'].get('tints'); LEAVES[k] = dict(id=f'minecraft:{k}_leaves', tex=f'minecraft:block/{k}_leaves', tint=t[0]['value'] if t else None, f=None,
-        log='pseudoquark:azalea_log' if 'azalea' in k else 'minecraft:poplar_log' if 'poplar' in k else f'minecraft:{k}_log')
+        log='pseudoquark:azalea_log' if 'azalea' in k else f'minecraft:{k}_log')
 def leafset(k, f, n, z, c, log, sap=True, extra=None):
     i = k+'_leaves'; save(i, leaves(i, c)); block(i, 'leaves', 'cherry_leaves', f, n+' Leaves', z+'樹葉', flammable=[30, 60], leafcolor='%02x%02x%02x' % tuple(int(v) for v in c)); model(i, 'leaves', {'all': B(i)}); one(i); itemdef(i, mid(i)); tag('block', 'leaves', P(i)); tag('item', 'leaves', P(i))
     s = k+'_sapling'; lt = vj('data/minecraft/loot_table/blocks/oak_leaves.json'); js = json.loads(json.dumps(lt).replace('minecraft:oak_leaves', P(i)).replace('minecraft:oak_sapling', P(s)))
@@ -378,7 +378,7 @@ for col in COLORS:
     for v, h in (('', 9), ('_flat', 8)): rawmodel(i+v, {'parent': 'minecraft:block/block', 'textures': {'particle': wl, 'w': wl, 'p': ok}, 'elements': legs+[{'from': [0, 6, 0], 'to': [16, 7, 16], 'faces': {d: {'texture': '#p'} for d in ('north', 'south', 'east', 'west', 'down', 'up')}}, {'from': [1, 7, 1], 'to': [15, h, 15], 'faces': {d: {'texture': '#w'} for d in ('north', 'south', 'east', 'west', 'up')}}]})
     state(i, {'variants': {'covered=false': {'model': mid(i)}, 'covered=true': {'model': mid(i+'_flat')}}}); itemdef(i, mid(i)); drop(i); shaped(i, f, ['#', 'S'], {'#': f'minecraft:{col}_wool', 'S': '#minecraft:wooden_slabs'}, i, 1)
 
-i = f = 'sturdy_stone'; save(i, polished(i, avg('stone')*.95)); cube(i, 'stone', f, 'Sturdy Stone', '堅固石材', push='IMMOVEABLE', hard=[4, 10]); shaped(i, f, ['###', '#O#', '###'], {'#': 'minecraft:cobblestone', 'O': 'minecraft:obsidian'}, i, 8)
+i = f = 'sturdy_stone'; save(i, polished(i, avg('stone')*.95)); cube(i, 'stone', f, 'Sturdy Stone', '堅固石材', push='BLOCK', hard=[4, 10]); shaped(i, f, ['###', '#O#', '###'], {'#': 'minecraft:cobblestone', 'O': 'minecraft:obsidian'}, i, 8)
 i = f = 'thatch'; save(i, layered(i, hexc('c9a94a'), 9)); cube(i, 'hay_block', f, 'Thatch', '茅草', flammable=[60, 20]); shaped(i, f, ['##', '##'], {'#': 'minecraft:wheat'}, i); shapeless(i+'_unpack', f, [P(i)], 'minecraft:wheat', 4, 'misc'); family(i, f, 'st', names=('Thatch', '茅草'))
 
 f = 'variant_furnaces'
@@ -498,8 +498,6 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra.py'), 
 block('cut_vine', 'cut_vine', 'vine', 'shear_vine_tips', 'Cut Vine', '修剪過的藤蔓', noitem=True, tintof='minecraft:vine')
 clone('blockstates', 'vine', 'cut_vine', []); tag('block', 'climbable', P('cut_vine')); drop('cut_vine', 'minecraft:vine', cond='minecraft:tool/can_shear')
 
-for m in manifest + [{'id': 'torch', 'fuel': 400}]:
-    if 'fuel' in m: w(D+f"context_int_provider/fuel_{m['id']}.json", {'type': 'minecraft:div', 'left': m['fuel'], 'right': {'type': 'minecraft:conditional', 'condition': 'minecraft:block/fast_cooking', 'on_false': 'minecraft:cooking/normal_burn_time_reduction_factor', 'on_true': 'minecraft:cooking/fast_burn_time_reduction_factor'}})
 w(D+'tags/block/piston_immovable_tile_entities.json', {'values': ['minecraft:'+x for x in ('spawner', 'trial_spawner', 'vault', 'creaking_heart', 'conduit', 'beacon', 'enchanting_table', 'end_gateway', 'end_portal', 'ender_chest', 'sculk_catalyst', 'sculk_shrieker', 'structure_block', 'jigsaw', 'test_block', 'test_instance_block')]+[P('monster_box')]})
 
 # ---- data used by the tweak hooks

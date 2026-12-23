@@ -27,7 +27,7 @@ sourceSets {
 }
 
 neoForge {
-	version = '26.3.0.119'
+	version = '26.2.0.95'
 	accessTransformers.from new File(root, 'forgelike/src/main/resources/META-INF/accesstransformer.cfg')
 	addModdingDependenciesTo sourceSets.gametest
 	mods {

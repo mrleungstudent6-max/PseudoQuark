@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
@@ -18,13 +18,13 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(ItemStack.class)
 abstract class ItemStackMixin {
 	@WrapMethod(method = "applyDamage(ILnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V")
-	private void pseudoquark$broke(int damage, ServerPlayer player, Consumer<ItemStack> onBreak, Operation<Void> op) {
+	private void pseudoquark$broke(int damage, ServerPlayer player, Consumer<Item> onBreak, Operation<Void> op) {
 		pseudoquark$watch(damage, player, () -> op.call(damage, player, onBreak));
 	}
 
 	/** NeoForge does the work in an overload for any living thing. */
 	@WrapMethod(method = "applyDamage(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V", require = 0)
-	private void pseudoquark$brokeAny(int damage, LivingEntity entity, Consumer<ItemStack> onBreak, Operation<Void> op) {
+	private void pseudoquark$brokeAny(int damage, LivingEntity entity, Consumer<Item> onBreak, Operation<Void> op) {
 		pseudoquark$watch(damage, entity instanceof ServerPlayer p ? p : null, () -> op.call(damage, entity, onBreak));
 	}
 

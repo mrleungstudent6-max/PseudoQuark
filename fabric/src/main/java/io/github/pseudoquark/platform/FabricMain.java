@@ -67,12 +67,6 @@ public final class FabricMain implements ModInitializer {
 			if (extra != null) builder.modifyPools(p -> p.add(extra));
 		});
 		EnchantmentEvents.ALLOW_ENCHANTING.register((e, stack, context) -> ToolHooks.alsoTakes(stack, e) ? TriState.TRUE : TriState.DEFAULT);
-		DefaultItemComponentEvents.MODIFY.register(c -> TweakHooks.defaults(new TweakHooks.ComponentSetter() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				c.modify(item, (b, lookup, i) -> b.set(type, value));
-			}
-		}));
 		PayloadTypeRegistry.serverboundPlay().register(Net.Act.TYPE, Net.Act.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Net.State.TYPE, Net.State.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Net.Emote.TYPE, Net.Emote.CODEC);

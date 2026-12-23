@@ -16,7 +16,7 @@
     16,
     15.2
    ],
-   "shade_direction_override": "up",
+   "shade": false,
    "faces": {
     "north": {
      "uv": [

@@ -1,0 +1,6 @@
+{
+ "type": "pseudoquark:special",
+ "config": {
+  "kind": "weald_giant"
+ }
+}

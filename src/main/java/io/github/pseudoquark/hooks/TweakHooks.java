@@ -16,8 +16,6 @@ import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
@@ -498,16 +496,16 @@ public final class TweakHooks {
 		});
 	}
 
-	public interface ComponentSetter {
-		<T> void set(Item item, DataComponentType<T> type, T value);
+	/** Everything this mod adds to furnace fuels. Asked whenever the game builds its fuel table. */
+	public static void fuels(java.util.function.ObjIntConsumer<Item> out) {
+		for (Content.Entry e : Content.ENTRIES.values()) if (e.json().has("fuel")) out.accept(e.item(), e.json().get("fuel").getAsInt());
+		if (Features.on("utility_recipes") && Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH)) out.accept(i, 400);
 	}
 
-	/** Changed default components of vanilla items. */
-	public static void defaults(ComponentSetter out) {
-			if (!Features.on("utility_recipes")) return;
-			if (Features.opt("utility_recipes", "torch_fuel") != 0) for (Item i : List.of(Items.TORCH, Items.SOUL_TORCH))
-				out.set(i, DataComponents.COOKING_FUEL, new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_torch")), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER));
-			if (Features.opt("utility_recipes", "compost_rotten") != 0) for (Item i : List.of(Items.ROTTEN_FLESH, Items.POISONOUS_POTATO))
-				out.set(i, DataComponents.COMPOSTABLE, new Compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	/** Rotten food goes into the composter like any other scraps. */
+	public static boolean composts(Object item) {
+		return (item == Items.ROTTEN_FLESH || item == Items.POISONOUS_POTATO) && Features.on("utility_recipes") && Features.opt("utility_recipes", "compost_rotten") != 0;
 	}
+
+	public static final float COMPOST_CHANCE = 0.3F;
 }

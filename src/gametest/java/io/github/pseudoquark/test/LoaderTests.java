@@ -74,8 +74,15 @@ public class LoaderTests {
 
 	@GameTest
 	public void defaultComponentsAreSet(GameTestHelper h) {
-		h.assertTrue(new ItemStack(Items.TORCH).has(DataComponents.COOKING_FUEL), "torches burn");
-		h.assertTrue(new ItemStack(Items.ROTTEN_FLESH).has(DataComponents.COMPOSTABLE), "rotten flesh composts");
+		h.assertTrue(h.getLevel().fuelValues().burnDuration(new ItemStack(Items.TORCH)) == 400, "torches burn");
+		h.assertTrue(h.getLevel().fuelValues().burnDuration(new ItemStack(Content.item("charcoal_block"))) == 16000, "charcoal blocks burn");
+		h.setBlock(2, 1, 2, net.minecraft.world.level.block.Blocks.COMPOSTER);
+		var at = h.absolutePos(new net.minecraft.core.BlockPos(2, 1, 2));
+		ItemStack flesh = new ItemStack(Items.ROTTEN_FLESH);
+		net.minecraft.world.level.block.ComposterBlock.insertItem(h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL), h.getLevel().getBlockState(at), h.getLevel(), flesh, at);
+		h.assertTrue(flesh.isEmpty() && h.getLevel().getBlockState(at).getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL) == 1, "rotten flesh composts");
+		var hopper = ((net.minecraft.world.WorldlyContainerHolder) net.minecraft.world.level.block.Blocks.COMPOSTER).getContainer(h.getLevel().getBlockState(at), h.getLevel(), at);
+		h.assertTrue(hopper.canPlaceItemThroughFace(0, new ItemStack(Items.ROTTEN_FLESH), net.minecraft.core.Direction.UP), "hoppers feed it too");
 		h.succeed();
 	}
 

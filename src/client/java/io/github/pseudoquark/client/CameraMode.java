@@ -45,7 +45,7 @@ public final class CameraMode {
 	public static void handleKeys(Minecraft mc) {
 		drain();
 		for (int i = 0; i < KEYS.length; i++) {
-			boolean now = mc.gui.screen() == null && InputConstants.isKeyDown(KEYS[i]);
+			boolean now = mc.gui.screen() == null && InputConstants.isKeyDown(mc.getWindow(), KEYS[i]);
 			if (now && !DOWN[i]) press(i);
 			DOWN[i] = now;
 		}

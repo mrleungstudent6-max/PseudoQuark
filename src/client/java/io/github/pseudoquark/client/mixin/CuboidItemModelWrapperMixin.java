@@ -6,7 +6,8 @@ import io.github.pseudoquark.*;
 import io.github.pseudoquark.client.*;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.*;
-import net.minecraft.client.resources.model.geometry.ItemQuads;
+import java.util.*;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.*;
 import org.spongepowered.asm.mixin.*;
@@ -16,11 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(CuboidItemModelWrapper.class)
 abstract class CuboidItemModelWrapperMixin {
-	@ModifyArg(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState;setQuads(Lnet/minecraft/client/resources/model/geometry/ItemQuads;)V"))
-	private ItemQuads pseudoquark$glint(ItemQuads quads, @Local(argsOnly = true) ItemStackRenderState output, @Local(argsOnly = true) ItemStack item) {
+	@ModifyArg(method = "update", at = @At(value = "INVOKE", target = "Ljava/util/List;addAll(Ljava/util/Collection;)Z"))
+	private Collection<BakedQuad> pseudoquark$glint(Collection<BakedQuad> quads, @Local(argsOnly = true) ItemStackRenderState output, @Local(argsOnly = true) ItemStack item) {
 		Integer rune = item.hasFoil() ? ItemLooks.rune(item) : null;
 		if (rune == null) return quads;
 		output.appendModelIdentityElement(rune);
-		return ItemLooks.recolour(quads, rune);
+		return ItemLooks.recolour((List<BakedQuad>) quads, rune);
 	}
 }

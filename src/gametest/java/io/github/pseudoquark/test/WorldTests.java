@@ -39,9 +39,9 @@ public class WorldTests {
 
 	@GameTest(skyAccess = true)
 	public void saplingsGrowTheirOwnTree(GameTestHelper h) {
-		var features = h.getLevel().registryAccess().lookupOrThrow(Registries.FEATURE);
+		var features = h.getLevel().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
 		for (String k : new String[]{"ashen", "frost_trumpet", "marsh_trumpet", "ember_trumpet", "sun_trumpet", "mesa_trumpet"}) {
-			var f = features.getOrThrow(ResourceKey.create(Registries.FEATURE, PseudoQuark.id(k + "_tree"))).value();
+			var f = features.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, PseudoQuark.id(k + "_tree"))).value();
 			BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
 			h.setBlock(3, 1, 3, Blocks.DIRT);
 			boolean grown = false;

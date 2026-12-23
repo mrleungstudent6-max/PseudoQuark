@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.*;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
@@ -25,26 +26,31 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
  * The hand-written generators. Every random choice comes from the feature's own RandomSource (same seed, same world) and nothing is
  * written further than 15 blocks from the origin, so chunk order matters no more than it does for vanilla decorations.
  */
-public record SpecialFeature(String kind, Optional<Block> block) implements Feature {
-	public static final MapCodec<SpecialFeature> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-		Codec.STRING.fieldOf("kind").forGetter(SpecialFeature::kind),
-		BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("block").forGetter(SpecialFeature::block)
-	).apply(i, SpecialFeature::new));
+public final class SpecialFeature extends Feature<SpecialFeature.Config> {
+	public record Config(String kind, Optional<Block> block) implements FeatureConfiguration {}
+
+	private static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
+		Codec.STRING.fieldOf("kind").forGetter(Config::kind),
+		BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("block").forGetter(Config::block)
+	).apply(i, Config::new));
 	private static final List<String> CORUNDUM = List.of("red", "orange", "yellow", "green", "blue", "indigo", "violet", "white", "black");
 
-	@Override
-	public MapCodec<SpecialFeature> codec() {
-		return CODEC;
+	public SpecialFeature() {
+		super(CODEC);
 	}
 
 	@Override
-	public boolean place(WorldGenLevel l, ChunkGenerator generator, RandomSource r, BlockPos o) {
-		return switch (kind) {
-			case "cluster" -> cluster(l, r, o);
+	public boolean place(FeaturePlaceContext<Config> c) {
+		WorldGenLevel l = c.level();
+		RandomSource r = c.random();
+		BlockPos o = c.origin();
+		Optional<Block> block = c.config().block();
+		return switch (c.config().kind()) {
+			case "cluster" -> cluster(l, r, o, block);
 			case "corundum_growth" -> corundum(l, r, o);
 			case "monster_box" -> monsterBox(l, r, o);
 			case "fairy_ring" -> fairyRing(l, r, o);
-			case "fallen_log" -> fallenLog(l, r, o);
+			case "fallen_log" -> fallenLog(l, r, o, block);
 			case "water_petals" -> waterPetals(l, r, o);
 			case "chorus_vegetation" -> chorus(l, r, o);
 			case "spiral_spire" -> spire(l, r, o);
@@ -54,7 +60,7 @@ public record SpecialFeature(String kind, Optional<Block> block) implements Feat
 				BlockPos f = floor(l, o, 12);
 				yield f != null && deep(l.getBlockState(f.below())) && io.github.pseudoquark.block.SimpleBlocks.GlowMushroom.growGiant(l, f, r);
 			}
-			default -> throw new IllegalStateException("Unknown generator " + kind);
+			default -> throw new IllegalStateException("Unknown generator " + c.config().kind());
 		};
 	}
 
@@ -77,7 +83,7 @@ public record SpecialFeature(String kind, Optional<Block> block) implements Feat
 	}
 
 	/** Lumpy ellipsoid that replaces natural stone only, so ores and vanilla stone veins stay. */
-	private boolean cluster(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private boolean cluster(WorldGenLevel l, RandomSource r, BlockPos o, Optional<Block> block) {
 		Block b = block.orElseThrow();
 		String id = BuiltInRegistries.BLOCK.getKey(b).getPath();
 		if (Features.opt("stone_clusters", id) == 0 || r.nextInt(Math.max(1, Features.opt("stone_clusters", "rarity"))) != 0) return false;
@@ -146,7 +152,7 @@ public record SpecialFeature(String kind, Optional<Block> block) implements Feat
 		return true;
 	}
 
-	private boolean fallenLog(WorldGenLevel l, RandomSource r, BlockPos o) {
+	private boolean fallenLog(WorldGenLevel l, RandomSource r, BlockPos o, Optional<Block> block) {
 		Block log = block.orElseThrow();
 		if (Features.on("hollow_logs")) log = Content.block("hollow_" + BuiltInRegistries.BLOCK.getKey(log).getPath());
 		Direction d = Direction.Plane.HORIZONTAL.getRandomDirection(r);
