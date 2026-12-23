@@ -22,7 +22,7 @@ abstract class OverworldBiomeBuilderMixin {
 	/** Deep below the middle of the continents, where it takes over part of the space of the vanilla cave biomes. */
 	@Inject(method = "addUndergroundBiomes", at = @At("RETURN"))
 	private void pseudoquark$weald(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, CallbackInfo ci) {
-		if (!Features.on("glimmering_weald")) return;
+		if (!Features.on("glimmering_weald") || io.github.pseudoquark.world.WorldHooks.VANILLA_ONLY.get()) return;
 		biomes.accept(Pair.of(Climate.parameters(FULL_RANGE, Climate.Parameter.span(-1, -0.1F), Climate.Parameter.span(0.03F, 0.6F), Climate.Parameter.span(-0.375F, 0.05F), Climate.Parameter.span(0.6F, 1), Climate.Parameter.span(0.1F, 0.7F), 0), io.github.pseudoquark.world.WorldHooks.WEALD));
 	}
 }
