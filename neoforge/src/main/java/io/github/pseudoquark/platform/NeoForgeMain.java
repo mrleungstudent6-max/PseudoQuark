@@ -64,12 +64,6 @@ public final class NeoForgeMain {
 			e.register(NeoForgeRegistries.Keys.CONDITION_CODECS, PseudoQuark.id("feature"), () -> FeatureCondition.CODEC);
 			e.register(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, PseudoQuark.id("features"), () -> Features.CODEC);
 		});
-		mod.addListener(ModifyDefaultComponentsEvent.class, e -> Common.defaults(new Common.Defaults() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				e.modify(item, (b, c, i) -> b.set(type, value));
-			}
-		}));
 		mod.addListener(RegisterPayloadHandlersEvent.class, e -> {
 			PayloadRegistrar r = e.registrar("1").optional();
 			r.playToServer(Net.Act.TYPE, Net.Act.CODEC, (act, c) -> Net.handle((ServerPlayer) c.player(), act));

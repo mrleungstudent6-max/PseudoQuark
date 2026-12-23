@@ -2,15 +2,12 @@ package io.github.pseudoquark.platform;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.pseudoquark.hooks.TweakHooks;
 import io.github.pseudoquark.world.WorldHooks;
 import java.util.*;
 import java.util.function.BiConsumer;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -48,18 +45,5 @@ public final class Common {
 		}
 		// not addPool: NeoForge refuses a second pool with the name "main"
 		Hooks.extraLoot(id, registries, table.pools::add);
-	}
-
-	public interface Defaults {
-		<T> void set(Item item, DataComponentType<T> type, T value);
-	}
-
-	public static void defaults(Defaults out) {
-		TweakHooks.defaults(new TweakHooks.ComponentSetter() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				out.set(item, type, value);
-			}
-		});
 	}
 }

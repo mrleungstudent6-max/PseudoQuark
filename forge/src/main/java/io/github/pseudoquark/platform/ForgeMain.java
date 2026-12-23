@@ -61,7 +61,7 @@ public final class ForgeMain {
 	}
 
 	private static final List<ResourceKey<? extends Registry<?>>> USED = List.of(Registries.BLOCK, Registries.ITEM, Registries.ENTITY_TYPE, Registries.BLOCK_ENTITY_TYPE, Registries.CREATIVE_MODE_TAB, Registries.DATA_COMPONENT_TYPE,
-		Registries.RECIPE_SERIALIZER, Registries.FEATURE_TYPE, Registries.BLOCK_STATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
+		Registries.RECIPE_SERIALIZER, Registries.FEATURE, Registries.BLOCK_STATE_PROVIDER_TYPE, Registries.SOUND_EVENT);
 	public static final Channel<CustomPacketPayload> CHANNEL = ChannelBuilder.named(PseudoQuark.id("main")).networkProtocolVersion(1).optional().payloadChannel().play()
 		.serverbound().addMain(Net.Act.TYPE, Net.Act.CODEC, (act, c) -> Net.handle(c.getSender(), act))
 		.clientbound().addMain(Net.State.TYPE, Net.State.CODEC, (s, c) -> PseudoQuarkClient.onState(s))
@@ -80,13 +80,6 @@ public final class ForgeMain {
 		}
 		ours.forEach(ForgeRegistry::unfreeze);
 		PseudoQuark.init();
-		// Forge's own event for this does not reach the components of new stacks
-		Common.defaults(new Common.Defaults() {
-			@Override
-			public <T> void set(Item item, DataComponentType<T> type, T value) {
-				BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(item.builtInRegistryHolder().key(), (components, context, key) -> components.set(type, value));
-			}
-		});
 		// Forge opens each of them again when its own turn comes
 		ours.forEach(ForgeRegistry::freeze);
 	}
