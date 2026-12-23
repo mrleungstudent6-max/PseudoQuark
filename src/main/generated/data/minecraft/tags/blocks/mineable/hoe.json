@@ -1,22 +1,31 @@
 {
  "values": [
   "pseudoquark:acacia_leaf_carpet",
+  "pseudoquark:ashen_leaf_carpet",
   "pseudoquark:ashen_leaves",
   "pseudoquark:azalea_leaf_carpet",
   "pseudoquark:birch_leaf_carpet",
   "pseudoquark:cactus_block",
   "pseudoquark:dark_oak_leaf_carpet",
+  "pseudoquark:ember_trumpet_leaf_carpet",
   "pseudoquark:ember_trumpet_leaves",
   "pseudoquark:flowering_azalea_leaf_carpet",
+  "pseudoquark:frost_trumpet_leaf_carpet",
   "pseudoquark:frost_trumpet_leaves",
   "pseudoquark:jungle_leaf_carpet",
+  "pseudoquark:marsh_trumpet_leaf_carpet",
   "pseudoquark:marsh_trumpet_leaves",
+  "pseudoquark:mesa_trumpet_leaf_carpet",
   "pseudoquark:mesa_trumpet_leaves",
   "pseudoquark:oak_leaf_carpet",
   "pseudoquark:spruce_leaf_carpet",
   "pseudoquark:sugar_cane_block",
+  "pseudoquark:sun_trumpet_leaf_carpet",
   "pseudoquark:sun_trumpet_leaves",
   "pseudoquark:tatami_block",
-  "pseudoquark:thatch"
+  "pseudoquark:thatch",
+  "pseudoquark:thatch_slab",
+  "pseudoquark:thatch_stairs",
+  "pseudoquark:thatch_vertical_slab"
  ]
 }

@@ -2,6 +2,10 @@
  "values": [
   "pseudoquark:duskbound_block",
   "pseudoquark:duskbound_lantern",
+  "pseudoquark:duskbound_slab",
+  "pseudoquark:duskbound_stairs",
+  "pseudoquark:duskbound_vertical_slab",
+  "pseudoquark:duskbound_wall",
   "pseudoquark:ender_watcher"
  ]
 }
