@@ -51,10 +51,10 @@ public class ClientTests implements FabricClientGameTest {
 			for (int i = 0; i < 5; i++) run(w, "setblock " + (i - 9) + " -58 -9 pseudoquark:" + leaves[i] + "_trumpet_leaves[persistent=true]");
 			run(w, "setblock -4 -58 -9 pseudoquark:oak_hedge", "setblock 2 -60 -8 minecraft:beacon", "fill 1 -61 -9 3 -61 -7 minecraft:iron_block", "setblock 2 -57 -8 pseudoquark:blue_corundum_cluster[facing=west]", "setblock -1 -57 -8 pseudoquark:red_corundum_cluster[facing=up]", "fill 4 -60 -9 9 -57 -9 minecraft:stone",
 				"summon minecraft:item_frame 5 -58 -8 {Facing:3b,Item:{id:\"minecraft:diamond\",Count:1b}}", "summon pseudoquark:glass_item_frame 7 -58 -8 {Facing:3b,Item:{id:\"minecraft:clock\",Count:1b}}", "summon pseudoquark:glass_item_frame 8 -58 -8 {Facing:3b}",
-				"summon minecraft:armor_stand 5 -60 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",Count:1b,tag:{Enchantments:[{id:\"minecraft:protection\",lvl:1s}],pseudoquark:{rune:14}}},{id:\"minecraft:player_head\",Count:1b,tag:{SkullOwner:\"Steve\",Enchantments:[{id:\"minecraft:binding_curse\",lvl:1s}]}}]}");
+				"summon minecraft:armor_stand 5 -60 -6 {ArmorItems:[{},{},{id:\"minecraft:diamond_chestplate\",Count:1b,tag:{Enchantments:[{id:\"minecraft:protection\",lvl:1s}],pseudoquark:{rune:11546150}}},{id:\"minecraft:player_head\",Count:1b,tag:{SkullOwner:\"Steve\",Enchantments:[{id:\"minecraft:binding_curse\",lvl:1s}]}}]}");
 			for (int i = 0; i < 6; i++) run(w, "summon minecraft:cow " + (i * 2 - 6) + " -60 7 {NoAI:1b,Rotation:[" + i * 40 + "f,0f]}", "summon minecraft:pig " + (i * 2 - 5) + " -60 5 {NoAI:1b}");
-			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:14}}", "give @a minecraft:diamond_pickaxe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:-2}}",
-				"give @a minecraft:netherite_axe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:5}}", "give @a minecraft:tropical_fish_bucket{BucketVariantTag:67829760}", "give @a minecraft:axolotl_bucket{Variant:2}", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
+			run(w, "setblock 8 -60 -5 minecraft:soul_sand", "setblock 8 -59 -5 minecraft:candle[candles=4,lit=true]", "give @a minecraft:diamond_sword{Enchantments:[{id:sharpness,lvl:5}],pseudoquark:{rune:11546150}}", "give @a minecraft:diamond_pickaxe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:-2}}",
+				"give @a minecraft:netherite_axe{Enchantments:[{id:efficiency,lvl:5}],pseudoquark:{rune:8439583}}", "give @a minecraft:tropical_fish_bucket{BucketVariantTag:67829760}", "give @a minecraft:axolotl_bucket{Variant:2}", "give @a pseudoquark:pickarang", "give @a pseudoquark:abacus", "give @a minecraft:cooked_beef 5", "give @a minecraft:oak_planks 64",
 				"give @a minecraft:shulker_box{BlockEntityTag:{Items:[{Slot:0b,id:\"minecraft:diamond\",Count:9b},{Slot:11b,id:\"minecraft:bread\",Count:3b}]}}", "give @a minecraft:enchanted_book{StoredEnchantments:[{id:sharpness,lvl:3}]}", "item replace entity @a armor.chest with minecraft:elytra");
 			w.getServer().runOnServer(s -> s.overworld().getAllEntities().forEach(e -> {
 				if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f && !(f instanceof io.github.pseudoquark.entity.GlassItemFrame)) PqAttachments.FRAME_COLOR.set(f, 0x3C44AA);
@@ -144,7 +144,23 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(10);
 			c.getInput().pressKey(o -> o.keyUse);
 			c.waitForScreen(ContainerScreen.class);
-			c.runOnClient(mc -> ScreenHooks.setSearch("apple"));
+			// typed for real: a letter that is also the inventory key must not close the chest
+			double[] box = c.computeOnClient(mc -> {
+				var acc = (io.github.pseudoquark.client.mixin.ContainerScreenAccess) mc.screen;
+				double k = mc.getWindow().getGuiScale();
+				return new double[] {(acc.pseudoquark$left() + acc.pseudoquark$width() - 60) * k, (acc.pseudoquark$top() + 9) * k};
+			});
+			c.getInput().setCursorPos(box[0], box[1]);
+			c.waitTicks(2);
+			c.getInput().pressMouse(0);
+			c.waitTicks(2);
+			c.runOnClient(mc -> {
+				for (char ch : "apple".toCharArray()) mc.screen.charTyped(ch, 0);
+			});
+			c.getInput().pressKey(InputConstants.KEY_E);
+			c.waitTicks(3);
+			check(c.computeOnClient(mc -> mc.screen instanceof ContainerScreen), "typing e in the search box closed the chest");
+			check(c.computeOnClient(mc -> ((ContainerScreen) mc.screen).getMenu().slots.stream().filter(q -> q.getItem().is(Items.DIRT)).allMatch(ScreenHooks::dimmed) && ((ContainerScreen) mc.screen).getMenu().slots.stream().anyMatch(q -> q.getItem().is(Items.APPLE) && !ScreenHooks.dimmed(q))), "the typed search does not work");
 			c.waitTicks(5);
 			c.takeScreenshot("chest");
 			c.runOnClient(mc -> PseudoQuarkClient.send(Net.SORT_CONTAINER, 0, 0));

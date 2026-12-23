@@ -408,4 +408,18 @@ public class TweakTests {
 		h.assertTrue(found, "trade is offered");
 		h.succeed();
 	}
+
+	/** Each dye must lead to the glint of its own colour. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void runesKeepTheColourOfTheDye(GameTestHelper h) {
+		for (DyeColor d : DyeColor.values()) {
+			ItemStack dye = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getPath().equals(d.getSerializedName() + "_dye")).findFirst().orElseThrow());
+			ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+			sword.enchant(Enchantments.SHARPNESS, 1);
+			var in = new SimpleContainer(new ItemStack(Content.item("runic_template")), sword, dye);
+			ItemStack out = h.getLevel().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, in, h.getLevel()).orElseThrow().assemble(in, h.getLevel().registryAccess());
+			h.assertTrue(PqItems.glint(PqItems.RUNE.get(out)) == d, d + " dye glints as " + PqItems.glint(PqItems.RUNE.get(out)));
+		}
+		h.succeed();
+	}
 }
