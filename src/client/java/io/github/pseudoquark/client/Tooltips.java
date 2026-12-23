@@ -1,5 +1,6 @@
 package io.github.pseudoquark.client;
 
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.EquipmentSlot;
 import io.github.pseudoquark.item.ItemData;
 import io.github.pseudoquark.*;
@@ -52,7 +53,8 @@ public final class Tooltips {
 		sum.forEach((a, v) -> {
 			Item icon = a == Attributes.ATTACK_DAMAGE ? Items.IRON_SWORD : a == Attributes.ATTACK_SPEED ? Items.CLOCK : a == Attributes.ARMOR ? Items.IRON_CHESTPLATE : a == Attributes.ARMOR_TOUGHNESS ? Items.DIAMOND : a == Attributes.KNOCKBACK_RESISTANCE ? Items.ANVIL : null;
 			if (icon == null || v == 0) return;
-			double shown = a == Attributes.ATTACK_DAMAGE ? v + 1 : a == Attributes.ATTACK_SPEED ? v + 4 : a == Attributes.KNOCKBACK_RESISTANCE ? v * 10 : v;
+			// like the vanilla line of this version, which counts Sharpness
+			double shown = a == Attributes.ATTACK_DAMAGE ? v + 1 + EnchantmentHelper.getDamageBonus(s, MobType.UNDEFINED) : a == Attributes.ATTACK_SPEED ? v + 4 : a == Attributes.KNOCKBACK_RESISTANCE ? v * 10 : v;
 			out.add(new Stat(new ItemStack(icon), String.format(Locale.ROOT, shown == Math.rint(shown) ? "%.0f" : "%.1f", shown)));
 		});
 		return out;
