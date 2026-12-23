@@ -34,6 +34,8 @@ public class SaveTests implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext c) {
+		// the blurred loading screen is too slow for software rendering in this version
+		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
 		TestWorldSave save;
 		try (TestSingleplayerContext w = c.worldBuilder().create()) {
 			save = w.getWorldSave();

@@ -15,6 +15,8 @@ import net.minecraft.world.item.Items;
 public class ServerClientTests implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext c) {
+		// the blurred loading screen is too slow for software rendering in this version
+		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
 		Properties p = new Properties();
 		p.setProperty("level-type", "minecraft:flat");
 		p.setProperty("spawn-protection", "0");

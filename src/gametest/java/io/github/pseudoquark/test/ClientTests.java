@@ -36,6 +36,8 @@ public class ClientTests implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext c) {
+		// the blurred loading screen is too slow for software rendering in this version
+		c.runOnClient(mc -> mc.options.menuBackgroundBlurriness().set(0));
 		c.runOnClient(mc -> org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit());
 		c.getInput().resizeWindow(1280, 720);
 		c.setScreen(() -> new ConfigScreen(null));
