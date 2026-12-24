@@ -8,7 +8,7 @@ Minecraft Java **1.16.5** 模組，支援 **Fabric**：130 項小型、偏原版
 
 ## 支援版本
 
-每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-1.16.5-pseudoquark-….jar`）。下表的載入器版本是最低要求。
+每個 Minecraft 版本有自己的分支與 jar，**jar 檔名開頭的載入器與版本必須與遊戲相同**（例如 `Fabric1.16.5-PseudoQuark-….jar`）。下表的載入器版本是最低要求。
 
 | Minecraft | 分支 | Java | Forge | NeoForge | Fabric API | 比 26.4.1 少了（原版沒有對應材料） |
 |---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Minecraft Java **1.16.5** 模組，支援 **Fabric**：130 項小型、偏原版
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `fabric-1.16.5-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.42.0+1.16 |
+| Fabric | `Fabric1.16.5-PseudoQuark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) 0.42.0+1.16 |
 
 多人遊戲時，伺服器與所有玩家都要安裝。
 
