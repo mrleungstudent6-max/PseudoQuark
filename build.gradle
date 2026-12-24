@@ -110,9 +110,9 @@ publishing {
 	}
 }
 
-// fabric-<minecraft>-pseudoquark-<mod version>[-<classifier>]-<suffix>.jar
+// Fabric<minecraft>-PseudoQuark-<mod version>[-<classifier>]_projectid-<project id>.jar
 tasks.withType(AbstractArchiveTask).configureEach {
 	def (mod, mc) = project.version.toString().split('\\+')
 	def suffix = project.jar_suffix
-	archiveFileName = archiveClassifier.map { c -> "fabric-$mc-pseudoquark-$mod${c ? '-' + c : ''}-${suffix}.jar" }
+	archiveFileName = archiveClassifier.map { c -> "Fabric$mc-PseudoQuark-$mod${c ? '-' + c : ''}_projectid-${suffix}.jar" }
 }
