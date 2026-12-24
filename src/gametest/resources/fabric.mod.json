@@ -1,5 +1,5 @@
 {
   "schemaVersion": 1, "id": "pseudoquark-test", "version": "1.0.0", "name": "PseudoQuark tests", "environment": "*",
-  "entrypoints": { "client": ["io.github.pseudoquark.test.ClientRunner"], "server": ["io.github.pseudoquark.test.TestRunner"], "preLaunch": ["io.github.pseudoquark.test.TestRunner"], "fabric-client-gametest": ["io.github.pseudoquark.test.ClientTests", "io.github.pseudoquark.test.SaveTests", "io.github.pseudoquark.test.ServerClientTests"] },
+  "entrypoints": { "client": ["io.github.pseudoquark.test.ClientRunner"], "server": ["io.github.pseudoquark.test.TestRunner"], "preLaunch": ["io.github.pseudoquark.test.TestRunner"], "fabric-client-gametest": ["io.github.pseudoquark.test.ModMenuTests", "io.github.pseudoquark.test.ClientTests", "io.github.pseudoquark.test.SaveTests", "io.github.pseudoquark.test.ServerClientTests"] },
   "depends": { "pseudoquark": "*" }
 }
