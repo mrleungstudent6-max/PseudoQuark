@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:packed_ice_brick_slab",
-  "minecraft:packed_ice_brick_slab"
+ "key": {
+  "#": "minecraft:packed_ice_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:packed_ice_bricks"

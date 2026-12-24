@@ -8,11 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:myalite"
+  "#": "pseudoquark:myalite",
+  "P": "pseudoquark:polished_myalite"
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:myalite_bricks",

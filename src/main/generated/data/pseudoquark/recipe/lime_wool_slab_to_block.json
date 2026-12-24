@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:lime_wool_slab",
-  "minecraft:lime_wool_slab"
+ "key": {
+  "#": "minecraft:lime_wool_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:lime_wool"
