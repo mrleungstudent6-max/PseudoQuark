@@ -22,6 +22,7 @@ public class SaveTests implements FabricClientGameTest {
 	}
 
 	static void sortChest(ClientGameTestContext c) {
+		c.waitFor(mc -> !mc.level.getBlockState(new BlockPos(0, -60, -2)).isAir(), "the chest after the teleport");
 		c.waitTicks(20);
 		c.getInput().pressKey(o -> o.keyUse);
 		c.waitForScreen(ContainerScreen.class);
