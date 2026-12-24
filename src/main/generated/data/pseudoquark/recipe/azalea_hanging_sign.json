@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "azalea_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "pseudoquark:stripped_azalea_log"
+  },
+  "X": {
+   "item": "minecraft:chain"
+  }
+ },
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:azalea_hanging_sign",
+  "count": 6
+ }
+}

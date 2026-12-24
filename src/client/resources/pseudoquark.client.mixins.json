@@ -7,6 +7,7 @@
     "AbstractCandleBlockMixin",
     "ArmorStandRendererMixin",
     "BeaconRendererMixin",
+    "BoatRendererMixin",
     "BufferSourceMixin",
     "ChestRendererMixin",
     "ClientLevelMixin",
