@@ -27,6 +27,8 @@ public final class NeoForgeClient {
 				// the loader keeps a table of its own for chunks; items and moving blocks still read this one
 				io.github.pseudoquark.client.mixin.BlockLayerAccess.pseudoquark$layers().put(block, type);
 			});
+			// the table of sign textures may have been filled before our woods were known
+			for (String wood : new String[]{"ashen", "azalea", "trumpet"}) net.minecraft.client.renderer.Sheets.addWoodType(((net.minecraft.world.level.block.SignBlock) Content.block(wood + "_sign")).type());
 			ItemLooks.init();
 		});
 		mod.addListener(RegisterKeyMappingsEvent.class, e -> PseudoQuarkClient.keys().forEach(e::register));

@@ -38,6 +38,91 @@ public class LoaderTests {
 		h.succeed();
 	}
 
+	// SIGNS11
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void ownSigns(GameTestHelper h) {
+		var p = h.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos stone = new BlockPos(3, 2, 3);
+		for (String wood : java.util.Arrays.asList("ashen", "azalea", "trumpet")) for (String kind : java.util.Arrays.asList("sign", "hanging_sign")) {
+			if (!Content.ENTRIES.containsKey(wood + "_" + kind)) continue;
+			boolean hanging = kind.startsWith("h");
+			for (boolean wall : new boolean[]{false, true}) {
+				h.setBlock(stone, Blocks.STONE);
+				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Content.item(wood + "_" + kind), 2));
+				Direction side = wall ? Direction.NORTH : hanging ? Direction.DOWN : Direction.UP;
+				h.placeAt(p, p.getMainHandItem(), stone.relative(side.getOpposite()), side);
+				BlockPos at = h.absolutePos(stone.relative(side));
+				var s = h.getLevel().getBlockState(at);
+				String id = wood + (wall ? "_wall_" : "_") + kind;
+				h.assertTrue(s.getBlock() == Content.block(id), id + " expected, found " + s);
+				var be = h.getLevel().getBlockEntity(at);
+				h.assertTrue(be instanceof net.minecraft.world.level.block.entity.SignBlockEntity && be.getType().isValid(s), id + " has no text");
+				h.assertTrue(p.getMainHandItem().getCount() == 1, id + " was not used up");
+				var drops = Block.getDrops(s, h.getLevel(), at, be);
+				h.assertTrue(drops.size() == 1 && drops.get(0).getItem() == Content.item(wood + "_" + kind), id + " drops " + drops);
+				h.setBlock(stone.relative(side), Blocks.AIR);
+				h.setBlock(stone, Blocks.AIR);
+			}
+		}
+		h.succeed();
+	}
+
+	private static java.util.List<net.minecraft.world.entity.Entity> near(GameTestHelper h, net.minecraft.world.entity.EntityType<?> type) {
+		return h.getLevel().getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(4), e -> e.isAlive() && e.getType() == type);
+	}
+
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 120)
+	public void ownBoats(GameTestHelper h) {
+		BlockPos box = new BlockPos(1, 2, 3);
+		int i = 0;
+		for (String id : io.github.pseudoquark.entity.PqEntities.BOATS.keySet()) {
+			var type = io.github.pseudoquark.entity.PqEntities.BOATS.get(id);
+			int start = 1 + 15 * i++;
+			h.runAfterDelay(start, () -> {
+				h.setBlock(box.east().below(), Blocks.STONE);
+				h.setBlock(box.east(), Blocks.WATER);
+				h.setBlock(box, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.EAST));
+				((net.minecraft.world.level.block.entity.DispenserBlockEntity) h.getLevel().getBlockEntity(h.absolutePos(box))).setItem(0, new ItemStack(Content.item(id)));
+				h.setBlock(box.above(), Blocks.REDSTONE_BLOCK);
+			});
+			h.runAfterDelay(start + 10, () -> {
+				var boats = near(h, type);
+				h.assertTrue(boats.size() == 1, id + ": the dispenser made " + boats.size() + " boats");
+				for (BlockPos b : java.util.Arrays.asList(box.above(), box, box.east())) h.setBlock(b, Blocks.AIR);
+				var p = h.makeMockPlayer(GameType.SURVIVAL);
+				for (int k = 0; k < 200 && boats.get(0).isAlive(); k++) p.attack(boats.get(0));
+				h.assertTrue(!boats.get(0).isAlive(), id + " cannot be broken");
+				var drops = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(3, 2, 3))).inflate(5), e -> e.getItem().getItem() == Content.item(id));
+				h.assertTrue(drops.size() == 1, id + " leaves " + drops.size() + " of itself");
+				drops.forEach(e -> e.discard());
+				BlockPos floor = new BlockPos(4, 1, 4);
+				h.setBlock(floor, Blocks.STONE);
+				BlockPos f = h.absolutePos(floor);
+				p.setPos(f.getX() + 0.5, f.getY() + 2.2, f.getZ() + 0.5);
+				p.setXRot(90);
+				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Content.item(id)));
+				p.getMainHandItem().use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+				boats = near(h, type);
+				h.assertTrue(boats.size() == 1 && p.getMainHandItem().isEmpty(), id + ": placing it by hand made " + boats.size() + " boats");
+				boats.forEach(e -> e.discard());
+			});
+		}
+		h.runAfterDelay(100, h::succeed);
+	}
+
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void ownWoodBurns(GameTestHelper h) {
+		String bad = "";
+		for (String id : java.util.Arrays.asList("ashen_sign", "ashen_hanging_sign", "ashen_boat", "ashen_chest_boat", "ashen_planks", "ashen_log", "ashen_stairs", "ashen_slab", "ashen_fence", "ashen_door", "ashen_fence_gate", "ashen_sapling", "stripped_ashen_wood")) {
+			if (!Content.ENTRIES.containsKey(id)) continue;
+			ItemStack s = new ItemStack(Content.item(id));
+			if (!(h.getLevel().fuelValues().isFuel(s))) bad += " " + id;
+		}
+		h.assertTrue(bad.isEmpty(), "no fuel:" + bad);
+		h.succeed();
+	}
+	// END11
+
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void hoeHarvestsAround(GameTestHelper h) {
 		ServerPlayer p = h.makeMockServerPlayerInLevel();

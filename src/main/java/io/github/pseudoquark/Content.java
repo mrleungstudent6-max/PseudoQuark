@@ -75,6 +75,10 @@ public final class Content {
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
 			case "door" -> p -> new DoorBlock(wood(j).setType(), p);
 			case "trapdoor" -> p -> new TrapDoorBlock(wood(j).setType(), p);
+			case "sign" -> p -> new StandingSignBlock(wood(j), p);
+			case "wall_sign" -> p -> new WallSignBlock(wood(j), p);
+			case "hanging_sign" -> p -> new CeilingHangingSignBlock(wood(j), p);
+			case "wall_hanging_sign" -> p -> new WallHangingSignBlock(wood(j), p);
 			case "leaves" -> p -> new LeavesBlock(p);
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
@@ -161,7 +165,7 @@ public final class Content {
 			Item.Properties p = new Item.Properties().setId(key);
 			if (block != null) {
 				if (id.equals("nether_wart_sack")) p.craftRemainder(Items.LEATHER);
-				item = new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
+				item = j.has("wall") ? PqItems.sign(type, block, block(j.get("wall").getAsString()), p.useBlockDescriptionPrefix()) : new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {
 				item = PqItems.create(type, j, p);

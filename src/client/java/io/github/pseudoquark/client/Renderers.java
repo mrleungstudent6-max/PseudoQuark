@@ -150,6 +150,12 @@ public final class Renderers {
 		o.getAsJsonArray("translucent").forEach(e -> out.accept(Content.block(e.getAsString()), RenderType.translucent()));
 	}
 
+	/** The game looks for the texture of a boat under the name of its model. */
+	public static net.minecraft.client.model.geom.ModelLayerLocation boatLayer(String id) {
+		boolean chest = id.endsWith("_chest_boat");
+		return new net.minecraft.client.model.geom.ModelLayerLocation(PseudoQuark.id((chest ? "chest_boat/" : "boat/") + id.substring(0, id.length() - (chest ? 11 : 5))), "main");
+	}
+
 	public interface EntityRegistrar {
 		<T extends net.minecraft.world.entity.Entity> void add(net.minecraft.world.entity.EntityType<T> type, EntityRendererProvider<T> renderer);
 	}
@@ -160,5 +166,6 @@ public final class Renderers {
 		out.add(PqEntities.TORCH_ARROW, TorchArrowRenderer::new);
 		out.add(PqEntities.PICKARANG, PickarangRenderer::new);
 		out.add(PqEntities.GLASS_FRAME, GlassFrameRenderer::new);
+		PqEntities.BOATS.forEach((id, type) -> out.add(type, c -> new BoatRenderer(c, boatLayer(id))));
 	}
 }
