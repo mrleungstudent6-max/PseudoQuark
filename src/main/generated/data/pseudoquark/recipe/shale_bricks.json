@@ -8,11 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "pseudoquark:shale"
+  "#": "pseudoquark:shale",
+  "P": "pseudoquark:polished_shale"
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:shale_bricks",

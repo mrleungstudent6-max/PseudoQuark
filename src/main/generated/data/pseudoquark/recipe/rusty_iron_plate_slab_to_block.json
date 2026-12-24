@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:rusty_iron_plate_slab",
-  "pseudoquark:rusty_iron_plate_slab"
+ "key": {
+  "#": "pseudoquark:rusty_iron_plate_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:rusty_iron_plate"
