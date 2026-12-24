@@ -37,8 +37,8 @@ MC = re.search(r'^minecraft_version=(.*)$', open(os.path.join(R, 'gradle.propert
 _, _, JAVA, FAPI, FORGE, NEO, LACKS = next(v for v in VERSIONS if v[1] == MC)
 ALL = bool(FORGE)
 LOADERS = f'''
-| Forge | `forge-{MC}-pseudoquark-*.jar` | Forge {FORGE} 或以上 |
-| NeoForge | `neoforge-{MC}-pseudoquark-*.jar` | NeoForge {NEO} 或以上 |''' if ALL else ''
+| Forge | `Forge{MC}-PseudoQuark-*.jar` | Forge {FORGE} 或以上 |
+| NeoForge | `NeoForge{MC}-PseudoQuark-*.jar` | NeoForge {NEO} 或以上 |''' if ALL else ''
 MULTI = '''多人遊戲時，伺服器與所有玩家都要安裝，而且用同一種載入器。三個版本的功能、設定檔與方塊 ID 相同；但附在實體上的資料（例如物品框顏色）各載入器的存法不同，存檔轉換載入器時這些資料不保證保留，請先備份。
 
 Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確認，這是 Forge 的一般行為，每個世界只問一次。''' if ALL else '多人遊戲時，伺服器與所有玩家都要安裝。'
@@ -71,7 +71,7 @@ Minecraft Java **{MC}** 模組，支援 **{'Fabric、Forge、NeoForge' if ALL el
 
 ## 支援版本
 
-每個 Minecraft 版本有自己的分支與 jar，**jar 檔名第二段的版本必須與遊戲相同**（例如 `fabric-{MC}-pseudoquark-….jar`）。下表的載入器版本是最低要求。
+每個 Minecraft 版本有自己的分支與 jar，**jar 檔名開頭的載入器與版本必須與遊戲相同**（例如 `Fabric{MC}-PseudoQuark-….jar`）。下表的載入器版本是最低要求。
 
 | Minecraft | 分支 | Java | Forge | NeoForge | Fabric API | 比 26.4.1 少了（原版沒有對應材料） |
 |---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Minecraft Java **{MC}** 模組，支援 **{'Fabric、Forge、NeoForge' if ALL el
 
 | 載入器 | 檔案 | 需要 |
 |---|---|---|
-| Fabric | `fabric-{MC}-pseudoquark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) {FAPI} |{LOADERS}
+| Fabric | `Fabric{MC}-PseudoQuark-*.jar` | Fabric Loader 0.20.1 或以上、[Fabric API](https://modrinth.com/mod/fabric-api) {FAPI} |{LOADERS}
 
 {MULTI}
 
