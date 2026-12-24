@@ -109,6 +109,36 @@ public class InventoryTests {
 	}
 
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void foodMovesUp(GameTestHelper h) {
+		ServerPlayer p = player(h);
+		p.getInventory().setItem(3, new ItemStack(Items.BREAD, 4));
+		p.getInventory().setItem(12, new ItemStack(Items.GOLDEN_APPLE));
+		p.getInventory().setItem(15, new ItemStack(Items.BREAD, 5));
+		p.getInventory().setItem(20, new ItemStack(Items.MUSHROOM_STEW));
+		eat(p, InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 2));
+		h.assertTrue(p.getMainHandItem().getCount() == 1 && p.getInventory().getItem(15).getCount() == 5, "refilled too early");
+		eat(p, InteractionHand.MAIN_HAND, p.getMainHandItem());
+		h.assertTrue(p.getMainHandItem().getItem() == Items.BREAD && p.getMainHandItem().getCount() == 5 && p.getInventory().getItem(15).isEmpty() && p.getInventory().getItem(3).getCount() == 4, "bread: " + p.getMainHandItem());
+		eat(p, InteractionHand.OFF_HAND, new ItemStack(Items.MUSHROOM_STEW));
+		h.assertTrue(p.getOffhandItem().getItem() == Items.MUSHROOM_STEW && p.getInventory().getItem(20).getItem() == Items.BOWL, "stew: " + p.getOffhandItem() + ", " + p.getInventory().getItem(20));
+		eat(p, InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE));
+		h.assertTrue(p.getMainHandItem().isEmpty() && p.getInventory().getItem(12).getItem() == Items.GOLDEN_APPLE, "another food was taken");
+		p.getInventory().setItem(15, new ItemStack(Items.BREAD, 5));
+		Features.get("automatic_food_restock").enabled = false;
+		eat(p, InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
+		Features.get("automatic_food_restock").enabled = true;
+		h.assertTrue(p.getMainHandItem().isEmpty(), "works although switched off");
+		done(h, p);
+	}
+
+	private static void eat(ServerPlayer p, InteractionHand hand, ItemStack food) {
+		p.setItemInHand(hand, food);
+		p.startUsingItem(hand);
+		for (int i = 0; i < 60 && p.isUsingItem(); i++) p.doTick();
+		if (p.isUsingItem()) throw new IllegalStateException("still eating " + food);
+	}
+
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void restockPrefersSameEnchantment(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		var silk = Enchantments.SILK_TOUCH;
