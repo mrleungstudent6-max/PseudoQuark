@@ -1,0 +1,19 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "compressed_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "pseudoquark:paper_bundle"
+  }
+ ],
+ "result": {
+  "id": "minecraft:paper",
+  "count": 9
+ }
+}
