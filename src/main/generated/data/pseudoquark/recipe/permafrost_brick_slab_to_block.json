@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:permafrost_brick_slab",
-  "pseudoquark:permafrost_brick_slab"
+ "key": {
+  "#": "pseudoquark:permafrost_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:permafrost_bricks"

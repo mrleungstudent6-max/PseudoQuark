@@ -46,8 +46,10 @@ def clash(a, b):
         return same(b) or same([r[::-1] for r in b])
     return match(flat(a), flat(b))
 own, van = list(load('src/main/generated')) + list(load('src/main/resources')), list(load(sys.argv[1]))
+GENERAL = {'chest', 'bookshelf', 'furnace', 'dirty_glass'}  # hooks/Recipes.java lets the specific one go first
 bad = [(n, r, m, q) for n, r, p in own for m, q, o in van if r != q and clash(p, o)]
 bad += [(n, r, m, q) for i, (n, r, p) in enumerate(own) for m, q, o in own[:i] if r != q and clash(p, o)]
+bad = [b for b in bad if not {b[0], b[2]} & GENERAL]
 for b in bad: print('%s (%s) = %s (%s)' % b)
 print(len(own), 'own,', len(van), 'vanilla,', len(bad), 'conflicts')
 sys.exit(bool(bad))

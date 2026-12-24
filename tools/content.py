@@ -39,7 +39,7 @@ def family(id, f, kinds, tex=None, names=None, cutfrom=(), derive=None):
         i = s+'_slab'; block(i, 'slab', b, f, n and n+' Slab', z and z+'半磚', derive=derive and derive['s'])
         model(i, 'slab', t); model(i+'_top', 'slab_top', t); state(i, {'variants': {'type=bottom': {'model': mid(i)}, 'type=top': {'model': mid(i+'_top')}, 'type=double': {'model': mid(id)}}})
         itemdef(i, mid(i)); dropdouble(i); tag('block', 'slabs', P(i)); tag('item', 'slabs', P(i)); shaped(i, f, ['###'], {'#': b}, i, 6)
-        shapeless(i+'_to_block', [f, 'slabs_to_blocks'], [P(i), P(i)], id); vslab(s+'_vertical_slab', P(i), b, f, t)
+        shaped(i+'_to_block', [f, 'slabs_to_blocks'], ['##'], {'#': P(i)}, id); vslab(s+'_vertical_slab', P(i), b, f, t)
     if 'w' in kinds:
         i = s+'_wall'; block(i, 'wall', b, f, n and n+' Wall', z and z+'牆')
         for v in ('post', 'side', 'side_tall'): model(f'{i}_{v}', f'template_wall_{v}', {'wall': t['side']})
@@ -55,7 +55,11 @@ def copyable(id):
 def stoneset(id, f, copy, n, z, c, base=None, brick=None, kinds='stw', extra=True, tex=None):
     """bricks + chiseled + pillar out of `base`"""
     brick = brick or id+'_bricks'; src = base or P(id)
-    save(brick, bricks(brick, c)); cube(brick, copy, f, n+' Bricks', z+'磚'); shaped(brick, f, ['##', '##'], {'#': src}, brick, 4); cut(brick, f, src, brick)
+    save(brick, bricks(brick, c)); cube(brick, copy, f, n+' Bricks', z+'磚'); 
+    fine = next((r for q in ('polished_', 'cut_') for r in [src.replace(':', ':'+q)] if any(m['id'] == r.split(':')[1] for m in manifest) or r.startswith('minecraft:') and os.path.exists(os.path.join(V, f'assets/minecraft/textures/block/{q}{src[10:]}.png'))), None)
+    if fine: shaped(brick, f, ['#P', 'P#'], {'#': src, 'P': fine}, brick, 4)  # four of the plain stone already make the polished or cut one
+    else: shaped(brick, f, ['##', '##'], {'#': src}, brick, 4)
+    cut(brick, f, src, brick)
     family(brick, f, kinds, names=(n+' Brick', z+'磚'), cutfrom=(src,))
     if extra:
         ch = 'chiseled_'+brick; save(ch, chiseled(ch, c)); cube(ch, copy, f, 'Chiseled '+n+' Bricks', '雕刻'+z+'磚')
@@ -284,7 +288,7 @@ for i, n, z, kw in (('paper_lantern', 'Paper Lantern', '紙燈籠', {}), ('bloss
     save(i, paper(i, glow=True, **kw)); cube(i, 'oak_planks', f, n, z, light=15, flammable=[30, 60])
 shaped('paper_lantern', f, ['PBP', 'BTB', 'PBP'], {'P': 'minecraft:paper', 'B': 'minecraft:bamboo', 'T': 'minecraft:torch'}, 'paper_lantern', 4); shapeless('blossom_paper_lantern', f, [P('paper_lantern')]*4+['#minecraft:saplings'], 'blossom_paper_lantern', 4)
 i = 'tatami_block'; save(i, layered(i, hexc('b7b56a'), 4)); save(i+'_side', layered(i+'s', hexc('8f8a4a'), 8)); block(i, 'hpillar', 'hay_block', f, 'Woven Bamboo Block', '竹蓆塊'); model(i, 'cube_bottom_top', {'top': B(i), 'bottom': B(i), 'side': B(i+'_side')}); state(i, {'variants': {'axis=x': {'model': mid(i), 'y': 90}, 'axis=z': {'model': mid(i)}}}); itemdef(i, mid(i)); drop(i)
-shaped(i, f, ['BB', 'BB'], {'B': 'minecraft:bamboo_block'}, i, 2)
+shaped(i, f, ['BB'], {'B': 'minecraft:bamboo_block'}, i)
 i = 'tatami_carpet'; block(i, 'hcarpet', 'white_carpet', f, 'Woven Bamboo Mat', '竹蓆'); model(i, 'carpet', {'wool': B('tatami_block')}); state(i, {'variants': {'axis=x': {'model': mid(i), 'y': 90}, 'axis=z': {'model': mid(i)}}}); itemdef(i, mid(i)); drop(i); shaped(i, f, ['##'], {'#': P('tatami_block')}, i, 3)
 
 f = 'midori'; c = hexc('4f7a35'); item('moss_paste', f, 'Moss Paste', '苔蘚糊'); smelt('moss_paste', f, 'minecraft:moss_block', 'moss_paste')
@@ -300,7 +304,7 @@ i = 'blue_nether_bricks'; save(i, bricks(i, hexc('1f4a55'))); cube(i, 'nether_br
 f = 'more_mud_blocks'; c = avg('mud_bricks')
 save('carved_mud_bricks', chiseled('carved_mud_bricks', c)); cube('carved_mud_bricks', 'mud_bricks', f, 'Carved Mud Bricks', '雕刻泥磚'); shaped('carved_mud_bricks', f, ['#', '#'], {'#': 'minecraft:mud_brick_slab'}, 'carved_mud_bricks'); cut('carved_mud_bricks', f, 'minecraft:mud_bricks', 'carved_mud_bricks')
 save('mud_pillar', pillar('mud_pillar', c)); save('mud_pillar_top', polished('mud_pillar_top', c)); column('mud_pillar', 'mud_bricks', f, 'Mud Pillar', '泥磚柱', B('mud_pillar'), B('mud_pillar_top')); shaped('mud_pillar', f, ['#', '#'], {'#': 'minecraft:mud_bricks'}, 'mud_pillar', 2); cut('mud_pillar', f, 'minecraft:mud_bricks', 'mud_pillar')
-save('mud_brick_lattice', grid_alpha('mud_brick_lattice', c, 5, 2)); pane('mud_brick_lattice', 'mud_bricks', f, B('mud_brick_lattice'), None, 'Mud Brick Lattice', '泥磚格柵', bars=True); drop('mud_brick_lattice'); shaped('mud_brick_lattice', f, ['###', '###'], {'#': 'minecraft:mud_bricks'}, 'mud_brick_lattice', 16)
+save('mud_brick_lattice', grid_alpha('mud_brick_lattice', c, 5, 2)); pane('mud_brick_lattice', 'mud_bricks', f, B('mud_brick_lattice'), None, 'Mud Brick Lattice', '泥磚格柵', bars=True); drop('mud_brick_lattice'); shaped('mud_brick_lattice', f, ['# #', ' # ', '# #'], {'#': 'minecraft:mud_bricks'}, 'mud_brick_lattice', 12)
 
 f = 'more_potted_plants'
 def exists(t): return os.path.exists(os.path.join(V, f'assets/minecraft/textures/block/{t}.png'))
@@ -406,7 +410,7 @@ for p in sorted(glob.glob(os.path.join(V, 'assets/minecraft/blockstates/*_slab.j
     vslab(k[:-5]+'_vertical_slab', 'minecraft:'+k, 'minecraft:'+k, f, {q: t[q] for q in ('top', 'side', 'bottom')})
     # slabs -> block
     d = s['type=double']; dn = (d[0] if isinstance(d, list) else d)['model'].split('/')[-1]; dn = {'smooth_stone_slab_double': 'smooth_stone', 'stone_brick': 'stone_bricks'}.get(dn, dn)
-    if os.path.exists(os.path.join(V, f'data/minecraft/loot_table/blocks/{dn}.json')): shapeless(k+'_to_block', 'slabs_to_blocks', ['minecraft:'+k]*2, 'minecraft:'+dn)
+    if os.path.exists(os.path.join(V, f'data/minecraft/loot_table/blocks/{dn}.json')): shaped(k+'_to_block', 'slabs_to_blocks', ['##'], {'#': 'minecraft:'+k}, 'minecraft:'+dn)
 
 f = 'rope'; i = f; block(i, 'rope', 'white_wool', f, 'Rope', '繩索', hard=[.5, .5]); a = np.zeros((16, 16, 4)); r = rng(i)
 for y in range(16): a[y, 7:9] = [*(hexc('b8935a')*(1 if (y//2) % 2 else .75)), 255]

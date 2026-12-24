@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:birch_slab",
-  "minecraft:birch_slab"
+ "key": {
+  "#": "minecraft:birch_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:birch_planks"
