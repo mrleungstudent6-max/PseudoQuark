@@ -39,7 +39,7 @@ def family(id, f, kinds, tex=None, names=None, cutfrom=(), derive=None):
         i = s+'_slab'; block(i, 'slab', b, f, n and n+' Slab', z and z+'半磚', derive=derive and derive['s'])
         model(i, 'slab', t); model(i+'_top', 'slab_top', t); state(i, {'variants': {'type=bottom': {'model': mid(i)}, 'type=top': {'model': mid(i+'_top')}, 'type=double': {'model': mid(id)}}})
         itemdef(i, mid(i)); dropdouble(i); tag('block', 'slabs', P(i)); tag('item', 'slabs', P(i)); shaped(i, f, ['###'], {'#': b}, i, 6)
-        shapeless(i+'_to_block', [f, 'slabs_to_blocks'], [P(i), P(i)], id); vslab(s+'_vertical_slab', P(i), b, f, t)
+        shaped(i+'_to_block', [f, 'slabs_to_blocks'], ['##'], {'#': P(i)}, id); vslab(s+'_vertical_slab', P(i), b, f, t)
     if 'w' in kinds:
         i = s+'_wall'; block(i, 'wall', b, f, n and n+' Wall', z and z+'牆')
         for v in ('post', 'side', 'side_tall'): model(f'{i}_{v}', f'template_wall_{v}', {'wall': t['side']})
@@ -55,7 +55,11 @@ def copyable(id):
 def stoneset(id, f, copy, n, z, c, base=None, brick=None, kinds='stw', extra=True, tex=None):
     """bricks + chiseled + pillar out of `base`"""
     brick = brick or id+'_bricks'; src = base or P(id)
-    save(brick, bricks(brick, c)); cube(brick, copy, f, n+' Bricks', z+'磚'); shaped(brick, f, ['##', '##'], {'#': src}, brick, 4); cut(brick, f, src, brick)
+    save(brick, bricks(brick, c)); cube(brick, copy, f, n+' Bricks', z+'磚'); 
+    fine = next((r for q in ('polished_', 'cut_') for r in [src.replace(':', ':'+q)] if any(m['id'] == r.split(':')[1] for m in manifest) or r.startswith('minecraft:') and os.path.exists(os.path.join(V, f'assets/minecraft/textures/block/{q}{src[10:]}.png'))), None)
+    if fine: shaped(brick, f, ['#P', 'P#'], {'#': src, 'P': fine}, brick, 4)  # four of the plain stone already make the polished or cut one
+    else: shaped(brick, f, ['##', '##'], {'#': src}, brick, 4)
+    cut(brick, f, src, brick)
     family(brick, f, kinds, names=(n+' Brick', z+'磚'), cutfrom=(src,))
     if extra:
         ch = 'chiseled_'+brick; save(ch, chiseled(ch, c)); cube(ch, copy, f, 'Chiseled '+n+' Bricks', '雕刻'+z+'磚')
@@ -395,7 +399,7 @@ for p in sorted(glob.glob(os.path.join(V, 'assets/minecraft/blockstates/*_slab.j
     vslab(k[:-5]+'_vertical_slab', 'minecraft:'+k, 'minecraft:'+k, f, {q: t[q] for q in ('top', 'side', 'bottom')})
     # slabs -> block
     d = s['type=double']; dn = (d[0] if isinstance(d, list) else d)['model'].split('/')[-1]; dn = {'smooth_stone_slab_double': 'smooth_stone', 'stone_brick': 'stone_bricks'}.get(dn, dn)
-    if os.path.exists(os.path.join(V, f'data/minecraft/loot_tables/blocks/{dn}.json')): shapeless(k+'_to_block', 'slabs_to_blocks', ['minecraft:'+k]*2, 'minecraft:'+dn)
+    if os.path.exists(os.path.join(V, f'data/minecraft/loot_tables/blocks/{dn}.json')): shaped(k+'_to_block', 'slabs_to_blocks', ['##'], {'#': 'minecraft:'+k}, 'minecraft:'+dn)
 
 f = 'rope'; i = f; block(i, 'rope', 'white_wool', f, 'Rope', '繩索', hard=[.5, .5]); a = np.zeros((16, 16, 4)); r = rng(i)
 for y in range(16): a[y, 7:9] = [*(hexc('b8935a')*(1 if (y//2) % 2 else .75)), 255]

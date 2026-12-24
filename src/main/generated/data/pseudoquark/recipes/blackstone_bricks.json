@@ -9,11 +9,14 @@
  "key": {
   "#": {
    "item": "minecraft:blackstone"
+  },
+  "P": {
+   "item": "minecraft:polished_blackstone"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "item": "pseudoquark:blackstone_bricks",

@@ -9,11 +9,14 @@
  "key": {
   "#": {
    "item": "minecraft:red_sandstone"
+  },
+  "P": {
+   "item": "minecraft:cut_red_sandstone"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "item": "pseudoquark:red_sandstone_bricks",

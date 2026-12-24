@@ -9,14 +9,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "pseudoquark:shingle_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "pseudoquark:shingle_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "pseudoquark:shingles"

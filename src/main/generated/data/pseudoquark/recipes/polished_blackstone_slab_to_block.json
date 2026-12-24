@@ -5,14 +5,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "minecraft:polished_blackstone_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "minecraft:polished_blackstone_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "minecraft:polished_blackstone"

@@ -42,6 +42,7 @@
     "PistonMovingBlockEntityMixin",
     "PistonStructureResolverMixin",
     "PlayerMixin",
+    "RecipeManagerMixin",
     "RedStoneWireBlockMixin",
     "RegistryLoaderMixin",
     "ServerEntityMixin",

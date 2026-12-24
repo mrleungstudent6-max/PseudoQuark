@@ -5,14 +5,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "minecraft:mossy_stone_brick_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "minecraft:mossy_stone_brick_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "minecraft:mossy_stone_bricks"
