@@ -4,5 +4,6 @@
   "package": "io.github.pseudoquark.forge.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["LootRegistriesMixin"],
+  "client": ["SignEditScreenMixin"],
   "injectors": { "defaultRequire": 1 }
 }

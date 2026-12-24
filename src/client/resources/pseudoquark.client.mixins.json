@@ -24,6 +24,7 @@
     "ItemStackMixin",
     "KeyboardInputMixin",
     "LayerAccess",
+    "LayerDefinitionsMixin",
     "LevelEventHandlerMixin",
     "LivingEntityRendererMixin",
     "LocalPlayerMixin",

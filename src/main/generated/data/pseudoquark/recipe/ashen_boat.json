@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "ashen_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": "pseudoquark:ashen_planks"
+ },
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "result": {
+  "id": "pseudoquark:ashen_boat"
+ }
+}

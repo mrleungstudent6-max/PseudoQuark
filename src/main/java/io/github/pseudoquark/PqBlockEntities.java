@@ -25,6 +25,10 @@ public final class PqBlockEntities {
 		TROUGH = reg("feeding_trough", TroughBlock.Entity::new);
 		MONSTER_BOX = reg("monster_box", MonsterBoxBlock.Entity::new);
 		Content.blocksOfType("chest").forEach(b -> Platform.addValid(BlockEntityTypes.CHEST, b));
+		Content.blocksOfType("sign").forEach(b -> Platform.addValid(BlockEntityTypes.SIGN, b));
+		Content.blocksOfType("wall_sign").forEach(b -> Platform.addValid(BlockEntityTypes.SIGN, b));
+		Content.blocksOfType("hanging_sign").forEach(b -> Platform.addValid(BlockEntityTypes.HANGING_SIGN, b));
+		Content.blocksOfType("wall_hanging_sign").forEach(b -> Platform.addValid(BlockEntityTypes.HANGING_SIGN, b));
 		Content.blocksOfType("furnace").forEach(b -> Platform.addValid(BlockEntityTypes.FURNACE, b));
 	}
 }
