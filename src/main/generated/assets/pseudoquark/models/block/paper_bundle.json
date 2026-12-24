@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "pseudoquark:block/paper_bundle_top",
+  "side": "pseudoquark:block/paper_bundle_side"
+ }
+}
