@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "pseudoquark:stripped_trumpet_log"
+  },
+  "X": {
+   "item": "minecraft:chain"
+  }
+ },
+ "pattern": [
+  "X X",
+  "###",
+  "###"
+ ],
+ "result": {
+  "item": "pseudoquark:trumpet_hanging_sign",
+  "count": 6
+ }
+}
