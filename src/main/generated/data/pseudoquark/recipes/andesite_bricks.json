@@ -9,11 +9,14 @@
  "key": {
   "#": {
    "item": "minecraft:andesite"
+  },
+  "P": {
+   "item": "minecraft:polished_andesite"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "item": "pseudoquark:andesite_bricks",

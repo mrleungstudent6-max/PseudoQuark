@@ -9,14 +9,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "pseudoquark:ashen_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "pseudoquark:ashen_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "pseudoquark:ashen_planks"
