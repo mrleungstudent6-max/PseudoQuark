@@ -8,11 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:diorite"
+  "#": "minecraft:diorite",
+  "P": "minecraft:polished_diorite"
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:diorite_bricks",

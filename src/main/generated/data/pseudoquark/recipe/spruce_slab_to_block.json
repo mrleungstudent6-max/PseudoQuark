@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:spruce_slab",
-  "minecraft:spruce_slab"
+ "key": {
+  "#": "minecraft:spruce_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:spruce_planks"

@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:bamboo_mosaic_slab",
-  "minecraft:bamboo_mosaic_slab"
+ "key": {
+  "#": "minecraft:bamboo_mosaic_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:bamboo_mosaic"
