@@ -49,4 +49,24 @@ abstract class LivingEntityMixin extends Entity {
 		}
 		return moved;
 	}
+
+	@Unique
+	private net.minecraft.world.item.ItemStack pseudoquark$eaten;
+	@Unique
+	private net.minecraft.world.InteractionHand pseudoquark$eatingHand;
+
+	@Inject(method = "completeUsingItem", at = @At("HEAD"))
+	private void pseudoquark$beforeBite(CallbackInfo ci) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (!(self instanceof net.minecraft.server.level.ServerPlayer) || self.getUseItem() != self.getItemInHand(self.getUsedItemHand())) return;
+		pseudoquark$eaten = self.getUseItem().copy();
+		pseudoquark$eatingHand = self.getUsedItemHand();
+	}
+
+	@Inject(method = "completeUsingItem", at = @At("RETURN"))
+	private void pseudoquark$afterBite(CallbackInfo ci) {
+		net.minecraft.world.item.ItemStack eaten = pseudoquark$eaten;
+		pseudoquark$eaten = null;
+		if (eaten != null && (Object) this instanceof net.minecraft.server.level.ServerPlayer p) Inventories.ateLast(p, pseudoquark$eatingHand, eaten);
+	}
 }
