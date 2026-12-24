@@ -18,9 +18,9 @@ public final class TestInput {
 		c.waitTicks(3);
 	}
 
-	/** The handlers are private in this version. */
+	/** The handlers are private in this version, and have other names outside of the development environment. */
 	private static void call(Object handler, String name, Object... args) {
-		for (var m : handler.getClass().getDeclaredMethods()) if (m.getName().equals(name) && m.getParameterCount() == args.length) {
+		for (var m : handler.getClass().getDeclaredMethods()) if ((m.getName().equals(name) || m.getName().equals(name.equals("onMove") ? "method_1600" : "method_1601")) && m.getParameterCount() == args.length) {
 			try {
 				m.setAccessible(true);
 				m.invoke(handler, args);
