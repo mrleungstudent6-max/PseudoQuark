@@ -98,6 +98,11 @@ public final class PqItems {
 		RUNE = comp("rune", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
 	}
 
+	/** The item that stands a sign on the floor (or hangs it from the ceiling) or puts it on a wall. */
+	public static Item sign(String type, net.minecraft.world.level.block.Block block, net.minecraft.world.level.block.Block wall, Item.Properties p) {
+		return type.equals("hanging_sign") ? new HangingSignItem(block, wall, p.stacksTo(16).signText()) : new StandingAndWallBlockItem(block, wall, net.minecraft.core.Direction.DOWN, p.stacksTo(16).signText());
+	}
+
 	public static Item create(String type, JsonObject j, Item.Properties p) {
 		return switch (type) {
 			case "item" -> j.has("name") ? new Item(p) {
@@ -119,6 +124,7 @@ public final class PqItems {
 			case "pickarang" -> new PickarangItem(p.durability(800).enchantable(10).repairable(Items.DIAMOND).rarity(Rarity.RARE));
 			case "glass_item_frame" -> new FrameItem(p, false);
 			case "glowing_glass_item_frame" -> new FrameItem(p, true);
+			case "boat" -> new BoatItem(p.stacksTo(1).spawns(io.github.pseudoquark.entity.PqEntities.BOATS.get(j.get("id").getAsString())).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.BOAT));
 			default -> throw new IllegalStateException("Unknown item type " + type);
 		};
 	}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_hanging_sign_rot_2",
+ "textures": {
+  "all": "pseudoquark:block/trumpet_hanging_sign",
+  "particle": "pseudoquark:block/stripped_trumpet_log"
+ }
+}
