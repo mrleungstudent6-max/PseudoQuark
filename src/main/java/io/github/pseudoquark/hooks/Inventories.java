@@ -183,6 +183,22 @@ public final class Inventories {
 		RESTOCKS.add(new Restock(p, hand == InteractionHand.MAIN_HAND ? p.inventory.selected : 40, old));
 	}
 
+	/** After the last bite of a held food the same food moves up from the backpack; an empty bowl or bottle takes its place there. */
+	public static void ateLast(ServerPlayer p, InteractionHand hand, ItemStack old) {
+		if (old.getCount() != 1 || category(old) != 0 || p.abilities.instabuild || !Features.on("automatic_food_restock")) return;
+		Inventory inv = p.inventory;
+		int slot = hand == InteractionHand.MAIN_HAND ? p.inventory.selected : 40;
+		ItemStack left = inv.getItem(slot);
+		if (left.getItem() == old.getItem()) return;
+		for (int i = 9; i < 36; i++) {
+			ItemStack s = inv.getItem(i);
+			if (s.isEmpty() || !(ItemStack.isSame(s, old) && ItemStack.tagMatches(s, old))) continue;
+			inv.setItem(i, left);
+			inv.setItem(slot, s);
+			return;
+		}
+	}
+
 	private static int likeness(ItemStack old, ItemStack s) {
 		int kind = toolKind(old);
 		if (kind >= 0 ? toolKind(s) != kind : !(s.getItem() == old.getItem())) return -1;

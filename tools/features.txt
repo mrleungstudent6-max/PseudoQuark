@@ -56,6 +56,7 @@ client|usage_ticker|C|1|live|Usage Ticker|使用提示|duration=60
 client|uses_for_curses|C|1|live|Uses for Curses|詛咒用途
 client|variant_animal_textures|C|1|live|Variant Animal Textures|動物外觀變體|rare_chance=64
 client|wool_shuts_up_minecarts|C|1|live|Wool Shuts Up Minecarts|羊毛消音礦車
+management|automatic_food_restock|S|1|live|Automatic Food Restock|自動補充食物
 management|automatic_tool_restock|S|1|live|Automatic Tool Restock|自動補充工具
 management|easy_transferring|B|1|live|Easy Transferring|快速轉移
 management|expanded_item_interactions|B|1|live|Expanded Item Interactions|擴充物品互動|invert_button=0
