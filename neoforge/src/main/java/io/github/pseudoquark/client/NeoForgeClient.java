@@ -23,6 +23,8 @@ public final class NeoForgeClient {
 					e.registerEntityRenderer(type, renderer);
 				}
 			});
+			// the table of sign textures may have been filled before our woods were known
+			for (String wood : new String[]{"ashen", "azalea", "trumpet"}) net.minecraft.client.renderer.Sheets.addWoodType(((net.minecraft.world.level.block.SignBlock) Content.block(wood + "_sign")).type());
 			ItemLooks.init();
 		});
 		mod.addListener(RegisterKeyMappingsEvent.class, e -> PseudoQuarkClient.keys().forEach(e::register));

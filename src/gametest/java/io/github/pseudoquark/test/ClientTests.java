@@ -64,6 +64,30 @@ public class ClientTests implements FabricClientGameTest {
 			run(w, "tp @a 3.5 -60 -3.5 200 0");
 			c.waitTicks(10);
 			c.takeScreenshot("wall");
+			// signs and boats of our own woods
+			run(w, "kill @e[type=minecraft:slime]", "tp @a 40.5 -60 0.5 180 14", "fill 34 -60 -8 47 -57 -8 minecraft:stone", "fill 34 -57 -7 47 -57 -5 minecraft:stone");
+			String[] woods = {"ashen", "azalea", "trumpet"};
+			for (int i = 0; i < 3; i++) {
+				int x = 35 + i * 4;
+				run(w, "setblock " + x + " -60 -4 pseudoquark:" + woods[i] + "_sign[rotation=1]", "setblock " + (x + 1) + " -59 -7 pseudoquark:" + woods[i] + "_wall_sign[facing=south]");
+				run(w, "setblock " + x + " -58 -5 pseudoquark:" + woods[i] + "_hanging_sign[rotation=0,attached=false]", "setblock " + (x + 1) + " -58 -5 pseudoquark:" + woods[i] + "_hanging_sign[rotation=2,attached=true]", "setblock " + (x + 2) + " -58 -7 pseudoquark:" + woods[i] + "_wall_hanging_sign[facing=west]");
+				run(w, "summon pseudoquark:" + woods[i] + "_boat " + (x + 2.5) + " -60 -3.5 {Rotation:[60f,0f]}");
+				run(w, "summon pseudoquark:" + woods[i] + "_chest_boat " + (x + 1.5) + " -60 -1.5 {Rotation:[240f,0f]}");
+			}
+			c.waitTicks(30);
+			c.takeScreenshot("signs");
+			for (int[] at : new int[][]{{39, -60, -4}, {39, -58, -5}}) {
+				w.getServer().runOnServer(s -> {
+					net.minecraft.server.level.ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+					p.openTextEdit((net.minecraft.world.level.block.entity.SignBlockEntity) s.overworld().getBlockEntity(new net.minecraft.core.BlockPos(at[0], at[1], at[2])), true);
+				});
+				c.waitTicks(10);
+				check(c.computeOnClient(mc -> mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen), "the sign cannot be written on");
+				c.takeScreenshot("sign_edit" + at[1]);
+				c.setScreen(() -> null);
+				c.waitTicks(5);
+			}
+			// end of signs
 			run(w, "tp @a 0.5 -60 0.5 0 12");
 			c.waitTicks(10);
 			c.takeScreenshot("animals");

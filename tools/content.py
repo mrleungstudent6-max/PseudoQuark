@@ -204,6 +204,83 @@ leafset('ashen', 'ashen_wood', 'Ashen', '灰燼', hexc('b7a9b8'), P('ashen_log')
 item('enchanted_fruit', 'ashen_wood', 'Enchanted Fruit', '附魔果實', False, 'fruit'); itemdef('enchanted_fruit', f'{NS}:item/enchanted_fruit')
 woodset('azalea', 'azalea_wood', 'Azalea', '杜鵑', hexc('9db35a'), hexc('6a5a44'))
 woodset('trumpet', 'trumpet_wood', 'Trumpet', '喇叭花木', hexc('6d2f34'), hexc('4a3038'))
+# ---- signs and boats of the own woods. Which kinds exist is read off the vanilla data of this version.
+def has(p): return any(os.path.exists(os.path.join(V, p.replace('recipe/', r))) for r in ('recipe/', 'recipes/'))
+HANG, CHESTBOAT, FLATSIGN = has('data/minecraft/recipe/oak_hanging_sign.json'), has('data/minecraft/recipe/oak_chest_boat.json'), has('assets/minecraft/models/block/template_sign_rot_0.json')
+VTAG = lambda kind, name: any(os.path.exists(os.path.join(V, f'data/minecraft/tags/{k}/{name}.json')) for k in (kind, kind+'s'))
+def boards(name, c, h, w_, gap=4):
+    """planks of any size"""
+    r = rng(name); a = c + r.normal(0, 3, (h, w_))[..., None]
+    for y in range(0, h, gap):
+        a[y:y+gap] += r.normal(0, 6)
+        for x in range(int(r.integers(3, 16)), w_, 16): a[y:y+gap, x] *= .8
+        a[min(y+gap-1, h-1)] *= .74
+    return a
+def solid(a): return np.dstack([a, np.full(a.shape[:2], 255.)])
+def edge(a, x, y, w_, h, k=.72):
+    a[y:y+h, [x, x+w_-1], :3] *= k; a[[y, y+h-1], x:x+w_, :3] *= k
+IRON = hexc('5c6270')
+def links(a, x, y, h, turned):
+    """one strand of a chain, 3 wide"""
+    for i in range(h):
+        k = (i + (2 if turned else 0)) % 4
+        for d in ((0, 2) if k in (0, 1) else (1,)): a[y+i, x+d] = [*(IRON * (1.25 if d == 0 or k == 2 else .85)), 255]
+def signs(k, f, n, z, c, barkc):
+    dark = barkc * 1.05
+    def put(i, copy, wall, tex, n_, z_, burn):
+        for b_, ty, cp in ((wall, wall[len(k)+1:], 'oak'+wall[len(k):]), (i, i[len(k)+1:], 'oak'+i[len(k):])):
+            block(b_, ty, cp, f, n_ if b_ == i else 'Wall-Mounted '+n_, z_ if b_ == i else '牆上的'+z_, wood=k, **({'wall': wall, 'fuel': burn} if b_ == i else {'noitem': True}))
+            s = json.dumps(vj(f'assets/minecraft/blockstates/{cp}.json')).replace('minecraft:block/oak_', mid(k+'_')); s = json.loads(s); state(b_, s)
+            for m in {x for x in re.findall(r'"model": "([^"]+)"', json.dumps(s))}:
+                src = json.dumps(vj(f"assets/minecraft/models/block/oak{m.split('/')[1][len(k):]}.json")); rawmodel(m.split('/')[1], json.loads(re.sub(r'(minecraft:)?block/(stripped_)?oak_', lambda q: mid((q[2] or '')+k+'_'), src)))
+            drop(b_, i)
+        t = {'sign': 'signs', 'hanging_sign': 'hanging_signs'}[tex]; tag('item', t, P(i)); flat(i)
+        tag('block', 'standing_signs' if tex == 'sign' else 'ceiling_hanging_signs', P(i)); tag('block', 'wall_signs' if tex == 'sign' else 'wall_hanging_signs', P(wall))
+    i = k+'_sign'; put(i, 'oak_sign', k+'_wall_sign', 'sign', n+' Sign', z+'告示牌', 200); shaped(i, f, ['###', '###', ' X '], {'#': P(k+'_planks'), 'X': 'minecraft:stick'}, i, 3, 'misc')
+    e = solid(boards(i, c, 32, 64)); e[14:30, 0:8, :3] = boards(i+'post', dark, 16, 8, 16); edge(e, 2, 2, 24, 12); edge(e, 28, 2, 24, 12)  # board 24x12x2 and post 2x14x2
+    if FLATSIGN:
+        a = solid(boards(i, c, 32, 32)); edge(a, 0, 2, 24, 12); edge(a, 0, 16, 24, 12); a[:, 28:, :3] = boards(i+'post', dark, 32, 4, 32); save(i, a)
+        g = np.zeros((26, 24, 4)); g[:12] = solid(boards(i+'gui', c, 12, 24)); edge(g, 0, 0, 24, 12); g[12:, 11:13] = solid(boards(i+'post', dark, 14, 2, 14)); save(k, g, 'gui/signs')
+    else: save(k, e, 'entity/signs')
+    s = np.zeros((16, 16, 4)); s[2:10, 1:15] = solid(boards(i, c, 8, 14)); edge(s, 1, 2, 14, 8); s[4:5, 4:12, :3] *= .55; s[7:8, 4:10, :3] *= .55; s[10:15, 7:9] = solid(boards(i+'post', dark, 5, 2, 5)); save(i, s, 'item')
+    if HANG:
+        i = k+'_hanging_sign'; ch = next(re.findall(r'minecraft:(?:iron_)?chain', open(os.path.join(V, p)).read())[0] for p in ('data/minecraft/recipe/oak_hanging_sign.json', 'data/minecraft/recipes/oak_hanging_sign.json') if os.path.exists(os.path.join(V, p)))
+        put(i, 'oak_hanging_sign', k+'_wall_hanging_sign', 'hanging_sign', n+' Hanging Sign', z+'懸掛式告示牌', 800); shaped(i, f, ['X X', '###', '###'], {'#': P(f'stripped_{k}_log'), 'X': ch}, i, 6, 'misc')
+        L = c * .92; o = np.zeros((32, 32 if FLATSIGN else 64, 4))
+        if FLATSIGN:  # template_hanging_sign: board at (0,7)-(16,14), beam at (0,0)-(10,6.5), straight chains at 11 and 14, crossed ones at (10,0); one unit is two pixels
+            o[14:28, 0:32] = solid(boards(i, L, 14, 32)); edge(o, 2, 16, 14, 10); edge(o, 18, 16, 14, 10); o[0:13, 0:20] = solid(boards(i+'beam', dark, 13, 20)); y0, ys, xs, xv, yv = 7, 6, (22, 28), 20, 0
+        else:  # beam 16x2x4 at (0,0), board 14x10x2 at (0,12), chains 3x6 at (0,6) and (6,6), crossed 12x6 at (14,6)
+            o[12:24, 0:32] = solid(boards(i, L, 12, 32)); edge(o, 2, 14, 14, 10); edge(o, 18, 14, 14, 10); o[0:6, 0:40] = solid(boards(i+'beam', dark, 6, 40)); y0, ys, xs, xv, yv = 6, 6, (0, 3, 6, 9), 14, 6
+        for q, x in enumerate(xs): links(o, x, y0, ys, q % 2 if FLATSIGN else q // 2)
+        for q in range(1 if FLATSIGN else 2):
+            for d in range(4):  # an upside down V seen from the front
+                for x in (xv+q*12+1+d, xv+q*12+10-d): o[yv+5-d, x] = [*(IRON * (1.2 if d % 2 else .85)), 255]; o[yv+max(4-d, 0), x] = [*IRON, 255]
+        save(i if FLATSIGN else k, o, 'block' if FLATSIGN else 'entity/signs/hanging')
+        s = np.zeros((16, 16, 4)); s[6:15, 1:15] = solid(boards(i, L, 9, 14)); edge(s, 1, 6, 14, 9); s[8:9, 4:12, :3] *= .55; s[11:12, 4:10, :3] *= .55
+        for x in (3, 10): links(s, x, 1, 5, 0)
+        save(i, s, 'item'); g = np.zeros((16, 16, 4)); g[6:16, 1:15] = solid(boards(i+'gui', L, 10, 14)); edge(g, 1, 6, 14, 10)
+        for x in (2, 11): links(g, x, 0, 6, 0)
+        save(k, g, 'gui/hanging_signs')
+def boats(k, f, n, z, c):
+    for chest in (False, True) if CHESTBOAT else (False,):
+        i = k+('_chest_boat' if chest else '_boat'); h = 128 if chest else 64
+        a = boards(i, c, h, 128); a[0:19] = boards(k+'floor', c * .86, 19, 128); a[0:44, 62:104] = boards(k+'oar', c * .8, 44, 42)
+        if chest: a[59:100, 0:48] = boards(k+'lid', c * .72, 41, 48); a[59:64, 0:6] = hexc('b8b8b8')
+        save(k, solid(a), 'entity/chest_boat' if chest else 'entity/boat'); item(i, f, n+(' Boat with Chest' if chest else ' Boat'), z+('運輸船' if chest else '船'), type='boat', fuel=1200)
+        s = np.zeros((16, 16, 4)); b = boards(i+'icon', c, 16, 16, 3)
+        for y in range(7, 13):
+            for x in range(1+max(0, y-10), 15-max(0, y-10)): s[y, x] = [*b[y, x], 255]
+        s[7, 3:13, :3] = c * .45; s[12, 3:13, :3] *= .7
+        for q in range(9): s[5+q, 3+q] = [*(c * .6), 255]
+        if chest: s[3:8, 5:11] = [*(c * .7), 255]; s[5, 5:11, :3] *= .6; s[5:7, 8] = [200, 200, 200, 255]
+        save(i, s, 'item')
+        t = 'chest_boats' if chest else 'boats'
+        if VTAG('item', t): tag('item', t, P(i))
+        if VTAG('entity_type', 'boat'): tag('entity_type', 'boat', P(i))
+        if chest: shapeless(i, f, ['minecraft:chest', P(k+'_boat')], i, 1, 'misc')
+        else: shaped(i, f, ['# #', '###'], {'#': P(k+'_planks')}, i, 1, 'misc')
+for k, f, n, z, c, b_ in (('ashen', 'ashen_wood', 'Ashen', '灰燼', '8f8780', '4a4644'), ('azalea', 'azalea_wood', 'Azalea', '杜鵑', '9db35a', '6a5a44'), ('trumpet', 'trumpet_wood', 'Trumpet', '喇叭花木', '6d2f34', '4a3038')):
+    signs(k, f, n, z, hexc(c), hexc(b_)); boats(k, f, n, z, hexc(c))
 for k, n, z, c in (('frost_trumpet', 'Frost Trumpet', '霜藍喇叭', '6fb9e8'), ('marsh_trumpet', 'Marsh Trumpet', '沼紫喇叭', 'a585e0'), ('ember_trumpet', 'Ember Trumpet', '餘燼喇叭', 'ef8a3a'), ('sun_trumpet', 'Sun Trumpet', '日黃喇叭', 'f1d04a'), ('mesa_trumpet', 'Mesa Trumpet', '台地紅喇叭', 'd8433c')):
     leafset(k, 'trumpet_wood', n, z, hexc(c), P('trumpet_log'))
 
