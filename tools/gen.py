@@ -227,6 +227,14 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content.py')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'world.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'client.py'), encoding='utf-8').read())
 
+# ---- wooden things burn as long as those of the game; not every version reads that off the tags
+def tagged(p, n='minecraft'):
+    for x in tags.get((n, 'item', p), []):
+        if isinstance(x, str): yield from tagged(*x[1:].split(':')[::-1]) if x[0] == '#' else [x.split(':')[1]]
+BURN = {i: t for p, t in {'logs_that_burn': 300, 'planks': 300, 'wooden_stairs': 300, 'wooden_slabs': 150, 'wooden_fences': 300, 'fence_gates': 300, 'wooden_doors': 200, 'wooden_trapdoors': 300, 'wooden_pressure_plates': 300, 'wooden_buttons': 100, 'saplings': 100}.items() for i in tagged(p)}
+for m in manifest:
+    if m['id'] in BURN: m.setdefault('fuel', BURN[m['id']])
+
 # ---------------------------------------------------------------- write
 for (n, k, p), v in tags.items(): w(f'data/{n}/tags/{k}/{p}.json', {'values': sorted({json.dumps(x): x for x in v}.values(), key=json.dumps)})
 # this version draws every block solid unless it is told otherwise: read it off the textures

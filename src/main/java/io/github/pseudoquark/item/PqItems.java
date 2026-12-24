@@ -119,6 +119,16 @@ public final class PqItems {
 		RUNE = comp("rune", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
 	}
 
+	/** The item that stands a sign on the floor (or hangs it from the ceiling) or puts it on a wall. */
+	public static Item sign(String type, net.minecraft.world.level.block.Block block, net.minecraft.world.level.block.Block wall, Item.Properties p) {
+		return type.equals("hanging_sign") ? new HangingSignItem(block, wall, p.stacksTo(16)) : new SignItem(block, wall, p.stacksTo(16));
+	}
+
+	private static Item dispensed(Item item, net.minecraft.core.dispenser.DispenseItemBehavior how) {
+		net.minecraft.world.level.block.DispenserBlock.registerBehavior(item, how);
+		return item;
+	}
+
 	public static Item create(String type, JsonObject j, Item.Properties p) {
 		return switch (type) {
 			case "item" -> j.has("name") ? new Item(p) {
@@ -140,6 +150,7 @@ public final class PqItems {
 			case "pickarang" -> new PickarangItem(p.durability(800).enchantable(10).repairable(Items.DIAMOND).rarity(Rarity.RARE));
 			case "glass_item_frame" -> new FrameItem(p, false);
 			case "glowing_glass_item_frame" -> new FrameItem(p, true);
+			case "boat" -> dispensed(new BoatItem(io.github.pseudoquark.entity.PqEntities.BOATS.get(j.get("id").getAsString()), p.stacksTo(1)), new net.minecraft.core.dispenser.BoatDispenseItemBehavior(io.github.pseudoquark.entity.PqEntities.BOATS.get(j.get("id").getAsString())));
 			default -> throw new IllegalStateException("Unknown item type " + type);
 		};
 	}
