@@ -162,6 +162,7 @@ public final class Content {
 			Item.Properties p = new Item.Properties().setId(key);
 			if (j.has("fuel")) p.cookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, PseudoQuark.id("fuel_" + id)));
 			if (block != null) {
+				if (id.equals("nether_wart_sack")) p.craftRemainder(Items.LEATHER);
 				item = new PqBlockItem(block, p.useBlockDescriptionPrefix(), j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {

@@ -69,7 +69,10 @@ for i, n, z, t, src in (('stone_lamp', 'Stone Lamp', '石燈', polished, 'stone'
     save(i, lamp(i, avg('stone'))); cube(i, src, f, n, z, light=15); shaped(i, f, [' S ', 'STS', ' G '], {'S': 'minecraft:'+src, 'T': 'minecraft:torch', 'G': 'minecraft:glass'}, i, 4)
 
 f = 'compressed_blocks'
-def nine(i, src, f=f): shaped(i, f, ['###']*3, {'#': src}, i); shapeless(i+'_unpack', f, [P(i)], src, 9, 'misc')
+def nine(i, src, f=f):
+    if i == 'nether_wart_sack':  # nine of them are vanilla's nether wart block; the leather comes back as the item's crafting remainder
+        shaped(i, f, ['###', '#L#', '###'], {'#': src, 'L': 'minecraft:leather'}, i); shapeless(i+'_unpack', f, [P(i)], src, 8, 'misc'); return
+    shaped(i, f, ['###']*3, {'#': src}, i); shapeless(i+'_unpack', f, [P(i)], src, 9, 'misc')
 for i, n, z, src, copy, tx, kw in [
     ('charcoal_block', 'Block of Charcoal', '木炭方塊', 'charcoal', 'coal_block', lambda k: polished(k, hexc('2f2a24')), {'fuel': 16000}),
     ('blaze_powder_block', 'Block of Blaze Powder', '烈焰粉方塊', 'blaze_powder', 'glowstone', lambda k: rough(k, hexc('e8a21c'), 26), {'light': 15}),
