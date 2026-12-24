@@ -9,11 +9,14 @@
  "key": {
   "#": {
    "item": "minecraft:nether_wart"
+  },
+  "L": {
+   "item": "minecraft:leather"
   }
  },
  "pattern": [
   "###",
-  "###",
+  "#L#",
   "###"
  ],
  "result": {
