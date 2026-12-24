@@ -180,7 +180,7 @@ public class LoaderTests {
 		Kit.assertTrue(h, bad.isEmpty(), "no tool gets drops from " + bad);
 		ServerPlayer p = Kit.serverPlayer(h);
 		BlockPos at = new BlockPos(2, 1, 2);
-		for (String b : List.of("limestone_slab", "limestone_wall", "limestone_brick_stairs", "limestone_vertical_slab")) {
+		for (String b : List.of("rotten_flesh_block", "feather_sack", "flint_block", "paper_bundle", "limestone_slab", "limestone_wall", "limestone_brick_stairs", "limestone_vertical_slab")) {
 			h.setBlock(at, Content.block(b));
 			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
 			p.gameMode.destroyBlock(h.absolutePos(at));
@@ -199,6 +199,13 @@ public class LoaderTests {
 		craft(h, wart, wart, new ItemStack(Items.NETHER_WART_BLOCK), ItemStack.EMPTY);
 		craft(h, wart, new ItemStack(Items.LEATHER), sack, ItemStack.EMPTY);
 		craft(h, ItemStack.EMPTY, sack, new ItemStack(Items.NETHER_WART, 8), new ItemStack(Items.LEATHER));
+		String[][] nine = {{"rotten_flesh", "rotten_flesh_block"}, {"feather", "feather_sack"}, {"flint", "flint_block"}, {"paper", "paper_bundle"}};
+		for (String[] n : nine) {
+			ItemStack one = stack("minecraft:" + n[0]), block = stack("pseudoquark:" + n[1]), all = one.copy();
+			all.setCount(9);
+			craft(h, one, one, block, ItemStack.EMPTY);
+			craft(h, ItemStack.EMPTY, block, all, ItemStack.EMPTY);
+		}
 		h.succeed();
 	}
 

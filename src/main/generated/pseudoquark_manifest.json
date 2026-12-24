@@ -14,6 +14,18 @@
   "light": 15
  },
  {
+  "id": "rotten_flesh_block",
+  "type": "cube",
+  "copy": "minecraft:nether_wart_block",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "flint_block",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "compressed_blocks"
+ },
+ {
   "id": "charcoal_block",
   "type": "cube",
   "copy": "minecraft:coal_block",
@@ -56,6 +68,12 @@
   "id": "chorus_fruit_block",
   "type": "pillar",
   "copy": "minecraft:purpur_block",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "paper_bundle",
+  "type": "pillar",
+  "copy": "minecraft:hay_block",
   "feature": "compressed_blocks"
  },
  {
@@ -122,6 +140,12 @@
  },
  {
   "id": "gunpowder_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "feather_sack",
   "type": "cube",
   "copy": "minecraft:brown_wool",
   "feature": "compressed_blocks"
