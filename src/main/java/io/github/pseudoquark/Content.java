@@ -178,6 +178,7 @@ public final class Content {
 			ResourceKey<Item> key = ResourceKey.create(Registry.ITEM_REGISTRY, PseudoQuark.id(id));
 			Item.Properties p = new Item.Properties().tab(building(feature, block != null) ? BUILDING : ITEMS);
 			if (block != null) {
+				if (id.equals("nether_wart_sack")) p.craftRemainder(Items.LEATHER);
 				item = new PqBlockItem(block, p, j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {
