@@ -10,11 +10,14 @@
  "key": {
   "#": {
    "item": "pseudoquark:jasper"
+  },
+  "P": {
+   "item": "pseudoquark:polished_jasper"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:jasper_bricks",

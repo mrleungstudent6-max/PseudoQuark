@@ -10,11 +10,14 @@
  "key": {
   "#": {
    "item": "pseudoquark:myalite"
+  },
+  "P": {
+   "item": "pseudoquark:polished_myalite"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:myalite_bricks",

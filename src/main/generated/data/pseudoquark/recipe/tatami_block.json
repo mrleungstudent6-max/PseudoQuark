@@ -13,11 +13,9 @@
   }
  },
  "pattern": [
-  "BB",
   "BB"
  ],
  "result": {
-  "id": "pseudoquark:tatami_block",
-  "count": 2
+  "id": "pseudoquark:tatami_block"
  }
 }

@@ -71,7 +71,7 @@ Minecraft Java **1.21.1** 模組，支援 **Fabric**：136 項小型、偏原版
 | 功能 | 設定 ID | 作用範圍 | 改動生效 | 選項（預設） | 已知缺口 |
 |---|---|---|---|---|---|
 | 慶典燈 Celebratory Lamps | `celebratory_lamps` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 壓縮方塊 Compressed Blocks | `compressed_blocks` | 兩邊 | `/reload` 或重開世界 |  |  |
+| 壓縮方塊 Compressed Blocks | `compressed_blocks` | 兩邊 | `/reload` 或重開世界 |  | 地獄疙瘩袋是 8 個地獄疙瘩圍住 1 個皮革（9 個是原版的地獄疙瘩塊） |
 | 暮縛方塊 Duskbound Blocks | `duskbound_blocks` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 鐵框玻璃 Framed Glass | `framed_glass` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 玻璃物品展示框 Glass Item Frames | `glass_item_frames` | 兩邊 | `/reload` 或重開世界 | `map_update_ticks=10` |  |
@@ -86,7 +86,7 @@ Minecraft Java **1.21.1** 模組，支援 **Fabric**：136 項小型、偏原版
 | 更多磚塊 More Brick Types | `more_brick_types` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 更多泥磚 More Mud Blocks | `more_mud_blocks` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 更多盆栽 More Potted Plants | `more_potted_plants` | 兩邊 | 即時 |  |  |
-| 更多石材變體 More Stone Variants | `more_stone_variants` | 兩邊 | `/reload` 或重開世界 |  |  |
+| 更多石材變體 More Stone Variants | `more_stone_variants` | 兩邊 | `/reload` 或重開世界 |  | 有磨製或切製版本的石材，石磚用 2 塊原石與 2 塊磨製（切製）石斜放 |
 | 地獄磚柵欄門 Nether Brick Fence Gate | `nether_brick_fence_gate` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 彩虹燈 Rainbow Lamps | `rainbow_lamps` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 原礦磚 Raw Ore Bricks | `raw_ore_bricks` | 兩邊 | `/reload` 或重開世界 |  |  |
@@ -97,8 +97,8 @@ Minecraft Java **1.21.1** 模組，支援 **Fabric**：136 項小型、偏原版
 | 凳子 Stools | `stools` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 堅固石材 Sturdy Stone | `sturdy_stone` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 茅草 Thatch | `thatch` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 木材書架 Variant Bookshelves | `variant_bookshelves` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 木材箱子 Variant Chests | `variant_chests` | 兩邊 | `/reload` 或重開世界 |  | 未做 Lootr 相容 |
+| 木材書架 Variant Bookshelves | `variant_bookshelves` | 兩邊 | `/reload` 或重開世界 |  | 全用同一種木材才合出該木材的書架，混合木材出原版書架 |
+| 木材箱子 Variant Chests | `variant_chests` | 兩邊 | `/reload` 或重開世界 |  | 全用同一種木材才合出該木材的箱子，混合木材出原版箱子；自家箱子可單獨合回原版箱子；未做 Lootr 相容 |
 | 石材熔爐 Variant Furnaces | `variant_furnaces` | 兩邊 | `/reload` 或重開世界 |  | 靈魂火以粒子表現，沒有另外的爐口貼圖 |
 | 木材梯子 Variant Ladders | `variant_ladders` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 直向木板 Vertical Planks | `vertical_planks` | 兩邊 | `/reload` 或重開世界 |  |  |
@@ -189,7 +189,7 @@ Minecraft Java **1.21.1** 模組，支援 **Fabric**：136 項小型、偏原版
 | 鷹架延伸放置 Scaffolding Substitution | `scaffolding_substitution` | 伺服器 | 即時 | `max_bounces=1` |  |
 | 界伏盒打包 Shulker Packing | `shulker_packing` | 伺服器 | 即時 |  |  |
 | 簡易收割 Simple Harvest | `simple_harvest` | 伺服器 | 即時 | `hoe_area=0`, `hoe_radius=1` |  |
-| 半磚還原 Slabs to Blocks | `slabs_to_blocks` | 伺服器 | `/reload` 或重開世界 |  |  |
+| 半磚還原 Slabs to Blocks | `slabs_to_blocks` | 伺服器 | `/reload` 或重開世界 |  | 兩塊半磚橫放；直放留給雕紋方塊與柱 |
 | 史萊姆變岩漿立方怪 Slimes to Magma Cubes | `slimes_to_magma_cubes` | 伺服器 | 即時 |  |  |
 | 雪人玩家頭顱 Snow Golem Player Heads | `snow_golem_player_heads` | 伺服器 | 即時 |  |  |
 | 水面海綿 Sponges on the Water | `sponges_on_water` | 兩邊 | 即時 |  |  |

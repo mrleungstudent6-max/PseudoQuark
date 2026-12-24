@@ -10,11 +10,14 @@
  "key": {
   "#": {
    "item": "pseudoquark:soul_sandstone"
+  },
+  "P": {
+   "item": "pseudoquark:cut_soul_sandstone"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:soul_sandstone_bricks",

@@ -5,15 +5,15 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  {
-   "item": "minecraft:red_sandstone_slab"
-  },
-  {
+ "key": {
+  "#": {
    "item": "minecraft:red_sandstone_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:red_sandstone"

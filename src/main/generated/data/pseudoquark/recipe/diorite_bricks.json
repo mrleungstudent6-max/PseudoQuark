@@ -10,11 +10,14 @@
  "key": {
   "#": {
    "item": "minecraft:diorite"
+  },
+  "P": {
+   "item": "minecraft:polished_diorite"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "id": "pseudoquark:diorite_bricks",
