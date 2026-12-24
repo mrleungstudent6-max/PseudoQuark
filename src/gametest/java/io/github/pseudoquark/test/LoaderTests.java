@@ -176,9 +176,13 @@ public class LoaderTests {
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void toolsFitOwnBlocks(GameTestHelper h) {
 		ItemStack pick = new ItemStack(Items.WOODEN_PICKAXE);
-		for (String b : Java8.list("limestone", "limestone_slab", "limestone_vertical_slab", "limestone_wall", "limestone_brick_stairs", "red_corundum", "duskbound_block")) {
+		for (String b : Java8.list("limestone", "flint_block", "limestone_slab", "limestone_vertical_slab", "limestone_wall", "limestone_brick_stairs", "red_corundum", "duskbound_block")) {
 			var s = Content.block(b).defaultBlockState();
 			Kit.assertTrue(h, s.requiresCorrectToolForDrops() && !ItemStack.EMPTY.isCorrectToolForDrops(s) && pick.isCorrectToolForDrops(s) != b.startsWith("dusk"), b + " and a wooden pickaxe");
+		}
+		for (String b : Java8.list("rotten_flesh_block", "feather_sack", "flint_block", "paper_bundle")) {
+			var drops = net.minecraft.world.level.block.Block.getDrops(Content.block(b).defaultBlockState(), h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1)), null);
+			Kit.assertTrue(h, drops.size() == 1 && drops.get(0).getItem() == Content.item(b), b + " drops " + drops);
 		}
 		h.succeed();
 	}
@@ -197,6 +201,13 @@ public class LoaderTests {
 		craft(h, wart, wart, new ItemStack(Items.NETHER_WART_BLOCK), ItemStack.EMPTY);
 		craft(h, wart, new ItemStack(Items.LEATHER), sack, ItemStack.EMPTY);
 		craft(h, ItemStack.EMPTY, sack, new ItemStack(Items.NETHER_WART, 8), new ItemStack(Items.LEATHER));
+		String[][] nine = {{"rotten_flesh", "rotten_flesh_block"}, {"feather", "feather_sack"}, {"flint", "flint_block"}, {"paper", "paper_bundle"}};
+		for (String[] n : nine) {
+			ItemStack one = stack("minecraft:" + n[0]), block = stack("pseudoquark:" + n[1]), all = one.copy();
+			all.setCount(9);
+			craft(h, one, one, block, ItemStack.EMPTY);
+			craft(h, ItemStack.EMPTY, block, all, ItemStack.EMPTY);
+		}
 		h.succeed();
 	}
 

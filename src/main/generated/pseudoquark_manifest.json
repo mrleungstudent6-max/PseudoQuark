@@ -16,6 +16,20 @@
   "tool": "pickaxe"
  },
  {
+  "id": "rotten_flesh_block",
+  "type": "cube",
+  "copy": "minecraft:nether_wart_block",
+  "feature": "compressed_blocks",
+  "tool": "pickaxe"
+ },
+ {
+  "id": "flint_block",
+  "type": "cube",
+  "copy": "minecraft:andesite",
+  "feature": "compressed_blocks",
+  "tool": "pickaxe"
+ },
+ {
   "id": "charcoal_block",
   "type": "cube",
   "copy": "minecraft:coal_block",
@@ -63,6 +77,13 @@
   "copy": "minecraft:purpur_block",
   "feature": "compressed_blocks",
   "tool": "pickaxe"
+ },
+ {
+  "id": "paper_bundle",
+  "type": "pillar",
+  "copy": "minecraft:hay_block",
+  "feature": "compressed_blocks",
+  "tool": "hoe"
  },
  {
   "id": "stick_block",
@@ -136,6 +157,12 @@
  },
  {
   "id": "gunpowder_sack",
+  "type": "cube",
+  "copy": "minecraft:brown_wool",
+  "feature": "compressed_blocks"
+ },
+ {
+  "id": "feather_sack",
   "type": "cube",
   "copy": "minecraft:brown_wool",
   "feature": "compressed_blocks"
