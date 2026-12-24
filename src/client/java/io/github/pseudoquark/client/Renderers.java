@@ -156,6 +156,25 @@ public final class Renderers {
 		o.getAsJsonArray("translucent").forEach(e -> out.accept(Content.block(e.getAsString()), RenderType.translucent()));
 	}
 
+	/** Null for the boats of the game itself. */
+	public static ResourceLocation boatTexture(net.minecraft.world.entity.vehicle.Boat b) {
+		if (!PqEntities.BOATS.containsValue(b.getType())) return null;
+		String id = PqBoat.id(b);
+		boolean chest = id.endsWith("_chest_boat");
+		return PseudoQuark.id("textures/entity/" + (chest ? "chest_boat/" : "boat/") + id.substring(0, id.length() - (chest ? 11 : 5)) + ".png");
+	}
+
+	private static class OwnBoatRenderer extends BoatRenderer {
+		OwnBoatRenderer(EntityRenderDispatcher dispatcher) {
+			super(dispatcher);
+		}
+
+		@Override
+		public ResourceLocation getTextureLocation(net.minecraft.world.entity.vehicle.Boat b) {
+			return boatTexture(b);
+		}
+	}
+
 	public interface EntityRegistrar {
 		<T extends net.minecraft.world.entity.Entity> void add(net.minecraft.world.entity.EntityType<T> type, BiFunction<EntityRenderDispatcher, ItemRenderer, EntityRenderer<? super T>> renderer);
 	}
@@ -166,5 +185,6 @@ public final class Renderers {
 		out.add(PqEntities.TORCH_ARROW, TorchArrowRenderer::new);
 		out.add(PqEntities.PICKARANG, PickarangRenderer::new);
 		out.add(PqEntities.GLASS_FRAME, GlassFrameRenderer::new);
+		PqEntities.BOATS.forEach((id, type) -> out.add(type, (dispatcher, items) -> new OwnBoatRenderer(dispatcher)));
 	}
 }

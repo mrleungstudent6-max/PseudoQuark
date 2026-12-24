@@ -24,3 +24,5 @@ accessible	field	net/minecraft/world/inventory/Slot	slot	I
 accessible	field	net/minecraft/world/level/block/entity/BlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;
 accessible	method	net/minecraft/world/entity/Entity	getOnPos	()Lnet/minecraft/core/BlockPos;
 accessible	method	net/minecraft/client/renderer/item/ItemProperties	register	(Lnet/minecraft/world/item/Item;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/item/ItemPropertyFunction;)V
+accessible	method	net/minecraft/world/level/block/state/properties/WoodType	<init>	(Ljava/lang/String;)V
+accessible	method	net/minecraft/world/level/block/state/properties/WoodType	register	(Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;

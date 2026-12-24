@@ -37,6 +37,7 @@
     "RecipeBookComponentMixin",
     "RecipeSearchAccess",
     "RidingMinecartSoundInstanceMixin",
+    "SheetsMixin",
     "SlotWidgetMixin",
     "SoundVolumeAccess",
     "TooltipMixin"

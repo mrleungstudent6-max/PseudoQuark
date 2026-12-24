@@ -772,7 +772,8 @@
    5
   ],
   "strip": "stripped_ashen_log",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_wood",
@@ -784,7 +785,8 @@
    5
   ],
   "strip": "stripped_ashen_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_ashen_log",
@@ -795,7 +797,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_ashen_wood",
@@ -806,7 +809,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_planks",
@@ -817,7 +821,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_stairs",
@@ -825,14 +830,16 @@
   "copy": "pseudoquark:ashen_planks",
   "feature": "ashen_wood",
   "base": "pseudoquark:ashen_planks",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_slab",
   "type": "slab",
   "copy": "pseudoquark:ashen_planks",
   "feature": "ashen_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 150
  },
  {
   "id": "ashen_vertical_slab",
@@ -855,7 +862,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_fence_gate",
@@ -867,7 +875,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_button",
@@ -876,7 +885,8 @@
   "feature": "ashen_wood",
   "wood": "ashen",
   "ticks": 30,
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "ashen_pressure_plate",
@@ -884,7 +894,8 @@
   "copy": "minecraft:oak_pressure_plate",
   "feature": "ashen_wood",
   "wood": "ashen",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_door",
@@ -892,7 +903,8 @@
   "copy": "minecraft:oak_door",
   "feature": "ashen_wood",
   "wood": "ashen",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 200
  },
  {
   "id": "ashen_trapdoor",
@@ -900,7 +912,8 @@
   "copy": "minecraft:oak_trapdoor",
   "feature": "ashen_wood",
   "wood": "ashen",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "ashen_leaves",
@@ -920,7 +933,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "ashen_wood",
   "tree": "ashen",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "enchanted_fruit",
@@ -938,7 +952,8 @@
    5
   ],
   "strip": "stripped_azalea_log",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_wood",
@@ -950,7 +965,8 @@
    5
   ],
   "strip": "stripped_azalea_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_azalea_log",
@@ -961,7 +977,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_azalea_wood",
@@ -972,7 +989,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_planks",
@@ -983,7 +1001,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_stairs",
@@ -991,14 +1010,16 @@
   "copy": "pseudoquark:azalea_planks",
   "feature": "azalea_wood",
   "base": "pseudoquark:azalea_planks",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_slab",
   "type": "slab",
   "copy": "pseudoquark:azalea_planks",
   "feature": "azalea_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 150
  },
  {
   "id": "azalea_vertical_slab",
@@ -1021,7 +1042,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_fence_gate",
@@ -1033,7 +1055,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_button",
@@ -1042,7 +1065,8 @@
   "feature": "azalea_wood",
   "wood": "azalea",
   "ticks": 30,
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "azalea_pressure_plate",
@@ -1050,7 +1074,8 @@
   "copy": "minecraft:oak_pressure_plate",
   "feature": "azalea_wood",
   "wood": "azalea",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "azalea_door",
@@ -1058,7 +1083,8 @@
   "copy": "minecraft:oak_door",
   "feature": "azalea_wood",
   "wood": "azalea",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 200
  },
  {
   "id": "azalea_trapdoor",
@@ -1066,7 +1092,8 @@
   "copy": "minecraft:oak_trapdoor",
   "feature": "azalea_wood",
   "wood": "azalea",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_log",
@@ -1078,7 +1105,8 @@
    5
   ],
   "strip": "stripped_trumpet_log",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_wood",
@@ -1090,7 +1118,8 @@
    5
   ],
   "strip": "stripped_trumpet_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_trumpet_log",
@@ -1101,7 +1130,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "stripped_trumpet_wood",
@@ -1112,7 +1142,8 @@
    5,
    5
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_planks",
@@ -1123,7 +1154,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_stairs",
@@ -1131,14 +1163,16 @@
   "copy": "pseudoquark:trumpet_planks",
   "feature": "trumpet_wood",
   "base": "pseudoquark:trumpet_planks",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_slab",
   "type": "slab",
   "copy": "pseudoquark:trumpet_planks",
   "feature": "trumpet_wood",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 150
  },
  {
   "id": "trumpet_vertical_slab",
@@ -1161,7 +1195,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_fence_gate",
@@ -1173,7 +1208,8 @@
    5,
    20
   ],
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_button",
@@ -1182,7 +1218,8 @@
   "feature": "trumpet_wood",
   "wood": "trumpet",
   "ticks": 30,
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "trumpet_pressure_plate",
@@ -1190,7 +1227,8 @@
   "copy": "minecraft:oak_pressure_plate",
   "feature": "trumpet_wood",
   "wood": "trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 300
  },
  {
   "id": "trumpet_door",
@@ -1198,7 +1236,8 @@
   "copy": "minecraft:oak_door",
   "feature": "trumpet_wood",
   "wood": "trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 200
  },
  {
   "id": "trumpet_trapdoor",
@@ -1206,7 +1245,86 @@
   "copy": "minecraft:oak_trapdoor",
   "feature": "trumpet_wood",
   "wood": "trumpet",
+  "tool": "axe",
+  "fuel": 300
+ },
+ {
+  "id": "ashen_wall_sign",
+  "type": "wall_sign",
+  "copy": "minecraft:oak_wall_sign",
+  "feature": "ashen_wood",
+  "wood": "ashen",
+  "noitem": true,
   "tool": "axe"
+ },
+ {
+  "id": "ashen_sign",
+  "type": "sign",
+  "copy": "minecraft:oak_sign",
+  "feature": "ashen_wood",
+  "wood": "ashen",
+  "wall": "ashen_wall_sign",
+  "fuel": 200,
+  "tool": "axe"
+ },
+ {
+  "id": "ashen_boat",
+  "type": "boat",
+  "feature": "ashen_wood",
+  "item": true,
+  "fuel": 1200
+ },
+ {
+  "id": "azalea_wall_sign",
+  "type": "wall_sign",
+  "copy": "minecraft:oak_wall_sign",
+  "feature": "azalea_wood",
+  "wood": "azalea",
+  "noitem": true,
+  "tool": "axe"
+ },
+ {
+  "id": "azalea_sign",
+  "type": "sign",
+  "copy": "minecraft:oak_sign",
+  "feature": "azalea_wood",
+  "wood": "azalea",
+  "wall": "azalea_wall_sign",
+  "fuel": 200,
+  "tool": "axe"
+ },
+ {
+  "id": "azalea_boat",
+  "type": "boat",
+  "feature": "azalea_wood",
+  "item": true,
+  "fuel": 1200
+ },
+ {
+  "id": "trumpet_wall_sign",
+  "type": "wall_sign",
+  "copy": "minecraft:oak_wall_sign",
+  "feature": "trumpet_wood",
+  "wood": "trumpet",
+  "noitem": true,
+  "tool": "axe"
+ },
+ {
+  "id": "trumpet_sign",
+  "type": "sign",
+  "copy": "minecraft:oak_sign",
+  "feature": "trumpet_wood",
+  "wood": "trumpet",
+  "wall": "trumpet_wall_sign",
+  "fuel": 200,
+  "tool": "axe"
+ },
+ {
+  "id": "trumpet_boat",
+  "type": "boat",
+  "feature": "trumpet_wood",
+  "item": true,
+  "fuel": 1200
  },
  {
   "id": "frost_trumpet_leaves",
@@ -1226,7 +1344,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "trumpet_wood",
   "tree": "frost_trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "marsh_trumpet_leaves",
@@ -1246,7 +1365,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "trumpet_wood",
   "tree": "marsh_trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "ember_trumpet_leaves",
@@ -1266,7 +1386,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "trumpet_wood",
   "tree": "ember_trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "sun_trumpet_leaves",
@@ -1286,7 +1407,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "trumpet_wood",
   "tree": "sun_trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "mesa_trumpet_leaves",
@@ -1306,7 +1428,8 @@
   "copy": "minecraft:oak_sapling",
   "feature": "trumpet_wood",
   "tree": "mesa_trumpet",
-  "tool": "axe"
+  "tool": "axe",
+  "fuel": 100
  },
  {
   "id": "vertical_oak_planks",
