@@ -47,6 +47,12 @@ public final class Content {
 		return Registry.register(Registry.SOUND_EVENT, PseudoQuark.id(id), new net.minecraft.sounds.SoundEvent(PseudoQuark.id(id)));
 	}
 
+	private static final Map<String, WoodType> WOOD = new HashMap<>();
+
+	private static WoodType wood(JsonObject j) {
+		return WOOD.computeIfAbsent(j.get("wood").getAsString(), k -> Platform.wood(PseudoQuark.id(k)));
+	}
+
 	private static Block ref(String id) {
 		return Registry.BLOCK.get(new ResourceLocation(id));
 	}
@@ -77,6 +83,8 @@ public final class Content {
 			case "player_plate" -> SimpleBlocks.PlayerPlate::new;
 			case "door" -> DoorBlock::new;
 			case "trapdoor" -> TrapDoorBlock::new;
+			case "sign" -> p -> new StandingSignBlock(p, wood(j));
+			case "wall_sign" -> p -> new WallSignBlock(p, wood(j));
 			case "leaves" -> p -> new LeavesBlock(p);
 			case "sapling" -> p -> new SaplingBlock(grower(j.get("tree").getAsString()), p);
 			case "ladder" -> SimpleBlocks.FreeLadder::new;
@@ -179,7 +187,7 @@ public final class Content {
 			Item.Properties p = new Item.Properties().tab(building(feature, block != null) ? BUILDING : ITEMS);
 			if (block != null) {
 				if (id.equals("nether_wart_sack")) p.craftRemainder(Items.LEATHER);
-				item = new PqBlockItem(block, p, j.has("name") ? j : null);
+				item = j.has("wall") ? PqItems.sign(type, block, block(j.get("wall").getAsString()), p) : new PqBlockItem(block, p, j.has("name") ? j : null);
 				((BlockItem) item).registerBlocks(Item.BY_BLOCK, item);
 			} else {
 				item = PqItems.create(type, j, p);

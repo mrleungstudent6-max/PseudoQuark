@@ -202,8 +202,8 @@ Minecraft Java **1.18.2** 模組，支援 **Fabric**：134 項小型、偏原版
 
 | 功能 | 設定 ID | 作用範圍 | 改動生效 | 選項（預設） | 已知缺口 |
 |---|---|---|---|---|---|
-| 灰燼木 Ashen Wood | `ashen_wood` | 兩邊 | `/reload` 或重開世界 |  | 沒有告示牌及船 |
-| 杜鵑木 Azalea Wood | `azalea_wood` | 兩邊 | `/reload` 或重開世界 |  | 沒有告示牌及船；杜鵑樹苗與樹葉沿用原版 |
+| 灰燼木 Ashen Wood | `ashen_wood` | 兩邊 | `/reload` 或重開世界 |  | 這個遊戲版本沒有懸掛式告示牌及運輸船 |
+| 杜鵑木 Azalea Wood | `azalea_wood` | 兩邊 | `/reload` 或重開世界 |  | 這個遊戲版本沒有懸掛式告示牌及運輸船；杜鵑樹苗與樹葉沿用原版 |
 | 歌萊植被 Chorus Vegetation | `chorus_vegetation` | 兩邊 | 重啟遊戲（只影響新區塊） | `teleport_range=8`, `endermite_chance=5` |  |
 | 剛玉 Corundum | `corundum` | 兩邊 | 重啟遊戲（只影響新區塊） | `max_height=4` |  |
 | 仙女環 Fairy Rings | `fairy_rings` | 伺服器 | 重啟遊戲（只影響新區塊） | `diamond_percent=30` |  |
@@ -216,7 +216,7 @@ Minecraft Java **1.18.2** 模組，支援 **Fabric**：134 項小型、偏原版
 | 永凍土 Permafrost | `permafrost` | 兩邊 | 重啟遊戲（只影響新區塊） |  |  |
 | 石材礦脈 Stone Clusters | `stone_clusters` | 伺服器 | 重啟遊戲（只影響新區塊） | `rarity=4`, `size=11`, `limestone=1`, `jasper=1`, `shale=1`, `calcite=1`, `myalite=1` |  |
 | 螺旋尖塔 Spiral Spires | `spiral_spires` | 伺服器 | 重啟遊戲（只影響新區塊） |  |  |
-| 喇叭花木 Trumpet Wood | `trumpet_wood` | 兩邊 | 重啟遊戲（只影響新區塊） |  | 沒有告示牌及船 |
+| 喇叭花木 Trumpet Wood | `trumpet_wood` | 兩邊 | 重啟遊戲（只影響新區塊） |  | 這個遊戲版本沒有懸掛式告示牌及運輸船 |
 | 糜稜岩導軌 Myalite Viaducts | `myalite_viaducts` | 兩邊 | 即時 | `max_length=24` |  |
 
 ## 開發

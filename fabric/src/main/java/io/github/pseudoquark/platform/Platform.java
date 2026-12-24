@@ -111,6 +111,10 @@ public final class Platform {
 		type.validBlocks.add(b);
 	}
 
+	public static net.minecraft.world.level.block.state.properties.WoodType wood(ResourceLocation id) {
+		return net.minecraft.world.level.block.state.properties.WoodType.register(new net.minecraft.world.level.block.state.properties.WoodType(id.toString()));
+	}
+
 	/** Slime, honey and whatever the loader counts as such. */
 	public static boolean sticky(BlockState b) {
 		return b.is(Blocks.SLIME_BLOCK) || b.is(Blocks.HONEY_BLOCK);
