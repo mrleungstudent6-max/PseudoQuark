@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:polished_limestone_slab",
-  "pseudoquark:polished_limestone_slab"
+ "key": {
+  "#": "pseudoquark:polished_limestone_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:polished_limestone"

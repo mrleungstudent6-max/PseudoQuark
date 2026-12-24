@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:stone_slab",
-  "minecraft:stone_slab"
+ "key": {
+  "#": "minecraft:stone_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:stone"

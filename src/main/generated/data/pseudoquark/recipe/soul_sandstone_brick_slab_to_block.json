@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:soul_sandstone_brick_slab",
-  "pseudoquark:soul_sandstone_brick_slab"
+ "key": {
+  "#": "pseudoquark:soul_sandstone_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:soul_sandstone_bricks"

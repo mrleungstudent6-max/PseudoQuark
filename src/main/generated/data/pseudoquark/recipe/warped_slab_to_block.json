@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:warped_slab",
-  "minecraft:warped_slab"
+ "key": {
+  "#": "minecraft:warped_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:warped_planks"
