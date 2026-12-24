@@ -153,4 +153,23 @@ public class LoaderTests {
 		h.getLevel().getServer().getPlayerList().remove(p);
 		h.succeed();
 	}
+
+	/** Nine nether warts belong to vanilla; the sack once had the same recipe and could not be made. */
+	@GameTest
+	public void netherWartSack(GameTestHelper h) {
+		ItemStack wart = new ItemStack(Items.NETHER_WART), sack = new ItemStack(Content.item("nether_wart_sack"));
+		craft(h, wart, wart, new ItemStack(Items.NETHER_WART_BLOCK), ItemStack.EMPTY);
+		craft(h, wart, new ItemStack(Items.LEATHER), sack, ItemStack.EMPTY);
+		craft(h, ItemStack.EMPTY, sack, new ItemStack(Items.NETHER_WART, 8), new ItemStack(Items.LEATHER));
+		h.succeed();
+	}
+
+	private static void craft(GameTestHelper h, ItemStack around, ItemStack middle, ItemStack result, ItemStack left) {
+		var in = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, java.util.stream.IntStream.range(0, 9).mapToObj(i -> i == 4 ? middle : around.copy()).toList());
+		var r = h.getLevel().getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, h.getLevel()).orElseThrow().value();
+		ItemStack out = r.assemble(in);
+		h.assertTrue(out.getItem() == result.getItem() && out.getCount() == result.getCount(), "crafted " + out + " instead of " + result);
+		var rest = r.getRemainingItems(in);
+		h.assertTrue(rest.stream().filter(i -> !i.isEmpty()).count() == (left.isEmpty() ? 0 : 1) && rest.stream().allMatch(i -> i.isEmpty() || i.getItem() == left.getItem()), "left over: " + rest);
+	}
 }
