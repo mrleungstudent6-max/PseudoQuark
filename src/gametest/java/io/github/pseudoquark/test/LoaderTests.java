@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
@@ -165,5 +166,50 @@ public class LoaderTests {
 		h.assertTrue(out.getItem() == result.getItem() && out.getCount() == result.getCount(), "crafted " + out + " instead of " + result);
 		var rest = r.getRemainingItems(in);
 		h.assertTrue(rest.stream().filter(i -> !i.isEmpty()).count() == (left.isEmpty() ? 0 : 1) && rest.stream().allMatch(i -> i.isEmpty() || i.getItem() == left.getItem()), "left over: " + rest);
+	}
+
+	/** Lays out every crafting recipe, vanilla's too, and looks whether its own result comes out. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void everyRecipeCanBeCrafted(GameTestHelper h) {
+		var recipes = h.getLevel().getServer().getRecipeManager();
+		Set<String> general = Set.of("minecraft:chest", "minecraft:bookshelf", "minecraft:furnace", "pseudoquark:dirty_glass");
+		StringBuilder bad = new StringBuilder();
+		int n = 0;
+		for (var r : recipes.getRecipes()) {
+			if (!(r instanceof CraftingRecipe c) || c.isSpecial() || general.contains(r.getId().toString())) continue;
+			var l = c.getIngredients();
+			if (l.isEmpty()) continue;
+			int w = c instanceof ShapedRecipe s ? s.getWidth() : 3;
+			var in = new net.minecraft.world.inventory.TransientCraftingContainer(new CraftingMenu(0, h.makeMockPlayer().getInventory()), 3, 3);
+			for (int i = 0; i < l.size(); i++) if (!l.get(i).isEmpty()) in.setItem(i / w * 3 + i % w, l.get(i).getItems()[0].copy());
+			ItemStack own = c.assemble(in, h.getLevel().registryAccess());
+			var first = recipes.getRecipeFor(RecipeType.CRAFTING, in, h.getLevel());
+			ItemStack out = first.isPresent() ? first.get().assemble(in, h.getLevel().registryAccess()) : ItemStack.EMPTY;
+			if (own.isEmpty()) continue;
+			n++;
+			if (out.getItem() != own.getItem()) bad.append(' ').append(r.getId()).append("->").append(out);
+		}
+		h.assertTrue(n > 1200, "only " + n + " recipes");
+		h.assertTrue(bad.length() == 0, "cannot be crafted:" + bad);
+		h.succeed();
+	}
+
+	/** Mixed wood, stone or shards still make the general thing. */
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
+	public void specificRecipesGoFirst(GameTestHelper h) {
+		String[][] rows = {{"minecraft:oak_planks", "minecraft:oak_planks", "pseudoquark:oak_chest"}, {"minecraft:oak_planks", "minecraft:birch_planks", "minecraft:chest"}, {"minecraft:blackstone", "minecraft:blackstone", "pseudoquark:blackstone_furnace"}, {"minecraft:blackstone", "minecraft:cobblestone", "minecraft:furnace"}};
+		for (String[] row : rows) ring(h, stack(row[0]), stack(row[1]), stack(row[2]));
+		h.succeed();
+	}
+
+	private static ItemStack stack(String id) {
+		return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(id)));
+	}
+
+	private static void ring(GameTestHelper h, ItemStack a, ItemStack b, ItemStack result) {
+		var in = new net.minecraft.world.inventory.TransientCraftingContainer(new CraftingMenu(0, h.makeMockPlayer().getInventory()), 3, 3);
+		for (int i = 0; i < 9; i++) in.setItem(i, i == 4 ? ItemStack.EMPTY : i == 0 ? b.copy() : a.copy());
+		ItemStack out = h.getLevel().getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, in, h.getLevel()).get().assemble(in, h.getLevel().registryAccess());
+		h.assertTrue(out.getItem() == result.getItem(), "crafted " + out + " instead of " + result);
 	}
 }

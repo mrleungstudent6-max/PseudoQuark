@@ -13,11 +13,12 @@
   }
  },
  "pattern": [
-  "###",
-  "###"
+  "# #",
+  " # ",
+  "# #"
  ],
  "result": {
   "item": "pseudoquark:mud_brick_lattice",
-  "count": 16
+  "count": 12
  }
 }
