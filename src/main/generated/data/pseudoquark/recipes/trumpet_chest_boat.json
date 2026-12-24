@@ -1,0 +1,20 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "trumpet_wood"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:chest"
+  },
+  {
+   "item": "pseudoquark:trumpet_boat"
+  }
+ ],
+ "result": {
+  "item": "pseudoquark:trumpet_chest_boat"
+ }
+}
