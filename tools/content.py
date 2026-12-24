@@ -77,7 +77,21 @@ def nine(i, src, f=f):
     if i == 'nether_wart_sack':  # nine of them are vanilla's nether wart block; the leather comes back as the item's crafting remainder
         shaped(i, f, ['###', '#L#', '###'], {'#': src, 'L': 'minecraft:leather'}, i); shapeless(i+'_unpack', f, [P(i)], src, 8, 'misc'); return
     shaped(i, f, ['###']*3, {'#': src}, i); shapeless(i+'_unpack', f, [P(i)], src, 9, 'misc')
+def flesh(name):
+    a = rough(name, hexc('8f4a35'), 18, .5); r = rng(name+'s')
+    for c in ('6f7a3a', '6f7a3a', '5f2a22', '5f2a22', 'b0664a', 'b0664a', '6f7a3a'):
+        x, y = r.integers(0, 13, 2); a[y:y+2, x:x+4] = hexc(c); a[y+2, x+1:x+3] = hexc(c)*.85
+    return a
+def flints(name):
+    a = np.zeros((16, 16, 3)); a[:] = hexc('2b2a2e')
+    for y in range(0, 16, 4):
+        for x in range(-2*(y//4 % 2), 16, 4):
+            for q in range(3):
+                for w_ in range(3):
+                    if 0 <= x+w_ < 16: a[y+q, x+w_] = hexc('55545a')*(1.25 if q == 0 and w_ < 2 else .75 if q+w_ > 2 else 1)
+    return a
 for i, n, z, src, copy, tx, kw in [
+    ('rotten_flesh_block', 'Block of Rotten Flesh', '腐肉塊', 'rotten_flesh', 'nether_wart_block', flesh, {}), ('flint_block', 'Block of Flint', '燧石塊', 'flint', 'andesite', flints, {}),
     ('charcoal_block', 'Block of Charcoal', '木炭方塊', 'charcoal', 'coal_block', lambda k: polished(k, hexc('2f2a24')), {'fuel': 16000}),
     ('blaze_powder_block', 'Block of Blaze Powder', '烈焰粉方塊', 'blaze_powder', 'glowstone', lambda k: rough(k, hexc('e8a21c'), 26), {'light': 15}),
     ('leather_block', 'Block of Leather', '皮革方塊', 'leather', 'brown_wool', lambda k: bricks(k, hexc('a5552e'), 16, 8), {})]:
@@ -85,14 +99,14 @@ for i, n, z, src, copy, tx, kw in [
 for i, n, z, src, copy, c, kw in [
     ('blaze_lantern', 'Blaze Rod Bundle', '烈焰棒束', 'blaze_rod', 'glowstone', 'f2b22a', {'light': 15}), ('sugar_cane_block', 'Sugar Cane Bundle', '甘蔗捆', 'sugar_cane', 'hay_block', '8fbf62', {}),
     ('cactus_block', 'Cactus Bundle', '仙人掌捆', 'cactus', 'hay_block', '4f7d33', {}), ('chorus_fruit_block', 'Block of Chorus Fruit', '歌萊果方塊', 'chorus_fruit', 'purpur_block', '8f6a8f', {}),
-    ('stick_block', 'Stick Bundle', '木棍捆', 'stick', 'oak_planks', '896727', {'fuel': 900}), ('bamboo_bundle', 'Bamboo Bundle', '竹子捆', 'bamboo', 'oak_planks', '7f9a3a', {'fuel': 450})]:
+    ('paper_bundle', 'Paper Bundle', '紙捆', 'paper', 'hay_block', 'e4e2d6', {}), ('stick_block', 'Stick Bundle', '木棍捆', 'stick', 'oak_planks', '896727', {'fuel': 900}), ('bamboo_bundle', 'Bamboo Bundle', '竹子捆', 'bamboo', 'oak_planks', '7f9a3a', {'fuel': 450})]:
     save(i+'_side', bundle(i, hexc(c))); save(i+'_top', dots(i+'t', hexc(c))); column(i, copy, f, n, z, B(i+'_side'), B(i+'_top'), **kw)
     nine(i, 'minecraft:'+src)
 woodc = hexc('8a6a3f')
 for i, n, z, src, c in [('apple_crate', 'Apple Crate', '蘋果箱', 'apple', 'd42a2a'), ('golden_apple_crate', 'Golden Apple Crate', '金蘋果箱', 'golden_apple', 'f3cf3c'), ('potato_crate', 'Potato Crate', '馬鈴薯箱', 'potato', 'c8a24b'),
     ('carrot_crate', 'Carrot Crate', '胡蘿蔔箱', 'carrot', 'f08a1d'), ('golden_carrot_crate', 'Golden Carrot Crate', '金胡蘿蔔箱', 'golden_carrot', 'f0b83c'), ('beetroot_crate', 'Beetroot Crate', '甜菜根箱', 'beetroot', '8f2430'),
     ('cocoa_bean_sack', 'Cocoa Bean Sack', '可可豆袋', 'cocoa_beans', '7a4524'), ('nether_wart_sack', 'Nether Wart Sack', '地獄疙瘩袋', 'nether_wart', '8c1f22'), ('gunpowder_sack', 'Gunpowder Sack', '火藥袋', 'gunpowder', '6d6d6d'),
-    ('glow_berry_sack', 'Glow Berry Sack', '螢光莓袋', 'glow_berries', 'f0a93a'), ('sweet_berry_sack', 'Sweet Berry Sack', '甜莓袋', 'sweet_berries', 'b3202a')]:
+    ('feather_sack', 'Feather Sack', '羽毛袋', 'feather', 'e9e9ea'), ('glow_berry_sack', 'Glow Berry Sack', '螢光莓袋', 'glow_berries', 'f0a93a'), ('sweet_berry_sack', 'Sweet Berry Sack', '甜莓袋', 'sweet_berries', 'b3202a')]:
     fr = hexc('b89a6a') if 'sack' in i else woodc
     save(i+'_top', crate(i, fr, hexc(c), 'powder' not in i)); save(i+'_side', sack(i, fr) if 'sack' in i else crateside(i, fr))
     cratebox(i, 'brown_wool' if 'sack' in i else 'oak_planks', f, n, z, **({'light': 14} if i.startswith('glow_b') else {})); nine(i, 'minecraft:'+src)

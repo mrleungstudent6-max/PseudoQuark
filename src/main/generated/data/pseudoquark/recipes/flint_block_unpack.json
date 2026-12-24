@@ -1,0 +1,18 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "pseudoquark:feature",
+   "feature": "compressed_blocks"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "pseudoquark:flint_block"
+  }
+ ],
+ "result": {
+  "item": "minecraft:flint",
+  "count": 9
+ }
+}
