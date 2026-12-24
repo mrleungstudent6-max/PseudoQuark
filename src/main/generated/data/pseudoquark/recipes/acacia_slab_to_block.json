@@ -5,14 +5,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "minecraft:acacia_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "minecraft:acacia_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "minecraft:acacia_planks"

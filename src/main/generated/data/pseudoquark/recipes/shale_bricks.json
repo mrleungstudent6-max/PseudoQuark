@@ -9,11 +9,14 @@
  "key": {
   "#": {
    "item": "pseudoquark:shale"
+  },
+  "P": {
+   "item": "pseudoquark:polished_shale"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "#P",
+  "P#"
  ],
  "result": {
   "item": "pseudoquark:shale_bricks",

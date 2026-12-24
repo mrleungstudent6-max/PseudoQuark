@@ -9,14 +9,14 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
- "ingredients": [
-  {
-   "item": "pseudoquark:netherrack_brick_slab"
-  },
-  {
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": {
    "item": "pseudoquark:netherrack_brick_slab"
   }
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "item": "pseudoquark:netherrack_bricks"
