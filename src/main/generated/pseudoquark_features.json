@@ -511,6 +511,14 @@
   "options": {}
  },
  {
+  "id": "automatic_food_restock",
+  "category": "management",
+  "side": "S",
+  "default": true,
+  "reload": "live",
+  "options": {}
+ },
+ {
   "id": "automatic_tool_restock",
   "category": "management",
   "side": "S",
