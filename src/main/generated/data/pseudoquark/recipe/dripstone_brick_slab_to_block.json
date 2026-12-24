@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:dripstone_brick_slab",
-  "pseudoquark:dripstone_brick_slab"
+ "key": {
+  "#": "pseudoquark:dripstone_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:dripstone_bricks"

@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:blackstone_brick_slab",
-  "pseudoquark:blackstone_brick_slab"
+ "key": {
+  "#": "pseudoquark:blackstone_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:blackstone_bricks"

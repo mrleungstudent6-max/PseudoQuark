@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:weathered_cut_copper_slab",
-  "minecraft:weathered_cut_copper_slab"
+ "key": {
+  "#": "minecraft:weathered_cut_copper_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:weathered_cut_copper"

@@ -5,11 +5,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "minecraft:nether_brick_slab",
-  "minecraft:nether_brick_slab"
+ "key": {
+  "#": "minecraft:nether_brick_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "minecraft:nether_bricks"

@@ -6,7 +6,7 @@ CAT = dict(automation='自動化 Automation', building='建築 Building', client
 SIDE = dict(C='客戶端', S='伺服器', B='兩邊'); RELOAD = dict(live='即時', data='`/reload` 或重開世界', world='重開世界', restart='重啟遊戲（只影響新區塊）')
 PART = {
  'ashen_wood': '沒有告示牌及船', 'trumpet_wood': '沒有告示牌及船', 'azalea_wood': '沒有告示牌及船；杜鵑樹苗與樹葉沿用原版',
- 'variant_chests': '未做 Lootr 相容', 'trowel': '未測試第三方方塊（例如 Create Copycat）', 'chute': '走原版 `WorldlyContainer` 介面；未測試第三方管道',
+ 'variant_chests': '全用同一種木材才合出該木材的箱子，混合木材出原版箱子；自家箱子可單獨合回原版箱子；未做 Lootr 相容', 'variant_bookshelves': '全用同一種木材才合出該木材的書架，混合木材出原版書架', 'slabs_to_blocks': '兩塊半磚橫放；直放留給雕紋方塊與柱', 'compressed_blocks': '地獄疙瘩袋是 8 個地獄疙瘩圍住 1 個皮革（9 個是原版的地獄疙瘩塊）', 'more_stone_variants': '有磨製或切製版本的石材，石磚用 2 塊原石與 2 塊磨製（切製）石斜放', 'trowel': '未測試第三方方塊（例如 Create Copycat）', 'chute': '走原版 `WorldlyContainer` 介面；未測試第三方管道',
  'emotes': '沒有自訂動作格式', 'automatic_tool_restock': '只補工具，不補食物', 'runic_etching': '有盔甲紋飾的盔甲，紋飾層仍用原版光色',
  'variant_furnaces': '靈魂火以粒子表現，沒有另外的爐口貼圖', 'glimmering_weald': '沒有 Stonelings（生物類暫不製作）', 'buckets_show_inhabitants': '熱帶魚與蠑螈；螃蟹屬暫不製作範圍',
 }

@@ -9,11 +9,13 @@
    "feature": "slabs_to_blocks"
   }
  ],
- "type": "minecraft:crafting_shapeless",
+ "type": "minecraft:crafting_shaped",
  "category": "building",
- "ingredients": [
-  "pseudoquark:light_gray_shingle_slab",
-  "pseudoquark:light_gray_shingle_slab"
+ "key": {
+  "#": "pseudoquark:light_gray_shingle_slab"
+ },
+ "pattern": [
+  "##"
  ],
  "result": {
   "id": "pseudoquark:light_gray_shingles"
