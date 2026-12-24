@@ -1,10 +1,10 @@
 # PseudoQuark
 
-Minecraft Java **1.21.4** 模組，支援 **Fabric、Forge、NeoForge**：136 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **1.21.4** 模組，支援 **Fabric、Forge、NeoForge**：137 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch mod for Minecraft 1.21.4 (Fabric, Forge, NeoForge) with 136 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft 1.21.4 (Fabric, Forge, NeoForge) with 137 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 支援版本
 
@@ -133,7 +133,8 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 
 | 功能 | 設定 ID | 作用範圍 | 改動生效 | 選項（預設） | 已知缺口 |
 |---|---|---|---|---|---|
-| 自動補充工具 Automatic Tool Restock | `automatic_tool_restock` | 伺服器 | 即時 |  | 只補工具，不補食物 |
+| 自動補充食物 Automatic Food Restock | `automatic_food_restock` | 伺服器 | 即時 |  | 吃完手上最後一份時，從背包（不含快捷列）補上完全相同的食物；剩下的碗或瓶會放到那一格 |
+| 自動補充工具 Automatic Tool Restock | `automatic_tool_restock` | 伺服器 | 即時 |  | 只補工具 |
 | 快速轉移 Easy Transferring | `easy_transferring` | 兩邊 | 即時 |  |  |
 | 擴充物品互動 Expanded Item Interactions | `expanded_item_interactions` | 兩邊 | 即時 | `invert_button=0` |  |
 | 快捷列切換 Hotbar Changer | `hotbar_changer` | 兩邊 | 即時 |  |  |
