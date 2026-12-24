@@ -8,11 +8,12 @@
  "type": "minecraft:crafting_shaped",
  "category": "building",
  "key": {
-  "#": "minecraft:nether_wart"
+  "#": "minecraft:nether_wart",
+  "L": "minecraft:leather"
  },
  "pattern": [
   "###",
-  "###",
+  "#L#",
   "###"
  ],
  "result": {

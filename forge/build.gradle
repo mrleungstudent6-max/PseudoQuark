@@ -21,7 +21,7 @@ sourceSets {
 	gametest {
 		java.srcDirs new File(root, 'forgelike/src/gametest/java')
 		java.srcDir new File(root, 'src/gametest/java')
-		java.exclude '**/ServerClientTests.java'
+		java.exclude '**/ServerClientTests.java', '**/ModMenuTests.java'
 		resources.srcDir new File(root, 'forgelike/src/gametest/resources')
 	}
 	// Forge wants the classes and the resources of a mod in one folder
