@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/template_sign_rot_3",
+ "textures": {
+  "all": "pseudoquark:block/trumpet_sign",
+  "particle": "pseudoquark:block/trumpet_planks"
+ }
+}
