@@ -72,6 +72,14 @@ public class ClientTests implements FabricClientGameTest {
 		});
 		c.waitTicks(5);
 		c.takeScreenshot("config_through");
+		for (int want = 0; want < 2; want++) {
+			c.getInput().setCursorPos(1050, 296);
+			c.waitTicks(3);
+			c.getInput().pressMouse(0);
+			c.waitTicks(3);
+			check(Features.opt("attack_through_plants", "weapon_only") == want, "the switch did not turn " + (want == 0 ? "off" : "on"));
+			if (want == 0) c.takeScreenshot("config_switched");
+		}
 		c.runOnClient(mc -> {
 			for (var w : mc.screen.children()) if (w instanceof net.minecraft.client.gui.components.AbstractSelectionList) ((net.minecraft.client.gui.components.AbstractSelectionList<?>) w).setScrollAmount(999);
 		});
@@ -85,6 +93,22 @@ public class ClientTests implements FabricClientGameTest {
 		Features.get("attack_through_plants").texts.put("ignore", "");
 		Features.save();
 		check(AttackThrough.known("minecraft:cow, villager") && AttackThrough.known("") && !AttackThrough.known("minecraft:cwo") && !AttackThrough.known("Not An Id"), "ids are not checked");
+		// switches are words in the file, and the 0 and 1 of older files still count
+		java.nio.file.Path file = io.github.pseudoquark.platform.Platform.configDir().resolve("pseudoquark.json");
+		try {
+			String s = java.nio.file.Files.readString(file);
+			check(s.contains("\"weapon_only\": true") && s.contains("\"hostile_only\": false") && s.contains("\"range\": 200"), "switches are not saved as words");
+			s = s.replace("\"weapon_only\": true", "\"weapon_only\": 0").replace("\"hostile_only\": false", "\"hostile_only\": 1");
+			java.nio.file.Files.writeString(file, s);
+			Features.load();
+			check(Features.opt("attack_through_plants", "weapon_only") == 0 && Features.opt("attack_through_plants", "hostile_only") == 1, "an older file was not understood");
+			check(java.nio.file.Files.readString(file).contains("\"weapon_only\": false"), "an older file was not brought up to date");
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		Features.get("attack_through_plants").options.put("weapon_only", 1);
+		Features.get("attack_through_plants").options.put("hostile_only", 0);
+		Features.save();
 		// END GRASSCFG
 		c.setScreen(TitleScreen::new);
 		try (TestSingleplayerContext w = c.worldBuilder().create()) {

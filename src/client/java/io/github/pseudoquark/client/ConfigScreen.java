@@ -92,6 +92,14 @@ public class ConfigScreen extends Screen {
 				}).size(44, 18).tooltip(tip).build();
 				out.add(new Row(name, 0, List.of(toggle)));
 				f.options.forEach((k, v) -> {
+					if (f.flags.contains(k)) {
+						Button flag = Button.builder(state(v != 0), b -> {
+							f.options.put(k, f.options.get(k) != 0 ? 0 : 1);
+							b.setMessage(state(f.options.get(k) != 0));
+						}).size(44, 18).tooltip(tip).build();
+						out.add(new Row(label(f, k).withStyle(ChatFormatting.GRAY), 14, List.of(flag)));
+						return;
+					}
 					EditBox box = new EditBox(font, 0, 0, 60, 16, Component.literal(k));
 					box.setMaxLength(9);
 					box.setValue(Integer.toString(v));
