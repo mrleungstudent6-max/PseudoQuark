@@ -3,8 +3,10 @@ feats = []
 for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'features.txt'), encoding='utf-8'):
     line = line.strip()
     if not line or line[0] == '#': continue
-    cat, i, side, d, rl, n, z, *o = line.split('|'); feats.append({'id': i, 'category': cat, 'side': side, 'default': d == '1', 'reload': rl, 'options': {k: int(v) for k, v in (x.split('=') for x in (o[0].split(';') if o else []))}})
+    cat, i, side, d, rl, n, z, *o = line.split('|'); feats.append({'id': i, 'category': cat, 'side': side, 'default': d == '1', 'reload': rl, 'options': {k: v[1:-1] if v[0] == '"' else int(v) for k, v in (x.split('=') for x in (o[0].split(';') if o else []))}})
     en[f'feature.{NS}.{i}'] = n; zh[f'feature.{NS}.{i}'] = z
+for k_, n, z in (('weapon_only', 'Only with a weapon (0/1)', '只限手持武器（0／1）'), ('sword', 'Swords count (0/1)', '劍算武器（0／1）'), ('axe', 'Axes count (0/1)', '斧算武器（0／1）'), ('trident', 'Tridents count (0/1)', '三叉戟算武器（0／1）'), ('mace', 'Maces count (0/1)', '重錘算武器（0／1）'), ('hostile_only', 'Hostile mobs only (0/1)', '只攻擊敵對生物（0／1）'), ('ignore_passive', 'Ignore passive mobs (0/1)', '忽略被動生物（0／1）'), ('ignore', 'Never attack (ids)', '忽略指定生物'), ('allow', 'Always allow (ids)', '允許攻擊指定生物')):
+    if k_ in next(x for x in feats if x['id'] == 'attack_through_plants')['options']: en[f'option.{NS}.attack_through_plants.{k_}'] = n; zh[f'option.{NS}.attack_through_plants.{k_}'] = z
 w('pseudoquark_features.json', feats); ids = {x['id'] for x in feats}
 missing = {m['feature'] for m in manifest} - ids; assert not missing, missing
 for f_ in glob.glob(os.path.join(ROOT, D, 'recipe', '*.json')):
