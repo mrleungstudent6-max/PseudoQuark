@@ -30,6 +30,19 @@ public class ClientTests implements FabricClientGameTest {
 		check(c.computeOnClient(mc -> mc.level.getEntitiesOfClass(io.github.pseudoquark.entity.SeatEntity.class, mc.player.getBoundingBox().inflate(8)).isEmpty()), "seat was left behind");
 	}
 
+	private static int red(ClientGameTestContext c, String name) {
+		java.io.File game = c.computeOnClient(mc -> mc.gameDirectory), dir = new java.io.File(game, "screenshots"), last = null;
+		for (java.io.File f : dir.listFiles()) if (f.getName().endsWith(name) && (last == null || f.lastModified() > last.lastModified())) last = f;
+		int n = 0;
+		try {
+			java.awt.image.BufferedImage im = javax.imageio.ImageIO.read(last);
+			for (int x = 0; x < im.getWidth(); x++) for (int y = 0; y < im.getHeight(); y++) if ((im.getRGB(x, y) & 0xF0F0F0) == 0xF00000) n++;
+		} catch (java.io.IOException e) {
+			throw new AssertionError(e);
+		}
+		return n;
+	}
+
 	private static void run(TestSingleplayerContext w, String... commands) {
 		for (String c : commands) w.getServer().runCommand(c);
 	}
@@ -252,10 +265,20 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(5);
 			check(under.equals(w.getServer().computeOnServer(s -> s.overworld().getBlockState(s.getPlayerList().getPlayers().get(0).blockPosition().below().north()).toString())), "camera mode changed the world");
 			c.runOnClient(mc -> CameraMode.stop());
+			// a map painted red all over, to be looked for in the picture of its tooltip
+			w.getServer().runOnServer(s -> {
+				var p = s.getPlayerList().getPlayers().get(0);
+				var level = (net.minecraft.server.level.ServerLevel) p.level;
+				ItemStack map = MapItem.create(level, 0, 0, (byte) 0, false, false);
+				var data = MapItem.getSavedData(map, level);
+				for (int i = 0; i < 128 * 128; i++) data.setColor(i % 128, i / 128, (byte) 18);
+				p.getInventory().setItem(12, map);
+			});
+			c.waitTicks(20);
 			// inventory with tooltip
 			c.runOnClient(mc -> mc.setScreen(new InventoryScreen(mc.player)));
 			c.waitTicks(3);
-			for (String[] t : new String[][]{{"9", "shulker"}, {"0", "sword"}, {"10", "book"}, {"7", "food"}}) {
+			for (String[] t : new String[][]{{"9", "shulker"}, {"0", "sword"}, {"10", "book"}, {"7", "food"}, {"12", "map"}}) {
 				int slot = Integer.parseInt(t[0]);
 				double[] at = c.computeOnClient(mc -> {
 					var s = (InventoryScreen) mc.screen;
@@ -268,6 +291,8 @@ public class ClientTests implements FabricClientGameTest {
 				c.waitTicks(5);
 				c.takeScreenshot("tooltip_" + t[1]);
 			}
+			int red = red(c, "tooltip_map.png");
+			check(red > 2000, "the tooltip of a red map shows only " + red + " red pixels");
 			c.runOnClient(mc -> mc.player.closeContainer());
 			// chest: search dims, sort and transfer buttons go through the server
 			run(w, "tp @a -8.5 -60 -5.5 180 40", "item replace block -9 -60 -7 container.5 with minecraft:dirt 3", "item replace block -9 -60 -7 container.9 with minecraft:dirt 4", "item replace block -9 -60 -7 container.12 with minecraft:apple 4");
