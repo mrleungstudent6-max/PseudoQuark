@@ -451,6 +451,24 @@
   }
  },
  {
+  "id": "attack_through_plants",
+  "category": "client",
+  "side": "C",
+  "default": true,
+  "reload": "live",
+  "options": {
+   "weapon_only": 1,
+   "sword": 1,
+   "axe": 1,
+   "trident": 1,
+   "mace": 1,
+   "hostile_only": 0,
+   "ignore_passive": 0,
+   "ignore": "",
+   "allow": ""
+  }
+ },
+ {
   "id": "microcrafting_helper",
   "category": "client",
   "side": "C",
