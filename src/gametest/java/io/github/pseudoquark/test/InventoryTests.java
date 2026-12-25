@@ -141,6 +141,47 @@ public class InventoryTests {
 	}
 
 	@GameTest
+	public void petalsFloatInShallowWater(GameTestHelper h) {
+		ServerPlayer p = player(h);
+		BlockPos floor = new BlockPos(3, 1, 3);
+		h.setBlock(floor, net.minecraft.world.level.block.Blocks.DIRT);
+		h.setBlock(floor.above(), net.minecraft.world.level.block.Blocks.WATER);
+		p.setPos(h.absoluteVec(new Vec3(3.5, 4, 3.5)));
+		p.setXRot(90);
+		ItemStack petals = new ItemStack(Items.PINK_PETALS, 2);
+		p.setItemInHand(InteractionHand.MAIN_HAND, petals);
+		p.gameMode.useItemOn(p, h.getLevel(), petals, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atBottomCenterOf(h.absolutePos(floor.above())), net.minecraft.core.Direction.UP, h.absolutePos(floor), false));
+		h.assertBlockPresent(net.minecraft.world.level.block.Blocks.WATER, floor.above());
+		h.assertBlockPresent(net.minecraft.world.level.block.Blocks.PINK_PETALS, floor.above(2));
+		// more petals, also through the gaps between those that are there
+		for (int i = 0; i < 12; i++) {
+			p.setPos(h.absoluteVec(new Vec3(3.25 + i % 2 * 0.5, 4, 3.25 + i / 2 % 2 * 0.5)));
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PINK_PETALS, 2));
+			Vec3 eye = p.getEyePosition();
+			p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND, h.getLevel().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(0, -4.4, 0), net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, p)));
+			h.assertBlockPresent(net.minecraft.world.level.block.Blocks.WATER, floor.above());
+			h.assertBlockPresent(net.minecraft.world.level.block.Blocks.PINK_PETALS, floor.above(2));
+		}
+		done(h, p);
+	}
+
+	@GameTest(maxTicks = 100)
+	public void pickarangBringsTheDropsHome(GameTestHelper h) {
+		ServerPlayer p = player(h);
+		BlockPos ore = new BlockPos(1, 3, 5);
+		h.setBlock(ore, Blocks.DIAMOND_ORE);
+		ItemStack thrown = new ItemStack(Content.item("pickarang"));
+		p.setItemInHand(InteractionHand.MAIN_HAND, thrown);
+		thrown.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+		h.runAfterDelay(50, () -> {
+			h.assertBlockPresent(Blocks.AIR, ore);
+			int home = p.getInventory().countItem(Content.item("pickarang")), diamonds = p.getInventory().countItem(Items.DIAMOND);
+			if (home != 1 || diamonds != 1) throw new IllegalStateException(home + " pickarangs and " + diamonds + " diamonds came back");
+			done(h, p);
+		});
+	}
+
+	@GameTest
 	public void restockPrefersSameEnchantment(GameTestHelper h) {
 		ServerPlayer p = player(h);
 		var silk = h.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
