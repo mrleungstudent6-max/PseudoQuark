@@ -236,7 +236,8 @@ public final class TweakHooks {
 		}
 		if (s.getItem() instanceof BlockItem bi && bi.getBlock() instanceof LadderBlock && b.getBlock() instanceof LadderBlock && !p.isShiftKeyDown() && Features.on("enhanced_ladders")) return extendLadder(p, l, s, bi, pos);
 		if (s.getItem() instanceof BlockItem bi && b.is(Blocks.SCAFFOLDING) && !s.is(Items.SCAFFOLDING) && !p.isShiftKeyDown() && Features.on("scaffolding_substitution")) return substitute(p, l, hand, s, bi, pos, hit);
-		return InteractionResult.PASS;
+		// in shallow water the click goes through to the floor, but petals belong on the surface
+		return petals(s) ? onWater(p, l, hand) : InteractionResult.PASS;
 	}
 
 	private static InteractionResult extendLadder(Player p, Level l, ItemStack s, BlockItem ladder, BlockPos pos) {
@@ -361,15 +362,28 @@ public final class TweakHooks {
 
 	// ------------------------------------------------------------ water placement
 
+	private static boolean petals(ItemStack s) {
+		return s.getItem() instanceof BlockItem b && b.getBlock() instanceof FlowerBedBlock && Features.on("petals_on_water");
+	}
+
+	/** A ridden horse paddles, so that its back stays above the water. */
+	public static void swim(LivingEntity e) {
+		if (!(e instanceof net.minecraft.world.entity.animal.equine.AbstractHorse) || e instanceof net.minecraft.world.entity.animal.equine.SkeletonHorse || !(e.getControllingPassenger() instanceof Player)) return;
+		if (e.isInWater() && e.getFluidHeight(FluidTags.WATER) > 0.9 && Features.on("swimming_horses")) e.setDeltaMovement(e.getDeltaMovement().add(0, 0.04, 0));
+	}
+
 	private static InteractionResult onWater(Player p, Level l, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
-		boolean petals = s.getItem() instanceof BlockItem b && b.getBlock() instanceof FlowerBedBlock && Features.on("petals_on_water"), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
+		boolean petals = petals(s), sponge = s.is(Items.SPONGE) && Features.on("sponges_on_water");
 		if (!petals && !sponge) return InteractionResult.PASS;
 		Vec3 from = p.getEyePosition(), to = from.add(p.getViewVector(1).scale(p.blockInteractionRange()));
 		BlockHitResult hit = l.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, p));
 		BlockPos up = hit.getBlockPos().above();
-		if (hit.getType() != HitResult.Type.BLOCK || !l.getFluidState(hit.getBlockPos()).isSourceOfType(Fluids.WATER) || !l.getFluidState(up).isEmpty() || !l.getBlockState(up).canBeReplaced()) return InteractionResult.PASS;
-		return ((BlockItem) s.getItem()).place(new BlockPlaceContext(p, hand, s, new BlockHitResult(Vec3.atBottomCenterOf(up), Direction.UP, up, false)));
+		if (hit.getType() != HitResult.Type.BLOCK || !l.getFluidState(hit.getBlockPos()).isSourceOfType(Fluids.WATER) || !l.getFluidState(up).isEmpty()) return InteractionResult.PASS;
+		BlockPlaceContext c = new BlockPlaceContext(p, hand, s, new BlockHitResult(Vec3.atBottomCenterOf(up), Direction.UP, up, false));
+		// between the petals of a full patch nothing may slip through to the floor
+		if (!l.getBlockState(up).canBeReplaced(c)) return petals && l.getBlockState(up).is(((BlockItem) s.getItem()).getBlock()) ? InteractionResult.FAIL : InteractionResult.PASS;
+		return ((BlockItem) s.getItem()).place(c);
 	}
 
 	public static boolean floats(Block self, BlockGetter l, BlockPos below) {

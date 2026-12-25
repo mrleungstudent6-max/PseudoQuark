@@ -291,6 +291,39 @@ public class ClientTests implements FabricClientGameTest {
 			c.waitTicks(5);
 			check(c.computeOnClient(mc -> mc.player.containerMenu.slots.get(0).getItem().is(Items.APPLE) && mc.player.containerMenu.slots.get(1).getItem().getCount() == 7), "chest was not sorted");
 			c.runOnClient(mc -> mc.player.closeContainer());
+			// the loom offers patterns for a banner that already has more than six layers
+			check(c.computeOnClient(mc -> {
+				var patterns = mc.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BANNER_PATTERN);
+				var layer = new net.minecraft.world.level.block.entity.BannerPatternLayers.Layer(patterns.getOrThrow(net.minecraft.world.level.block.entity.BannerPatterns.STRIPE_TOP), net.minecraft.world.item.DyeColor.RED);
+				ItemStack banner = new ItemStack(net.minecraft.world.item.Items.BANNER.pick(net.minecraft.world.item.DyeColor.WHITE));
+				banner.set(net.minecraft.core.component.DataComponents.BANNER_PATTERNS, new net.minecraft.world.level.block.entity.BannerPatternLayers(java.util.Collections.nCopies(10, layer)));
+				net.minecraft.world.inventory.LoomMenu menu = new net.minecraft.world.inventory.LoomMenu(0, mc.player.getInventory());
+				net.minecraft.client.gui.screens.inventory.LoomScreen loom = new net.minecraft.client.gui.screens.inventory.LoomScreen(menu, mc.player.getInventory(), net.minecraft.network.chat.Component.empty());
+				menu.getSlot(0).set(banner);
+				menu.getSlot(1).set(new ItemStack(net.minecraft.world.item.Items.DYE.pick(net.minecraft.world.item.DyeColor.RED)));
+				try {
+					java.lang.reflect.Field f = loom.getClass().getDeclaredField("showingPatterns");
+					f.setAccessible(true);
+					return f.getBoolean(loom);
+				} catch (ReflectiveOperationException e) {
+					throw new IllegalStateException(e);
+				}
+			}), "the loom hides its patterns after six layers");
+			// a ridden horse stays afloat and keeps its rider
+			run(w, "fill 80 -63 0 88 -61 24 minecraft:water", "tp @a 84.5 -60 -2.5 0 10");
+			c.waitTicks(40);
+			run(w, "summon minecraft:horse 84.5 -60 4.5 {Tame:1b,equipment:{saddle:{id:\"minecraft:saddle\",count:1}}}");
+			w.getServer().runOnServer(s -> {
+				var horse = s.overworld().getEntitiesOfClass(net.minecraft.world.entity.animal.equine.Horse.class, new net.minecraft.world.phys.AABB(80, -63, 0, 88, -57, 24)).get(0);
+				if (!s.getPlayerList().getPlayers().get(0).startRiding(horse)) throw new AssertionError("could not mount");
+			});
+			c.waitTicks(50);
+			c.getInput().holdKeyFor(o -> o.keyUp, 30);
+			c.takeScreenshot("horse");
+			String horse = c.computeOnClient(mc -> mc.player.getVehicle() == null ? "no horse" : mc.player.getVehicle().getY() < -61.6 ? "sunk to " + mc.player.getVehicle().getY() : mc.player.getVehicle().getZ() < 5 ? "did not move" : "");
+			check(horse.isEmpty(), "swimming horse: " + horse);
+			run(w, "tp @a 0.5 -60 0.5 0 0", "kill @e[type=minecraft:horse]");
+			c.waitTicks(30);
 			// chat panel and the back key
 			c.runOnClient(mc -> mc.gui.setScreen(new ChatScreen("", false)));
 			c.waitTicks(3);
