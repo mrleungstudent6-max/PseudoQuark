@@ -83,7 +83,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 樹籬 Hedges | `hedges` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 中空原木 Hollow Logs | `hollow_logs` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 工業風格 Industrial Palette | `industrial_palette` | 兩邊 | `/reload` 或重開世界 |  |  |
-| 鐵格柵 Iron Grate | `iron_grate` | 兩邊 | `/reload` 或重開世界 | `leashed_animals_pass=1` |  |
+| 鐵格柵 Iron Grate | `iron_grate` | 兩邊 | `/reload` 或重開世界 | `leashed_animals_pass=true` |  |
 | 日本風格 Japanese Palette | `japanese_palette` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 樹葉地毯 Leaf Carpet | `leaf_carpet` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 翠綠方塊 Midori | `midori` | 兩邊 | `/reload` 或重開世界 |  |  |
@@ -115,13 +115,13 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 |---|---|---|---|---|---|
 | 自動前進快捷鍵 Auto Walk Keybind | `auto_walk` | 客戶端 | 即時 |  |  |
 | 桶顯示生物 Buckets Show Inhabitants | `buckets_show_inhabitants` | 客戶端 | 即時 |  | 熱帶魚與蠑螈；螃蟹屬暫不製作範圍 |
-| 拍照模式 Camera Mode | `camera_mode` | 客戶端 | 即時 | `day_first=0` |  |
+| 拍照模式 Camera Mode | `camera_mode` | 客戶端 | 即時 | `day_first=false` |  |
 | 箱子搜尋 Chest Searching | `chest_searching` | 客戶端 | 即時 |  |  |
 | 鞘翅指示 Elytra Indicator | `elytra_indicator` | 客戶端 | 即時 |  |  |
-| 更綠的草 Greener Grass | `greener_grass` | 客戶端 | 即時 | `alpha_style=0`, `red=-20`, `green=15`, `blue=-15` |  |
-| 改良提示 Improved Tooltips | `improved_tooltips` | 客戶端 | 即時 | `food=1`, `shulker=1`, `map=1`, `enchanted_book=1`, `fuel=1` |  |
+| 更綠的草 Greener Grass | `greener_grass` | 客戶端 | 即時 | `alpha_style=false`, `red=-20`, `green=15`, `blue=-15` |  |
+| 改良提示 Improved Tooltips | `improved_tooltips` | 客戶端 | 即時 | `food=true`, `shulker=true`, `map=true`, `enchanted_book=true`, `fuel=true` |  |
 | 遠距離選取方塊 Long Range Pick Block | `long_range_pick_block` | 兩邊 | 即時 | `range=200` |  |
-| 隔草攻擊 Attack Through Grass | `attack_through_plants` | 客戶端 | 即時 | `weapon_only=1`, `sword=1`, `axe=1`, `trident=1`, `mace=1`, `hostile_only=0`, `ignore_passive=0`, `ignore=""`, `allow=""` | 準心對着草、花、農作物等沒有碰撞的植物時，改為攻擊後面最近的生物，不會打爛植物；`ignore`（黑名單）與 `allow`（白名單）填生物 ID，用逗號分隔，例如 `minecraft:cow, minecraft:villager`；`allow` 不受 `hostile_only`、`ignore_passive` 限制，兩邊都有時以 `ignore` 為準；中立生物（狼、蜜蜂等）與玩家不算被動生物，已馴服的動物算 |
+| 隔草攻擊 Attack Through Grass | `attack_through_plants` | 客戶端 | 即時 | `weapon_only=true`, `sword=true`, `axe=true`, `trident=true`, `mace=true`, `hostile_only=false`, `ignore_passive=false`, `ignore=""`, `allow=""` | 準心對着草、花、農作物等沒有碰撞的植物時，改為攻擊後面最近的生物，不會打爛植物；`ignore`（黑名單）與 `allow`（白名單）填生物 ID，用逗號分隔，例如 `minecraft:cow, minecraft:villager`；`allow` 不受 `hostile_only`、`ignore_passive` 限制，兩邊都有時以 `ignore` 為準；中立生物（狼、蜜蜂等）與玩家不算被動生物，已馴服的動物算 |
 | 微合成助手 Microcrafting Helper | `microcrafting_helper` | 客戶端 | 即時 |  |  |
 | 側鍵返回 Mouse 4 as Back | `back_button` | 客戶端 | 即時 |  |  |
 | 靈魂蠟燭 Soul Candles | `soul_candles` | 客戶端 | 即時 |  |  |
@@ -137,9 +137,9 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 自動補充食物 Automatic Food Restock | `automatic_food_restock` | 伺服器 | 即時 |  | 吃完手上最後一份時，從背包（不含快捷列）補上完全相同的食物；剩下的碗或瓶會放到那一格 |
 | 自動補充工具 Automatic Tool Restock | `automatic_tool_restock` | 伺服器 | 即時 |  | 只補工具 |
 | 快速轉移 Easy Transferring | `easy_transferring` | 兩邊 | 即時 |  |  |
-| 擴充物品互動 Expanded Item Interactions | `expanded_item_interactions` | 兩邊 | 即時 | `invert_button=0` |  |
+| 擴充物品互動 Expanded Item Interactions | `expanded_item_interactions` | 兩邊 | 即時 | `invert_button=false` |  |
 | 快捷列切換 Hotbar Changer | `hotbar_changer` | 兩邊 | 即時 |  |  |
-| 背包排序 Inventory Sorting | `inventory_sorting` | 兩邊 | 即時 | `sort_hotbar=0` |  |
+| 背包排序 Inventory Sorting | `inventory_sorting` | 兩邊 | 即時 | `sort_hotbar=false` |  |
 | 物品分享 Item Sharing | `item_sharing` | 兩邊 | 即時 | `cooldown=20` |  |
 | 快速換甲 Quick Armor Swapping | `quick_armor_swapping` | 伺服器 | 即時 |  |  |
 
@@ -152,7 +152,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 遠古典籍 Ancient Tomes | `ancient_tomes` | 兩邊 | `/reload` 或重開世界 | `xp_cost=35` |  |
 | 信標轉向 Beacon Redirection | `beacon_redirection` | 兩邊 | 即時 | `max_segments=64` |  |
 | 瓶裝雲 Bottled Cloud | `bottled_cloud` | 兩邊 | `/reload` 或重開世界 | `min_y=191`, `max_y=196` |  |
-| 尋路者地圖 Pathfinder Maps | `pathfinder_maps` | 兩邊 | `/reload` 或重開世界 | `radius=6400`, `search_ticks=200`, `retry=1` |  |
+| 尋路者地圖 Pathfinder Maps | `pathfinder_maps` | 兩邊 | `/reload` 或重開世界 | `radius=6400`, `search_ticks=200`, `retry=true` |  |
 | 迴旋鎬 Pickarang | `pickarang` | 兩邊 | `/reload` 或重開世界 | `range=20` |  |
 | 符文蝕刻 Runic Etching | `runic_etching` | 兩邊 | `/reload` 或重開世界 |  | 有盔甲紋飾的盔甲，紋飾層仍用原版光色 |
 | 種子袋 Seed Pouch | `seed_pouch` | 兩邊 | `/reload` 或重開世界 | `max_items=640` |  |
@@ -169,7 +169,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 自動解鎖配方 Automatic Recipe Unlock | `automatic_recipe_unlock` | 伺服器 | 即時 |  |  |
 | 改良鞘翅煙火 Better Elytra Rockets | `better_elytra_rockets` | 兩邊 | 即時 |  |  |
 | 營火推升鞘翅 Campfires Boost Elytra | `campfires_boost_elytra` | 兩邊 | 即時 | `strength=40`, `range=25` |  |
-| 指南針隨處可用 Compasses Work Everywhere | `compasses_work_everywhere` | 兩邊 | 即時 | `hide_uncrafted=0` |  |
+| 指南針隨處可用 Compasses Work Everywhere | `compasses_work_everywhere` | 兩邊 | 即時 | `hide_uncrafted=false` |  |
 | 仙人掌珊瑚 Coral on Cactus | `coral_on_cactus` | 伺服器 | 即時 |  |  |
 | 雙門同開 Double Door Opening | `double_door_opening` | 兩邊 | 即時 |  |  |
 | 龍鱗 Dragon Scales | `dragon_scales` | 兩邊 | `/reload` 或重開世界 |  |  |
@@ -185,7 +185,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 清洗地圖 Map Washing | `map_washing` | 伺服器 | 即時 |  |  |
 | 更多旗幟圖層 More Banner Layers | `more_banner_layers` | 兩邊 | 即時 | `layers=16` |  |
 | 裝飾不損鐵砧 No Anvil Durability on Cosmetics | `cosmetic_anvil` | 伺服器 | 即時 |  |  |
-| 撫摸狗狗 Pat the Dogs | `pat_the_dogs` | 伺服器 | 即時 | `cats=1` |  |
+| 撫摸狗狗 Pat the Dogs | `pat_the_dogs` | 伺服器 | 即時 | `cats=true` |  |
 | 水面花瓣 Petals on Water | `petals_on_water` | 兩邊 | 即時 |  |  |
 | 豬隻多胎 Pig Litters | `pig_litters` | 伺服器 | 即時 | `min=2`, `max=3`, `golden_max=5` |  |
 | 毒馬鈴薯用途 Poison Potato Usage | `poison_potato_usage` | 伺服器 | 即時 | `chance=50` |  |
@@ -194,13 +194,13 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 更安全的生物 Safer Creatures | `safer_creatures` | 伺服器 | 即時 | `height_reduction=5` |  |
 | 鷹架延伸放置 Scaffolding Substitution | `scaffolding_substitution` | 伺服器 | 即時 | `max_bounces=1` |  |
 | 界伏盒打包 Shulker Packing | `shulker_packing` | 伺服器 | 即時 |  |  |
-| 簡易收割 Simple Harvest | `simple_harvest` | 伺服器 | 即時 | `hoe_area=0`, `hoe_radius=1` |  |
+| 簡易收割 Simple Harvest | `simple_harvest` | 伺服器 | 即時 | `hoe_area=false`, `hoe_radius=1` |  |
 | 半磚還原 Slabs to Blocks | `slabs_to_blocks` | 伺服器 | `/reload` 或重開世界 |  | 兩塊半磚橫放；直放留給雕紋方塊與柱 |
 | 史萊姆變岩漿立方怪 Slimes to Magma Cubes | `slimes_to_magma_cubes` | 伺服器 | 即時 |  |  |
 | 雪人玩家頭顱 Snow Golem Player Heads | `snow_golem_player_heads` | 伺服器 | 即時 |  |  |
 | 水面海綿 Sponges on the Water | `sponges_on_water` | 兩邊 | 即時 |  |  |
 | 會游泳的馬 Swimming Horses | `swimming_horses` | 兩邊 | 即時 |  |  |
-| 便利配方 Utility Recipes | `utility_recipes` | 伺服器 | `/reload` 或重開世界 | `chest_from_logs=1`, `redye=1`, `coral_dye=1`, `raw_blocks=1`, `compact_food=1`, `charcoal_dye=1`, `shortcuts=1`, `breath_consumes_bottle=1`, `torch_fuel=1`, `compost_rotten=1` |  |
+| 便利配方 Utility Recipes | `utility_recipes` | 伺服器 | `/reload` 或重開世界 | `chest_from_logs=true`, `redye=true`, `coral_dye=true`, `raw_blocks=true`, `compact_food=true`, `charcoal_dye=true`, `shortcuts=true`, `breath_consumes_bottle=true`, `torch_fuel=true`, `compost_rotten=true` |  |
 | 惱鬼隨主死亡 Vexes Die With Their Masters | `vexes_die_with_masters` | 伺服器 | 即時 |  |  |
 | 村民跟隨綠寶石 Villagers Follow Emeralds | `villagers_follow_emeralds` | 伺服器 | 即時 |  |  |
 | 普通難度殭屍村民 Zombie Villagers on Normal | `zombie_villagers_on_normal` | 伺服器 | 即時 |  |  |
@@ -211,7 +211,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 |---|---|---|---|---|---|
 | 灰燼木 Ashen Wood | `ashen_wood` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 杜鵑木 Azalea Wood | `azalea_wood` | 兩邊 | `/reload` 或重開世界 |  | 杜鵑樹苗與樹葉沿用原版 |
-| 櫻花水面花瓣 Cherry Grove Water Petals | `cherry_grove_water_petals` | 伺服器 | 重啟遊戲（只影響新區塊） | `clusters=3`, `size=4`, `leaf_litter=0` |  |
+| 櫻花水面花瓣 Cherry Grove Water Petals | `cherry_grove_water_petals` | 伺服器 | 重啟遊戲（只影響新區塊） | `clusters=3`, `size=4`, `leaf_litter=false` |  |
 | 歌萊植被 Chorus Vegetation | `chorus_vegetation` | 兩邊 | 重啟遊戲（只影響新區塊） | `teleport_range=8`, `endermite_chance=5` |  |
 | 剛玉 Corundum | `corundum` | 兩邊 | 重啟遊戲（只影響新區塊） | `max_height=4` |  |
 | 仙女環 Fairy Rings | `fairy_rings` | 伺服器 | 重啟遊戲（只影響新區塊） | `diamond_percent=30` |  |
@@ -222,7 +222,7 @@ Forge 會對含有模組生態域的世界顯示一次「實驗性設定」確�
 | 新石材 New Stone Types | `new_stone_types` | 兩邊 | `/reload` 或重開世界 |  |  |
 | 移除隱藏熔岩袋 No More Lava Pockets | `no_more_lava_pockets` | 伺服器 | 重啟遊戲（只影響新區塊） |  |  |
 | 永凍土 Permafrost | `permafrost` | 兩邊 | 重啟遊戲（只影響新區塊） |  |  |
-| 石材礦脈 Stone Clusters | `stone_clusters` | 伺服器 | 重啟遊戲（只影響新區塊） | `rarity=4`, `size=11`, `limestone=1`, `jasper=1`, `shale=1`, `calcite=1`, `myalite=1` |  |
+| 石材礦脈 Stone Clusters | `stone_clusters` | 伺服器 | 重啟遊戲（只影響新區塊） | `rarity=4`, `size=11`, `limestone=true`, `jasper=true`, `shale=true`, `calcite=true`, `myalite=true` |  |
 | 螺旋尖塔 Spiral Spires | `spiral_spires` | 伺服器 | 重啟遊戲（只影響新區塊） |  |  |
 | 喇叭花木 Trumpet Wood | `trumpet_wood` | 兩邊 | 重啟遊戲（只影響新區塊） |  |  |
 | 糜稜岩導軌 Myalite Viaducts | `myalite_viaducts` | 兩邊 | 即時 | `max_length=24` |  |
