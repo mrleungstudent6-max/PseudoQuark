@@ -127,7 +127,8 @@ public final class Tooltips {
 			if (!grid.isEmpty()) y += (grid.size() + 8) / 9 * 18 + 2;
 			if (data == null) return;
 			g.pose().pushPose();
-			g.pose().translate(x + 1, y + 1, 0F);
+			// a map is drawn slightly behind its place, which would put it behind the tooltip
+			g.pose().translate(x + 1, y + 1, 1F);
 			g.pose().scale(0.5F, 0.5F, 1);
 			Minecraft.getInstance().gameRenderer.getMapRenderer().render(g.pose(), g.bufferSource(), map, data, true, 0xF000F0);
 			g.flush();
