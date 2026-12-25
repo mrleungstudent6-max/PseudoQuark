@@ -1,10 +1,10 @@
 # PseudoQuark
 
-Minecraft Java **1.21.1** 模組，支援 **Fabric**：137 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
+Minecraft Java **1.21.1** 模組，支援 **Fabric**：138 項小型、偏原版風格的建築、紅石、背包、工具與探索功能，每項都可獨立開關。
 
 從零編寫，**不需要 Zeta，也不含 Quark 或 Zeta 的程式碼、貼圖、音效**。所有 ID 使用自己的 `pseudoquark` 命名空間，與 Quark 存檔不相容。與 Quark 作者無任何關係。
 
-> English: a from-scratch mod for Minecraft 1.21.1 (Fabric) with 137 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
+> English: a from-scratch mod for Minecraft 1.21.1 (Fabric) with 138 independently switchable vanilla-style features. No Zeta, no Quark code or assets.
 
 ## 支援版本
 
@@ -117,6 +117,7 @@ Minecraft Java **1.21.1** 模組，支援 **Fabric**：137 項小型、偏原版
 | 更綠的草 Greener Grass | `greener_grass` | 客戶端 | 即時 | `alpha_style=0`, `red=-20`, `green=15`, `blue=-15` |  |
 | 改良提示 Improved Tooltips | `improved_tooltips` | 客戶端 | 即時 | `food=1`, `shulker=1`, `map=1`, `enchanted_book=1`, `fuel=1` |  |
 | 遠距離選取方塊 Long Range Pick Block | `long_range_pick_block` | 兩邊 | 即時 | `range=200` |  |
+| 隔草攻擊 Attack Through Grass | `attack_through_plants` | 客戶端 | 即時 | `weapon_only=1`, `sword=1`, `axe=1`, `trident=1`, `mace=1`, `hostile_only=0`, `ignore_passive=0`, `ignore=""`, `allow=""` | 準心對着草、花、農作物等沒有碰撞的植物時，改為攻擊後面最近的生物，不會打爛植物；`ignore`（黑名單）與 `allow`（白名單）填生物 ID，用逗號分隔，例如 `minecraft:cow, minecraft:villager`；`allow` 不受 `hostile_only`、`ignore_passive` 限制，兩邊都有時以 `ignore` 為準；中立生物（狼、蜜蜂等）與玩家不算被動生物，已馴服的動物算 |
 | 微合成助手 Microcrafting Helper | `microcrafting_helper` | 客戶端 | 即時 |  |  |
 | 側鍵返回 Mouse 4 as Back | `back_button` | 客戶端 | 即時 |  |  |
 | 靈魂蠟燭 Soul Candles | `soul_candles` | 客戶端 | 即時 |  |  |
