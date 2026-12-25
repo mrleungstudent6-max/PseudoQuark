@@ -52,6 +52,7 @@ client|elytra_indicator|C|1|live|Elytra Indicator|鞘翅指示
 client|greener_grass|C|1|live|Greener Grass|更綠的草|alpha_style=0;red=-20;green=15;blue=-15
 client|improved_tooltips|C|1|live|Improved Tooltips|改良提示|food=1;shulker=1;map=1;enchanted_book=1;fuel=1
 client|long_range_pick_block|B|1|live|Long Range Pick Block|遠距離選取方塊|range=200
+client|attack_through_plants|C|1|live|Attack Through Grass|隔草攻擊|weapon_only=1;sword=1;axe=1;trident=1;mace=1;hostile_only=0;ignore_passive=0;ignore="";allow=""
 client|microcrafting_helper|C|1|live|Microcrafting Helper|微合成助手
 client|back_button|C|1|live|Mouse 4 as Back|側鍵返回
 client|soul_candles|C|1|live|Soul Candles|靈魂蠟燭
