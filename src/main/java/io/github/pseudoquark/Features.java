@@ -19,6 +19,8 @@ public final class Features {
 		public final boolean byDefault;
 		public boolean enabled;
 		public final Map<String, Integer> defaults = new LinkedHashMap<>(), options = new LinkedHashMap<>();
+		/** Options that are only ever on or off: 1 or 0 in here, true or false in the file, ON or OFF on the screen. */
+		public final Set<String> flags = new HashSet<>();
 		/** Options that are lists of ids. The server does not send these along, so only client features may have them. */
 		public final Map<String, String> texts = new LinkedHashMap<>();
 
@@ -30,13 +32,21 @@ public final class Features {
 			enabled = byDefault = o.get("default").getAsBoolean();
 			o.getAsJsonObject("options").entrySet().forEach(e -> {
 				if (e.getValue().getAsJsonPrimitive().isString()) texts.put(e.getKey(), e.getValue().getAsString());
-				else defaults.put(e.getKey(), e.getValue().getAsInt());
+				else {
+					if (e.getValue().getAsJsonPrimitive().isBoolean()) flags.add(e.getKey());
+					defaults.put(e.getKey(), number(e.getValue()));
+				}
 			});
 			options.putAll(defaults);
 		}
 	}
 
 	private Features() {}
+
+	/** Files of older versions say 1 and 0 for true and false. */
+	private static int number(JsonElement e) {
+		return e.getAsJsonPrimitive().isBoolean() ? e.getAsBoolean() ? 1 : 0 : e.getAsInt();
+	}
 
 	static {
 		for (JsonElement e : readResource("pseudoquark_features.json")) {
@@ -107,7 +117,7 @@ public final class Features {
 					}
 					JsonObject o = e.getValue().getAsJsonObject();
 					if (o.has("enabled")) f.enabled = o.get("enabled").getAsBoolean();
-					for (String k : f.options.keySet()) if (o.has(k)) f.options.put(k, o.get(k).getAsInt());
+					for (String k : f.options.keySet()) if (o.has(k)) f.options.put(k, number(o.get(k)));
 					for (String k : f.texts.keySet()) if (o.has(k)) f.texts.put(k, o.get(k).getAsString());
 				}
 			} catch (Exception e) {
@@ -127,7 +137,10 @@ public final class Features {
 		for (Feature f : ALL.values()) {
 			JsonObject o = new JsonObject();
 			o.addProperty("enabled", f.enabled);
-			f.options.forEach(o::addProperty);
+			f.options.forEach((k, v) -> {
+				if (f.flags.contains(k)) o.addProperty(k, v != 0);
+				else o.addProperty(k, v);
+			});
 			f.texts.forEach(o::addProperty);
 			fs.add(f.id, o);
 		}

@@ -60,7 +60,7 @@ for c, n in CAT.items():
     t += f'\n### {n}\n\n| 功能 | 設定 ID | 作用範圍 | 改動生效 | 選項（預設） | 已知缺口 |\n|---|---|---|---|---|---|\n'
     for r in rows:
         if r[0] != c: continue
-        o = ', '.join(f'`{x}`' for x in r[7].split(';')) if len(r) > 7 and r[7] else ''
+        o = ', '.join(f'`{x}`' for x in re.sub(r'=on\b', '=true', re.sub(r'=off\b', '=false', r[7])).split(';')) if len(r) > 7 and r[7] else ''
         t += f'| {r[6]} {r[5]} | `{r[1]}` | {SIDE[r[2]]} | {RELOAD[r[4]]} | {o} | {PART.get(r[1], "")} |\n'
 open(os.path.join(R, 'README.md'), 'w', encoding='utf-8').write(f'''# PseudoQuark
 

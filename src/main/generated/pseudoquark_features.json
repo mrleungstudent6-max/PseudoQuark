@@ -174,7 +174,7 @@
   "default": true,
   "reload": "data",
   "options": {
-   "leashed_animals_pass": 1
+   "leashed_animals_pass": true
   }
  },
  {
@@ -378,7 +378,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "day_first": 0
+   "day_first": false
   }
  },
  {
@@ -404,7 +404,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "alpha_style": 0,
+   "alpha_style": false,
    "red": -20,
    "green": 15,
    "blue": -15
@@ -417,11 +417,11 @@
   "default": true,
   "reload": "live",
   "options": {
-   "food": 1,
-   "shulker": 1,
-   "map": 1,
-   "enchanted_book": 1,
-   "fuel": 1
+   "food": true,
+   "shulker": true,
+   "map": true,
+   "enchanted_book": true,
+   "fuel": true
   }
  },
  {
@@ -441,12 +441,12 @@
   "default": true,
   "reload": "live",
   "options": {
-   "weapon_only": 1,
-   "sword": 1,
-   "axe": 1,
-   "trident": 1,
-   "hostile_only": 0,
-   "ignore_passive": 0,
+   "weapon_only": true,
+   "sword": true,
+   "axe": true,
+   "trident": true,
+   "hostile_only": false,
+   "ignore_passive": false,
    "ignore": "",
    "allow": ""
   }
@@ -534,7 +534,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "invert_button": 0
+   "invert_button": false
   }
  },
  {
@@ -552,7 +552,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "sort_hotbar": 0
+   "sort_hotbar": false
   }
  },
  {
@@ -631,7 +631,7 @@
   "options": {
    "radius": 6400,
    "search_ticks": 200,
-   "retry": 1
+   "retry": true
   }
  },
  {
@@ -738,7 +738,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "hide_uncrafted": 0
+   "hide_uncrafted": false
   }
  },
  {
@@ -879,7 +879,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "cats": 1
+   "cats": true
   }
  },
  {
@@ -947,7 +947,7 @@
   "default": true,
   "reload": "live",
   "options": {
-   "hoe_area": 0,
+   "hoe_area": false,
    "hoe_radius": 1
   }
  },
@@ -998,15 +998,15 @@
   "default": true,
   "reload": "data",
   "options": {
-   "chest_from_logs": 1,
-   "redye": 1,
-   "coral_dye": 1,
-   "compact_food": 1,
-   "charcoal_dye": 1,
-   "shortcuts": 1,
-   "breath_consumes_bottle": 1,
-   "torch_fuel": 1,
-   "compost_rotten": 1
+   "chest_from_logs": true,
+   "redye": true,
+   "coral_dye": true,
+   "compact_food": true,
+   "charcoal_dye": true,
+   "shortcuts": true,
+   "breath_consumes_bottle": true,
+   "torch_fuel": true,
+   "compost_rotten": true
   }
  },
  {
@@ -1149,10 +1149,10 @@
   "options": {
    "rarity": 4,
    "size": 11,
-   "limestone": 1,
-   "jasper": 1,
-   "shale": 1,
-   "myalite": 1
+   "limestone": true,
+   "jasper": true,
+   "shale": true,
+   "myalite": true
   }
  },
  {
