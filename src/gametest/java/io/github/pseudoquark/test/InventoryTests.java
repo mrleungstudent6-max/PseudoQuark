@@ -136,6 +136,22 @@ public class InventoryTests {
 		if (p.isUsingItem()) throw new IllegalStateException("still eating " + food);
 	}
 
+	@GameTest(template = AllTests.EMPTY, timeoutTicks = 100)
+	public void pickarangBringsTheDropsHome(GameTestHelper h) {
+		ServerPlayer p = player(h);
+		BlockPos ore = new BlockPos(1, 3, 5);
+		h.setBlock(ore, Blocks.DIAMOND_ORE);
+		ItemStack thrown = new ItemStack(Content.item("pickarang"));
+		p.setItemInHand(InteractionHand.MAIN_HAND, thrown);
+		thrown.use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+		h.runAfterDelay(50, () -> {
+			h.assertBlockPresent(Blocks.AIR, ore);
+			int home = p.inventory.countItem(Content.item("pickarang")), diamonds = p.inventory.countItem(Items.DIAMOND);
+			if (home != 1 || diamonds != 1) throw new IllegalStateException(home + " pickarangs and " + diamonds + " diamonds came back");
+			done(h, p);
+		});
+	}
+
 	@GameTest(template = AllTests.EMPTY, timeoutTicks = 20)
 	public void restockPrefersSameEnchantment(GameTestHelper h) {
 		ServerPlayer p = player(h);

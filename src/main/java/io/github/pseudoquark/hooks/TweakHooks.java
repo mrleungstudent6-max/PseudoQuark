@@ -353,6 +353,12 @@ public final class TweakHooks {
 
 	// ------------------------------------------------------------ water placement
 
+	/** A ridden horse paddles, so that its back stays above the water. */
+	public static void swim(LivingEntity e) {
+		if (!(e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse) || e instanceof net.minecraft.world.entity.animal.horse.SkeletonHorse || !(e.getControllingPassenger() instanceof Player)) return;
+		if (e.isInWater() && e.getFluidHeight(FluidTags.WATER) > 0.9 && Features.on("swimming_horses")) e.setDeltaMovement(e.getDeltaMovement().add(0, 0.04, 0));
+	}
+
 	private static InteractionResult onWater(Player p, Level l, InteractionHand hand) {
 		ItemStack s = p.getItemInHand(hand);
 		if (!(s.getItem() == Items.SPONGE) || !Features.on("sponges_on_water")) return InteractionResult.PASS;
