@@ -75,4 +75,9 @@ abstract class LivingEntityMixin extends Entity {
 		pseudoquark$eaten = null;
 		if (eaten != null && (Object) this instanceof net.minecraft.server.level.ServerPlayer p) Inventories.ateLast(p, pseudoquark$eatingHand, eaten);
 	}
+
+	@Inject(method = "travel", at = @At("HEAD"))
+	private void pseudoquark$swim(net.minecraft.world.phys.Vec3 input, CallbackInfo ci) {
+		TweakHooks.swim((LivingEntity) (Object) this);
+	}
 }
