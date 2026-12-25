@@ -362,7 +362,7 @@ public class TweakTests {
 		h.succeed();
 	}
 
-	private static void layers(ItemStack banner, int n) {
+	static void layers(ItemStack banner, int n) {
 		BannerPattern.Builder b = new BannerPattern.Builder();
 		for (int i = 0; i < n; i++) b.addPattern(BannerPatterns.STRIPE_TOP, DyeColor.RED);
 		net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
