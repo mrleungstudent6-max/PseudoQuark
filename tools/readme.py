@@ -5,6 +5,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CAT = dict(automation='自動化 Automation', building='建築 Building', client='客戶端 Client', management='背包管理 Management', tools='工具 Tools', tweaks='原版調整 Tweaks', world='世界 World')
 SIDE = dict(C='客戶端', S='伺服器', B='兩邊'); RELOAD = dict(live='即時', data='`/reload` 或重開世界', world='重開世界', restart='重啟遊戲（只影響新區塊）')
 PART = {
+ 'attack_through_plants': '準心對着草、花、農作物等沒有碰撞的植物時，改為攻擊後面最近的生物，不會打爛植物；`ignore`（黑名單）與 `allow`（白名單）填生物 ID，用逗號分隔，例如 `minecraft:cow, minecraft:villager`；`allow` 不受 `hostile_only`、`ignore_passive` 限制，兩邊都有時以 `ignore` 為準；中立生物（狼、蜜蜂等）與玩家不算被動生物，已馴服的動物算',
  'ashen_wood': '這個遊戲版本沒有懸掛式告示牌', 'trumpet_wood': '這個遊戲版本沒有懸掛式告示牌', 'azalea_wood': '這個遊戲版本沒有懸掛式告示牌；杜鵑樹苗與樹葉沿用原版',
  'variant_chests': '全用同一種木材才合出該木材的箱子，混合木材出原版箱子；自家箱子可單獨合回原版箱子；未做 Lootr 相容', 'variant_bookshelves': '全用同一種木材才合出該木材的書架，混合木材出原版書架', 'slabs_to_blocks': '兩塊半磚橫放；直放留給雕紋方塊與柱', 'compressed_blocks': '地獄疙瘩袋是 8 個地獄疙瘩圍住 1 個皮革（9 個是原版的地獄疙瘩塊）', 'more_stone_variants': '有磨製或切製版本的石材，石磚用 2 塊原石與 2 塊磨製（切製）石斜放', 'trowel': '未測試第三方方塊（例如 Create Copycat）', 'chute': '走原版 `WorldlyContainer` 介面；未測試第三方管道',
  'emotes': '沒有自訂動作格式', 'automatic_tool_restock': '只補工具', 'automatic_food_restock': '吃完手上最後一份時，從背包（不含快捷列）補上完全相同的食物；剩下的碗或瓶會放到那一格', 'runic_etching': '有盔甲紋飾的盔甲，紋飾層仍用原版光色',

@@ -34,6 +34,31 @@ public class ClientTests implements FabricClientGameTest {
 		for (String c : commands) w.getServer().runCommand(c);
 	}
 
+	/** GRASS12: strikes at a creature with grass in front of it; tells whether each of the two came to harm. */
+	private static String strike(ClientGameTestContext c, TestSingleplayerContext w, Item held, String mob) {
+		for (int i = 0; i < 4; i++) run(w, "kill @e[type=minecraft:slime]");
+		run(w, "kill @e[type=!minecraft:player,x=60,y=-60,z=-2,distance=..6]", "setblock 60 -60 -1 minecraft:air");
+		c.waitTicks(25);
+		run(w, "tp @a 60.5 -60 0.5 180 35", "summon minecraft:" + mob + " 60.5 -60 -1.5 {NoAI:1b}");
+		w.getServer().runOnServer(s -> {
+			s.overworld().setBlock(new net.minecraft.core.BlockPos(60, -60, -1), net.minecraft.world.level.block.Blocks.GRASS.defaultBlockState(), 3);
+			s.getPlayerList().getPlayers().get(0).setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(held));
+		});
+		c.waitTicks(10);
+		c.getInput().holdKeyFor(o -> o.keyAttack, 4);
+		c.waitTicks(5);
+		return w.getServer().computeOnServer(s -> {
+			var all = s.overworld().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(58, -60, -5, 63, -56, 0), e -> e.getType().getDescriptionId().endsWith("." + mob));
+			return (all.size() != 1 ? all.size() + " mobs" : all.get(0).getHealth() < all.get(0).getMaxHealth() ? "hurt" : "well") + (s.overworld().getBlockState(new net.minecraft.core.BlockPos(60, -60, -1)).isAir() ? " mown" : " grass");
+		});
+	}
+
+	private static void expect(ClientGameTestContext c, TestSingleplayerContext w, String what, Item held, String mob, String result) {
+		String got = strike(c, w, held, mob);
+		check(got.equals(result), what + ": expected " + result + ", got " + got);
+	}
+	/* END GRASS12 */
+
 	@Override
 	public void runTest(ClientGameTestContext c) {
 		c.runOnClient(mc -> org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit());
@@ -41,6 +66,26 @@ public class ClientTests implements FabricClientGameTest {
 		c.setScreen(() -> new ConfigScreen(null));
 		c.waitTicks(5);
 		c.takeScreenshot("config");
+		// GRASSCFG
+		c.runOnClient(mc -> {
+			for (var w : mc.screen.children()) if (w instanceof net.minecraft.client.gui.components.EditBox) ((net.minecraft.client.gui.components.EditBox) w).setValue("attack_through");
+		});
+		c.waitTicks(5);
+		c.takeScreenshot("config_through");
+		c.runOnClient(mc -> {
+			for (var w : mc.screen.children()) if (w instanceof net.minecraft.client.gui.components.AbstractSelectionList) ((net.minecraft.client.gui.components.AbstractSelectionList<?>) w).setScrollAmount(999);
+		});
+		c.waitTicks(5);
+		c.takeScreenshot("config_through_lists");
+		Features.get("attack_through_plants").texts.put("ignore", "minecraft:cow, villager");
+		Features.save();
+		Features.get("attack_through_plants").texts.put("ignore", "");
+		Features.load();
+		check(Features.text("attack_through_plants", "ignore").equals("minecraft:cow, villager"), "the list was not kept");
+		Features.get("attack_through_plants").texts.put("ignore", "");
+		Features.save();
+		check(AttackThrough.known("minecraft:cow, villager") && AttackThrough.known("") && !AttackThrough.known("minecraft:cwo") && !AttackThrough.known("Not An Id"), "ids are not checked");
+		// END GRASSCFG
 		c.setScreen(TitleScreen::new);
 		try (TestSingleplayerContext w = c.worldBuilder().create()) {
 			c.waitTicks(20);
@@ -87,6 +132,44 @@ public class ClientTests implements FabricClientGameTest {
 				c.waitTicks(5);
 			}
 			// end of signs
+			// what stands behind grass
+			ItemStack held = w.getServer().computeOnServer(s -> s.getPlayerList().getPlayers().get(0).getMainHandItem().copy());
+			Features.Feature through = Features.get("attack_through_plants");
+			run(w, "gamemode survival @a");
+			expect(c, w, "sword", Items.DIAMOND_SWORD, "husk", "hurt grass");
+			c.takeScreenshot("through_grass");
+			expect(c, w, "axe", Items.DIAMOND_AXE, "cow", "hurt grass");
+			expect(c, w, "trident", Items.TRIDENT, "cow", "hurt grass");
+			expect(c, w, "hoe", Items.DIAMOND_HOE, "husk", "well mown");
+			through.options.put("sword", 0);
+			expect(c, w, "swords off", Items.DIAMOND_SWORD, "husk", "well mown");
+			through.options.put("sword", 1);
+			through.options.put("weapon_only", 0);
+			expect(c, w, "any item", Items.AIR, "husk", "hurt grass");
+			through.options.put("weapon_only", 1);
+			through.options.put("hostile_only", 1);
+			expect(c, w, "hostile only, cow", Items.DIAMOND_SWORD, "cow", "well mown");
+			expect(c, w, "hostile only, husk", Items.DIAMOND_SWORD, "husk", "hurt grass");
+			through.texts.put("allow", "minecraft:pig, cow");
+			expect(c, w, "allowed cow", Items.DIAMOND_SWORD, "cow", "hurt grass");
+			through.texts.put("ignore", "minecraft:cow");
+			expect(c, w, "allowed and ignored cow", Items.DIAMOND_SWORD, "cow", "well mown");
+			through.options.put("hostile_only", 0);
+			through.texts.put("allow", "");
+			through.texts.put("ignore", "husk");
+			expect(c, w, "ignored husk", Items.DIAMOND_SWORD, "husk", "well mown");
+			through.texts.put("ignore", "");
+			through.options.put("ignore_passive", 1);
+			expect(c, w, "passive cow", Items.DIAMOND_SWORD, "cow", "well mown");
+			expect(c, w, "neutral wolf", Items.DIAMOND_SWORD, "wolf", "hurt grass");
+			through.options.put("ignore_passive", 0);
+			through.enabled = false;
+			expect(c, w, "switched off", Items.DIAMOND_SWORD, "husk", "well mown");
+			through.enabled = true;
+			run(w, "kill @e[type=!minecraft:player,x=60,y=-60,z=-2,distance=..6]", "gamemode creative @a");
+			w.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0).setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held));
+			c.waitTicks(5);
+			// end of grass
 			// blocks with see-through textures must not be drawn solid
 			c.runOnClient(mc -> io.github.pseudoquark.client.Renderers.layers((b, layer) -> check(net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()) == layer, b + " is drawn as " + net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(b.defaultBlockState()))));
 			String[] clear = {"blue_corundum_cluster", "red_framed_glass", "red_framed_glass_pane", "ashen_door[half=lower]", "azalea_door[half=lower]", "frost_trumpet_sapling", "potted_vine", "oak_hedge", "red_corundum", "dirty_glass", "mangrove_ladder[facing=south]", "oak_post"};

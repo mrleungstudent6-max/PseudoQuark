@@ -8,6 +8,6 @@ for l in open(os.path.join(R, 'tools/features.txt'), encoding='utf-8'):
 bad = 0
 for f in glob.glob(os.path.join(R, 'src/**/*.java'), recursive=True):
     s = open(f, encoding='utf-8').read()
-    for m in re.finditer(r'Features\.(on|opt|get)\("(\w+)"(?:, "(\w+)")?', s):
+    for m in re.finditer(r'Features\.(on|opt|text|get)\("(\w+)"(?:, "(\w+)")?', s):
         if m[2] not in F or m[3] and m[3] not in F[m[2]]: print(os.path.relpath(f, R), m[0]); bad += 1
 sys.exit(bad > 0)
