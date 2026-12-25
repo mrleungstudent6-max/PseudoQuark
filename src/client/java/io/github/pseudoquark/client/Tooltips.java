@@ -116,7 +116,8 @@ public final class Tooltips {
 			MapRenderState state = new MapRenderState();
 			Minecraft.getInstance().getMapRenderer().extractRenderState(map, data, state);
 			g.pose().pushPose();
-			g.pose().translate(x + 1, y + 1, 0F);
+			// a map is drawn slightly behind its place, which would put it behind the tooltip
+			g.pose().translate(x + 1, y + 1, 1F);
 			g.pose().scale(0.5F, 0.5F, 1);
 			g.drawSpecial(out -> Minecraft.getInstance().getMapRenderer().render(state, g.pose(), out, true, 0xF000F0));
 			g.pose().popPose();
