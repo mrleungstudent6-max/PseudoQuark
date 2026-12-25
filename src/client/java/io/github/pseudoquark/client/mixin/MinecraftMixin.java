@@ -39,6 +39,18 @@ abstract class MinecraftMixin {
 		ci.cancel();
 	}
 
+	@Inject(method = "startAttack", at = @At("HEAD"))
+	private void pseudoquark$throughGrass(CallbackInfo ci) {
+		EntityHitResult hit = AttackThrough.find((Minecraft) (Object) this);
+		if (hit != null) hitResult = hit;
+	}
+
+	/** A click lasts longer than one tick; the grass in front should outlive it. */
+	@ModifyVariable(method = "continueAttack", at = @At("HEAD"), argsOnly = true)
+	private boolean pseudoquark$keepGrass(boolean down) {
+		return down && AttackThrough.find((Minecraft) (Object) this) == null;
+	}
+
 	@Inject(method = "startUseItem", at = @At("HEAD"))
 	private void pseudoquark$reach(CallbackInfo ci) {
 		BlockHitResult hit = Reach.find((Minecraft) (Object) this);
