@@ -145,6 +145,13 @@ public class Pickarang extends ThrowableItemProjectile {
 		}
 		Block.dropResources(s, l, pos, l.getBlockEntity(pos), getOwner(), getItem());
 		l.destroyBlock(pos, false, getOwner());
+		// what just dropped comes along at once: it is on its way back before the drops could be picked up the usual way
+		for (ItemEntity e : l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(1))) {
+			if (e.isAlive() && e.tickCount == 0 && cargo.size() < 27) {
+				cargo.add(e.getItem().copy());
+				e.discard();
+			}
+		}
 		wear(l);
 		if (++broken > ench(Enchantments.PIERCING)) returning = true;
 	}
