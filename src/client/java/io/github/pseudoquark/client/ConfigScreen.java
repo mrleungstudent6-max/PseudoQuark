@@ -64,6 +64,11 @@ public class ConfigScreen extends Screen {
 		return new TranslatableComponent(on ? "pseudoquark.config.on" : "pseudoquark.config.off").withStyle(on ? ChatFormatting.GREEN : ChatFormatting.RED);
 	}
 
+	private static MutableComponent label(Features.Feature f, String k) {
+		String key = "option.pseudoquark." + f.id + "." + k;
+		return net.minecraft.locale.Language.getInstance().has(key) ? new TranslatableComponent(key) : new TextComponent(k.replace('_', ' '));
+	}
+
 	private class Rows extends ContainerObjectSelectionList<Row> {
 		Rows() {
 			super(ConfigScreen.this.minecraft, ConfigScreen.this.width, ConfigScreen.this.height, 42, ConfigScreen.this.height - 40, 22);
@@ -104,7 +109,17 @@ public class ConfigScreen extends Screen {
 							box.setTextColor(0xFFFF5555);
 						}
 					});
-					out.add(new Row(new TextComponent(k.replace('_', ' ')).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
+					out.add(new Row(label(f, k).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
+				});
+				f.texts.forEach((k, v) -> {
+					EditBox box = new EditBox(font, 0, 0, 160, 16, new TextComponent(k));
+					box.setMaxLength(2000);
+					box.setValue(v);
+					box.setResponder(s -> {
+						f.texts.put(k, s.trim());
+						box.setTextColor(AttackThrough.known(s) ? EditBox.DEFAULT_TEXT_COLOR : 0xFFFF5555);
+					});
+					out.add(new Row(label(f, k).withStyle(ChatFormatting.GRAY), 14, List.of(box), tip));
 				});
 			}
 			replaceEntries(out);
