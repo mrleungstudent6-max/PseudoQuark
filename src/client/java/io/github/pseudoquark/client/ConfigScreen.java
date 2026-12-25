@@ -98,6 +98,14 @@ public class ConfigScreen extends Screen {
 				});
 				out.add(new Row(name, 0, List.of(toggle), tip));
 				f.options.forEach((k, v) -> {
+					if (f.flags.contains(k)) {
+						Button flag = Widgets.button(0, 0, 44, 18, state(v != 0), null, b -> {
+							f.options.put(k, f.options.get(k) != 0 ? 0 : 1);
+							b.setMessage(state(f.options.get(k) != 0));
+						});
+						out.add(new Row(label(f, k).withStyle(ChatFormatting.GRAY), 14, List.of(flag), tip));
+						return;
+					}
 					EditBox box = new EditBox(font, 0, 0, 60, 16, new TextComponent(k));
 					box.setMaxLength(9);
 					box.setValue(Integer.toString(v));

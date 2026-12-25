@@ -1,0 +1,91 @@
+ender_watcher.range|Range (blocks)|偵測距離（格）
+feeding_trough.range|Range (blocks)|餵食距離（格）
+feeding_trough.max_animals|Animal limit nearby|附近動物上限（隻）
+feeding_trough.cooldown|Cooldown (ticks, 20 = 1 s)|餵食間隔（刻，20＝1 秒）
+glass_item_frames.map_update_ticks|Map refresh (ticks)|地圖更新間隔（刻）
+iron_grate.leashed_animals_pass|Leashed animals may cross|拴着的動物可以走過
+rope.max_length|Longest rope (blocks)|繩索最長長度（格）
+camera_mode.day_first|Date starts with the day|日期先寫日
+greener_grass.alpha_style|Classic bright green|懷舊鮮綠色
+greener_grass.red|Red shift|紅色調整
+greener_grass.green|Green shift|綠色調整
+greener_grass.blue|Blue shift|藍色調整
+improved_tooltips.food|Food|顯示食物資訊
+improved_tooltips.shulker|Shulker boxes|顯示界伏盒內容
+improved_tooltips.map|Maps|顯示地圖預覽
+improved_tooltips.enchanted_book|Enchanted books|顯示附魔書適用物品
+improved_tooltips.fuel|Fuel|顯示燃料時間
+long_range_pick_block.range|Range (blocks)|選取距離（格）
+attack_through_plants.weapon_only|Only with a weapon|只限手持武器
+attack_through_plants.sword|Swords count as weapons|劍算作武器
+attack_through_plants.axe|Axes count as weapons|斧算作武器
+attack_through_plants.trident|Tridents count as weapons|三叉戟算作武器
+attack_through_plants.mace|Maces count as weapons|重錘算作武器
+attack_through_plants.hostile_only|Hostile mobs only|只攻擊敵對生物
+attack_through_plants.ignore_passive|Ignore passive mobs|忽略被動生物
+attack_through_plants.ignore|Never attack (ids)|忽略指定生物
+attack_through_plants.allow|Always allow (ids)|允許攻擊指定生物
+usage_ticker.duration|Shown for (ticks)|顯示時間（刻）
+variant_animal_textures.rare_chance|Rare look: 1 in …|稀有外觀機率（每多少隻一隻）
+expanded_item_interactions.invert_button|Use the other mouse button|改用另一個滑鼠鍵
+inventory_sorting.sort_hotbar|Sort the hotbar too|連快捷列一起整理
+item_sharing.cooldown|Cooldown (ticks)|分享間隔（刻）
+abacus.range|Range (blocks)|量度距離（格）
+ancient_tomes.xp_cost|Cost (levels)|所需經驗等級
+beacon_redirection.max_segments|Most bends|光束最多段數
+bottled_cloud.min_y|Lowest height (Y)|最低高度（Y）
+bottled_cloud.max_y|Highest height (Y)|最高高度（Y）
+pathfinder_maps.radius|Search radius (blocks)|搜尋半徑（格）
+pathfinder_maps.search_ticks|Search time (ticks)|搜尋時間（刻）
+pathfinder_maps.retry|Search again if not found|找不到時可再搜尋
+pickarang.range|Range (blocks)|飛行距離（格）
+seed_pouch.max_items|Capacity|容量（件）
+skull_pikes.range|Range (blocks)|有效距離（格）
+campfires_boost_elytra.strength|Strength|推力
+campfires_boost_elytra.range|Range (blocks)|有效距離（格）
+compasses_work_everywhere.hide_uncrafted|Hide until picked up|未取得前不顯示讀數
+enhanced_ladders.slide_speed|Sliding speed|下滑速度
+fortunate_gold.fortune|Fortune level|幸運等級
+fortunate_gold.looting|Looting level|掠奪等級
+fortunate_gold.efficiency|Efficiency level|效率等級
+fortunate_gold.unbreaking|Unbreaking level|耐久等級
+fortunate_gold.sharpness|Sharpness level|鋒利等級
+fortunate_gold.silk_touch|Silk Touch level|絲綢之觸等級
+more_banner_layers.layers|Layers (6-16)|圖層數目（6 至 16）
+pat_the_dogs.cats|Cats too|貓也可以摸
+pig_litters.min|Fewest piglets|最少小豬數目
+pig_litters.max|Most piglets|最多小豬數目
+pig_litters.golden_max|Most with golden carrots|用金蘿蔔時最多數目
+poison_potato_usage.chance|Chance (%)|成功機率（%）
+renewable_spores.chance|Chance (%)|機率（%）
+safer_creatures.height_reduction|Height forgiven (blocks)|減少跌落高度（格）
+scaffolding_substitution.max_bounces|Most turns|最多轉彎次數
+simple_harvest.hoe_area|Hoes harvest an area|鋤頭可大範圍收割
+simple_harvest.hoe_radius|Hoe radius (blocks)|鋤頭收割半徑（格）
+utility_recipes.chest_from_logs|Chests from logs|原木直接合成箱子
+utility_recipes.redye|Dye things again|重新染色
+utility_recipes.coral_dye|Dye from coral|珊瑚製染料
+utility_recipes.raw_blocks|Smelt raw ore blocks|熔煉粗礦磚
+utility_recipes.compact_food|Compact bread, paper, cookies|麵包、紙、曲奇簡易合成
+utility_recipes.charcoal_dye|Black dye from charcoal|木炭製黑色染料
+utility_recipes.shortcuts|Shortcut recipes|其他快捷合成
+utility_recipes.breath_consumes_bottle|Dragon's breath uses its bottle|龍之吐息消耗瓶子
+utility_recipes.torch_fuel|Torches are fuel|火把可作燃料
+utility_recipes.compost_rotten|Compost rotten food|腐壞食物可堆肥
+cherry_grove_water_petals.clusters|Patches|花瓣堆數目
+cherry_grove_water_petals.size|Patch size|花瓣堆大小
+cherry_grove_water_petals.leaf_litter|Leaf litter too|同時生成落葉
+chorus_vegetation.teleport_range|Teleport range (blocks)|傳送距離（格）
+chorus_vegetation.endermite_chance|Endermite chance (%)|終界蟎出現機率（%）
+corundum.max_height|Highest crystal (blocks)|水晶最高高度（格）
+fairy_rings.diamond_percent|Diamond ore chance (%)|鑽石礦機率（%）
+monster_boxes.activation_range|Trigger distance (blocks)|觸發距離（格）
+nether_obsidian_spikes.crying_percent|Crying obsidian (%)|哭泣的黑曜石比例（%）
+stone_clusters.rarity|Rarity: 1 in …|稀有度（每多少次一次）
+stone_clusters.size|Size (3-14)|大小（3 至 14）
+stone_clusters.limestone|Limestone|石灰岩
+stone_clusters.jasper|Jasper|碧玉
+stone_clusters.shale|Shale|頁岩
+stone_clusters.calcite|Calcite|方解石
+stone_clusters.myalite|Myalite|糜稜岩
+myalite_viaducts.max_length|Longest viaduct (blocks)|高架橋最長長度（格）

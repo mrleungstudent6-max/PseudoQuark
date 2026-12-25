@@ -19,7 +19,7 @@ building|gold_bars|B|1|data|Gold Bars|金柵欄
 building|hedges|B|1|data|Hedges|樹籬
 building|hollow_logs|B|1|data|Hollow Logs|中空原木
 building|industrial_palette|B|1|data|Industrial Palette|工業風格
-building|iron_grate|B|1|data|Iron Grate|鐵格柵|leashed_animals_pass=1
+building|iron_grate|B|1|data|Iron Grate|鐵格柵|leashed_animals_pass=on
 building|japanese_palette|B|1|data|Japanese Palette|日本風格
 building|leaf_carpet|B|1|data|Leaf Carpet|樹葉地毯
 building|midori|B|1|data|Midori|翠綠方塊
@@ -45,13 +45,13 @@ building|vertical_slabs|B|1|data|Vertical Slabs|直立半磚
 building|wooden_posts|B|1|data|Wooden Posts|木柱
 client|auto_walk|C|1|live|Auto Walk Keybind|自動前進快捷鍵
 client|buckets_show_inhabitants|C|1|live|Buckets Show Inhabitants|桶顯示生物
-client|camera_mode|C|1|live|Camera Mode|拍照模式|day_first=0
+client|camera_mode|C|1|live|Camera Mode|拍照模式|day_first=off
 client|chest_searching|C|1|live|Chest Searching|箱子搜尋
 client|elytra_indicator|C|1|live|Elytra Indicator|鞘翅指示
-client|greener_grass|C|1|live|Greener Grass|更綠的草|alpha_style=0;red=-20;green=15;blue=-15
-client|improved_tooltips|C|1|live|Improved Tooltips|改良提示|food=1;shulker=1;map=1;enchanted_book=1;fuel=1
+client|greener_grass|C|1|live|Greener Grass|更綠的草|alpha_style=off;red=-20;green=15;blue=-15
+client|improved_tooltips|C|1|live|Improved Tooltips|改良提示|food=on;shulker=on;map=on;enchanted_book=on;fuel=on
 client|long_range_pick_block|B|1|live|Long Range Pick Block|遠距離選取方塊|range=200
-client|attack_through_plants|C|1|live|Attack Through Grass|隔草攻擊|weapon_only=1;sword=1;axe=1;trident=1;hostile_only=0;ignore_passive=0;ignore="";allow=""
+client|attack_through_plants|C|1|live|Attack Through Grass|隔草攻擊|weapon_only=on;sword=on;axe=on;trident=on;hostile_only=off;ignore_passive=off;ignore="";allow=""
 client|microcrafting_helper|C|1|live|Microcrafting Helper|微合成助手
 client|back_button|C|1|live|Mouse 4 as Back|側鍵返回
 client|soul_candles|C|1|live|Soul Candles|靈魂蠟燭
@@ -62,9 +62,9 @@ client|wool_shuts_up_minecarts|C|1|live|Wool Shuts Up Minecarts|羊毛消音礦�
 management|automatic_food_restock|S|1|live|Automatic Food Restock|自動補充食物
 management|automatic_tool_restock|S|1|live|Automatic Tool Restock|自動補充工具
 management|easy_transferring|B|1|live|Easy Transferring|快速轉移
-management|expanded_item_interactions|B|1|live|Expanded Item Interactions|擴充物品互動|invert_button=0
+management|expanded_item_interactions|B|1|live|Expanded Item Interactions|擴充物品互動|invert_button=off
 management|hotbar_changer|B|1|live|Hotbar Changer|快捷列切換
-management|inventory_sorting|B|1|live|Inventory Sorting|背包排序|sort_hotbar=0
+management|inventory_sorting|B|1|live|Inventory Sorting|背包排序|sort_hotbar=off
 management|item_sharing|B|1|live|Item Sharing|物品分享|cooldown=20
 management|quick_armor_swapping|S|1|live|Quick Armor Swapping|快速換甲
 tools|abacus|B|1|data|Abacus|算盤|range=48
@@ -72,7 +72,7 @@ tools|ambience_discs|B|1|data|Ambience Discs|環境唱片
 tools|ancient_tomes|B|1|data|Ancient Tomes|遠古典籍|xp_cost=35
 tools|beacon_redirection|B|1|live|Beacon Redirection|信標轉向|max_segments=64
 tools|bottled_cloud|B|1|data|Bottled Cloud|瓶裝雲|min_y=191;max_y=196
-tools|pathfinder_maps|B|1|data|Pathfinder Maps|尋路者地圖|radius=6400;search_ticks=200;retry=1
+tools|pathfinder_maps|B|1|data|Pathfinder Maps|尋路者地圖|radius=6400;search_ticks=200;retry=on
 tools|pickarang|B|1|data|Pickarang|迴旋鎬|range=20
 tools|runic_etching|B|1|data|Runic Etching|符文蝕刻
 tools|seed_pouch|B|1|data|Seed Pouch|種子袋|max_items=640
@@ -84,7 +84,7 @@ tweaks|armed_armor_stands|S|1|live|Armed Armor Stands|有手臂的盔甲架
 tweaks|automatic_recipe_unlock|S|1|live|Automatic Recipe Unlock|自動解鎖配方
 tweaks|better_elytra_rockets|B|1|live|Better Elytra Rockets|改良鞘翅煙火
 tweaks|campfires_boost_elytra|B|1|live|Campfires Boost Elytra|營火推升鞘翅|strength=40;range=25
-tweaks|compasses_work_everywhere|B|1|live|Compasses Work Everywhere|指南針隨處可用|hide_uncrafted=0
+tweaks|compasses_work_everywhere|B|1|live|Compasses Work Everywhere|指南針隨處可用|hide_uncrafted=off
 tweaks|coral_on_cactus|S|1|live|Coral on Cactus|仙人掌珊瑚
 tweaks|double_door_opening|B|1|live|Double Door Opening|雙門同開
 tweaks|dragon_scales|B|1|data|Dragon Scales|龍鱗
@@ -100,7 +100,7 @@ tweaks|magma_keeps_concrete_powder|S|1|live|Magma Keeps Concrete Powder|岩漿�
 tweaks|map_washing|S|1|live|Map Washing|清洗地圖
 tweaks|more_banner_layers|B|1|live|More Banner Layers|更多旗幟圖層|layers=16
 tweaks|cosmetic_anvil|S|1|live|No Anvil Durability on Cosmetics|裝飾不損鐵砧
-tweaks|pat_the_dogs|S|1|live|Pat the Dogs|撫摸狗狗|cats=1
+tweaks|pat_the_dogs|S|1|live|Pat the Dogs|撫摸狗狗|cats=on
 tweaks|pig_litters|S|1|live|Pig Litters|豬隻多胎|min=2;max=3;golden_max=5
 tweaks|poison_potato_usage|S|1|live|Poison Potato Usage|毒馬鈴薯用途|chance=50
 tweaks|reacharound_placing|B|1|live|Reacharound Placing|邊緣放置
@@ -108,13 +108,13 @@ tweaks|renewable_spores|S|1|live|Renewable Spores|可再生孢子花|chance=20
 tweaks|safer_creatures|S|1|live|Safer Creatures|更安全的生物|height_reduction=5
 tweaks|scaffolding_substitution|S|1|live|Scaffolding Substitution|鷹架延伸放置|max_bounces=1
 tweaks|shulker_packing|S|1|live|Shulker Packing|界伏盒打包
-tweaks|simple_harvest|S|1|live|Simple Harvest|簡易收割|hoe_area=0;hoe_radius=1
+tweaks|simple_harvest|S|1|live|Simple Harvest|簡易收割|hoe_area=off;hoe_radius=1
 tweaks|slabs_to_blocks|S|1|data|Slabs to Blocks|半磚還原
 tweaks|slimes_to_magma_cubes|S|1|live|Slimes to Magma Cubes|史萊姆變岩漿立方怪
 tweaks|snow_golem_player_heads|S|1|live|Snow Golem Player Heads|雪人玩家頭顱
 tweaks|sponges_on_water|B|1|live|Sponges on the Water|水面海綿
 tweaks|swimming_horses|B|1|live|Swimming Horses|會游泳的馬
-tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=1;redye=1;coral_dye=1;raw_blocks=1;compact_food=1;charcoal_dye=1;shortcuts=1;breath_consumes_bottle=1;torch_fuel=1;compost_rotten=1
+tweaks|utility_recipes|S|1|data|Utility Recipes|便利配方|chest_from_logs=on;redye=on;coral_dye=on;raw_blocks=on;compact_food=on;charcoal_dye=on;shortcuts=on;breath_consumes_bottle=on;torch_fuel=on;compost_rotten=on
 tweaks|vexes_die_with_masters|S|1|live|Vexes Die With Their Masters|惱鬼隨主死亡
 tweaks|villagers_follow_emeralds|S|1|live|Villagers Follow Emeralds|村民跟隨綠寶石
 tweaks|zombie_villagers_on_normal|S|1|live|Zombie Villagers on Normal|普通難度殭屍村民
@@ -130,7 +130,7 @@ world|nether_obsidian_spikes|S|1|restart|Nether Obsidian Spikes|下界黑曜石�
 world|new_stone_types|B|1|data|New Stone Types|新石材
 world|no_more_lava_pockets|S|1|restart|No More Lava Pockets|移除隱藏熔岩袋
 world|permafrost|B|1|restart|Permafrost|永凍土
-world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈|rarity=4;size=11;limestone=1;jasper=1;shale=1;calcite=1;myalite=1
+world|stone_clusters|S|1|restart|Stone Clusters|石材礦脈|rarity=4;size=11;limestone=on;jasper=on;shale=on;calcite=on;myalite=on
 world|spiral_spires|S|1|restart|Spiral Spires|螺旋尖塔
 world|trumpet_wood|B|1|restart|Trumpet Wood|喇叭花木
 world|myalite_viaducts|B|1|live|Myalite Viaducts|糜稜岩導軌|max_length=24
