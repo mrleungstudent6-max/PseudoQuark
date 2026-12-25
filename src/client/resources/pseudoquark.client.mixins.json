@@ -30,6 +30,7 @@
     "LevelEventHandlerMixin",
     "LivingEntityRendererMixin",
     "LocalPlayerMixin",
+    "LoomScreenMixin",
     "MinecartSoundInstanceMixin",
     "MinecraftMixin",
     "PistonHeadRendererMixin",
