@@ -19,6 +19,8 @@ public final class Features {
 		public final boolean byDefault;
 		public boolean enabled;
 		public final Map<String, Integer> defaults = new LinkedHashMap<>(), options = new LinkedHashMap<>();
+		/** Options that are lists of ids. The server does not send these along, so only client features may have them. */
+		public final Map<String, String> texts = new LinkedHashMap<>();
 
 		Feature(JsonObject o) {
 			id = o.get("id").getAsString();
@@ -26,7 +28,10 @@ public final class Features {
 			side = o.get("side").getAsString();
 			reload = o.get("reload").getAsString();
 			enabled = byDefault = o.get("default").getAsBoolean();
-			o.getAsJsonObject("options").entrySet().forEach(e -> defaults.put(e.getKey(), e.getValue().getAsInt()));
+			o.getAsJsonObject("options").entrySet().forEach(e -> {
+				if (e.getValue().getAsJsonPrimitive().isString()) texts.put(e.getKey(), e.getValue().getAsString());
+				else defaults.put(e.getKey(), e.getValue().getAsInt());
+			});
 			options.putAll(defaults);
 		}
 	}
@@ -72,6 +77,10 @@ public final class Features {
 		return remote != null ? remote : f.options.get(key);
 	}
 
+	public static String text(String id, String key) {
+		return get(id).texts.get(key);
+	}
+
 	public static void setRemote(Map<String, Boolean> states, Map<String, Integer> options) {
 		serverStates = states;
 		serverOptions = options;
@@ -98,6 +107,7 @@ public final class Features {
 					JsonObject o = fs.getAsJsonObject(key);
 					if (o.has("enabled")) f.enabled = o.get("enabled").getAsBoolean();
 					for (String k : f.options.keySet()) if (o.has(k)) f.options.put(k, o.get(k).getAsInt());
+					for (String k : f.texts.keySet()) if (o.has(k)) f.texts.put(k, o.get(k).getAsString());
 				}
 			} catch (Exception e) {
 				PseudoQuark.LOG.error("Config is unreadable; keeping a copy as pseudoquark.json.broken and using defaults", e);
@@ -117,6 +127,7 @@ public final class Features {
 			JsonObject o = new JsonObject();
 			o.addProperty("enabled", f.enabled);
 			f.options.forEach(o::addProperty);
+			f.texts.forEach(o::addProperty);
 			fs.add(f.id, o);
 		}
 		root.add("features", fs);
